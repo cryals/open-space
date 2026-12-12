@@ -188177,31 +188177,49 @@ entities:
     - type: Transform
       pos: 5.5,-2.5
       parent: 2
+    - type: DeviceNetwork
+      deviceLists:
+      - 27927
   - uid: 27922
     components:
     - type: Transform
       pos: 3.5,-0.5
       parent: 2
+    - type: DeviceNetwork
+      deviceLists:
+      - 27927
   - uid: 27923
     components:
     - type: Transform
       pos: 3.5,5.5
       parent: 2
+    - type: DeviceNetwork
+      deviceLists:
+      - 27927
   - uid: 27924
     components:
     - type: Transform
       pos: -2.5,-0.5
       parent: 2
+    - type: DeviceNetwork
+      deviceLists:
+      - 27927
   - uid: 27925
     components:
     - type: Transform
       pos: -2.5,5.5
       parent: 2
+    - type: DeviceNetwork
+      deviceLists:
+      - 27927
   - uid: 27926
     components:
     - type: Transform
       pos: -4.5,-2.5
       parent: 2
+    - type: DeviceNetwork
+      deviceLists:
+      - 27927
 - proto: WeaponEnergyTurretCommandControlPanel
   entities:
   - uid: 27927
@@ -188210,6 +188228,14 @@ entities:
       rot: -1.5707963267948966 rad
       pos: -0.5,1.5
       parent: 2
+    - type: DeviceList
+      devices:
+      - 27921
+      - 27922
+      - 27923
+      - 27924
+      - 27925
+      - 27926
 - proto: WeaponEnergyTurretSecurity
   entities:
   - uid: 27928
@@ -188218,6 +188244,9 @@ entities:
       rot: 1.5707963267948966 rad
       pos: -0.5,65.5
       parent: 2
+    - type: DeviceNetwork
+      deviceLists:
+      - 27930
   - uid: 27929
     components:
     - type: Transform
@@ -188237,6 +188266,7 @@ entities:
     - type: DeviceList
       devices:
       - 27929
+      - 27928
 - proto: WeaponHeadOfSecuritySMG
   entities:
   - uid: 27931
