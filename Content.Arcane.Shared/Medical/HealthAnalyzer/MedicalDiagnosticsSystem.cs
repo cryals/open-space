@@ -28,6 +28,7 @@ public sealed partial class MedicalDiagnosticsSystem : EntitySystem
     {
         PopulateWounds(ent, ref args);
         PopulateRespiration(ent, ref args);
+        PopulateMutations(ent, ref args);
 
         if (_heartRate.GetHeart(ent) is not { } heartEntity)
         {

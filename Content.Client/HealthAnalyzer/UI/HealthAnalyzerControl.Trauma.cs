@@ -341,7 +341,7 @@ public sealed partial class HealthAnalyzerControl
         ChemicalsContainer.RemoveAllChildren();
         FixedPoint2? bloodVolume = null;
         if (_entityManager.TryGetComponent<BloodstreamComponent>(body, out var blood) &&
-            _solution.ResolveSolution(body, blood.BloodSolutionName, ref blood.BloodSolution, out var bloodSolution))
+            _solution.TryGetSolution(body, blood.BloodSolutionName, out _, out var bloodSolution))
         {
             var nativeReagents = blood.BloodReferenceSolution.Contents.Select(reagent => reagent.Reagent.Prototype).ToHashSet();
             var volume = FixedPoint2.Zero;
@@ -357,7 +357,7 @@ public sealed partial class HealthAnalyzerControl
 
         foreach (var stomach in _body.GetOrgans<StomachComponent>(body))
         {
-            if (_solution.ResolveSolution(stomach.Owner, StomachSystem.DefaultSolutionName, ref stomach.Comp.Solution, out var contents))
+            if (_solution.TryGetSolution(stomach.Owner, StomachSystem.DefaultSolutionName, out _, out var contents))
                 DrawSolutionDiagnostics(GetDiagnosticOrganName(stomach.Owner), contents);
         }
 

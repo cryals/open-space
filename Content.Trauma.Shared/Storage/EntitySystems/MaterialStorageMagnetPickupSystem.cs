@@ -88,10 +88,10 @@ public sealed partial class MaterialStorageMagnetPickupSystem : EntitySystem
 
         while (query.MoveNext(out var uid, out var comp, out var storage, out var xform))
         {
-            if (comp.NextScan < currentTime)
+            if (currentTime < comp.NextScan) // Arcane-Edit: Skip overdue scans > Wait until the scheduled time
                 continue;
 
-            comp.NextScan += ScanDelay;
+            comp.NextScan = currentTime + ScanDelay; // Arcane-Edit: Previous deadline > Current time
 
             if (!comp.MagnetEnabled)
                 continue;

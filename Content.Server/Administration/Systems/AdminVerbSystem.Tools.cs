@@ -119,7 +119,7 @@ public sealed partial class AdminVerbSystem
                 Icon = new SpriteSpecifier.Texture(new("/Textures/Interface/AdminActions/rejuvenate.png")),
                 Act = () =>
                 {
-                    _rejuvenate.PerformRejuvenate(args.Target);
+                    _rejuvenate.PerformAdminRejuvenate(args.Target); // Arcane-Edit: PerformRejuvenate > PerformAdminRejuvenate
                 },
                 Impact = LogImpact.Extreme,
                 Message = Loc.GetString("admin-trick-rejuvenate-description"),

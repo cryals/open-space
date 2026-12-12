@@ -6,6 +6,7 @@ using Content.Shared.StatusEffectNew;
 using Robust.Client.Graphics;
 using Robust.Client.Player;
 using Robust.Shared.Player;
+using Robust.Shared.Containers; // Arcane
 
 namespace Content.Client.NightVision;
 
@@ -14,6 +15,7 @@ public sealed partial class NightVisionSystem : SharedNightVisionSystem
 {
     [Dependency] private IOverlayManager _overlayMan = default!;
     [Dependency] private IPlayerManager _player = default!;
+    [Dependency] private SharedContainerSystem _containers = default!; // Arcane
 
     private NightVisionOverlay _overlay = default!;
 
@@ -39,6 +41,14 @@ public sealed partial class NightVisionSystem : SharedNightVisionSystem
     [SubscribeLocalEvent]
     private void OnHandleState(Entity<NightVisionComponent> ent, ref AfterAutoHandleStateEvent args)
     {
+        // Arcane-Start: Refresh the wearer when the server updates night vision equipment
+        if (ent.Comp.RelayOverlay && _containers.TryGetContainingContainer(ent.Owner, out var container))
+        {
+            RefreshOverlay(container.Owner);
+            return;
+        }
+        // Arcane-End
+
         RefreshOverlay(ent);
     }
 

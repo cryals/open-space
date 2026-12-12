@@ -25,6 +25,13 @@ public sealed partial class SpyBounty : IEquatable<SpyBounty>
     /// </summary>
     public List<NetEntity> ValidEntities = new();
 
+    // Arcane-Start
+    /// <summary>
+    /// Original area tile to target pairs that allow an exact replacement once the original is gone.
+    /// </summary>
+    public Dictionary<NetEntity, NetEntity>? ReplaceableTargets;
+    // Arcane-End
+
     /// <summary>
     /// Prototypes of target entity.
     /// Used for ui (sprite) or direct check for stealing
@@ -231,12 +238,15 @@ public sealed partial class SpySpecificEntityBountySelectorEvent : BaseSpyBounty
     [DataField]
     public List<EntProtoId>? Areas;
 
+    [DataField] public bool AllowReplacements; // Arcane
+
     public override BaseSpyBountySelectorEvent GetEvent()
     {
         return new SpySpecificEntityBountySelectorEvent
         {
             Protos = new(Protos),
             QueryComp = QueryComp,
+            AllowReplacements = AllowReplacements, // Arcane
             Areas = Areas is not { } areas ? null : new(areas)
         };
     }

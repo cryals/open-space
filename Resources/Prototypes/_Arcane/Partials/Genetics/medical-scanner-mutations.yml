@@ -1,0 +1,153 @@
+- type: entity
+  id: MutationAcidicFlesh
+  components:
+  - type: Tag
+    tags:
+    - MedicalScannerMutation
+
+- type: entity
+  id: MutationAcromegaly
+  components:
+  - type: Tag
+    tags:
+    - MedicalScannerMutation
+
+- type: entity
+  id: MutationBlindness
+  components:
+  - type: Tag
+    tags:
+    - MedicalScannerMutation
+
+- type: entity
+  id: MutationClumsiness
+  components:
+  - type: Tag
+    tags:
+    - MedicalScannerMutation
+
+- type: entity
+  id: MutationCough
+  components:
+  - type: Tag
+    tags:
+    - MedicalScannerMutation
+
+- type: entity
+  id: MutationDeafness
+  components:
+  - type: Tag
+    tags:
+    - MedicalScannerMutation
+
+- type: entity
+  id: MutationEpilepsy
+  components:
+  - type: Tag
+    tags:
+    - MedicalScannerMutation
+
+- type: entity
+  id: MutationFierySweat
+  components:
+  - type: Tag
+    tags:
+    - MedicalScannerMutation
+
+- type: entity
+  id: MutationHeadless
+  components:
+  - type: Tag
+    tags:
+    - MedicalScannerMutation
+
+- type: entity
+  id: MutationIlliterate
+  components:
+  - type: Tag
+    tags:
+    - MedicalScannerMutation
+
+- type: entity
+  id: MutationInternalMartyrdom
+  components:
+  - type: Tag
+    tags:
+    - MedicalScannerMutation
+
+- type: entity
+  id: MutationMute
+  components:
+  - type: Tag
+    tags:
+    - MedicalScannerMutation
+
+- type: entity
+  id: MutationNearSightedness
+  components:
+  - type: Tag
+    tags:
+    - MedicalScannerMutation
+
+- type: entity
+  id: MutationParanoia
+  components:
+  - type: Tag
+    tags:
+    - MedicalScannerMutation
+
+- type: entity
+  id: MutationRadioactivity
+  components:
+  - type: Tag
+    tags:
+    - MedicalScannerMutation
+
+- type: entity
+  id: MutationSpastic
+  components:
+  - type: Tag
+    tags:
+    - MedicalScannerMutation
+
+- type: entity
+  id: MutationSpatialInstability
+  components:
+  - type: Tag
+    tags:
+    - MedicalScannerMutation
+
+- type: entity
+  id: MutationThermalWeakness
+  components:
+  - type: Tag
+    tags:
+    - MedicalScannerMutation
+
+- type: entity
+  id: MutationTourettes
+  components:
+  - type: Tag
+    tags:
+    - MedicalScannerMutation
+
+- type: entity
+  id: MutationTwoLeftFeet
+  components:
+  - type: Tag
+    tags:
+    - MedicalScannerMutation
+
+- type: entity
+  id: MutationUnintelligible
+  components:
+  - type: Tag
+    tags:
+    - MedicalScannerMutation
+
+- type: entity
+  id: MutationWeakPerception
+  components:
+  - type: Tag
+    tags:
+    - MedicalScannerMutation

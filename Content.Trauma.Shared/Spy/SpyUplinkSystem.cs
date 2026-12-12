@@ -26,6 +26,7 @@ using Robust.Shared.Containers;
 using Robust.Shared.Player;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
+using Content.Trauma.Shared.Areas; // Arcane
 
 namespace Content.Trauma.Shared.Spy;
 
@@ -45,6 +46,7 @@ public sealed partial class SpyUplinkSystem : EntitySystem
     [Dependency] private SharedJobSystem _job = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedFadingTimedDespawnSystem _fadeDespawn = default!;
+    [Dependency] private AreaSystem _area = default!; // Arcane
 
     [SubscribeLocalEvent]
     private void OnMapInit(Entity<SpyUplinkComponent> ent, ref MapInitEvent args)
@@ -488,6 +490,13 @@ public sealed partial class SpyUplinkSystem : EntitySystem
             }
         }
 
-        return false;
+        // Arcane-Edit-Start: Preserve the exact location when the specified machine was rebuilt
+        return bounty.ReplaceableTargets is { } replacements &&
+               bounty.Protos is { } replacementProtos &&
+               Prototype(uid)?.ID is { } replacementProto && replacementProtos.Contains(replacementProto) &&
+               Transform(uid).Anchored &&
+               _area.GetArea(uid) is { } area && replacements.TryGetValue(GetNetEntity(area), out var original) &&
+               (!TryGetEntity(original, out var previous) || TerminatingOrDeleted(previous));
+        // Arcane-Edit-End
     }
 }

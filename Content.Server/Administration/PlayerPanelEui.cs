@@ -141,7 +141,7 @@ public sealed partial class PlayerPanelEui : BaseEui
                     if (!_entity.TrySystem<RejuvenateSystem>(out var rejuvenate))
                         return;
 
-                    rejuvenate.PerformRejuvenate(session.AttachedEntity.Value);
+                    rejuvenate.PerformAdminRejuvenate(session.AttachedEntity.Value); // Arcane-Edit: PerformRejuvenate > PerformAdminRejuvenate
                 }
                 else
                 {

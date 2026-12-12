@@ -15,3 +15,4 @@ arcane-health-analyzer-status-unknown = НЕИЗВЕСТНО
 arcane-health-analyzer-scan-active = АКТИВЕН
 arcane-health-analyzer-scan-inactive = НЕАКТИВЕН
 arcane-health-analyzer-part-damage = Урон выбранной части: { $damage }
+arcane-health-analyzer-mutations = [color=#C49BFF]Мутации: { $mutations }[/color]

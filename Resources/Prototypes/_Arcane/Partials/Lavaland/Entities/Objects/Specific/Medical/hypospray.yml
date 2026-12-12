@@ -1,0 +1,6 @@
+- type: entity
+  id: LuxuryMedipen
+  components:
+  - type: Solution
+    solution:
+      maxVol: 25

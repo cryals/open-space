@@ -1,0 +1,13 @@
+# The planet rock parents provide instant gathering. Remove it when the vein spawns
+# so the damage threshold can start the existing timer.
+- type: entity
+  id: BaseRockGibtonite
+  components:
+  - type: TriggerOnSpawn
+    keyOut: gibtonite-init
+  - type: RemoveComponentsOnTrigger
+    keysIn: [gibtonite-init]
+    triggerOnce: true
+    components:
+    - type: Gatherable
+      toolWhitelist: null

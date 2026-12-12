@@ -17,7 +17,7 @@ public sealed class RejuvenateCommand : ToolshedCommand
 
         foreach (var i in input)
         {
-            _rejuvenate.PerformRejuvenate(i);
+            _rejuvenate.PerformAdminRejuvenate(i); // Arcane-Edit: PerformRejuvenate > PerformAdminRejuvenate
             yield return i;
         }
     }
@@ -34,6 +34,6 @@ public sealed class RejuvenateCommand : ToolshedCommand
                 ctx.ReportError(new NotForServerConsoleError());
         }
         else
-            _rejuvenate.PerformRejuvenate(ent);
+            _rejuvenate.PerformAdminRejuvenate(ent); // Arcane-Edit: PerformRejuvenate > PerformAdminRejuvenate
     }
 }

@@ -99,6 +99,7 @@
         max: 40
     - weather: WeatherRadiationStorm
       message: radiation-storm-alert
+      extendForCrossfade: false # Arcane
       duration: # 1-2.5 mins
         min: 60
         max: 150

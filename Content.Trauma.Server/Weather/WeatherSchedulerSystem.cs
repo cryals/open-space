@@ -46,11 +46,15 @@ public sealed partial class WeatherSchedulerSystem : EntitySystem
             var mapId = Transform(uid).MapID;
             if (stage.Weather is { } weather)
             {
-                // crossfade weather smoothly so as one ends the next starts
-                if (HasWeather(comp, comp.Stage - 1))
-                    duration += SharedWeatherSystem.StartupTime;
-                if (HasWeather(comp, comp.Stage + 1))
-                    duration += SharedWeatherSystem.ShutdownTime;
+                // Arcane-Edit-Start: Hazardous stages can end on schedule without extending their effects.
+                if (stage.ExtendForCrossfade)
+                {
+                    if (HasWeather(comp, comp.Stage - 1))
+                        duration += SharedWeatherSystem.StartupTime;
+                    if (HasWeather(comp, comp.Stage + 1))
+                        duration += SharedWeatherSystem.ShutdownTime;
+                }
+                // Arcane-Edit-End
                 _weather.TryAddWeather(mapId, weather, out _, duration);
             }
 

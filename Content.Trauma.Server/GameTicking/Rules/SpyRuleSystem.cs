@@ -429,9 +429,23 @@ public sealed partial class SpyRuleSystem : GameRuleSystem<SpyRuleComponent>
             ? Loc.GetString("spy-bounty-area-desc", ("item", proto.Name), ("areas", str))
             : Loc.GetString("spy-bounty-specific-desc", ("item", proto.Name));
 
+        // Arcane-Start
+        Dictionary<NetEntity, NetEntity>? replaceableTargets = null;
+        if (args.AllowReplacements && depts != null)
+        {
+            replaceableTargets = new();
+            foreach (var target in list)
+            {
+                if (_area.GetArea(GetEntity(target)) is { } area)
+                    replaceableTargets.TryAdd(GetNetEntity(area), target);
+            }
+        }
+        // Arcane-End
+
         ent.Comp.CurrentBounties.Add(new SpyBounty
         {
             ValidEntities = list,
+            ReplaceableTargets = replaceableTargets, // Arcane
             Protos = args.Protos,
             BountyProto = args.Id,
             Name = name,

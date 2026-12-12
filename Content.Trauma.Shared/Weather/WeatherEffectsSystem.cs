@@ -10,6 +10,7 @@ using Content.Trauma.Shared.Areas;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Player;
 using Robust.Shared.Timing;
+using Content.Shared.StatusEffectNew.Components; // Arcane
 
 namespace Content.Trauma.Shared.Weather;
 
@@ -40,7 +41,10 @@ public sealed partial class WeatherEffectsSystem : EntitySystem
         var query = EntityQueryEnumerator<WeatherEffectsComponent>();
         while (query.MoveNext(out var uid, out var comp))
         {
-            if (now < comp.NextUpdate)
+            // Arcane-Edit-Start: An expired weather effect may still be queued for deletion.
+            if (now < comp.NextUpdate ||
+                TryComp<StatusEffectComponent>(uid, out var status) && status.EndEffectTime is { } end && now >= end)
+            // Arcane-Edit-End
                 continue;
 
             comp.NextUpdate = now + comp.UpdateDelay;

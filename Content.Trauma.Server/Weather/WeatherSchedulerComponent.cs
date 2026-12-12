@@ -55,6 +55,14 @@ public partial struct WeatherStage
     [DataField]
     public EntProtoId? Weather;
 
+    // Arcane-Start
+    /// <summary>
+    /// Whether this stage's weather can outlast the stage to overlap its neighbors.
+    /// </summary>
+    [DataField]
+    public bool ExtendForCrossfade = true;
+    // Arcane-End
+
     /// <summary>
     /// Alert message to send in chat for players on the map when it starts.
     /// </summary>
