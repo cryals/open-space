@@ -67,7 +67,7 @@
   description: An unnerving spear, wrought of indescribable material. Being near it feels like a prickle of static spreading through your nerves.
   components:
   - type: WeaponClass
-    class: Polearm
+    class: MeleeWeapon # Arcane-Edit: class: Polearm > class: MeleeWeapon
   - type: CosmicEquipment
   - type: Sprite
     sprite: _DV/CosmicCult/Objects/cosmiclance.rsi
@@ -164,7 +164,7 @@
   description: An preternatural scythe, wrought of indescribable material. Even just looking at it makes you feel cold.
   components:
   - type: WeaponClass
-    class: Tool
+    class: MeleeWeapon # Arcane-Edit: class: Tool > class: MeleeWeapon
   - type: Sharp
   - type: CosmicEquipment
   - type: Sprite

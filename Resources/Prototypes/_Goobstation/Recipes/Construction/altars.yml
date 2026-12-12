@@ -9,7 +9,6 @@
   placementMode: SnapgridCenter
   canRotate: false
   canBuildInImpassable: false
-  theory:
-    FurnitureKnowledge: 0
+  theory: {} # Arcane-Edit
   conditions:
   - !type:TileNotBlocked

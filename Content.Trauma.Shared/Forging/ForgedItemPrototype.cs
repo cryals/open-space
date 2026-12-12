@@ -3,7 +3,9 @@
 using Content.Shared.Construction.Prototypes;
 using Content.Shared.FixedPoint;
 using Content.Shared.Tag;
+/* // Arcane-Edit-Start
 using Content.Trauma.Common.Quality;
+*/ // Arcane-Edit-End
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype.Array;
 
 namespace Content.Trauma.Shared.Forging;
@@ -94,6 +96,7 @@ public sealed partial class ForgedItemPrototype : IPrototype, IInheritingPrototy
     public ResPath? Sprite;
 
     /// <summary>
+    /* // Arcane-Edit-Start
     /// Quality modifier overrides to use for the resulting item.
     /// </summary>
     [DataField]
@@ -110,6 +113,7 @@ public sealed partial class ForgedItemPrototype : IPrototype, IInheritingPrototy
     };
 
     /// <summary>
+    */ // Arcane-Edit-End
     /// If non-null, only these metals can be used to forge this item.
     /// </summary>
     [DataField]

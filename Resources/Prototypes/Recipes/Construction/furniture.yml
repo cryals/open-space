@@ -5,10 +5,7 @@
   category: construction-category-furniture
   placementMode: SnapgridCenter
   # <Trauma>
-  theory:
-    FurnitureKnowledge: 0
-  practical:
-    MetalworkingKnowledge: 1
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -46,6 +43,7 @@
 # endregion Base
 
 # region Chairs
+
 - type: construction
   parent: BaseChair
   id: Chair
@@ -91,8 +89,10 @@
   id: ChairWood
   targetNode: chairWood
   # <Trauma>
-  practical:
-    CarvingKnowledge: 1
+# Arcane-Edit-Start
+#   practical:
+#     CarvingKnowledge: 1
+# Arcane-Edit-End
   # </Trauma>
 
 - type: construction
@@ -100,8 +100,10 @@
   id: ChairMeat
   targetNode: chairMeat
   # <Trauma>
-  practical:
-    CookingKnowledge: 2 # meat....
+# Arcane-Edit-Start
+#   practical:
+#     CookingKnowledge: 2 # meat....
+# Arcane-Edit-End
   # </Trauma>
 
 - type: construction
@@ -111,8 +113,10 @@
   startNode: start
   targetNode: chairRitual
   # <Trauma>
-  practical:
-    CarvingKnowledge: 1
+# Arcane-Edit-Start
+#   practical:
+#     CarvingKnowledge: 1
+# Arcane-Edit-End
   # </Trauma>
 
 - type: construction
@@ -120,10 +124,7 @@
   id: ChairFolding
   targetNode: chairFolding
   # <Trauma>
-  theory:
-    FurnitureKnowledge: 0
-  practical:
-    MechanicsKnowledge: 1
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -135,9 +136,7 @@
   parent: BaseChair
   id: StoolCard
   targetNode: stoolCard
-  theory:
-    FurnitureKnowledge: 0
-  practical: null
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -145,8 +144,10 @@
   id: ChairWoodBench
   targetNode: chairWoodBench
   # <Trauma>
-  practical:
-    CarvingKnowledge: 1
+# Arcane-Edit-Start
+#   practical:
+#     CarvingKnowledge: 1
+# Arcane-Edit-End
   # </Trauma>
 
 - type: construction
@@ -155,8 +156,10 @@
   name: construction-recipe-red-comf-bench
   targetNode: redComfBench
   # <Trauma>
-  practical:
-    TailoringKnowledge: 1
+# Arcane-Edit-Start
+#   practical:
+#     TailoringKnowledge: 1
+# Arcane-Edit-End
   # </Trauma>
 
 - type: construction
@@ -167,6 +170,7 @@
 # endregion Chairs
 
 # region Tables
+
 - type: construction
   parent: BaseTable
   id: Table
@@ -208,9 +212,11 @@
   id: TableWood
   targetNode: TableWood
   # <Trauma>
-  practical:
-    FurnitureKnowledge: 1
-    CarvingKnowledge: 1
+# Arcane-Edit-Start
+#   practical:
+#     FurnitureKnowledge: 1
+#     CarvingKnowledge: 1
+# Arcane-Edit-End
   # </Trauma>
 
 - type: construction
@@ -218,9 +224,11 @@
   id: TableCarpet
   targetNode: TableCarpet
   # <Trauma>
-  practical:
-    FurnitureKnowledge: 1
-    TailoringKnowledge: 1
+# Arcane-Edit-Start
+#   practical:
+#     FurnitureKnowledge: 1
+#     TailoringKnowledge: 1
+# Arcane-Edit-End
   # </Trauma>
 
 - type: construction
@@ -295,6 +303,7 @@
 # endregion Tables
 
 # region Bedroom
+
 - type: construction
   parent: BaseBed
   id: Bed
@@ -318,6 +327,7 @@
 # endregion Bedroom
 
 # region Curtains
+
 - type: construction
   parent: BaseCurtains
   id: Curtains
@@ -385,6 +395,7 @@
   targetNode: CurtainsWhite
 
 # region Misc
+
 - type: construction
   parent: BaseFurniture
   id: MeatSpike
@@ -394,10 +405,7 @@
   conditions:
   - !type:TileNotBlocked
   # <Trauma>
-  theory:
-    FurnitureKnowledge: 0
-  practical:
-    TailoringKnowledge: 2
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -406,10 +414,7 @@
   graph: Bookshelf
   targetNode: bookshelf
   # <Trauma>
-  theory:
-    FurnitureKnowledge: 0
-  practical:
-    CarvingKnowledge: 1
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -434,10 +439,7 @@
   conditions:
   - !type:WallmountCondition
   # <Trauma>
-  theory:
-    FurnitureKnowledge: 0
-  practical:
-    CarvingKnowledge: 1
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -459,8 +461,5 @@
   conditions:
   - !type:TileNotBlocked
   # <Trauma>
-  theory:
-    FurnitureKnowledge: 0
-  practical:
-    CarvingKnowledge: 2
+  theory: {} # Arcane-Edit
   # </Trauma>

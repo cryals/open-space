@@ -31,13 +31,16 @@
   - External
   - Lawyer
   special:
-    - !type:AddImplantSpecial
-      implants: [MindShieldImplant]
-    - !type:AddComponentSpecial
-      components:
-      - type: CommandStaff
-      - type: Condemned
-        soulOwnedNotDevil: true
+  - !type:RoleKnowledgeSpecial
+    skills: {}
+    chipPenaltyImmunity: {}
+  - !type:AddImplantSpecial
+    implants: [MindShieldImplant]
+  - !type:AddComponentSpecial
+    components:
+    - type: CommandStaff
+    - type: Condemned
+      soulOwnedNotDevil: true
   alternateTitles:
   - IAAComplianceOfficer
   - IAAAuditor

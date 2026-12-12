@@ -5,9 +5,20 @@
   access:
   - NanotrasenRepresentative
   special:
-  - !type:OrganChipsSpecial
-    chips:
-    - SkillChipDeathSquad
+  # Arcane-Edit-Start
+  - !type:RoleKnowledgeSpecial
+    skills:
+      ShootingKnowledge: 10
+      ThrowingKnowledge: 10
+      MeleeKnowledge: 10
+      MeleeWeaponKnowledge: 10
+      ShieldKnowledge: 10
+      SurgeryKnowledge: 10
+      FirstAidKnowledge: 10
+      EngineeringKnowledge: 10
+    chipPenaltyImmunity:
+      Combat: 1.0
+  # Arcane-Edit-End
   - !type:AddImplantSpecial
     implants: [FreedomImplant, BluespaceLifelineImplant, RadioImplantCentcomm, NutrimentPumpImplant, StypticStimulatorImplant ]
 

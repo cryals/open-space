@@ -7,6 +7,10 @@
         - to: apcFrame
           steps:
             - material: Steel
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               amount: 3
               doAfter: 2
 
@@ -16,6 +20,10 @@
         - to: apc
           steps:
             - component: ApcElectronics
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               name: construction-graph-component-apc-electronics
               icon:
                 sprite: "Objects/Misc/module.rsi"
@@ -29,6 +37,10 @@
             - !type:DeleteEntity {}
           steps:
             - tool: Screwing
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               doAfter: 2
 
     - node: apc
@@ -44,4 +56,8 @@
               open: true
           steps:
             - tool: Prying
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               doAfter: 4

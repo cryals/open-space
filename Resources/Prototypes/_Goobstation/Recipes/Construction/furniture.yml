@@ -10,10 +10,7 @@
   canBuildInImpassable: false
   conditions:
     - !type:TileNotBlocked
-  theory:
-    FurnitureKnowledge: 0
-  practical:
-    CarvingKnowledge: 1
+  theory: {} # Arcane-Edit
 
 - type: construction
   id: CdRack
@@ -25,5 +22,4 @@
   canBuildInImpassable: true
   conditions:
     - !type:TileNotBlocked
-  theory:
-    FurnitureKnowledge: 0
+  theory: {} # Arcane-Edit

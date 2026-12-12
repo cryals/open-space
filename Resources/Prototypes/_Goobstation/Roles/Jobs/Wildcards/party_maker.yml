@@ -13,6 +13,12 @@
   - Service
   - Maintenance
   - Theatre
+  # Arcane-Start
+  special:
+  - !type:RoleKnowledgeSpecial
+    skills: {}
+    chipPenaltyImmunity: {}
+  # Arcane-End
 
 - type: startingGear
   id: PartyMakerGear

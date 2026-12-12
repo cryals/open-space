@@ -20,13 +20,7 @@
   targetNode: finish
   category: construction-category-weapons
   objectType: Item
-  theory:
-    FabricationKnowledge: 4
-  practical:
-    GunsmithingKnowledge: 3
-    WeaponsKnowledge: 2
-    MechanicsKnowledge: 2
-  qualityPrototype: BaseQuality
+  theory: {} # Arcane-Edit
 
 - type: construction
   id: GaussPistol
@@ -35,13 +29,7 @@
   targetNode: finish
   category: construction-category-weapons
   objectType: Item
-  theory:
-    FabricationKnowledge: 4
-  practical:
-    GunsmithingKnowledge: 3
-    WeaponsKnowledge: 2
-    MechanicsKnowledge: 2
-  qualityPrototype: BaseQuality
+  theory: {} # Arcane-Edit
 
 - type: construction
   id: GaussImprovMagazine
@@ -50,11 +38,7 @@
   targetNode: finish
   category: construction-category-weapons
   objectType: Item
-  theory:
-    FabricationKnowledge: 0
-  practical:
-    MetalworkingKnowledge: 1
-  useQuality: false
+  theory: {} # Arcane-Edit
 
 - type: construction
   id: GaussImprovAmmo
@@ -63,11 +47,7 @@
   targetNode: finish
   category: construction-category-weapons
   objectType: Item
-  theory:
-    FabricationKnowledge: 0
-  practical:
-    MetalworkingKnowledge: 1
-  useQuality: false
+  theory: {} # Arcane-Edit
 
 - type: construction
   id: barbedbat
@@ -76,12 +56,7 @@
   targetNode: barbedwire
   category: construction-category-weapons
   objectType: Item
-  qualityPrototype: ShitCraft
-  theory:
-    FabricationKnowledge: 1
-  practical:
-    WeaponsKnowledge: 4
-    CarvingKnowledge: 4
+  theory: {} # Arcane-Edit
 
 - type: construction
   id: nailbat
@@ -90,12 +65,7 @@
   targetNode: nail
   category: construction-category-weapons
   objectType: Item
-  qualityPrototype: ShitCraft
-  theory:
-    FabricationKnowledge: 1
-  practical:
-    WeaponsKnowledge: 4
-    CarvingKnowledge: 4
+  theory: {} # Arcane-Edit
 
 - type: construction
   id: nailboard
@@ -104,12 +74,7 @@
   targetNode: finish
   category: construction-category-weapons
   objectType: Item
-  qualityPrototype: ShitCraft
-  theory:
-    FabricationKnowledge: 1
-  practical:
-    WeaponsKnowledge: 2
-    CarvingKnowledge: 2
+  theory: {} # Arcane-Edit
 
 - type: construction
   id: IEDSpear
@@ -118,12 +83,7 @@
   targetNode: finish
   category: construction-category-weapons
   objectType: Item
-  qualityPrototype: ShitCraft
-  theory:
-    FabricationKnowledge: 3
-  practical:
-    WeaponsKnowledge: 4
-    CarvingKnowledge: 4
+  theory: {} # Arcane-Edit
 
 - type: construction
   id: PipebombSpear
@@ -132,12 +92,7 @@
   targetNode: finish
   category: construction-category-weapons
   objectType: Item
-  qualityPrototype: ShitCraft
-  theory:
-    FabricationKnowledge: 3
-  practical:
-    WeaponsKnowledge: 4
-    CarvingKnowledge: 4
+  theory: {} # Arcane-Edit
 
 - type: construction
   id: PipeShank
@@ -146,12 +101,7 @@
   targetNode: finish
   category: construction-category-weapons
   objectType: Item
-  qualityPrototype: ShitCraft
-  theory:
-    FabricationKnowledge: 0
-  practical:
-    WeaponsKnowledge: 4
-    CarvingKnowledge: 4
+  theory: {} # Arcane-Edit
 
 - type: construction
   id: WoodenSword
@@ -160,12 +110,7 @@
   targetNode: finish
   category: construction-category-weapons
   objectType: Item
-  qualityPrototype: BaseQuality
-  theory:
-    FabricationKnowledge: 1
-  practical:
-    WeaponsKnowledge: 2
-    CarvingKnowledge: 2
+  theory: {} # Arcane-Edit
 
 - type: construction
   id: NailSword
@@ -174,12 +119,7 @@
   targetNode: finish
   category: construction-category-weapons
   objectType: Item
-  qualityPrototype: BaseQuality
-  theory:
-    FabricationKnowledge: 2
-  practical:
-    WeaponsKnowledge: 2
-    CarvingKnowledge: 3
+  theory: {} # Arcane-Edit
 
 - type: construction
   id: ScrapSword
@@ -188,13 +128,7 @@
   targetNode: finish
   category: construction-category-weapons
   objectType: Item
-  qualityPrototype: BaseQuality
-  theory:
-    FabricationKnowledge: 2
-  practical:
-    WeaponsKnowledge: 2
-    CarvingKnowledge: 3
-    MetalworkingKnowledge: 3
+  theory: {} # Arcane-Edit
 
 - type: construction
   id: WeldedSword
@@ -203,12 +137,7 @@
   targetNode: finish
   category: construction-category-weapons
   objectType: Item
-  qualityPrototype: BaseQuality
-  theory:
-    FabricationKnowledge: 2
-  practical:
-    WeaponsKnowledge: 2
-    MetalworkingKnowledge: 4
+  theory: {} # Arcane-Edit
 
 - type: construction
   id: BarbCuffs
@@ -217,7 +146,4 @@
   targetNode: finish
   category: construction-category-weapons
   objectType: Item
-  qualityPrototype: BaseQuality
-  theory:
-    FabricationKnowledge: 0
-  useQuality: false
+  theory: {} # Arcane-Edit

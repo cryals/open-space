@@ -47,7 +47,7 @@
             - tool: Prying
               doAfter: 0.5
 
-
+# # Arcane-Edit:  > #
 - type: constructionGraph
   id: ParticleAcceleratorPowerBox
   start: start
@@ -96,7 +96,7 @@
           steps:
             - tool: Screwing
               doAfter: 0.5
-
+# # Arcane-Edit:  > #
 
 - type: constructionGraph
   id: ParticleAcceleratorFuelChamber

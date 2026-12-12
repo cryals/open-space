@@ -26,11 +26,19 @@
   - External
   - Cryogenics
   special:
+  # Arcane-Start
+  - !type:RoleKnowledgeSpecial
+    skills:
+      ThrowingKnowledge: 2
+    chipPenaltyImmunity:
+      Medical: 1.0
+  # Arcane-End
   - !type:OrganChipsSpecial
     chips:
-    - SkillChipCombatEducation
-    - SkillChipDoctor
-    - SkillChipSurgeon
+    # Arcane-Edit-Start
+    - SkillChipFirstAidT2
+    - SkillChipSurgeryT2
+    # Arcane-Edit-End
   - !type:AddImplantSpecial
     implants: [ MindShieldImplant ]
   - !type:AddComponentSpecial

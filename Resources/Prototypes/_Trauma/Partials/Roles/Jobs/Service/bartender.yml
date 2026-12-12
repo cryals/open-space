@@ -5,8 +5,16 @@
   guides:
   - Drinks
   special:
+  # Arcane-Start
+  - !type:RoleKnowledgeSpecial
+    skills:
+      MeleeKnowledge: 1
+      ShootingKnowledge: 1
+    chipPenaltyImmunity: {}
+  # Arcane-End
   - !type:OrganChipsSpecial
     chips:
-    - SkillChipEducation
-    - SkillChipShotgun
-    - SkillChipUnarmed
+    # Arcane-Edit-Start
+    - SkillChipUnarmedT1
+    - SkillChipShootingT1
+    # Arcane-Edit-End

@@ -8,7 +8,7 @@
   suffix: Unremoveable
   components:
   - type: WeaponClass
-    class: Heavy
+    class: Ranged # Arcane-Edit: class: Heavy > class: Ranged
   - type: Sprite
     sprite: _Trauma/Objects/Weapons/Guns/Pistols/fleshgun.rsi
     state: icon

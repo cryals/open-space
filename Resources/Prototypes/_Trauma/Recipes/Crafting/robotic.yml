@@ -6,8 +6,4 @@
   targetNode: bot
   category: construction-category-utilities
   objectType: Item
-  theory:
-    ElectronicsKnowledge: 0
-    BotsKnowledge: 0
-  practical:
-    ElectronicsKnowledge: 1
+  theory: {} # Arcane-Edit

@@ -3,7 +3,7 @@
   id: DragonsTail
   components:
   - type: WeaponClass
-    class: Polearm
+    class: MeleeWeapon
   - type: Item
     size: Large
     sprite: _Arcane/Objects/Weapons/Nullrod/dragontail.rsi
@@ -37,7 +37,7 @@
   id: InquisitorChainSword
   components:
   - type: WeaponClass
-    class: Sword
+    class: MeleeWeapon
   - type: Nullrod
     damageOnUntrainedUse:
       types:

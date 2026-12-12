@@ -8,11 +8,16 @@
   access:
   - Robotics
   special:
+  # Arcane-Start
+  - !type:RoleKnowledgeSpecial
+    skills:
+      EngineeringKnowledge: 2
+    chipPenaltyImmunity:
+      Engineering: 1.0
+  # Arcane-End
   - !type:OrganChipsSpecial
     chips:
-    - SkillChipEchelonEducation
-    - SkillChipDatabase
-    - SkillChipTool
+    - SkillChipEngineeringT2 # Arcane-Edit
   - !type:AddComponentSpecial
     components:
     - type: Condemned # Nanotrasen owns your soul pal.

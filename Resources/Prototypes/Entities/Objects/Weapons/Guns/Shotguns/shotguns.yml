@@ -16,7 +16,7 @@
     sound:
       collection: ShotgunsDrop
   - type: WeaponClass
-    class: Shotgun
+    class: Ranged # Arcane-Edit: class: Shotgun > class: Ranged
   # </Trauma>
   - type: Sprite
     layers:

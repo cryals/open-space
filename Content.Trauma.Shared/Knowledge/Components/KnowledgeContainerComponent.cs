@@ -32,6 +32,32 @@ public sealed partial class KnowledgeContainerComponent : Component
     [DataField, AutoNetworkedField]
     public Dictionary<EntProtoId, EntityUid> KnowledgeDict = new();
 
+    // Arcane-Start
+    /// <summary>
+    /// The replaceable bonus slot belonging to the current job or outfit.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public Dictionary<EntProtoId, int> RoleBonuses = new();
+
+    /// <summary>
+    /// The independent, replaceable antagonist bonus slot.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public Dictionary<EntProtoId, int> AntagBonuses = new();
+
+    /// <summary>
+    /// Role resistance to each category of chip penalties, from zero to one.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public Dictionary<SkillChipDebuffCategory, float> ChipDebuffResistances = new();
+
+    /// <summary>
+    /// Effective modifiers recomputed from currently installed physical chips.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public Dictionary<EntProtoId, int> ChipBonuses = new();
+    // Arcane-End
+
     /// <summary>
     /// The currently spoken language.
     /// </summary>
@@ -44,3 +70,17 @@ public sealed partial class KnowledgeContainerComponent : Component
     [DataField, AutoNetworkedField]
     public EntityUid? ActiveMartialArt;
 }
+
+// Arcane-Start
+/// <summary>
+/// A chip's penalty category. Uncategorised penalties cannot be resisted.
+/// </summary>
+[Serializable, NetSerializable]
+public enum SkillChipDebuffCategory : byte
+{
+    None,
+    Medical,
+    Engineering,
+    Combat,
+}
+// Arcane-End

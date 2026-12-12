@@ -805,11 +805,13 @@
   parent: EventHumanoid
   components:
     # <Trauma>
-    - type: TriggerOnSpawn
-    - type: EntityEffectOnTrigger
-      effects:
-      - !type:InstallOrganChip
-        chip: SkillChipSyndieSoldierTeamLeader
+# Arcane-Edit-Start
+#     - type: TriggerOnSpawn
+#     - type: EntityEffectOnTrigger
+#       effects:
+#       - !type:InstallOrganChip
+#         chip: SkillChipSyndieSoldierTeamLeader
+# Arcane-Edit-End
     # </Trauma>
     - type: NpcFactionMember
       factions:
@@ -826,17 +828,32 @@
     - type: Loadout
       prototypes: [ SyndicateFootsoldierTeamLeaderGear ]
       roleLoadout: [ RoleSurvivalSyndicate ]
+    # Arcane-Start
+    - type: SkillLoadout
+      roleBonuses: {}
+      antagBonuses:
+        ShootingKnowledge: 2
+        ThrowingKnowledge: 2
+        MeleeKnowledge: 2
+        MeleeWeaponKnowledge: 2
+        ShieldKnowledge: 2
+        SurgeryKnowledge: 2
+        FirstAidKnowledge: 2
+        EngineeringKnowledge: 2
+    # Arcane-End
 
 - type: randomHumanoidSettings
   id: SyndieSoldier
   parent: EventHumanoid
   components:
     # <Trauma>
-    - type: TriggerOnSpawn
-    - type: EntityEffectOnTrigger
-      effects:
-      - !type:InstallOrganChip
-        chip: SkillChipSyndieSoldier
+# Arcane-Edit-Start
+#     - type: TriggerOnSpawn
+#     - type: EntityEffectOnTrigger
+#       effects:
+#       - !type:InstallOrganChip
+#         chip: SkillChipSyndieSoldier
+# Arcane-Edit-End
     # </Trauma>
     - type: NpcFactionMember
       factions:
@@ -853,17 +870,32 @@
     - type: Loadout
       prototypes: [ SyndicateFootsoldierGear ]
       roleLoadout: [ RoleSurvivalSyndicate ]
+    # Arcane-Start
+    - type: SkillLoadout
+      roleBonuses: {}
+      antagBonuses:
+        ShootingKnowledge: 2
+        ThrowingKnowledge: 2
+        MeleeKnowledge: 2
+        MeleeWeaponKnowledge: 2
+        ShieldKnowledge: 2
+        SurgeryKnowledge: 2
+        FirstAidKnowledge: 2
+        EngineeringKnowledge: 2
+    # Arcane-End
 
 - type: randomHumanoidSettings
   id: SyndieVisitor
   parent: EventHumanoid
   components:
     # <Trauma>
-    - type: TriggerOnSpawn
-    - type: EntityEffectOnTrigger
-      effects:
-      - !type:InstallOrganChip
-        chip: SkillChipSyndieVisitor
+# Arcane-Edit-Start
+#     - type: TriggerOnSpawn
+#     - type: EntityEffectOnTrigger
+#       effects:
+#       - !type:InstallOrganChip
+#         chip: SkillChipSyndieVisitor
+# Arcane-Edit-End
     # </Trauma>
     - type: NpcFactionMember
       factions:
@@ -877,17 +909,32 @@
     - type: Loadout
       prototypes: [ SyndicateOperativeGearCivilian ]
       roleLoadout: [ RoleSurvivalSyndicate ]
+    # Arcane-Start
+    - type: SkillLoadout
+      roleBonuses: {}
+      antagBonuses:
+        ShootingKnowledge: 2
+        ThrowingKnowledge: 2
+        MeleeKnowledge: 2
+        MeleeWeaponKnowledge: 2
+        ShieldKnowledge: 2
+        SurgeryKnowledge: 2
+        FirstAidKnowledge: 2
+        EngineeringKnowledge: 2
+    # Arcane-End
 
 - type: randomHumanoidSettings
   id: PirateScooner
   parent: EventHumanoid
   components:
     # <Trauma>
-    - type: TriggerOnSpawn
-    - type: EntityEffectOnTrigger
-      effects:
-      - !type:InstallOrganChip
-        chip: SkillChipPirateScooner
+# Arcane-Edit-Start
+#     - type: TriggerOnSpawn
+#     - type: EntityEffectOnTrigger
+#       effects:
+#       - !type:InstallOrganChip
+#         chip: SkillChipPirateScooner
+# Arcane-Edit-End
     # </Trauma>
     - type: NpcFactionMember
       factions:
@@ -903,17 +950,32 @@
     - type: Loadout
       prototypes: [ PirateScoonerAltA, PirateScoonerAltB, PirateScoonerAltC, PirateScoonerAltD ]
       roleLoadout: [ RoleSurvivalEVA ]
+    # Arcane-Start
+    - type: SkillLoadout
+      roleBonuses: {}
+      antagBonuses:
+        ShootingKnowledge: 2
+        ThrowingKnowledge: 2
+        MeleeKnowledge: 2
+        MeleeWeaponKnowledge: 2
+        ShieldKnowledge: 2
+        SurgeryKnowledge: 2
+        FirstAidKnowledge: 2
+        EngineeringKnowledge: 2
+    # Arcane-End
 
 - type: randomHumanoidSettings
   id: PirateCaptainScooner
   parent: EventHumanoid
   components:
     # <Trauma>
-    - type: TriggerOnSpawn
-    - type: EntityEffectOnTrigger
-      effects:
-      - !type:InstallOrganChip
-        chip: SkillChipPirateCaptainScooner
+# Arcane-Edit-Start
+#     - type: TriggerOnSpawn
+#     - type: EntityEffectOnTrigger
+#       effects:
+#       - !type:InstallOrganChip
+#         chip: SkillChipPirateCaptainScooner
+# Arcane-Edit-End
     # </Trauma>
     - type: NpcFactionMember
       factions:
@@ -931,17 +993,32 @@
       roleLoadout: [ RoleSurvivalEVA ]
 
 ### Other
+    # Arcane-Start
+    - type: SkillLoadout
+      roleBonuses: {}
+      antagBonuses:
+        ShootingKnowledge: 2
+        ThrowingKnowledge: 2
+        MeleeKnowledge: 2
+        MeleeWeaponKnowledge: 2
+        ShieldKnowledge: 2
+        SurgeryKnowledge: 2
+        FirstAidKnowledge: 2
+        EngineeringKnowledge: 2
+    # Arcane-End
 
 - type: randomHumanoidSettings
   id: VisitorBlackmarketeer
   parent: EventHumanoid
   components:
     # <Trauma>
-    - type: TriggerOnSpawn
-    - type: EntityEffectOnTrigger
-      effects:
-      - !type:InstallOrganChip
-        chip: SkillChipBlackmarketeer
+# Arcane-Edit-Start
+#     - type: TriggerOnSpawn
+#     - type: EntityEffectOnTrigger
+#       effects:
+#       - !type:InstallOrganChip
+#         chip: SkillChipBlackmarketeer
+# Arcane-Edit-End
     # </Trauma>
     - type: GhostRole
       name: ghost-role-information-blackmarketeer-name
@@ -954,17 +1031,32 @@
     - type: Loadout
       prototypes: [ VisitorBlackmarketeer, VisitorBlackmarketeer ]
       roleLoadout: [ RoleSurvivalStandard ]
+    # Arcane-Start
+    - type: SkillLoadout
+      roleBonuses: {}
+      antagBonuses:
+        ShootingKnowledge: 2
+        ThrowingKnowledge: 2
+        MeleeKnowledge: 2
+        MeleeWeaponKnowledge: 2
+        ShieldKnowledge: 2
+        SurgeryKnowledge: 2
+        FirstAidKnowledge: 2
+        EngineeringKnowledge: 2
+    # Arcane-End
 
 - type: randomHumanoidSettings
   id: Cossack
   parent: EventHumanoid
   components:
     # <Trauma>
-    - type: TriggerOnSpawn
-    - type: EntityEffectOnTrigger
-      effects:
-      - !type:InstallOrganChip
-        chip: SkillChipCossack
+# Arcane-Edit-Start
+#     - type: TriggerOnSpawn
+#     - type: EntityEffectOnTrigger
+#       effects:
+#       - !type:InstallOrganChip
+#         chip: SkillChipCossack
+# Arcane-Edit-End
     # </Trauma>
     - type: RussianAccent
     - type: ScrambledAccent
@@ -981,3 +1073,16 @@
     - type: Loadout
       prototypes: [ CossackGear ]
       roleLoadout: [ RoleSurvivalEVA ]
+    # Arcane-Start
+    - type: SkillLoadout
+      roleBonuses: {}
+      antagBonuses:
+        ShootingKnowledge: 2
+        ThrowingKnowledge: 2
+        MeleeKnowledge: 2
+        MeleeWeaponKnowledge: 2
+        ShieldKnowledge: 2
+        SurgeryKnowledge: 2
+        FirstAidKnowledge: 2
+        EngineeringKnowledge: 2
+    # Arcane-End

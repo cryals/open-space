@@ -8,7 +8,7 @@
   description: The Falkenberg Multi-Role Rocket Launcher, modified to fire high-speed fultons. For when your running speed is the bottleneck to growing your army.
   components:
   - type: WeaponClass
-    class: Heavy
+    class: Ranged # Arcane-Edit: class: Heavy > class: Ranged
   - type: Sprite
     sprite: &sprite _Trauma/Objects/Weapons/Guns/Launchers/fulton_launcher.rsi
     layers:

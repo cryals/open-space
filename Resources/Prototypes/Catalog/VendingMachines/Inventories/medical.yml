@@ -1,6 +1,7 @@
 - type: vendingMachineInventory
   id: NanoMedInventory
   startingInventory:
+    SkillChipFirstAidT1: 2 # Arcane
     HandheldHealthAnalyzer: 1
     Gauze: 3
     Brutepack: 3
@@ -17,9 +18,13 @@
   # </Trauma>
 
 # All access version. Should reflect the stock of NanoMedInventory, but less powerful
+# Arcane-Start
+
+# Arcane-End
 - type: vendingMachineInventory
   id: NanoMedCivilianWallInventory
   startingInventory:
+    SkillChipFirstAidT1: 2 # Arcane
     HandheldHealthAnalyzer: 1
     Tourniquet: 3
     Brutepack: 3
@@ -36,9 +41,16 @@
   # </Trauma>
 
 # Core medical supply vendor
+# Arcane-Start
+
+# Arcane-End
 - type: vendingMachineInventory
   id: NanoMedPlusInventory
   startingInventory:
+    # Arcane-Start
+    SkillChipFirstAidT2: 2
+    SkillChipSurgeryT2: 2
+    # Arcane-End
     # Medical Essential Gear
     ClothingBeltMedicalFilled: 2
     # Shared Essential
@@ -89,9 +101,13 @@
     CombatMedipen: 1 # Trauma
 
 # All access version. Should reflect NanoMedCivilianWallInventory, but with more stock
+# Arcane-Start
+
+# Arcane-End
 - type: vendingMachineInventory
   id: NanoMedCivilianInventory
   startingInventory:
+    SkillChipFirstAidT1: 2 # Arcane
     HandheldHealthAnalyzer: 3
     Tourniquet: 5
     Brutepack: 5

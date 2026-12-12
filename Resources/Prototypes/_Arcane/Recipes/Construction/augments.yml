@@ -6,5 +6,4 @@
   targetNode: "paperwork tools panel"
   category: construction-category-utilities
   canBuildInImpassable: false
-  theory:
-    ElectronicsKnowledge: 2
+  theory: {}

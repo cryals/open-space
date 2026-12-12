@@ -3,6 +3,13 @@
 - type: job
   id: ResearchAssistant
   special:
+  # Arcane-Start
+  - !type:RoleKnowledgeSpecial
+    skills:
+      EngineeringKnowledge: 1
+    chipPenaltyImmunity:
+      Engineering: 1.0
+  # Arcane-End
   - !type:OrganChipsSpecial
     chips:
-    - SkillChipEducation
+    - SkillChipEngineeringT1 # Arcane-Edit: - SkillChipEducation > - SkillChipEngineeringT1

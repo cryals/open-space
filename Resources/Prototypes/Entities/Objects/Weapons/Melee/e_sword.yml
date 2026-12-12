@@ -9,7 +9,7 @@
       enum.EsColorPickerMenu.Key:
         type: EsColorPickerBUI
   - type: WeaponClass
-    class: Energy
+    class: MeleeWeapon # Arcane-Edit: class: Energy > class: MeleeWeapon
   # </Trauma>
   - type: EnergySword
   - type: ItemToggle

@@ -7,84 +7,152 @@
     - to: pipe
       steps:
       - material: Steel
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 2
         doAfter: 1
     - to: tagger
       steps:
       - material: Steel
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 2
         doAfter: 1
     - to: signaller
       steps:
       - material: Steel
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 2
         doAfter: 1
       - material: Cable
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 1
         doAfter: 1
     - to: trunk
       steps:
       - material: Steel
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 2
         doAfter: 1
     # DisposalRouter
     - to: router
       steps:
       - material: Steel
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 2
         doAfter: 1
     - to: routerflipped
       steps:
       - material: Steel
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 2
         doAfter: 1
     # DisposalJunction
     - to: junction
       steps:
       - material: Steel
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 2
         doAfter: 1
     - to: junctionflipped
       steps:
       - material: Steel
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 2
         doAfter: 1
     - to: yJunction
       steps:
       - material: Steel
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 2
         doAfter: 1
     - to: xJunction
       steps:
       - material: Steel
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 2
         doAfter: 1
     - to: bend
       steps:
       - material: Steel
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 2
         doAfter: 1
     # DisposalSignalRouter
     - to: signal_router
       steps:
       - material: Steel
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 2
         doAfter: 1
       - material: Cable
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 1
         doAfter: 1
     - to: signal_router_flipped
       steps:
       - material: Steel
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 2
         doAfter: 1
       - material: Cable
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 1
         doAfter: 1
     # Goobstation - DisposalBlocker
     - to: blocker
       steps:
       - material: Steel
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 2
         doAfter: 1
   - node: broken
@@ -97,6 +165,10 @@
       - !type:DestroyEntity
       steps:
       - tool: Welding
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
   - node: pipe
     entity: DisposalPipe
@@ -109,6 +181,10 @@
       - !type:DestroyEntity
       steps:
       - tool: Welding
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
   - node: tagger
     entity: DisposalTagger
@@ -121,6 +197,10 @@
       - !type:DestroyEntity
       steps:
       - tool: Welding
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
   - node: signaller
     entity: DisposalSignaller
@@ -135,6 +215,10 @@
       - !type:DestroyEntity
       steps:
       - tool: Welding
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
   - node: trunk
     entity: DisposalTrunk
@@ -147,6 +231,10 @@
       - !type:DestroyEntity
       steps:
       - tool: Welding
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
   # DisposalRouter
   - node: router
@@ -160,6 +248,10 @@
       - !type:DestroyEntity
       steps:
       - tool: Welding
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
   - node: routerflipped
     entity: DisposalRouterFlipped
@@ -172,6 +264,10 @@
       - !type:DestroyEntity
       steps:
       - tool: Welding
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
   # DisposalJunction
   - node: junction
@@ -185,10 +281,18 @@
       - !type:DestroyEntity
       steps:
       - tool: Welding
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
     - to: yJunction
       steps:
       - tool: Screwing
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
   - node: yJunction
     entity: DisposalYJunction
@@ -201,10 +305,18 @@
       - !type:DestroyEntity
       steps:
       - tool: Welding
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
     - to: junctionflipped
       steps:
       - tool: Screwing
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
   - node: junctionflipped
     entity: DisposalJunctionFlipped
@@ -217,10 +329,18 @@
       - !type:DestroyEntity
       steps:
       - tool: Welding
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
     - to: xJunction
       steps:
       - tool: Screwing
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
   - node: xJunction
     entity: DisposalXJunction
@@ -233,10 +353,18 @@
       - !type:DestroyEntity
       steps:
       - tool: Welding
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
     - to: junction
       steps:
       - tool: Screwing
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
   # DisposalBend
   - node: bend
@@ -250,6 +378,10 @@
       - !type:DestroyEntity
       steps:
       - tool: Welding
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
   # DisposalRouter
   - node: signal_router
@@ -265,6 +397,10 @@
       - !type:DestroyEntity
       steps:
       - tool: Welding
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
   - node: signal_router_flipped
     entity: DisposalSignalRouterFlipped
@@ -279,6 +415,10 @@
       - !type:DestroyEntity
       steps:
       - tool: Welding
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
   # Goobstation - DisposalBlocker
   - node: blocker
@@ -292,4 +432,8 @@
       - !type:DestroyEntity
       steps:
       - tool: Welding
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1

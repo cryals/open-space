@@ -9,7 +9,7 @@
   - !type:PlaySoundEffect
     sound: /Audio/Weapons/genhit2.ogg
   opponentEffects:
-  levelRequired: 26
+  levelRequired: 2 # Arcane-Edit: 26 > 2
 
 - type: combo
   id: Throwback
@@ -19,7 +19,7 @@
   userEffects:
   - !type:PlaySoundEffect
     sound: /Audio/Weapons/genhit2.ogg
-  levelRequired: 26
+  levelRequired: 2 # Arcane-Edit: 26 > 2
 
 - type: combo
   id: ThePlasmaFist
@@ -30,4 +30,4 @@
   - !type:PlaySoundEffect
     sound: /Audio/Weapons/genhit2.ogg
   opponentEffects:
-  levelRequired: 26
+  levelRequired: 2 # Arcane-Edit: 26 > 2

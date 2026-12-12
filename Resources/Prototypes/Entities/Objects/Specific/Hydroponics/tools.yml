@@ -72,7 +72,7 @@
   components:
   # <Trauma>
   - type: WeaponClass
-    class: Tool
+    class: MeleeWeapon # Arcane-Edit: class: Tool > class: MeleeWeapon
   - type: CosmicTransmutable
     transmuteTo: ScytheCosmicCult # Is in fact a scythe
   # </Trauma>
@@ -115,7 +115,7 @@
   components:
   # <Trauma>
   - type: WeaponClass
-    class: Tool
+    class: MeleeWeapon # Arcane-Edit: class: Tool > class: MeleeWeapon
   - type: Sharp
   - type: BoneSaw
     speed: 0.35

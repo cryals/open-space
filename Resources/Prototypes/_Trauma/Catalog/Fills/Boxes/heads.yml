@@ -19,15 +19,16 @@
     containers:
       storagebase: !type:AllSelector
         children:
-        - id: SkillChipEducation
-          amount: 6
-        - id: SkillChipCombatEducation
-          amount: 4
-        - id: SkillChipEchelonEducation
+# Arcane-Edit-Start
+#         - id: SkillChipEducation
+#           amount: 6
+#         - id: SkillChipCombatEducation
+#           amount: 4
+#         - id: SkillChipEchelonEducation
+# Arcane-Edit-End
         - id: SkillChipClown
         - id: SkillChipChef
-        - id: SkillChipStoner
-
+        - id: SkillChipLibrarian # Arcane-Edit
 
 - type: entity
   parent: BoxSkillChipsBase
@@ -38,8 +39,12 @@
     containers:
       storagebase: !type:AllSelector
         children:
-        - id: SkillChipMining
-          amount: 3
+        # Arcane-Edit-Start
+        - id: SkillChipThrowingT2
+          amount: 2
+        - id: SkillChipUnarmedT1
+          amount: 2
+        # Arcane-Edit-End
 
 - type: entity
   parent: BoxSkillChipsBase
@@ -50,10 +55,10 @@
     containers:
       storagebase: !type:AllSelector
         children:
-        - id: SkillChipTool
-          amount: 6
-        - id: SkillChipDatabase
-          amount: 6
+        # Arcane-Edit-Start
+        - id: SkillChipEngineeringT2
+          amount: 2
+        # Arcane-Edit-End
 
 - type: entity
   parent: BoxSkillChipsBase
@@ -64,11 +69,11 @@
     containers:
       storagebase: !type:AllSelector
         children:
-        - id: SkillChipDoctor
-          amount: 5
-        - id: SkillChipSurgeon
-          amount: 5
-        - id: SkillChipChemist
+        # Arcane-Edit-Start
+        - id: SkillChipFirstAidT2
+          amount: 2
+        - id: SkillChipSurgeryT2
+        # Arcane-Edit-End
           amount: 2
 
 - type: entity
@@ -80,5 +85,7 @@
     containers:
       storagebase: !type:AllSelector
         children:
-        - id: SkillChipDatabase
-          amount: 6
+        # Arcane-Edit-Start
+        - id: SkillChipEngineeringT2
+          amount: 2
+        # Arcane-Edit-End

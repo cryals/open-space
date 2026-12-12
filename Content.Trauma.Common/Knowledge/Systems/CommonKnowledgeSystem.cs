@@ -10,6 +10,20 @@ namespace Content.Trauma.Common.Knowledge.Systems;
 
 public abstract partial class CommonKnowledgeSystem : EntitySystem
 {
+    // Arcane-Start
+    /// <summary>
+    /// Standard effectiveness, neutral at level two and changing by ten percent per level.
+    /// </summary>
+    public static float SkillMultiplier(int level)
+        => 1f + 0.1f * (Math.Clamp(level, KnowledgeComponent.MinSkillLevel, KnowledgeComponent.MaxSkillLevel) - KnowledgeComponent.NeutralSkillLevel);
+
+    /// <summary>
+    /// Standard delay, recoil and spread multiplier; lower values are better.
+    /// </summary>
+    public static float SkillPenaltyMultiplier(int level)
+        => 1f - 0.1f * (Math.Clamp(level, KnowledgeComponent.MinSkillLevel, KnowledgeComponent.MaxSkillLevel) - KnowledgeComponent.NeutralSkillLevel);
+
+    // Arcane-End
     /// <summary>
     /// Gets a knowledge unit based on its entity prototype ID.
     /// </summary>
@@ -52,7 +66,7 @@ public abstract partial class CommonKnowledgeSystem : EntitySystem
     /// <summary>
     /// Curve scale that determines some functionality. Goes from 0 to 1.
     /// </summary>
-    public abstract float SharpCurve(Entity<KnowledgeComponent> knowledge, int offset = 0, float inverseScale = 100.0f);
+    public abstract float SharpCurve(Entity<KnowledgeComponent> knowledge, int offset = 0, float inverseScale = KnowledgeComponent.MaxSkillLevel); // Arcane-Edit
 
     /// <summary>
     /// Sanitize a profile, removing any invalid skills.

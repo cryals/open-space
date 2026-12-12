@@ -69,19 +69,7 @@
   # <Trauma>
   - type: ModifyKnowledgeGrant
     skills:
-      FabricationKnowledge: 60
-      DoorsKnowledge: 60
-      AirlocksKnowledge: 60
-      FurnitureKnowledge: 60
-      InfrastructureKnowledge: 60
-      ElectronicsKnowledge: 60
-      WallsKnowledge: 60
-      WindowsKnowledge: 60
-      MetalworkingKnowledge: 60
-      GunsmithingKnowledge: 60
-      MechanicsKnowledge: 60
-      BotsKnowledge: 60
-  # </Trauma>
+      EngineeringKnowledge: 3 # Arcane-Edit
 
 - type: entity
   parent: [ BaseXenoborgChassis, BaseXenoborgTransponder ]
@@ -177,18 +165,7 @@
         startingItem: PowerCellHigh
   # <Trauma>
   - type: ModifyKnowledgeGrant
-    skills:
-      FabricationKnowledge: 20
-      DoorsKnowledge: 20
-      AirlocksKnowledge: 20
-      FurnitureKnowledge: 20
-      InfrastructureKnowledge: 20
-      ElectronicsKnowledge: 20
-      WallsKnowledge: 20
-      WindowsKnowledge: 20
-      ShootingKnowledge: 51
-      WeaponsKnowledge: 51
-  # </Trauma>
+    skills: {} # Arcane-Edit
 
 - type: entity
   parent: [ BaseXenoborgChassis, BaseXenoborgTransponder, BaseXenoborgDestructible ]
@@ -246,18 +223,7 @@
         startingItem: PowerCellHigh
   # <Trauma>
   - type: ModifyKnowledgeGrant
-    skills:
-      FabricationKnowledge: 20
-      DoorsKnowledge: 20
-      AirlocksKnowledge: 20
-      FurnitureKnowledge: 20
-      InfrastructureKnowledge: 20
-      ElectronicsKnowledge: 20
-      WallsKnowledge: 20
-      WindowsKnowledge: 20
-      MeleeKnowledge: 51
-      WeaponsKnowledge: 51
-  # </Trauma>
+    skills: {} # Arcane-Edit
 
 - type: entity
   parent: [ BaseXenoborgChassis, BaseXenoborgTransponder, BaseXenoborgDestructible ]
@@ -314,20 +280,9 @@
         startingItem: PowerCellHigh
   # <Trauma>
   - type: ModifyKnowledgeGrant
-    skills:
-      FabricationKnowledge: 20
-      DoorsKnowledge: 20
-      AirlocksKnowledge: 20
-      FurnitureKnowledge: 20
-      InfrastructureKnowledge: 20
-      ElectronicsKnowledge: 20
-      WallsKnowledge: 20
-      WindowsKnowledge: 20
-      ShootingKnowledge: 51
-      WeaponsKnowledge: 51
-  # </Trauma>
+    skills: {} # Arcane-Edit
 
-# xenoborgs empty
+# # xenoborgs empty # Arcane-Edit
 - type: entity
   parent: XenoborgEngi
   id: XenoborgEngiPrinted

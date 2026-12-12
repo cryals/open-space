@@ -7,18 +7,14 @@
 # endregion
 
 # region Weapons
+
 - type: construction
   parent: BaseWeapon
   id: bat
   graph: WoodenBat
   targetNode: bat
   # <Trauma>
-  qualityPrototype: ShitCraft
-  theory:
-    WeaponsKnowledge: 0
-  practical:
-    WeaponsKnowledge: 4
-    CarvingKnowledge: 4
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -27,12 +23,7 @@
   graph: makeshiftstunprod
   targetNode: msstunprod
   # <Trauma>
-  qualityPrototype: ShitCraft
-  theory:
-    WeaponsKnowledge: 1
-    FabricationKnowledge: 1
-  practical:
-    ElectronicsKnowledge: 4
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -41,12 +32,7 @@
   graph: PneumaticCannon
   targetNode: cannon
   # <Trauma>
-  theory:
-    FabricationKnowledge: 3
-    WeaponsKnowledge: 1
-  practical:
-    GunsmithingKnowledge: 2
-    MechanicsKnowledge: 3
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -55,12 +41,7 @@
   graph: ImprovisedShotgunGraph
   targetNode: shotgun
   # <Trauma>
-  theory:
-    FabricationKnowledge: 3
-    GunsmithingKnowledge: 2
-  practical:
-    GunsmithingKnowledge: 4
-    WeaponsKnowledge: 3
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -69,13 +50,7 @@
   graph: ImprovisedShotgunShellGraph
   targetNode: shell
   # <Trauma>
-  qualityPrototype: ShitBullets
-  theory:
-    FabricationKnowledge: 3
-    GunsmithingKnowledge: 1
-  practical:
-    GunsmithingKnowledge: 2
-    WeaponsKnowledge: 2
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -84,10 +59,7 @@
   graph: RifleStockGraph
   targetNode: riflestock
   # <Trauma>
-  theory:
-    FabricationKnowledge: 1
-  practical:
-    CarvingKnowledge: 1
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -96,11 +68,7 @@
   graph: FireBomb
   targetNode: firebomb
   # <Trauma>
-  theory:
-    FabricationKnowledge: 0
-  practical:
-    MechanicsKnowledge: 2
-    WeaponsKnowledge: 2
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -109,15 +77,12 @@
   graph: PipeBomb
   targetNode: pipebomb
   # <Trauma>
-  theory:
-    FabricationKnowledge: 0
-  practical:
-    MechanicsKnowledge: 3
-    WeaponsKnowledge: 3
+  theory: {} # Arcane-Edit
   # </Trauma>
 # endregion Weapons
 
 # region Clothing
+
 - type: construction
   parent: BaseClothing
   id: ghost_sheet
@@ -131,7 +96,7 @@
   targetNode: flowerwreath
   # <Trauma>
   theory: {}
-  useQuality: false
+#   useQuality: false # Arcane-Edit: useQuality: false > #   useQuality: false
   # </Trauma>
 
 - type: construction
@@ -140,10 +105,7 @@
   graph: StrawHat
   targetNode: strawhat
   # <Trauma>
-  theory:
-    FabricationKnowledge: 0
-  practical:
-    TailoringKnowledge: 1
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -152,10 +114,7 @@
   graph: HardsuitGoliath
   targetNode: hardsuitGoliath
   # <Trauma>
-  theory:
-    FabricationKnowledge: 0
-    ArmorKnowledge: 1
-  useQuality: false # just taping goliath hide to a hardsuit, and it doesnt work for the helmet lol
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -164,12 +123,7 @@
   graph: scraparmor
   targetNode: scraparmorfinished
   # <Trauma>
-  theory:
-    FabricationKnowledge: 1
-    ArmorKnowledge: 1
-  practical:
-    ArmorKnowledge: 4
-    MetalworkingKnowledge: 4
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -178,12 +132,7 @@
   graph: scraphelmet
   targetNode: scraphelmet
   # <Trauma>
-  theory:
-    FabricationKnowledge: 1
-    ArmorKnowledge: 1
-  practical:
-    ArmorKnowledge: 4
-    MetalworkingKnowledge: 4
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -192,24 +141,19 @@
   graph: ClothingBagPet
   targetNode: bagPet
   # <Trauma>
-  theory:
-    FabricationKnowledge: 0
-  practical:
-    TailoringKnowledge: 1
-  useQuality: false
+  theory: {} # Arcane-Edit
   # </Trauma>
 # endregion Clothing
 
 # region Tools
+
 - type: construction
   parent: BaseTool
   id: makeshifthandcuffs
   graph: makeshifthandcuffs
   targetNode: cuffscable
   # <Trauma>
-  theory:
-    FabricationKnowledge: 0 # tying a knot or something
-  useQuality: false
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -218,11 +162,7 @@
   graph: Muzzle
   targetNode: muzzle
   # <Trauma>
-  theory:
-    FabricationKnowledge: 0
-  practical:
-    TailoringKnowledge: 1
-  useQuality: false
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -232,12 +172,14 @@
   targetNode: gauze
   # <Trauma>
   theory:
-    FabricationKnowledge: 0 # its not rocket science
+#     FabricationKnowledge: 0 # its not rocket science # Arcane-Edit: FabricationKnowledge: 0 # its not rocket science > #     FabricationKnowledge: 0 # its not rocket science
     FirstAidKnowledge: 0
-  practical:
-    TailoringKnowledge: 2
-    FirstAidKnowledge: 1
-  useQuality: false
+# Arcane-Edit-Start
+#   practical:
+#     TailoringKnowledge: 2
+#     FirstAidKnowledge: 1
+#   useQuality: false
+# Arcane-Edit-End
   # </Trauma>
 
 - type: construction
@@ -246,11 +188,7 @@
   graph: Blindfold
   targetNode: blindfold
   # <Trauma>
-  theory:
-    FabricationKnowledge: 0 # its a tied piece of cloth
-  practical:
-    TailoringKnowledge: 1
-  useQuality: false
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -260,7 +198,7 @@
   targetNode: rag
   # <Trauma>
   theory: {} # its just a bunch of cloth literally no crafting involved
-  useQuality: false
+#   useQuality: false # Arcane-Edit: useQuality: false > #   useQuality: false
   # </Trauma>
 
 - type: construction
@@ -269,14 +207,12 @@
   graph: WoodenRollingPin
   targetNode: rollingpin
   # <Trauma>
-  theory:
-    FabricationKnowledge: 0 # its a piece of wood bro
-  practical:
-    CarvingKnowledge: 3
+  theory: {} # Arcane-Edit
   # </Trauma>
 # endregion Tools
 
 # region Miscellaneous
+
 - type: construction
   parent: BaseItemMisc
   id: CottonWovenCloth
@@ -284,11 +220,7 @@
   targetNode: cottoncloth
   category: construction-category-materials
   # <Trauma>
-  theory:
-    FabricationKnowledge: 0
-  practical:
-    TailoringKnowledge: 1
-  useQuality: false
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -297,9 +229,7 @@
   graph: PetCarrier
   targetNode: petCarrier
   # <Trauma>
-  theory:
-    FabricationKnowledge: 0
-  useQuality: false
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -308,8 +238,6 @@
   graph: RepairMothershipPinpointer
   targetNode: repairedPinpointer
   # <Trauma>
-  theory:
-    FabricationKnowledge: 0
-  useQuality: false
+  theory: {} # Arcane-Edit
   # </Trauma>
 # endregion Miscellaneous

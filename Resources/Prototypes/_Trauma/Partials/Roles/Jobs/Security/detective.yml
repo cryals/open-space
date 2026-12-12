@@ -5,11 +5,17 @@
   guides:
   - Security
   special:
+  # Arcane-Start
+  - !type:RoleKnowledgeSpecial
+    skills: {}
+    chipPenaltyImmunity: {}
+  # Arcane-End
   - !type:OrganChipsSpecial
     chips:
-    - SkillChipCombatEducation
-    - SkillChipPistol
-    - SkillChipBludgeon
+    # Arcane-Edit-Start
+    - SkillChipShootingT2
+    - SkillChipMeleeWeaponT2
+    # Arcane-Edit-End
   - !type:AddComponentSpecial
     components:
     - type: SecurityStaff

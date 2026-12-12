@@ -7,6 +7,10 @@
       - to: frame
         steps:
         - material: Steel
+          # Arcane-Start
+          skills:
+            EngineeringKnowledge: 1
+          # Arcane-End
           amount: 5
           doAfter: 2
 
@@ -16,6 +20,10 @@
       - to: start
         steps:
         - tool: Welding
+          # Arcane-Start
+          skills:
+            EngineeringKnowledge: 1
+          # Arcane-End
           doAfter: 4
         completed:
         - !type:GivePrototype
@@ -25,15 +33,31 @@
       - to: parts
         steps:
         - material: Cable
+          # Arcane-Start
+          skills:
+            EngineeringKnowledge: 1
+          # Arcane-End
           amount: 5
           doAfter: 0.5
         - material: CableMV
+          # Arcane-Start
+          skills:
+            EngineeringKnowledge: 1
+          # Arcane-End
           amount: 5
           doAfter: 0.5
         - material: CableHV
+          # Arcane-Start
+          skills:
+            EngineeringKnowledge: 1
+          # Arcane-End
           amount: 5
           doAfter: 0.5
         - tool: Screwing
+          # Arcane-Start
+          skills:
+            EngineeringKnowledge: 1
+          # Arcane-End
           doAfter: 2
 
     - node: parts
@@ -42,6 +66,10 @@
       - to: electronics
         steps:
         - tag: WallmountSubstationElectronics
+          # Arcane-Start
+          skills:
+            EngineeringKnowledge: 1
+          # Arcane-End
           store: board
           name: construction-graph-tag-wallmount-substation-circuit-board
           icon:
@@ -51,6 +79,10 @@
         - anyTags:
             - PowerCell
             - PowerCellSmall
+          # Arcane-Start
+          skills:
+            EngineeringKnowledge: 1
+          # Arcane-End
           store: powercell
           name: construction-graph-tag-power-cell
           icon:
@@ -59,6 +91,8 @@
           doAfter: 0.5
         # Arcane-Start
         - machinePart: Servo
+          skills:
+            EngineeringKnowledge: 1
           name: construction-graph-tag-servo
           icon:
             sprite: "Objects/Misc/stock_parts.rsi"
@@ -78,6 +112,10 @@
           amount: 5
         steps:
         - tool: Cutting
+          # Arcane-Start
+          skills:
+            EngineeringKnowledge: 1
+          # Arcane-End
           doAfter: 1
 
 
@@ -86,6 +124,10 @@
       - to: substation
         steps:
         - tool: Screwing
+          # Arcane-Start
+          skills:
+            EngineeringKnowledge: 1
+          # Arcane-End
           doAfter: 2
 
     - node: substation
@@ -102,4 +144,8 @@
           emptyAtUser: true
         steps:
         - tool: Prying
+          # Arcane-Start
+          skills:
+            EngineeringKnowledge: 1
+          # Arcane-End
           doAfter: 1

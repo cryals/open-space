@@ -7,7 +7,7 @@
   description: A lightweight, durable baton made from advanced polymers. Delivers less-than-lethal force for compliance and control.
   components:
   - type: WeaponClass
-    class: NonLethal
+    class: MeleeWeapon # Arcane-Edit: class: NonLethal > class: MeleeWeapon
   - type: Sprite
     sprite: _Goobstation/Objects/Weapons/Melee/polybaton.rsi
     state: icon
@@ -49,7 +49,7 @@
   description: A compact, throwable spear with a retractable shaft. Designed for both melee and ranged use.
   components:
   - type: WeaponClass
-    class: Polearm
+    class: MeleeWeapon # Arcane-Edit: class: Polearm > class: MeleeWeapon
   - type: Item
     size: Normal
     storedRotation: 45

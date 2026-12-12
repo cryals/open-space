@@ -7,6 +7,10 @@
     - to: assembly
       steps:
       - material: Steel
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 2
         doAfter: 2.0
 
@@ -18,6 +22,10 @@
     - to: wired
       steps:
       - material: Cable
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 2
         doAfter: 1
     - to: start
@@ -28,6 +36,10 @@
       - !type:DeleteEntity {}
       steps:
       - tool: Welding
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 2
 
   - node: wired
@@ -38,6 +50,10 @@
     - to: electronics
       steps:
       - tag: StationMapElectronics
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         store: board
         name: construction-graph-tag-station-map-electronics
         icon:
@@ -51,6 +67,10 @@
         amount: 2
       steps:
       - tool: Cutting
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
 
   - node: electronics
@@ -60,6 +80,10 @@
     - to: station_map
       steps:
       - tool: Screwing
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 2
 
   - node: station_map
@@ -75,4 +99,8 @@
         emptyAtUser: true
       steps:
       - tool: Prying
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1

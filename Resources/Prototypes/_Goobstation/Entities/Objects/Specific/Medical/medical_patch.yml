@@ -218,9 +218,11 @@
   objectType: Item
   theory:
     FirstAidKnowledge: 0
-    FabricationKnowledge: 1
-  practical:
-    TailoringKnowledge: 1
+# Arcane-Edit-Start
+#     FabricationKnowledge: 1
+#   practical:
+#     TailoringKnowledge: 1
+# Arcane-Edit-End
 
 - type: constructionGraph
   id: SilkPatchMakeshift
@@ -243,6 +245,8 @@
   objectType: Item
   theory:
     SpiderCraftKnowledge: 0
-  practical:
-    TailoringKnowledge: 1
-  useQuality: false
+# Arcane-Edit-Start
+#   practical:
+#     TailoringKnowledge: 1
+#   useQuality: false
+# Arcane-Edit-End

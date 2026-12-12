@@ -12,11 +12,18 @@
   - Maintenance
   # <Trauma>
   special:
+  # Arcane-Start
+  - !type:RoleKnowledgeSpecial
+    skills: {}
+    chipPenaltyImmunity: {}
+  # Arcane-End
   - !type:OrganChipsSpecial
     chips:
     - SkillChipLibrarian
-    - SkillChipLongBlade
-  # </Trauma>
+# Arcane-Edit-Start
+#     - SkillChipLongBlade
+#   # </Trauma>
+# Arcane-Edit-End
 
 - type: startingGear
   id: LibrarianGear

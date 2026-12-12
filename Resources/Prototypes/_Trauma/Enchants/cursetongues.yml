@@ -15,18 +15,20 @@
     added:
     - type: KnowledgeGrantOnWear
       skills:
-        LanguageRootSpeak: -100
-        LanguageMoffic: -100
-        LanguageDraconic: -100
-        LanguageAzaziba: -100
-        LanguageCalcic: -100
-        LanguageBubblish: -100
-        LanguageNewKinPidgin: -100
-        LanguageXeeplian: -100
-        LanguageElyran: -100
-        LanguageFreespeak: -100
-        LanguageNovuNederic: -100
-        LanguageSolCommon: -100
-        LanguageTauCetiBasic: -100
-        LanguageTradeband: -100
-        LanguageSpaceItalian: -100
+        # Arcane-Edit-Start
+        LanguageRootSpeak: -2
+        LanguageMoffic: -2
+        LanguageDraconic: -2
+        LanguageAzaziba: -2
+        LanguageCalcic: -2
+        LanguageBubblish: -2
+        LanguageNewKinPidgin: -2
+        LanguageXeeplian: -2
+        LanguageElyran: -2
+        LanguageFreespeak: -2
+        LanguageNovuNederic: -2
+        LanguageSolCommon: -2
+        LanguageTauCetiBasic: -2
+        LanguageTradeband: -2
+        LanguageSpaceItalian: -2
+        # Arcane-Edit-End

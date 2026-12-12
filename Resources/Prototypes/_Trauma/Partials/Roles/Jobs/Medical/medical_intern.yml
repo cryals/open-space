@@ -7,11 +7,20 @@
   - Cloning
   - Medicine
   special:
+  # Arcane-Start
+  - !type:RoleKnowledgeSpecial
+    skills:
+      FirstAidKnowledge: 1
+      SurgeryKnowledge: 1
+    chipPenaltyImmunity:
+      Medical: 0.5
+  # Arcane-End
   - !type:OrganChipsSpecial
     chips:
-    - SkillChipDoctor
-    - SkillChipEducation
-    - SkillChipSurgeon
+    # Arcane-Edit-Start
+    - SkillChipFirstAidT1
+    - SkillChipSurgeryT1
+    # Arcane-Edit-End
   - !type:AddComponentSpecial
     components:
     - type: SurgerySpeedModifier

@@ -7,10 +7,7 @@
   conditions:
   - !type:TileNotBlocked
   # <Trauma>
-  theory:
-    ElectronicsKnowledge: 0
-  practical:
-    MechanicsKnowledge: 1
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -21,23 +18,19 @@
   # <Trauma>
   #conditions:
   #- !type:WallmountCondition
-  theory:
-    ElectronicsKnowledge: 0
-  useQuality: false
+  theory: {} # Arcane-Edit
   # </Trauma>
 # endregion Base
 
 # region Machines
+
 - type: construction
   parent: BaseMachine
   id: Computer
   graph: Computer
   targetNode: computer
   # <Trauma>
-  theory:
-    ElectronicsKnowledge: 0
-  practical:
-    ElectronicsKnowledge: 1
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -48,6 +41,7 @@
 # endregion Machines
 
 # region Switching
+
 - type: construction
   parent: BaseMachine
   id: TwoWayLeverRecipe

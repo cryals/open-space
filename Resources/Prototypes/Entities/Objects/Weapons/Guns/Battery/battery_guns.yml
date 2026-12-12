@@ -616,7 +616,7 @@
   components:
   # <Trauma>
   - type: WeaponClass
-    class: NonLethal
+    class: MeleeWeapon # Arcane-Edit: class: NonLethal > class: MeleeWeapon
   # </Trauma>
   - type: Sprite
     sprite: Objects/Weapons/Guns/Battery/practice_disabler.rsi

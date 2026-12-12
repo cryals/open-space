@@ -6,15 +6,12 @@
   category: construction-category-storage
   canRotate: false
   # <Trauma>
-  theory:
-    FurnitureKnowledge: 0
-  practical:
-    MetalworkingKnowledge: 1
-    MechanicsKnowledge: 1
+  theory: {} # Arcane-Edit
   # </Trauma>
 # endregion
 
 # region Closets
+
 - type: construction
   parent: BaseCloset
   id: ClosetSteel
@@ -36,9 +33,11 @@
   id: GunSafe
   graph: GunSafe
   # <Trauma>
-  practical:
-    MetalworkingKnowledge: 2
-    MechanicsKnowledge: 2
+# Arcane-Edit-Start
+#   practical:
+#     MetalworkingKnowledge: 2
+#     MechanicsKnowledge: 2
+# Arcane-Edit-End
   # </Trauma>
 
 - type: construction

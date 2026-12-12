@@ -7,5 +7,4 @@
   targetNode: timer
   category: construction-category-tools
   objectType: Item
-  theory:
-    ElectronicsKnowledge: 1
+  theory: {} # Arcane-Edit

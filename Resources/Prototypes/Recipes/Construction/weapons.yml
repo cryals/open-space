@@ -7,17 +7,14 @@
 # endregion Base
 
 # region Weapons
+
 - type: construction
   parent: BaseWeapon
   id: BladedFlatcapGrey
   graph: BladedFlatcapGrey
   targetNode: icon
   # <Trauma>
-  theory:
-    FabricationKnowledge: 1
-  practical:
-    TailoringKnowledge: 2
-    WeaponsKnowledge: 1
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -25,11 +22,7 @@
   id: BladedFlatcapBrown
   graph: BladedFlatcapBrown
   # <Trauma>
-  theory:
-    FabricationKnowledge: 1
-  practical:
-    TailoringKnowledge: 2
-    WeaponsKnowledge: 1
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -38,10 +31,12 @@
   graph: Shiv
   targetNode: icon
   # <Trauma>
-  qualityPrototype: ShitCraft
+#   qualityPrototype: ShitCraft # Arcane-Edit: qualityPrototype: ShitCraft > #   qualityPrototype: ShitCraft
   theory: {} # wrapping cloth around glass come on. shittiest possible weapon
-  practical:
-    WeaponsKnowledge: 1
+# Arcane-Edit-Start
+#   practical:
+#     WeaponsKnowledge: 1
+# Arcane-Edit-End
   # </Trauma>
 
 - type: construction
@@ -54,11 +49,7 @@
   id: PlasmaShiv
   graph: PlasmaShiv
   # <Trauma>
-  theory:
-    FabricationKnowledge: 1 # need to be careful with phoron
-    WeaponsKnowledge: 0
-  practical:
-    WeaponsKnowledge: 1
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -66,11 +57,7 @@
   id: UraniumShiv
   graph: UraniumShiv
   # <Trauma>
-  theory:
-    FabricationKnowledge: 1 # need to be careful with uranium
-    WeaponsKnowledge: 0
-  practical:
-    WeaponsKnowledge: 1
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -79,11 +66,7 @@
   graph: Spear
   targetNode: spear
   # <Trauma>
-  qualityPrototype: ShitCraft
-  theory:
-    FabricationKnowledge: 0 # caveman gaming
-  practical:
-    WeaponsKnowledge: 5 # Very difficult to make something good out of shit
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -96,8 +79,7 @@
   id: SpearPlasma
   graph: SpearPlasma
   # <Trauma>
-  theory:
-    FabricationKnowledge: 1
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -105,8 +87,7 @@
   id: SpearUranium
   graph: SpearUranium
   # <Trauma>
-  theory:
-    FabricationKnowledge: 1
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -114,9 +95,11 @@
   id: SpearSharkMinnow
   graph: SpearSharkMinnow
   # <Trauma>
-  practical:
-    WeaponsKnowledge: 4
-    CarvingKnowledge: 4
+# Arcane-Edit-Start
+#   practical:
+#     WeaponsKnowledge: 4
+#     CarvingKnowledge: 4
+# Arcane-Edit-End
   # </Trauma>
 
 - type: construction
@@ -124,12 +107,7 @@
   id: SpearBone
   graph: SpearBone
   # <Trauma>
-  qualityPrototype: ShitCraft
-  theory:
-    WeaponsKnowledge: 0
-  practical:
-    WeaponsKnowledge: 4
-    CarvingKnowledge: 4
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -138,10 +116,7 @@
   graph: Bola
   targetNode: bola
   # <Trauma>
-  theory:
-    FabricationKnowledge: 1
-  practical:
-    WeaponsKnowledge: 2
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -150,11 +125,7 @@
   graph: WoodenBuckler
   targetNode: woodenBuckler
   # <Trauma>
-  theory:
-    FabricationKnowledge: 1
-  practical:
-    CarvingKnowledge: 2
-    ArmorKnowledge: 1
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -163,11 +134,7 @@
   graph: CardShield
   targetNode: cardShield
   # <Trauma>
-  qualityPrototype: ShitCraft
-  theory:
-    FabricationKnowledge: 0 # it's cardboard
-  practical:
-    ArmorKnowledge: 1
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -176,13 +143,8 @@
   graph: MakeshiftShield
   targetNode: makeshiftShield
   # <Trauma>
-  theory:
-    FabricationKnowledge: 1
-  practical:
-    ArmorKnowledge: 1
-    MetalworkingKnowledge: 1
+  theory: {} # Arcane-Edit
   # </Trauma>
-
 
 - type: construction
   parent: BaseWeapon
@@ -190,11 +152,7 @@
   graph: ImprovisedArrow
   targetNode: ImprovisedArrow
   # <Trauma>
-  qualityPrototype: ShitBullets
-  theory:
-    FabricationKnowledge: 1
-  practical:
-    GunsmithingKnowledge: 2
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -203,12 +161,7 @@
   graph: ImprovisedArrowCarp
   targetNode: ImprovisedArrowCarp
   # <Trauma>
-  qualityPrototype: ShitBullets
-  theory:
-    FabricationKnowledge: 1
-  practical:
-    GunsmithingKnowledge: 2
-    CarvingKnowledge: 3
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -217,11 +170,7 @@
   graph: ImprovisedArrowPlasma
   targetNode: ImprovisedArrowPlasma
   # <Trauma>
-  qualityPrototype: ShitBullets
-  theory:
-    FabricationKnowledge: 1
-  practical:
-    GunsmithingKnowledge: 2
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -230,11 +179,7 @@
   graph: ImprovisedArrowUranium
   targetNode: ImprovisedArrowUranium
   # <Trauma>
-  qualityPrototype: ShitBullets
-  theory:
-    FabricationKnowledge: 1
-  practical:
-    GunsmithingKnowledge: 2
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -243,11 +188,7 @@
   graph: CardArrow
   targetNode: CardArrow
   # <Trauma>
-  qualityPrototype: Cardboard
-  theory:
-    FabricationKnowledge: 0 # it's cardboard but like origami
-  practical:
-    WeaponsKnowledge: 1
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -256,12 +197,7 @@
   graph: ImprovisedBow
   targetNode: ImprovisedBow
   # <Trauma>
-  theory:
-    WeaponsKnowledge: 1
-    FabricationKnowledge: 1
-  practical:
-    WeaponsKnowledge: 1
-    CarvingKnowledge: 2
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 # <Trauma>
@@ -278,10 +214,6 @@
   graph: CardSword
   targetNode: cardSword
   # <Trauma>
-  qualityPrototype: ShitCraft
-  theory:
-    FabricationKnowledge: 0 # it's cardboard
-  practical:
-    WeaponsKnowledge: 1
+  theory: {} # Arcane-Edit
   # </Trauma>
 # endregion Weapons

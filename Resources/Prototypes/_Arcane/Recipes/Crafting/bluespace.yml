@@ -6,8 +6,7 @@
   category: construction-category-storage
   objectType: Item
   # <Trauma>
-  theory:
-    FabricationKnowledge: 0
+  theory: {}
   # </Trauma>
 
 - type: construction
@@ -18,8 +17,7 @@
   category: construction-category-storage
   objectType: Item
   # <Trauma>
-  theory:
-    FabricationKnowledge: 0
+  theory: {}
   # </Trauma>
 
 - type: construction
@@ -30,8 +28,7 @@
   category: construction-category-storage
   objectType: Item
   # <Trauma>
-  theory:
-    FabricationKnowledge: 0
+  theory: {}
   # </Trauma>
 
 - type: construction
@@ -42,6 +39,5 @@
   category: construction-category-storage
   objectType: Item
   # <Trauma>
-  theory:
-    FabricationKnowledge: 0
+  theory: {}
   # </Trauma>

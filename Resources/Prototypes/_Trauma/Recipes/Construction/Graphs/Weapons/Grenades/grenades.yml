@@ -84,6 +84,9 @@
           container: payload
 
 #Start New
+# Arcane-Start
+
+# Arcane-End
 - type: constructionGraph
   id: SyndicateTrickybombGraph
   graph:
@@ -168,6 +171,9 @@
           container: payload
 
 #Start New
+# Arcane-Start
+
+# Arcane-End
 - type: constructionGraph
   id: WhiteholeGrenadeGraph
   graph:
@@ -252,6 +258,9 @@
           container: payload
 
 #Start New
+# Arcane-Start
+
+# Arcane-End
 - type: constructionGraph
   id: NuclearOptionGraph
   graph:
@@ -336,6 +345,9 @@
           container: payload
 
 #Start New
+# Arcane-Start
+
+# Arcane-End
 - type: constructionGraph
   id: SupermatterGrenadeGraph
   graph:
@@ -420,6 +432,9 @@
           container: payload
 
 #Start New
+# Arcane-Start
+
+# Arcane-End
 - type: constructionGraph
   id: StingerGrenadeGraph
   graph:
@@ -504,6 +519,9 @@
           container: payload
 
 #Start New
+# Arcane-Start
+
+# Arcane-End
 - type: constructionGraph
   id: TearGasGrenadeGraph
   graph:
@@ -588,6 +606,9 @@
           container: payload
 
 #Start New
+# Arcane-Start
+
+# Arcane-End
 - type: constructionGraph
   id: SarinGasGrenadeGraph
   graph:
@@ -672,6 +693,9 @@
           container: payload
 
 #Start New
+# Arcane-Start
+
+# Arcane-End
 - type: constructionGraph
   id: IncendiaryGrenadeGraph
   graph:
@@ -756,6 +780,9 @@
           container: payload
 
 #Start New
+# Arcane-Start
+
+# Arcane-End
 - type: constructionGraph
   id: HolyHandGrenadeGraph
   graph:
@@ -840,6 +867,9 @@
           container: payload
 
 #Start New
+# Arcane-Start
+
+# Arcane-End
 - type: constructionGraph
   id: ClusterGrenadeGraph
   graph:
@@ -924,6 +954,9 @@
           container: payload
 
 #Start New
+# Arcane-Start
+
+# Arcane-End
 - type: constructionGraph
   id: ClusterBangGraph
   graph:
@@ -1008,6 +1041,9 @@
           container: payload
 
 #Start New
+# Arcane-Start
+
+# Arcane-End
 - type: constructionGraph
   id: AirGrenadeGraph
   graph:
@@ -1092,6 +1128,9 @@
           container: payload
 
 #Start New
+# Arcane-Start
+
+# Arcane-End
 - type: constructionGraph
   id: FoamGrenadeGraph
   graph:
@@ -1176,6 +1215,9 @@
           container: payload
 
 #Start New
+# Arcane-Start
+
+# Arcane-End
 - type: constructionGraph
   id: EMPGrenadeGraph
   graph:
@@ -1260,6 +1302,9 @@
           container: payload
 
 #Start New
+# Arcane-Start
+
+# Arcane-End
 - type: constructionGraph
   id: BeeGrenadeGraph
   graph:
@@ -1344,6 +1389,9 @@
           container: payload
 
 #Start New
+# Arcane-Start
+
+# Arcane-End
 - type: constructionGraph
   id: ShrapnelGrenadeGraph
   graph:
@@ -1428,6 +1476,9 @@
           container: payload
 
 #Start New
+# Arcane-Start
+
+# Arcane-End
 - type: constructionGraph
   id: FlashbangGraph
   graph:
@@ -1512,6 +1563,9 @@
           container: payload
 
 #Start New
+# Arcane-Start
+
+# Arcane-End
 - type: constructionGraph
   id: TrickGrenadeGraph
   graph:
@@ -1596,6 +1650,9 @@
           container: payload
 
 #Start New
+# Arcane-Start
+
+# Arcane-End
 - type: constructionGraph
   id: LubeGrenadeGraph
   graph:
@@ -1684,6 +1741,9 @@
           container: payload
 
 #Start New
+# Arcane-Start
+
+# Arcane-End
 - type: constructionGraph
   id: GlueGrenadeGraph
   graph:
@@ -1772,6 +1832,9 @@
           container: payload
 
 #Start New
+# Arcane-Start
+
+# Arcane-End
 - type: constructionGraph
   id: CleanerGrenadeGraph
   graph:
@@ -1860,6 +1923,9 @@
           container: payload
 
 #Start New
+# Arcane-Start
+
+# Arcane-End
 - type: constructionGraph
   id: SmokeGrenadeGraph
   graph:
@@ -1944,6 +2010,9 @@
           container: payload
 
 #Start New
+# Arcane-Start
+
+# Arcane-End
 - type: constructionGraph
   id: MetalFoamGrenadeGraph
   graph:
@@ -2032,6 +2101,9 @@
           container: payload
 
 #Start New
+# Arcane-Start
+
+# Arcane-End
 - type: constructionGraph
   id: ExplosiveGrenadeGraph
   graph:
@@ -2116,6 +2188,9 @@
           container: payload
 
 # shouldn't be possible unless admin abuse
+# Arcane-Start
+
+# Arcane-End
 - type: constructionGraph
   id: SelfDestructSeq
   graph:

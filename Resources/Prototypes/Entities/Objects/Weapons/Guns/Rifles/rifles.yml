@@ -7,7 +7,7 @@
   components:
   # <Trauma>
   - type: WeaponClass
-    class: Rifle
+    class: Ranged # Arcane-Edit: class: Rifle > class: Ranged
   # </Trauma>
   - type: Sprite
   - type: Item

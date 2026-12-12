@@ -7,7 +7,6 @@
   targetNode: canvastile
   objectType: Item
 
-
 - type: construction
   parent: BaseMaterial
   id: PaintCanvas
@@ -16,7 +15,6 @@
   targetNode: canvas
   category: construction-category-misc
   objectType: Item
-
 
 - type: construction
   parent: BaseMaterial
@@ -27,7 +25,6 @@
   category: construction-category-misc
   objectType: Item
 
-
 - type: construction
   parent: BaseMaterial
   id: PaintCanvasSmall
@@ -36,7 +33,6 @@
   targetNode: small
   category: construction-category-misc
   objectType: Item
-
 
 - type: construction
   parent: BaseFurniture
@@ -47,7 +43,6 @@
   category: construction-category-misc
   objectType: Item
 
-
 - type: construction
   parent: BaseFurniture
   id: PaintingFrameIron
@@ -56,7 +51,6 @@
   targetNode: frame
   category: construction-category-misc
   objectType: Item
-
 
 - type: construction
   parent: BaseFurniture
@@ -67,7 +61,6 @@
   category: construction-category-misc
   objectType: Item
 
-
 - type: construction
   parent: BaseFurniture
   id: PaintingFrameBones
@@ -76,7 +69,6 @@
   targetNode: frame
   category: construction-category-misc
   objectType: Item
-
 
 - type: construction
   parent: BaseFurniture
@@ -87,7 +79,6 @@
   category: construction-category-misc
   objectType: Item
 
-
 - type: construction
   parent: BaseFurniture
   id: PaintingFrameSilver
@@ -97,7 +88,6 @@
   category: construction-category-misc
   objectType: Item
 
-
 - type: construction
   parent: BaseFurniture
   id: PaintingFrameGold
@@ -106,7 +96,6 @@
   targetNode: frame
   category: construction-category-misc
   objectType: Item
-
 
 - type: construction
   parent: BaseFurniture

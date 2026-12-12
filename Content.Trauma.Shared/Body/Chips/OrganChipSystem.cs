@@ -15,6 +15,7 @@ using Content.Shared.Verbs;
 using Content.Trauma.Common.MartialArts;
 using Robust.Shared.Containers;
 using Robust.Shared.Timing;
+using System.Linq; // Arcane
 
 namespace Content.Trauma.Shared.Body.Chips;
 
@@ -367,7 +368,7 @@ public sealed partial class OrganChipSystem : EntitySystem
             ? ProtoMan.Index(category).Name.ToLower()
             : Name(uid);
 
-    public void InstallChip(EntityUid mob, [ForbidLiteral] EntProtoId<OrganChipComponent> id)
+    public void InstallChip(EntityUid mob, [ForbidLiteral] EntProtoId<OrganChipComponent> id, int? limit = null) // Arcane-Edit: public void InstallChip(EntityUid mob, [ForbidLiteral] EntProtoId<OrganChipComponent> id) > public void InstallChip(EntityUid mob, [ForbidLiteral] EntProtoId<OrganChipComponent> id, int? limit = null)
     {
         var chip = PredictedSpawnNextToOrDrop(id, mob);
         var comp = _query.Comp(chip);
@@ -380,6 +381,21 @@ public sealed partial class OrganChipSystem : EntitySystem
             if (!_containerQuery.TryComp(organ, out var container))
             {
                 Log.Error($"Tried to add chip {id} to {ToPrettyString(mob)}'s {category} organ {ToPrettyString(organ)} which was missing OrganChipContainer!");
+                // Arcane-Start
+                Del(chip);
+                return;
+            }
+
+            if (limit is { } capacity && container.Limit != capacity)
+            {
+                container.Limit = capacity;
+                Dirty(organ, container);
+            }
+
+            // Reapplying job specials should not spawn a duplicate physical chip.
+            if (container.Container.ContainedEntities.Any(existing => Prototype(existing)?.ID == id.Id))
+            {
+                // Arcane-End
                 Del(chip);
                 return;
             }

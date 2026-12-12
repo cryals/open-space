@@ -8,6 +8,10 @@
     - to: unfinished
       steps:
       - material: Steel
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 5
         doAfter: 1
   - node: unfinished
@@ -16,76 +20,184 @@
     - to: gear
       steps:
       - material: RevGear
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
       - tool: Screwing
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
     - to: telecomms workshop # Secoff required
       steps:
       - tag: EncryptionSecurity
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         name: construction-graph-tag-seccomms
         icon:
           sprite: Objects/Devices/encryption_keys.rsi
           state: sec_label
         doAfter: 1
       - tool: Cutting
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
       - material: RevBolt
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
       - material: RevNut
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
       - tool: Anchoring
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
     - to: microelectronics assembler # Techfab sabotage required
       steps:
       - tag: TechfabMachineBoard
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         name: construction-graph-tag-techfabmachineboard
         icon:
           sprite: Objects/Misc/module.rsi
           state: generic
         doAfter: 1
       - tool: Screwing
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
       - material: Glass
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 5
       - material: Cable
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 5
         doAfter: 1
       - material: RevBolt
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 7
       - material: RevNut
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 7
       - tool: Anchoring
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
     - to: 3D printer # Engi required
       steps:
       - tag: RCD
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         name: construction-graph-tag-RCD
         icon:
           sprite: Objects/Tools/rcd.rsi
           state: icon
       - tool: Welding
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
       - material: Cable
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 5
         doAfter: 1
       - tool: Cutting
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
       - material: RevBolt
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 5
       - material: RevNut
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 5
       - tool: Anchoring
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
       - material: Plastic
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 1
       - tool: Welding
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
       - material: RevBolt
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 3
       - material: RevNut
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 2
       - tool: Anchoring
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
     - to: telesphere # RD exclusive
       steps:
       - tag: EncryptionRevolutionary
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         name: construction-graph-tag-encryption-revolutionary
         icon:
           sprite: _Trauma/Objects/Devices/encryption_keys.rsi
@@ -96,140 +208,360 @@
       #     sprite: Objects/Devices/hand_teleporter.rsi
       #     state: icon
       - tool: Welding
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
       - material: Cable
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 8
         doAfter: 1
       - tool: Cutting
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
       - material: RevBolt
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 10
       - material: RevNut
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 10
       - tool: Anchoring
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
       - material: RevBolt
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 10
       - material: RevNut
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 10
       - tool: Anchoring
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
     - to: tech analyzer # QM exclusive
       steps:
       - tag: RevID
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         name: construction-graph-tag-RevID
         icon:
           sprite: _Trauma/Objects/Misc/id_cards.rsi
           state: idrevolutionary
       - tag: QMBoard
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         name: construction-graph-tag-QMBoard
         icon:
           sprite: Objects/Misc/qm_clipboard.rsi
           state: qm_clipboard
       - tool: Welding
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
       - material: Cable
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 8
         doAfter: 1
       - tool: Cutting
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
       - material: RevBolt
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 10
       - material: RevNut
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 10
       - tool: Anchoring
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
       - material: RevBolt
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 10
       - material: RevNut
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 10
       - tool: Anchoring
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
     - to: phoron foundry # CE exclusive
       steps:
       - material: RevGunParts
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
       - tool: Screwing
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
       - tag: AdvancedMagboots # Change to CE magboots
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         name: construction-graph-tag-AdvancedMagboots
         icon:
           sprite: Clothing/Shoes/Boots/magboots-advanced.rsi
           state: icon
       - tool: Welding
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
       - material: Cable
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 8
         doAfter: 1
       - tool: Cutting
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
       - material: RevBolt
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 10
       - material: RevNut
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 10
       - tool: Anchoring
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
       - material: RevBolt
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 10
       - material: RevNut
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 10
       - tool: Anchoring
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
     - to: hidden medifab
       steps:
       - tag: HudMedical # Bully medical for it
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         name: construction-graph-tag-medical-hud
         icon:
       - tool: Screwing
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
       - material: Glass
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 5
       - material: Cable
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 5
         doAfter: 1
       - material: RevBolt
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 7
       - material: RevNut
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 7
       - tool: Anchoring
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
   - node: gear
     edges:
     - to: industrial forge
       steps:
       - material: RevGear
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
       - material: RevGear
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
       - tool: Anchoring
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
     - to: printing press
       steps:
       - tool: Anchoring
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
       - material: RevBolt
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 2
       - material: RevNut
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 2
       - tool: Anchoring
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
     - to: bullet press
       steps:
       - material: RevGunParts
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
       - tool: Screwing
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
       - material: RevBolt
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 5
       - material: RevNut
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 5
       - tool: Anchoring
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
     - to: uniform printer
       steps:
       - tool: Screwing
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
       - material: RevBolt
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 5
       - material: RevNut
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 5
       - tool: Anchoring
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
   - node: industrial forge
     entity: RevForge

@@ -7,7 +7,7 @@
   description: The robust toolbox, passed down by generations of shitters. Just by holding it, you feel more robust than ever.
   components:
   - type: WeaponClass
-    class: Bludgeon
+    class: MeleeWeapon # Arcane-Edit: class: Bludgeon > class: MeleeWeapon
   - type: MeleeWeapon
     heavyStaminaCost: 0
     damage:

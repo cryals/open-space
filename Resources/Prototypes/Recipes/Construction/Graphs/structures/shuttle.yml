@@ -10,6 +10,10 @@
         value: false
       steps:
       - material: Plasteel
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 2
         doAfter: 2
 
@@ -24,6 +28,10 @@
       - !type:EntityAnchored {}
       steps:
       - component: DoorElectronics
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         store: board
         name: construction-graph-component-door-electronics-circuit-board
         icon:
@@ -41,6 +49,10 @@
       - !type:DeleteEntity {}
       steps:
       - tool: Welding
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 3
 
   - node: electronics
@@ -50,6 +62,10 @@
       - !type:EntityAnchored {}
       steps:
       - material: Cable
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 5
         doAfter: 2.5
     - to: assembly
@@ -59,6 +75,10 @@
         emptyAtUser: true
       steps:
       - tool: Prying
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
 
   - node: wired
@@ -70,12 +90,20 @@
         amount: 5
       steps:
       - tool: Cutting
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 2
     - to: skeleton
       conditions:
       - !type:EntityAnchored {}
       steps:
       - material: Plasteel
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 2
         doAfter: 1
 
@@ -86,6 +114,10 @@
       - !type:EntityAnchored {}
       steps:
       - tool: Anchoring
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 2
     - to: wired
       completed:
@@ -94,6 +126,10 @@
         amount: 2
       steps:
       - tool: Prying
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 2
 
   - node: skeletonWrenched
@@ -103,10 +139,18 @@
       - !type:EntityAnchored {}
       steps:
       - tool: Welding
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 2
     - to: skeleton
       steps:
       - tool: Anchoring
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 2
 
   - node: skeletonWelded
@@ -116,11 +160,19 @@
       - !type:EntityAnchored {}
       steps:
       - material: Silver
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 2
         doAfter: 1
     - to: skeletonWrenched
       steps:
       - tool: Welding
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 2
 
   - node: skeletonSilver
@@ -131,12 +183,20 @@
       - !type:EntityAnchored {}
       steps:
       - tool: Screwing
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 2
     - to: skeletonGlass
       conditions:
       - !type:EntityAnchored {}
       steps:
       - material: ReinforcedGlass
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 2
         doAfter: 2
     - to: skeletonWelded
@@ -146,6 +206,10 @@
         amount: 2
       steps:
       - tool: Prying
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 2
 
   - node: airlock
@@ -160,6 +224,10 @@
       - !type:WirePanel {}
       steps:
       - tool: Prying
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 5
 
   - node: skeletonGlass
@@ -172,12 +240,20 @@
           amount: 2
       steps:
       - tool: Prying
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 4
     - to: airlockGlass
       conditions:
       - !type:EntityAnchored {}
       steps:
       - tool: Screwing
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 2
 
   - node: airlockGlass
@@ -192,4 +268,8 @@
           - !type:WirePanel {}
         steps:
           - tool: Prying
+            # Arcane-Start
+            skills:
+              EngineeringKnowledge: 1
+            # Arcane-End
             doAfter: 5

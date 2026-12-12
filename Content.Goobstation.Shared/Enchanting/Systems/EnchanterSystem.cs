@@ -9,7 +9,9 @@ using Content.Shared.Popups;
 using Content.Shared.Random.Helpers;
 using Content.Shared.Stacks;
 using Content.Shared.Whitelist;
+/* // Arcane-Edit-Start
 using Content.Trauma.Common.Knowledge.Systems;
+*/ // Arcane-Edit-End
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
@@ -21,7 +23,9 @@ namespace Content.Goobstation.Shared.Enchanting.Systems;
 /// </summary>
 public sealed partial class EnchanterSystem : EntitySystem
 {
+    /* // Arcane-Edit-Start
     [Dependency] private CommonKnowledgeSystem _knowledge = default!;
+    */ // Arcane-Edit-End
     [Dependency] private EnchantingSystem _enchanting = default!;
     [Dependency] private EntityWhitelistSystem _whitelist = default!;
     [Dependency] private IGameTiming _timing = default!;
@@ -34,7 +38,9 @@ public sealed partial class EnchanterSystem : EntitySystem
 
     private List<EntProtoId<EnchantComponent>> _pool = new();
 
+    /* // Arcane-Edit-Start
     private static readonly EntProtoId MagicalLiteracy = "MagicalLiteracyKnowledge";
+    */ // Arcane-Edit-End
 
     [SubscribeLocalEvent]
     private void OnExamined(Entity<EnchanterComponent> ent, ref ExaminedEvent args)
@@ -114,20 +120,21 @@ public sealed partial class EnchanterSystem : EntitySystem
             return false;
         }
 
+        /* // Arcane-Edit-Start
         if (_knowledge.GetKnowledge(user, MagicalLiteracy) is not { } skill || _knowledge.GetMastery(skill.Comp) < 1)
         {
             _popup.PopupEntity(Loc.GetString("enchanter-no-skill"), item, user);
             return false;
         }
 
+        */ // Arcane-Edit-End
         var random = SharedRandomExtensions.PredictedRandom(_timing, GetNetEntity(ent), GetNetEntity(user));
         var picking = random.NextFloat(ent.Comp.MinCount, ent.Comp.MaxCount);
         var total = 0f;
         for (int i = 0; i < 20 && total < picking; i++)
         {
             var id = random.Pick(_pool);
-            // TODO: Integrate with skills 2
-            var level = (int) random.NextFloat(ent.Comp.MinLevel, _knowledge.GetMastery(skill.Comp) + ent.Comp.AdjustLevel);
+            var level = (int) random.NextFloat(ent.Comp.MinLevel, Math.Max(ent.Comp.MinLevel, ent.Comp.MaxLevel + ent.Comp.AdjustLevel)); // Arcane-Edit
             if (_enchanting.Enchant(item, id, level))
                 total += 1f;
         }

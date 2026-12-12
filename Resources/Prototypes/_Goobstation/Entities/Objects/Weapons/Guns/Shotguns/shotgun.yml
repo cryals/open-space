@@ -7,7 +7,7 @@
   description: A completely original Nanotrasen design, that is legally distinct from any other weapons that might be on the market.
   components:
   - type: WeaponClass
-    class: Shotgun
+    class: Ranged # Arcane-Edit: class: Shotgun > class: Ranged
   - type: Sprite
     sprite: Objects/Weapons/Guns/Shotguns/bulldog.rsi
     layers:

@@ -1,16 +1,18 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-
-- type: entity
-  parent: BriefcaseWeaponSmall
-  id: BriefcaseWeaponEDaggerFilled
-  name: secure energy dagger case
-  components:
-  - type: EntityTableContainerFill
-    containers:
-      storagebase: !type:AllSelector
-        children:
-        - id: EnergyDaggerBox
-        - id: SkillChipEnergy
+# Arcane-Edit-Start
+#
+# - type: entity
+#   parent: BriefcaseWeaponSmall
+#   id: BriefcaseWeaponEDaggerFilled
+#   name: secure energy dagger case
+#   components:
+#   - type: EntityTableContainerFill
+#     containers:
+#       storagebase: !type:AllSelector
+#         children:
+#         - id: EnergyDaggerBox
+#         - id: SkillChipEnergy
+# Arcane-Edit-End
 
 - type: entity
   parent: BriefcaseWeaponSmall
@@ -23,7 +25,7 @@
         children:
         - id: WeaponPistolViper
         - id: MagazinePistolHighCapacity
-        - id: SkillChipPistol
+#         - id: SkillChipPistol # Arcane-Edit: - id: SkillChipPistol > #         - id: SkillChipPistol
 
 - type: entity
   parent: BriefcaseWeaponSmall
@@ -36,19 +38,21 @@
         children:
         - id: WeaponPistolCobra
         - id: MagazinePistolCaselessRifle
-        - id: SkillChipPistol
-
-- type: entity
-  parent: BriefcaseWeaponSmall
-  id: BriefcaseWeaponCutlassFilled
-  name: secure cutlass case
-  components:
-  - type: EntityTableContainerFill
-    containers:
-      storagebase: !type:AllSelector
-        children:
-        - id: RealFoamCutlass
-        - id: SkillChipLongBlade
+# Arcane-Edit-Start
+#         - id: SkillChipPistol
+#
+# - type: entity
+#   parent: BriefcaseWeaponSmall
+#   id: BriefcaseWeaponCutlassFilled
+#   name: secure cutlass case
+#   components:
+#   - type: EntityTableContainerFill
+#     containers:
+#       storagebase: !type:AllSelector
+#         children:
+#         - id: RealFoamCutlass
+#         - id: SkillChipLongBlade
+# Arcane-Edit-End
 
 - type: entity
   parent: BriefcaseWeaponSmall
@@ -61,127 +65,129 @@
         children:
         - id: WeaponRevolverPythonAP
         - id: SpeedLoaderMagnumAP
-        - id: SkillChipPistol
-
-- type: entity
-  parent: BriefcaseWeaponSmall
-  id: BriefcaseWeaponBoxingGlovesFilled
-  name: secure rigged boxing gloves case
-  components:
-  - type: EntityTableContainerFill
-    containers:
-      storagebase: !type:AllSelector
-        children:
-        - id: UndeterminedSelectorBoxingRiggedRadial
-        - id: SkillChipUnarmed
-
+# Arcane-Edit-Start
+#         - id: SkillChipPistol
+#
 # - type: entity
-#   id: BriefcaseWeaponSnakesfangFilled
 #   parent: BriefcaseWeaponSmall
-#   name: secure snakesfang case
+#   id: BriefcaseWeaponBoxingGlovesFilled
+#   name: secure rigged boxing gloves case
 #   components:
 #   - type: EntityTableContainerFill
 #     containers:
 #       storagebase: !type:AllSelector
 #         children:
-#         - id: ClothingBeltSheathSnakesfangFilled
-#         - id: SkillChipLongBlade
-
-- type: entity
-  parent: BriefcaseWeaponSmall
-  id: BriefcaseWeaponBetrayalKnifeFilled
-  name: secure betrayal knife case
-  components:
-  - type: EntityTableContainerFill
-    containers:
-      storagebase: !type:AllSelector
-        children:
-        - id: BetrayalKnife
-        - id: SkillChipShortBlade
-
-- type: entity
-  parent: BriefcaseWeaponSmall
-  id: BriefcaseWeaponEnergyCrossbowFilled
-  name: secure energy crossbow case
-  components:
-  - type: EntityTableContainerFill
-    containers:
-      storagebase: !type:AllSelector
-        children:
-        - id: WeaponEnergyCrossbow
-        - id: SkillChipPistol
-
-- type: entity
-  parent: BriefcaseWeaponSmall
-  id: BriefcaseWeaponEnergyShieldFilled
-  name: secure energy shield case
-  components:
-  - type: EntityTableContainerFill
-    containers:
-      storagebase: !type:AllSelector
-        children:
-        - id: EnergyShield
-        - id: SkillChipShield
-
-- type: entity
-  parent: BriefcaseWeaponSmall
-  id: BriefcaseWeaponNorthStarFilled
-  name: secure gloves of the north star case
-  components:
-  - type: EntityTableContainerFill
-    containers:
-      storagebase: !type:AllSelector
-        children:
-        - id: ClothingHandsGlovesNorthStar
-        - id: SkillChipUnarmed
-
-- type: entity
-  parent: BriefcaseWeaponSmall
-  id: BriefcaseWeaponEnergyPickaxeFilled
-  name: secure energy pickaxe case
-  components:
-  - type: EntityTableContainerFill
-    containers:
-      storagebase: !type:AllSelector
-        children:
-        - id: NFEnergyPickaxe
-        - id: SkillChipEnergy
-
-- type: entity
-  parent: BriefcaseWeaponSmall
-  id: BriefcaseWeaponContractorBatonFilled
-  name: secure contractor baton case
-  components:
-  - type: EntityTableContainerFill
-    containers:
-      storagebase: !type:AllSelector
-        children:
-        - id: ContractorBaton
-        - id: SkillChipNonLethal
-
-- type: entity
-  parent: BriefcaseWeaponSmall
-  id: BriefcaseWeaponEnergySwordFilled
-  name: secure energy sword case
-  components:
-  - type: EntityTableContainerFill
-    containers:
-      storagebase: !type:AllSelector
-        children:
-        - id: EnergySword
-        - id: SkillChipEnergy
-
-- type: entity
-  parent: BriefcaseWeaponSmall
-  id: BriefcaseWeaponAnacondaFilled
-  name: secure anaconda case
-  components:
-  - type: EntityTableContainerFill
-    containers:
-      storagebase: !type:AllSelector
-        children:
-        - id: WeaponPistolAnaconda
-        - id: SkillChipPistol
+#         - id: UndeterminedSelectorBoxingRiggedRadial
+#         - id: SkillChipUnarmed
+#
+# # - type: entity
+# #   id: BriefcaseWeaponSnakesfangFilled
+# #   parent: BriefcaseWeaponSmall
+# #   name: secure snakesfang case
+# #   components:
+# #   - type: EntityTableContainerFill
+# #     containers:
+# #       storagebase: !type:AllSelector
+# #         children:
+# #         - id: ClothingBeltSheathSnakesfangFilled
+# #         - id: SkillChipLongBlade
+#
+# - type: entity
+#   parent: BriefcaseWeaponSmall
+#   id: BriefcaseWeaponBetrayalKnifeFilled
+#   name: secure betrayal knife case
+#   components:
+#   - type: EntityTableContainerFill
+#     containers:
+#       storagebase: !type:AllSelector
+#         children:
+#         - id: BetrayalKnife
+#         - id: SkillChipShortBlade
+#
+# - type: entity
+#   parent: BriefcaseWeaponSmall
+#   id: BriefcaseWeaponEnergyCrossbowFilled
+#   name: secure energy crossbow case
+#   components:
+#   - type: EntityTableContainerFill
+#     containers:
+#       storagebase: !type:AllSelector
+#         children:
+#         - id: WeaponEnergyCrossbow
+#         - id: SkillChipPistol
+#
+# - type: entity
+#   parent: BriefcaseWeaponSmall
+#   id: BriefcaseWeaponEnergyShieldFilled
+#   name: secure energy shield case
+#   components:
+#   - type: EntityTableContainerFill
+#     containers:
+#       storagebase: !type:AllSelector
+#         children:
+#         - id: EnergyShield
+#         - id: SkillChipShield
+#
+# - type: entity
+#   parent: BriefcaseWeaponSmall
+#   id: BriefcaseWeaponNorthStarFilled
+#   name: secure gloves of the north star case
+#   components:
+#   - type: EntityTableContainerFill
+#     containers:
+#       storagebase: !type:AllSelector
+#         children:
+#         - id: ClothingHandsGlovesNorthStar
+#         - id: SkillChipUnarmed
+#
+# - type: entity
+#   parent: BriefcaseWeaponSmall
+#   id: BriefcaseWeaponEnergyPickaxeFilled
+#   name: secure energy pickaxe case
+#   components:
+#   - type: EntityTableContainerFill
+#     containers:
+#       storagebase: !type:AllSelector
+#         children:
+#         - id: NFEnergyPickaxe
+#         - id: SkillChipEnergy
+#
+# - type: entity
+#   parent: BriefcaseWeaponSmall
+#   id: BriefcaseWeaponContractorBatonFilled
+#   name: secure contractor baton case
+#   components:
+#   - type: EntityTableContainerFill
+#     containers:
+#       storagebase: !type:AllSelector
+#         children:
+#         - id: ContractorBaton
+#         - id: SkillChipNonLethal
+#
+# - type: entity
+#   parent: BriefcaseWeaponSmall
+#   id: BriefcaseWeaponEnergySwordFilled
+#   name: secure energy sword case
+#   components:
+#   - type: EntityTableContainerFill
+#     containers:
+#       storagebase: !type:AllSelector
+#         children:
+#         - id: EnergySword
+#         - id: SkillChipEnergy
+#
+# - type: entity
+#   parent: BriefcaseWeaponSmall
+#   id: BriefcaseWeaponAnacondaFilled
+#   name: secure anaconda case
+#   components:
+#   - type: EntityTableContainerFill
+#     containers:
+#       storagebase: !type:AllSelector
+#         children:
+#         - id: WeaponPistolAnaconda
+#         - id: SkillChipPistol
+# Arcane-Edit-End
 
 - type: entity
   parent: BriefcaseWeapon
@@ -194,7 +200,7 @@
         children:
         - id: WeaponRifleFAL
         - id: MagazineLightRifle20rd
-        - id: SkillChipRifle
+#         - id: SkillChipRifle # Arcane-Edit: - id: SkillChipRifle > #         - id: SkillChipRifle
 
 - type: entity
   parent: BriefcaseWeapon
@@ -207,7 +213,7 @@
         children:
         - id: WeaponRifleM90
         - id: MagazineRifle
-        - id: SkillChipRifle
+#         - id: SkillChipRifle # Arcane-Edit: - id: SkillChipRifle > #         - id: SkillChipRifle
 
 - type: entity
   parent: BriefcaseWeapon
@@ -220,7 +226,7 @@
         children:
         - id: WeaponRifleEstoc
         - id: MagazineRifle
-        - id: SkillChipRifle
+#         - id: SkillChipRifle # Arcane-Edit: - id: SkillChipRifle > #         - id: SkillChipRifle
 
 - type: entity
   parent: BriefcaseWeapon
@@ -235,18 +241,20 @@
 
 - type: entity
   parent: BriefcaseWeapon
-  id: BriefcaseWeaponFireaxeFilled
-  name: secure Fireaxe case
-  components:
-  - type: EntityTableContainerFill
-    containers:
-      storagebase: !type:AllSelector
-        children:
-        - id: FireAxeFlaming
-        - id: SkillChipBludgeon
-
-- type: entity
-  parent: BriefcaseWeapon
+# Arcane-Edit-Start
+#   id: BriefcaseWeaponFireaxeFilled
+#   name: secure Fireaxe case
+#   components:
+#   - type: EntityTableContainerFill
+#     containers:
+#       storagebase: !type:AllSelector
+#         children:
+#         - id: FireAxeFlaming
+#         - id: SkillChipBludgeon
+#
+# - type: entity
+#   parent: BriefcaseWeapon
+# Arcane-Edit-End
   id: BriefcaseWeaponL6Filled
   name: secure L6 Saw case
   components:
@@ -256,7 +264,7 @@
         children:
         - id: WeaponLightMachineGunL6
         - id: MagazineLightRifleBox
-        - id: SkillChipHeavy
+#         - id: SkillChipHeavy # Arcane-Edit: - id: SkillChipHeavy > #         - id: SkillChipHeavy
 
 - type: entity
   parent: BriefcaseWeapon
@@ -269,7 +277,7 @@
         children:
         - id: WeaponRifleBurner
         - id: MagazineHighCaliber
-        - id: SkillChipHeavy
+#         - id: SkillChipHeavy # Arcane-Edit: - id: SkillChipHeavy > #         - id: SkillChipHeavy
 
 - type: entity
   parent: BriefcaseWeaponSmall
@@ -287,16 +295,18 @@
         children:
         - id: WeaponSubMachineSmart
         - id: MagazineSmart
-        - id: SkillChipSMG
-
-- type: entity
-  parent: BriefcaseWeaponSmall
-  id: BriefcaseWeaponEnergySwordDoubleFilled
-  name: secure double-bladed energy sword case
-  components:
-  - type: EntityTableContainerFill
-    containers:
-      storagebase: !type:AllSelector
-        children:
-        - id: EnergySwordDouble
-        - id: SkillChipEnergy
+# Arcane-Edit-Start
+#         - id: SkillChipSMG
+#
+# - type: entity
+#   parent: BriefcaseWeaponSmall
+#   id: BriefcaseWeaponEnergySwordDoubleFilled
+#   name: secure double-bladed energy sword case
+#   components:
+#   - type: EntityTableContainerFill
+#     containers:
+#       storagebase: !type:AllSelector
+#         children:
+#         - id: EnergySwordDouble
+#         - id: SkillChipEnergy
+# Arcane-Edit-End

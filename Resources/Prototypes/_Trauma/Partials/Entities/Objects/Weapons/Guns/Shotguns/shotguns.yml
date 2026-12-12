@@ -9,6 +9,6 @@
   id: WeaponShotgunBulldog
   components:
   - type: WeaponClass
-    class: Shotgun
+    class: Ranged # Arcane-Edit: class: Shotgun > class: Ranged
   - type: Gun
     fireRate: 1.5

@@ -18,7 +18,7 @@
       types:
         Piercing: 5
         Slash: 5 # TODO: DOUBLE DAMAGE WHEN KNOCKED DOWN AND GIVE 20 STAM TO USER ON KNOCKDOWN
-  levelRequired: 10 # No effort in biting a person.
+  levelRequired: 1 # Arcane-Edit: 10 > 1 # No effort in biting a person.
 
 - type: combo
   id: PawSlam
@@ -43,7 +43,7 @@
   - !type:GenericStatusEffect
     key: SlowedDown
     time: 6
-  levelRequired: 26
+  levelRequired: 2 # Arcane-Edit: 26 > 2
 
 - type: combo
   id: Smokey
@@ -67,4 +67,4 @@
     multiplier: 4 # actually set on fire
     multiplierOnExisting: 0.2 # It's powerful enough with just one.
   - !type:Ignite
-  levelRequired: 51 # Skill involved.
+  levelRequired: 3 # Arcane-Edit: 51 > 3 # Skill involved.

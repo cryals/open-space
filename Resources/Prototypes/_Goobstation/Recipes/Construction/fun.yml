@@ -8,9 +8,11 @@
   objectType: Item
   theory:
     BananiumKnowledge: 0
-  practical:
-    WeaponsKnowledge: 2
-    BananiumKnowledge: 2
+# Arcane-Edit-Start
+#   practical:
+#     WeaponsKnowledge: 2
+#     BananiumKnowledge: 2
+# Arcane-Edit-End
 
 - type: construction
   id: boomerang
@@ -18,8 +20,4 @@
   targetNode: boomerangFinish
   category: construction-category-weapons
   objectType: Item
-  theory:
-    FabricationKnowledge: 1
-  practical:
-    WeaponsKnowledge: 2
-    CarvingKnowledge: 2
+  theory: {} # Arcane-Edit

@@ -4,12 +4,7 @@
   graph: ModularGrenadeGraph
   targetNode: grenade
   # <Trauma>
-  theory:
-    FabricationKnowledge: 0
-    ElectronicsKnowledge: 0
-  practical:
-    MetalworkingKnowledge: 3
-    MechanicsKnowledge: 3
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction

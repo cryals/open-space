@@ -5,10 +5,7 @@
   category: construction-category-utilities
   placementMode: SnapgridCenter
   # <Trauma>
-  theory:
-    ElectronicsKnowledge: 0
-  practical:
-    ElectronicsKnowledge: 2
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -23,6 +20,7 @@
 # endregion Base
 
 # region Surveillance
+
 - type: construction
   parent: BaseUtility
   id: camera
@@ -47,6 +45,7 @@
 # endregion Surveillance
 
 # region Power
+
 - type: construction
   parent: BaseUtilityWallmount
   id: APC
@@ -76,23 +75,22 @@
   id: WallmountGeneratorAPU
   targetNode: APU
   # <Trauma>
-  practical:
-    ElectronicsKnowledge: 3 # 6 kW!!
+# Arcane-Edit-Start
+#   practical:
+#     ElectronicsKnowledge: 3 # 6 kW!!
+# Arcane-Edit-End
   # </Trauma>
 # endregion Power
 
 # region Disposals
+
 - type: construction
   parent: BaseUtility
   id: DisposalUnit
   graph: DisposalMachine
   targetNode: disposal_unit
   # <Trauma>
-  theory:
-    ElectronicsKnowledge: 0
-    InfrastructureKnowledge: 0
-  practical:
-    ElectronicsKnowledge: 1
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -106,10 +104,7 @@
   graph: DisposalPipe
   targetNode: pipe
   # <Trauma>
-  theory:
-    InfrastructureKnowledge: 0 # it's a fucking pipe
-  practical:
-    MetalworkingKnowledge: 1
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -117,11 +112,7 @@
   id: DisposalTagger
   targetNode: tagger
   # <Trauma>
-  theory:
-    ElectronicsKnowledge: 0
-    InfrastructureKnowledge: 0
-  practical:
-    MetalworkingKnowledge: 1
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -129,12 +120,7 @@
   id: DisposalSignaller
   targetNode: signaller
   # <Trauma>
-  theory:
-    ElectronicsKnowledge: 0
-    InfrastructureKnowledge: 0
-  practical:
-    ElectronicsKnowledge: 1
-    MetalworkingKnowledge: 1
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -142,10 +128,7 @@
   id: DisposalTrunk
   targetNode: trunk
   # <Trauma>
-  theory:
-    InfrastructureKnowledge: 0 # it's a hole in a pipe
-  practical:
-    MetalworkingKnowledge: 1
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -154,10 +137,7 @@
   targetNode: router
   mirror: DisposalRouterFlipped
   # <Trauma>
-  theory:
-    InfrastructureKnowledge: 0
-  practical:
-    MetalworkingKnowledge: 1
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -167,10 +147,7 @@
   targetNode: routerflipped
   mirror: DisposalRouter
   # <Trauma>
-  theory:
-    InfrastructureKnowledge: 0
-  practical:
-    MetalworkingKnowledge: 1
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -179,12 +156,7 @@
   targetNode: signal_router
   mirror: DisposalSignalRouterFlipped
   # <Trauma>
-  theory:
-    ElectronicsKnowledge: 0
-    InfrastructureKnowledge: 0
-  practical:
-    ElectronicsKnowledge: 1
-    MetalworkingKnowledge: 1
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -194,12 +166,7 @@
   targetNode: signal_router_flipped
   mirror: DisposalSignalRouter
   # <Trauma>
-  theory:
-    ElectronicsKnowledge: 0
-    InfrastructureKnowledge: 0
-  practical:
-    ElectronicsKnowledge: 1
-    MetalworkingKnowledge: 1
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -232,6 +199,7 @@
 # endregion Disposals
 
 # region Intercom
+
 - type: construction
   parent: BaseUtilityWallmount
   id: IntercomAssembly
@@ -241,6 +209,7 @@
 # endregion Intercom
 
 # region Timers
+
 - type: construction
   parent: BaseUtilityWallmount
   id: SignalTimer
@@ -252,11 +221,7 @@
   id: ScreenTimer
   targetNode: screen
   # <Trauma>
-  theory:
-    ElectronicsKnowledge: 0
-    InfrastructureKnowledge: 0
-  practical:
-    ElectronicsKnowledge: 1
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -264,23 +229,18 @@
   id: BrigTimer
   targetNode: brig
   # <Trauma>
-  theory:
-    ElectronicsKnowledge: 0
-    InfrastructureKnowledge: 0
-  practical:
-    ElectronicsKnowledge: 1
+  theory: {} # Arcane-Edit
   # </Trauma>
 # endregion Timers
 
 # region Defenses
+
 - type: construction
   parent: BaseUtilityWallmount
   id: WeaponEnergyTurretControlPanel
   graph: WeaponEnergyTurretControlPanel
   targetNode: finish
   # <Trauma>
-  theory:
-    ElectronicsKnowledge: 3
-    InfrastructureKnowledge: 1
+  theory: {} # Arcane-Edit
   # </Trauma>
 # endregion Defenses

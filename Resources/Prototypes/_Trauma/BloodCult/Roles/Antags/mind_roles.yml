@@ -16,13 +16,13 @@
     - !type:GrantSkills
       skills:
         EldritchKnowledge: 100
-        LanguageEldritch: 100
+        LanguageEldritch: 2 # Arcane-Edit: LanguageEldritch: 100 > LanguageEldritch: 2
     - !type:GrantTemporarySkills
       skills: &skills
-        KnowledgeWeaponsPolearm: 25
-        KnowledgeWeaponsLongBlade: 25
-        KnowledgeWeaponsShortBlade: 25
-        KnowledgeWeaponsShield: 25
+        # Arcane-Edit-Start
+        MeleeWeaponKnowledge: 1
+        ShieldKnowledge: 1
+        # Arcane-Edit-End
     - !type:AddComponents
       components:
       - type: BloodCultMember
@@ -97,7 +97,7 @@
     added:
     - !type:GrantSkills
       skills:
-        LanguageTauCetiBasic: 100
+        LanguageTauCetiBasic: 2 # Arcane-Edit: LanguageTauCetiBasic: 100 > LanguageTauCetiBasic: 2
 
 - type: entity
   parent: BaseMindRole
@@ -112,4 +112,4 @@
     added:
     - !type:GrantSkills
       skills:
-        LanguageTauCetiBasic: 100
+        LanguageTauCetiBasic: 2 # Arcane-Edit: LanguageTauCetiBasic: 100 > LanguageTauCetiBasic: 2

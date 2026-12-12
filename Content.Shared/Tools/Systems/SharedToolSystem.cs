@@ -177,6 +177,12 @@ public abstract partial class SharedToolSystem : EntitySystem
         }
         else
             examineText = Loc.GetString("tool-component-doafter-examine", ("quality", qualitiesText));
+        // Arcane-Start
+
+        var skillDelay = new GetToolUseDelayEvent(tool, delay);
+        RaiseLocalEvent(user, ref skillDelay);
+        delay = skillDelay.Delay;
+        // Arcane-End
 
         var toolEvent = new ToolDoAfterEvent(fuel, doAfterEv, GetNetEntity(target));
         var doAfterArgs = new DoAfterArgs(EntityManager, user, delay / toolComponent.SpeedModifier, toolEvent, tool, target: target, used: tool)

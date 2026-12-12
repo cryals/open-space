@@ -6,17 +6,18 @@
   targetNode: finish
   category: construction-category-forging
   objectType: Item
-  theory:
-    FabricationKnowledge: 1
+  theory: {} # Arcane-Edit
 
 - type: construction
   parent: BaseForgingItem
   id: HandleShort
   graph: Handle
   targetNode: short handle
-  practical:
-    CarvingKnowledge: 1
-  useQuality: false
+# Arcane-Edit-Start
+#   practical:
+#     CarvingKnowledge: 1
+#   useQuality: false
+# Arcane-Edit-End
 
 - type: construction
   parent: HandleShort
@@ -32,18 +33,16 @@
   parent: BaseForgingItem
   id: ClothingHandsGlovesForge
   graph: ClothingHandsGlovesForge
-  practical:
-    TailoringKnowledge: 3
+# Arcane-Edit-Start
+#   practical:
+#     TailoringKnowledge: 3
+# Arcane-Edit-End
 
 - type: construction
   parent: BaseForgingItem
   id: AnvilBottom
   graph: AnvilBottom
-  theory:
-    FabricationKnowledge: 2
-  practical:
-    MetalworkingKnowledge: 1
-  useQuality: false
+  theory: {} # Arcane-Edit
 
 - type: construction
   parent: AnvilBottom
@@ -55,11 +54,7 @@
   id: SteelScraps
   graph: SteelScraps
   targetNode: scraps
-  theory:
-    FabricationKnowledge: 0
-  practical:
-    MetalworkingKnowledge: 0
-  useQuality: false
+  theory: {} # Arcane-Edit
 
 - type: construction
   parent: SteelScraps
@@ -85,6 +80,4 @@
   parent: BaseForgingItem
   id: WetBrick
   graph: WetBrick
-  theory:
-    FabricationKnowledge: 0
-  useQuality: false
+  theory: {} # Arcane-Edit

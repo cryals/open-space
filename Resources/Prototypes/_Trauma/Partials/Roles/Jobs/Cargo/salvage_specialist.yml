@@ -5,11 +5,16 @@
   guides:
   - Cargo
   special:
+  # Arcane-Start
+  - !type:RoleKnowledgeSpecial
+    skills:
+      MeleeWeaponKnowledge: 2
+      ShootingKnowledge: 1
+    chipPenaltyImmunity: {}
+  # Arcane-End
   - !type:OrganChipsSpecial
     chips:
-    - SkillChipCombatEducation
-    - SkillChipMining
-    - SkillChipShortBlade
+    - SkillChipEngineeringT1 # Arcane-Edit
   - !type:AddObjectiveSpecial
     objectives:
     - SalvageMineObjective

@@ -18,9 +18,17 @@
           - !type:SnapToGrid {}
         steps:
           - material: Steel
+            # Arcane-Start
+            skills:
+              EngineeringKnowledge: 1
+            # Arcane-End
             amount: 2
             doAfter: 1
           - material: Cable
+            # Arcane-Start
+            skills:
+              EngineeringKnowledge: 1
+            # Arcane-End
             amount: 1
   - node: LeverNode
     entity: TwoWayLever
@@ -28,9 +36,16 @@
       - to: start
         steps:
           - tool: Anchoring
+            # Arcane-Start
+            skills:
+              EngineeringKnowledge: 1
+            # Arcane-End
             doAfter: 1
 
 # Switches
+# Arcane-Start
+
+# Arcane-End
 - type: constructionGraph
   id: LightSwitchGraph
   start: start
@@ -40,9 +55,17 @@
         - to: LightSwitchNode
           steps:
             - material: Steel
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               amount: 1
               doAfter: 2.0
             - material: Cable
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               amount: 1
     - node: LightSwitchNode
       entity: ApcNetSwitch
@@ -50,6 +73,10 @@
         - to: start
           steps:
             - tool: Screwing
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               doAfter: 2.0
           completed:
             - !type:GivePrototype
@@ -69,9 +96,17 @@
         - to: SignalSwitchNode
           steps:
             - material: Steel
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               amount: 1
               doAfter: 2.0
             - material: Cable
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               amount: 1
     - node: SignalSwitchNode
       entity: SignalSwitch
@@ -79,6 +114,10 @@
         - to: start
           steps:
             - tool: Screwing
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               doAfter: 2.0
           completed:
             - !type:GivePrototype
@@ -98,9 +137,17 @@
         - to: SignalButtonNode
           steps:
             - material: Steel
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               amount: 1
               doAfter: 2.0
             - material: Cable
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               amount: 1
     - node: SignalButtonNode
       entity: SignalButton
@@ -108,6 +155,10 @@
         - to: start
           steps:
             - tool: Screwing
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               doAfter: 2.0
           completed:
             - !type:GivePrototype
@@ -127,9 +178,17 @@
         - to: LightSwitchDirectionalNode
           steps:
             - material: Steel
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               amount: 1
               doAfter: 2.0
             - material: Cable
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               amount: 1
     - node: LightSwitchDirectionalNode
       entity: ApcNetSwitchDirectional
@@ -137,6 +196,10 @@
         - to: start
           steps:
             - tool: Screwing
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               doAfter: 2.0
           completed:
             - !type:GivePrototype
@@ -156,9 +219,17 @@
         - to: SignalSwitchDirectionalNode
           steps:
             - material: Steel
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               amount: 1
               doAfter: 2.0
             - material: Cable
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               amount: 1
     - node: SignalSwitchDirectionalNode
       entity: SignalSwitchDirectional
@@ -166,6 +237,10 @@
         - to: start
           steps:
             - tool: Screwing
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               doAfter: 2.0
           completed:
             - !type:GivePrototype
@@ -185,9 +260,17 @@
         - to: SignalButtonDirectionalNode
           steps:
             - material: Steel
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               amount: 1
               doAfter: 2.0
             - material: Cable
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               amount: 1
     - node: SignalButtonDirectionalNode
       entity: SignalButtonDirectional
@@ -195,6 +278,10 @@
         - to: start
           steps:
             - tool: Screwing
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               doAfter: 2.0
           completed:
             - !type:GivePrototype

@@ -5,11 +5,7 @@
   category: construction-category-storage
   canRotate: false
   # <Trauma>
-  theory:
-    FurnitureKnowledge: 0
-  practical:
-    MetalworkingKnowledge: 1
-  useQuality: false
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -18,21 +14,22 @@
   category: construction-category-storage
   objectType: Item
   # <Trauma>
-  theory:
-    FabricationKnowledge: 0
-  useQuality: false
+  theory: {} # Arcane-Edit
   # </Trauma>
 # endregion Base
 
 # region Crates
+
 - type: construction
   parent: BaseCrate
   id: CrateLivestock
   graph: CrateLivestock
   targetNode: cratelivestock
   # <Trauma>
-  practical:
-    CarvingKnowledge: 1
+# Arcane-Edit-Start
+#   practical:
+#     CarvingKnowledge: 1
+# Arcane-Edit-End
   # </Trauma>
 
 - type: construction
@@ -47,9 +44,7 @@
   graph: CrateSecure
   targetNode: cratesecure
   # <Trauma>
-  theory:
-    FurnitureKnowledge: 0
-    ElectronicsKnowledge: 0
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -73,8 +68,10 @@
   targetNode: basebigbox
   # <Trauma>
   theory: {} # cardboard
-  practical: {}
-  useQuality: false
+# Arcane-Edit-Start
+#   practical: {}
+#   useQuality: false
+# Arcane-Edit-End
   # </Trauma>
 
 - type: construction
@@ -84,9 +81,7 @@
   graph: BoxCardboard
   targetNode: boxcardboard
   # <Trauma>
-  theory:
-    FabricationKnowledge: 0
-  useQuality: false
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -95,13 +90,16 @@
   graph: CrateCoffin
   targetNode: cratecoffin
   # <Trauma>
-  practical:
-    CarvingKnowledge: 2
-  useQuality: false
+# Arcane-Edit-Start
+#   practical:
+#     CarvingKnowledge: 2
+#   useQuality: false
+# Arcane-Edit-End
   # </Trauma>
 # endregion Crates
 
 # region Boxes
+
 - type: construction
   parent: BaseBox
   id: BoxCardboardSmall

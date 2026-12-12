@@ -236,7 +236,7 @@
   - type: ChildOrgan
     parents: [ Head ]
   - type: OrganChipContainer
-    limit: 3
+    limit: 2 # Arcane-Edit: limit: 3 > limit: 2
   - type: ContainerContainer
     containers:
       knowledge: !type:Container

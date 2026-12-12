@@ -13,10 +13,11 @@
   # <Trauma>
   - Journalism
   special:
-  - !type:OrganChipsSpecial
-    chips:
-    - SkillChipEducation
-  # </Trauma>
+  # Arcane-Edit-Start
+  - !type:RoleKnowledgeSpecial
+    skills: {}
+    chipPenaltyImmunity: {}
+  # Arcane-Edit-End
 
 - type: startingGear
   id: ReporterGear

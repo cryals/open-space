@@ -14,11 +14,16 @@
   - Chemistry
   # <Trauma>
   special:
+  # Arcane-Start
+  - !type:RoleKnowledgeSpecial
+    skills:
+      FirstAidKnowledge: 1
+    chipPenaltyImmunity:
+      Medical: 0.5
+  # Arcane-End
   - !type:OrganChipsSpecial
     chips:
-    - SkillChipEducation
-    - SkillChipChemist
-  # </Trauma>
+    - SkillChipFirstAidT1 # Arcane-Edit
 
 - type: startingGear
   id: PsychologistGear

@@ -123,7 +123,7 @@ public abstract partial class SharedKnowledgeSystem
         {
             if (EnsureKnowledge(brain, id) is { } unit)
             {
-                unit.Comp.TemporaryLevel += level;
+                unit.Comp.EquipmentLevel += level; // Arcane-Edit: unit.Comp.TemporaryLevel += level; > unit.Comp.EquipmentLevel += level;
                 Dirty(unit);
             }
         }
@@ -138,6 +138,8 @@ public abstract partial class SharedKnowledgeSystem
                 Dirty(unit);
             }
         }*/
+
+        RefreshBorgLanguages(brain.Comp.Holder ?? wearer); // Arcane
 
         // Handle Blocks
         foreach (var id in ent.Comp.Blocked.Keys)
@@ -165,10 +167,13 @@ public abstract partial class SharedKnowledgeSystem
             if (GetKnowledge(brain, id) is not { } unit)
                 continue;
 
-            unit.Comp.TemporaryLevel = Math.Max(0, unit.Comp.TemporaryLevel - level);
+            unit.Comp.EquipmentLevel -= level; // Arcane-Edit: unit.Comp.TemporaryLevel = Math.Max(0, unit.Comp.TemporaryLevel - level); > unit.Comp.EquipmentLevel -= level;
 
             // If they have no real levels and no more temp levels, clean up
-            if (unit.Comp.NetLevel <= 0)
+            // Arcane-Edit-Start
+            if (unit.Comp.Costs == null && unit.Comp.LearnedLevel == 0 && unit.Comp.Experience == 0 && unit.Comp.EquipmentLevel == 0 &&
+                unit.Comp.TemporaryLevel == 0 && unit.Comp.RoleBonus == 0 && unit.Comp.AntagBonus == 0)
+            // Arcane-Edit-End
                 RemoveKnowledge(brain, id);
             else
                 Dirty(unit);
@@ -187,6 +192,8 @@ public abstract partial class SharedKnowledgeSystem
             else
                 Dirty(unit);
         }*/
+
+        RefreshBorgLanguages(brain.Comp.Holder ?? wearer); // Arcane
 
         // Remove Blocks
         foreach (var id in ent.Comp.Blocked.Keys)
@@ -222,9 +229,10 @@ public abstract partial class SharedKnowledgeSystem
         {
             if (EnsureKnowledge(brain, id) is { } unit)
             {
-                unit.Comp.TemporaryLevel += level;
+                unit.Comp.EquipmentLevel += level; // Arcane-Edit: unit.Comp.TemporaryLevel += level; > unit.Comp.EquipmentLevel += level;
                 Dirty(unit);
             }
         }
+        RefreshBorgLanguages(brain.Comp.Holder ?? user); // Arcane
     }
 }

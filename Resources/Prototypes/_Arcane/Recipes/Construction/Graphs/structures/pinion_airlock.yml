@@ -10,6 +10,8 @@
         value: false
       steps:
       - material: Brass
+        skills:
+          EngineeringKnowledge: 1
         amount: 4
         doAfter: 2
 
@@ -24,6 +26,8 @@
       - !type:EntityAnchored {}
       steps:
       - material: Cable
+        skills:
+          EngineeringKnowledge: 1
         amount: 5
         doAfter: 2.5
     - to: start
@@ -37,6 +41,8 @@
       - !type:DeleteEntity {}
       steps:
       - tool: Welding
+        skills:
+          EngineeringKnowledge: 1
         doAfter: 3
 
   - node: wired
@@ -47,6 +53,8 @@
       - !type:EntityAnchored {}
       steps:
       - tag: DoorElectronics
+        skills:
+          EngineeringKnowledge: 1
         store: board
         name: construction-graph-tag-door-electronics-circuit-board
         icon:
@@ -60,6 +68,8 @@
         amount: 5
       steps:
       - tool: Cutting
+        skills:
+          EngineeringKnowledge: 1
         doAfter: 2.5
 
   - node: electronics
@@ -70,6 +80,8 @@
       - !type:EntityAnchored {}
       steps:
       - tool: Screwing
+        skills:
+          EngineeringKnowledge: 1
         doAfter: 2.5
     - to: wired
       conditions:
@@ -80,6 +92,8 @@
         emptyAtUser: true
       steps:
       - tool: Prying
+        skills:
+          EngineeringKnowledge: 1
         doAfter: 5
 
   - node: airlock
@@ -103,4 +117,6 @@
         emptyAtUser: true
       steps:
       - tool: Prying
+        skills:
+          EngineeringKnowledge: 1
         doAfter: 5

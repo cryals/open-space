@@ -8,7 +8,7 @@
   components:
   # <Trauma>
   - type: WeaponClass
-    class: Sword
+    class: MeleeWeapon # Arcane-Edit: class: Sword > class: MeleeWeapon
   - type: CosmicTransmutable
     transmuteTo: SwordCosmicCult
   - type: Sharp

@@ -7,6 +7,10 @@
     - to: manifold
       steps:
       - material: Steel
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 2
         doAfter: 1
 
@@ -24,6 +28,10 @@
       - !type:DeleteEntity
       steps:
       - tool: Welding
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
 
   - node: manifold
@@ -40,4 +48,8 @@
       - !type:DeleteEntity
       steps:
       - tool: Welding
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1

@@ -7,7 +7,7 @@
   description: A scaled down version of a proto-kinetic crusher. Uses kinetic energy to vibrate the blade at high speeds.
   components:
   - type: WeaponClass
-    class: Mining
+    class: Ranged # Arcane-Edit: class: Mining > class: Ranged
   - type: Sprite
     sprite: Objects/Weapons/Melee/crusher_dagger.rsi
     state: icon
@@ -63,7 +63,7 @@
   description: Unleash your inner edgelord with this one-handed claw small enough to fit in your backpack.
   components:
   - type: WeaponClass
-    class: Mining
+    class: Ranged # Arcane-Edit: class: Mining > class: Ranged
   - type: Appearance
   - type: Sprite
     sprite: _Lavaland/Objects/Weapons/Secondary/kinetic_claws.rsi
@@ -113,7 +113,7 @@
   description: A smaller, one-handed variant of the crusher which allows you to attack from afar and block incoming attacks.
   components:
   - type: WeaponClass
-    class: Mining
+    class: Ranged # Arcane-Edit: class: Mining > class: Ranged
   - type: Sprite
     sprite: _Lavaland/Objects/Weapons/Secondary/kinetic_machete.rsi
     state: icon

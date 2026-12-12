@@ -103,7 +103,7 @@
   description: A nasty weapon that also works as a trap.
   components:
   - type: WeaponClass
-    class: Bludgeon
+    class: MeleeWeapon # Arcane-Edit: class: Bludgeon > class: MeleeWeapon
   - type: Sprite
     sprite: _Trauma/Objects/Weapons/Melee/nailboard.rsi
     state: finished
@@ -218,7 +218,7 @@
   description: Risky, but deadly.
   components:
   - type: WeaponClass
-    class: Polearm
+    class: MeleeWeapon # Arcane-Edit: class: Polearm > class: MeleeWeapon
   - type: ThrowableBlocked
   - type: UndetectableContraband
   - type: CosmicTransmutable
@@ -329,7 +329,7 @@
   description: Risky, but deadly.
   components:
   - type: WeaponClass
-    class: Polearm
+    class: MeleeWeapon # Arcane-Edit: class: Polearm > class: MeleeWeapon
   - type: Sprite
     sprite: _Trauma/Objects/Weapons/Melee/spear_IED.rsi
     layers:
@@ -356,7 +356,7 @@
   description: A pipe sharpened to a nasty point, could be a great throwing weapon.
   components:
   - type: WeaponClass
-    class: Knife
+    class: MeleeWeapon # Arcane-Edit: class: Knife > class: MeleeWeapon
   - type: Sprite
     sprite: _Trauma/Objects/Weapons/Melee/spear_pipe.rsi
     state: icon
@@ -395,7 +395,7 @@
   description: Needs to be sharpened.
   components:
   - type: WeaponClass
-    class: Knife
+    class: MeleeWeapon # Arcane-Edit: class: Knife > class: MeleeWeapon
   - type: Sprite
     sprite: Structures/Piping/Atmospherics/pipe.rsi
     state: pipeStraight
@@ -452,7 +452,7 @@
   description: A wooden sword.
   components:
   - type: WeaponClass
-    class: Bludgeon # can't exactly stab with it
+    class: MeleeWeapon # can't exactly stab with it # Arcane-Edit: class: Bludgeon # can't exactly stab with it > class: MeleeWeapon # can't exactly stab with it
   - type: Sprite
     sprite: _Trauma/Objects/Weapons/Melee/sword_wooden.rsi
     state: icon
@@ -525,7 +525,7 @@
   description: A wooden sword with nails sticking out of it.
   components:
   - type: WeaponClass
-    class: Bludgeon
+    class: MeleeWeapon # Arcane-Edit: class: Bludgeon > class: MeleeWeapon
   - type: Sprite
     sprite: _Trauma/Objects/Weapons/Melee/sword_nail.rsi
     state: icon
@@ -556,7 +556,7 @@
   description: A wooden sword with jagged metal sticking out of it.
   components:
   - type: WeaponClass
-    class: Bludgeon
+    class: MeleeWeapon # Arcane-Edit: class: Bludgeon > class: MeleeWeapon
   - type: Sprite
     sprite: _Trauma/Objects/Weapons/Melee/sword_scrap.rsi
     state: icon
@@ -605,7 +605,7 @@
   description: A sword made by welding two pieces of metal to a tang, a bit unwieldy.
   components:
   - type: WeaponClass
-    class: Sword
+    class: MeleeWeapon # Arcane-Edit: class: Sword > class: MeleeWeapon
   - type: Sprite
     sprite: _Trauma/Objects/Weapons/Melee/sword_welded.rsi
     state: icon

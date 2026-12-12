@@ -7,7 +7,7 @@
   description: A self-defense weapon that weakens organic targets until they collapse. Plasma rounds make it excellent for mining. # Arcane-Edit: phoron > plasma
   components:
   - type: WeaponClass
-    class: Mining
+    class: Ranged # Arcane-Edit: class: Mining > class: Ranged
   - type: Sprite
     sprite: _Goobstation/Objects/Weapons/Guns/Battery/cutter.rsi
     state: icon

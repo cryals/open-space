@@ -6,7 +6,7 @@
   components:
   # <Trauma>
   - type: WeaponClass
-    class: Shotgun
+    class: Ranged # Arcane-Edit: class: Shotgun > class: Ranged
   - type: EmitSoundOnPickup
     sound:
       path: /Audio/_Goobstation/Items/handling/gun_pickup.ogg

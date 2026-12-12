@@ -24,11 +24,16 @@
   - External
   - Cryogenics
   special:
+  # Arcane-Start
+  - !type:RoleKnowledgeSpecial
+    skills: {}
+    chipPenaltyImmunity: {}
+  # Arcane-End
   - !type:OrganChipsSpecial
     chips:
-    - SkillChipCombatEducation
+#     - SkillChipCombatEducation # Arcane-Edit: - SkillChipCombatEducation > #     - SkillChipCombatEducation
     - SkillChipClown
-    - SkillChipUnarmed
+    - SkillChipMeleeWeaponT2 # Arcane-Edit: - SkillChipUnarmed > - SkillChipMeleeWeaponT2
   - !type:ApplyStatusEffectSpecial
     statusEffects:
     - StatusEffectClumsyClown

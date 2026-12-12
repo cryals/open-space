@@ -6,10 +6,19 @@
   - FoodRecipes
   - CQC
   special:
+  # Arcane-Start
+  - !type:RoleKnowledgeSpecial
+    skills:
+      MeleeWeaponKnowledge: 1
+      MeleeKnowledge: 1
+    chipPenaltyImmunity: {}
+  # Arcane-End
   - !type:OrganChipsSpecial
     chips:
-    - SkillChipEducation
-    - SkillChipShortBlade
+# Arcane-Edit-Start
+#     - SkillChipEducation
+#     - SkillChipShortBlade
+# Arcane-Edit-End
     - SkillChipChef
 
 - type: startingGear

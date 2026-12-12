@@ -5,7 +5,7 @@
   description: A symbol of hubris, arrogance, and an overwhelming lust for destruction. Uses rockets.
   components:
   - type: WeaponClass
-    class: Heavy # Yeah fuck it is
+    class: Ranged # Yeah fuck it is # Arcane-Edit: class: Heavy # Yeah fuck it is > class: Ranged # Yeah fuck it is
   - type: Sprite
     sprite: _Impstation/Objects/Weapons/Guns/Launchers/leviathan.rsi
     layers:

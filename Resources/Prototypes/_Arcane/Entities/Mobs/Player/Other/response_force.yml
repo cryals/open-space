@@ -163,8 +163,6 @@
     prototypes: [ ERTMedicalGreenAlertGear ]
     roleLoadout: [ RoleSurvivalExtended ]
 
-
-
 - type: entity
   id: RandomHumanoidSpawnerERTLeaderGreenAlert
   suffix: ERT Leader, Green alert
@@ -256,8 +254,6 @@
   - type: Loadout
     prototypes: [ ERTMedicalBlueAlertGear ]
     roleLoadout: [ RoleSurvivalExtended ]
-
-
 
 - type: entity
   id: RandomHumanoidSpawnerERTLeaderBlueAlert
@@ -351,8 +347,6 @@
     prototypes: [ ERTMedicalAmberAlertGear ]
     roleLoadout: [ RoleSurvivalExtended ]
 
-
-
 - type: entity
   id: RandomHumanoidSpawnerERTLeaderAmberAlert
   suffix: ERT Leader, Amber alert
@@ -445,8 +439,6 @@
     prototypes: [ ERTMedicalRedAlertGear ]
     roleLoadout: [ RoleSurvivalExtended ]
 
-
-
 - type: entity
   id: RandomHumanoidSpawnerERTLeaderRedAlert
   suffix: ERT Leader, Red alert
@@ -506,6 +498,18 @@
   - type: Loadout
     prototypes: [ ERTLeaderGammaAlertGear ]
     roleLoadout: [ RoleSurvivalExtended ]
+  - type: SkillLoadout
+    roleBonuses:
+      ShootingKnowledge: 3
+      ThrowingKnowledge: 3
+      MeleeKnowledge: 3
+      MeleeWeaponKnowledge: 3
+      ShieldKnowledge: 3
+      SurgeryKnowledge: 3
+      FirstAidKnowledge: 3
+      EngineeringKnowledge: 3
+    chipPenaltyImmunity:
+      Combat: 1
 
 - type: randomHumanoidSettings
   parent: NanoTrasenERTJanitor
@@ -514,6 +518,18 @@
   - type: Loadout
     prototypes: [ ERTJanitorGammaAlertGear ]
     roleLoadout: [ RoleSurvivalExtended ]
+  - type: SkillLoadout
+    roleBonuses:
+      ShootingKnowledge: 3
+      ThrowingKnowledge: 3
+      MeleeKnowledge: 3
+      MeleeWeaponKnowledge: 3
+      ShieldKnowledge: 3
+      SurgeryKnowledge: 3
+      FirstAidKnowledge: 3
+      EngineeringKnowledge: 3
+    chipPenaltyImmunity:
+      Combat: 1
 
 - type: randomHumanoidSettings
   parent: NanoTrasenERTEngineer
@@ -522,6 +538,18 @@
   - type: Loadout
     prototypes: [ ERTEngineerGammaAlertGear ]
     roleLoadout: [ RoleSurvivalExtended ]
+  - type: SkillLoadout
+    roleBonuses:
+      ShootingKnowledge: 3
+      ThrowingKnowledge: 3
+      MeleeKnowledge: 3
+      MeleeWeaponKnowledge: 3
+      ShieldKnowledge: 3
+      SurgeryKnowledge: 3
+      FirstAidKnowledge: 3
+      EngineeringKnowledge: 3
+    chipPenaltyImmunity:
+      Engineering: 1
 
 - type: randomHumanoidSettings
   parent: NanoTrasenERTSecurity
@@ -530,6 +558,18 @@
   - type: Loadout
     prototypes: [ ERTSecurityGammaAlertGear ]
     roleLoadout: [ RoleSurvivalExtended ]
+  - type: SkillLoadout
+    roleBonuses:
+      ShootingKnowledge: 3
+      ThrowingKnowledge: 3
+      MeleeKnowledge: 3
+      MeleeWeaponKnowledge: 3
+      ShieldKnowledge: 3
+      SurgeryKnowledge: 3
+      FirstAidKnowledge: 3
+      EngineeringKnowledge: 3
+    chipPenaltyImmunity:
+      Combat: 1
 
 - type: randomHumanoidSettings
   parent: NanoTrasenERTMedical
@@ -538,8 +578,18 @@
   - type: Loadout
     prototypes: [ ERTMedicalGammaAlertGear ]
     roleLoadout: [ RoleSurvivalExtended ]
-
-
+  - type: SkillLoadout
+    roleBonuses:
+      ShootingKnowledge: 3
+      ThrowingKnowledge: 3
+      MeleeKnowledge: 3
+      MeleeWeaponKnowledge: 3
+      ShieldKnowledge: 3
+      SurgeryKnowledge: 3
+      FirstAidKnowledge: 3
+      EngineeringKnowledge: 3
+    chipPenaltyImmunity:
+      Medical: 1
 
 - type: entity
   id: RandomHumanoidSpawnerERTLeaderGammaAlert
@@ -633,8 +683,6 @@
     prototypes: [ ERTMedicalEpsilonAlertGear ]
     roleLoadout: [ RoleSurvivalExtended ]
 
-
-
 - type: entity
   id: RandomHumanoidSpawnerERTLeaderEpsilonAlert
   suffix: ERT Leader, Epsilon alert
@@ -694,8 +742,6 @@
     - type: Loadout
       prototypes: [ CBURNLeaderGear ]
 
-
-
 - type: entity
   id: RandomHumanoidSpawnerCBURNLeader
   suffix: CBURN Leader
@@ -714,8 +760,6 @@
   components:
     - type: Loadout
       prototypes: [ DeathSquadLeaderGear ]
-
-
 
 - type: entity
   id: RandomHumanoidSpawnerDeathSquadLeader
@@ -770,8 +814,6 @@
     mindRoles: # ERT, not the antagonist InteQ of the parent settings
     - MindRoleGhostRoleNeutral
     job: ERTMedical
-
-
 
 - type: entity
   id: RandomHumanoidSpawnerInteQVanguardLeaderERT
@@ -839,8 +881,6 @@
     - MindRoleGhostRoleNeutral
     job: ERTSecurity
 
-
-
 - type: entity
   id: RandomHumanoidSpawnerInteQVanguardLeaderERT-Strike
   name: ERT strike InteQ vanguard leader spawner
@@ -889,8 +929,6 @@
     description: ghost-role-information-clown-ert-description
     rules: ghost-role-information-nonantagonist-rules
 
-
-
 - type: entity
   id: RandomHumanoidSpawnerClownERTLeader
   suffix: ERT Clown Leader
@@ -934,8 +972,6 @@
     name: ghost-role-information-assistant-ert
     description: ghost-role-information-assistant-ert-description
     rules: ghost-role-information-nonantagonist-rules
-
-
 
 - type: entity
   id: RandomHumanoidSpawnerAssistantERTLeader

@@ -141,4 +141,4 @@
   - type: AltFireMelee
     attackType: Heavy
   - type: WeaponClass
-    class: Mining
+    class: Ranged # Arcane-Edit: class: Mining > class: Ranged

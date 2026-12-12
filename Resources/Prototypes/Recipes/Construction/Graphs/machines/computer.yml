@@ -10,6 +10,10 @@
               value: false
           steps:
             - material: Steel
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               amount: 5
               doAfter: 2.5
 
@@ -23,6 +27,10 @@
             - !type:EntityAnchored {}
           steps:
             - component: ComputerBoard
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               store: board
               name: construction-graph-component-any-computer-circuit-board
               icon:
@@ -37,6 +45,10 @@
             - !type:DeleteEntity {}
           steps:
             - tool: Screwing
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               doAfter: 2
 
     - node: boardUnsecured
@@ -48,6 +60,10 @@
             - !type:EntityAnchored {}
           steps:
             - tool: Screwing
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
 
         - to: frameUnsecured
           conditions:
@@ -56,6 +72,10 @@
             - !type:EmptyAllContainers {}
           steps:
             - tool: Prying
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
 
     - node: missingWires
       actions:
@@ -66,6 +86,10 @@
             - !type:EntityAnchored {}
           steps:
             - material: Cable
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               amount: 5
 
         - to: boardUnsecured
@@ -73,6 +97,10 @@
             - !type:EntityAnchored { }
           steps:
             - tool: Screwing
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
 
     - node: monitorMissing
       entity: ComputerFrame
@@ -85,6 +113,10 @@
             - !type:EntityAnchored {}
           steps:
             - material: Glass
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               amount: 2
 
         - to: missingWires
@@ -96,6 +128,10 @@
               amount: 5
           steps:
             - tool: Cutting
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
 
     - node: monitorUnsecured
       actions:
@@ -107,6 +143,10 @@
             - !type:EntityAnchored {}
           steps:
             - tool: Screwing
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
 
         - to: monitorMissing
           conditions:
@@ -117,6 +157,10 @@
               amount: 2
           steps:
             - tool: Prying
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               doAfter: 1
 
     - node: computer
@@ -128,6 +172,10 @@
                 event: !type:MachineDeconstructedEvent
           steps:
             - tool: Prying
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               doAfter: 1
 
     - node: monitorBroken
@@ -142,4 +190,8 @@
               amount: 2
           steps:
             - tool: Prying
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               doAfter: 2

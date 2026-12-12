@@ -7,7 +7,7 @@
   description: "The answer seems to be here... but the fruit isn't sweet enough just yet."
   components:
   - type: WeaponClass
-    class: Tool
+    class: MeleeWeapon # Arcane-Edit: class: Tool > class: MeleeWeapon
   - type: Sharp
   - type: Tool
     qualities:

@@ -90,7 +90,7 @@
   description: The revered weapon of Oblivion Enforcers, used to enforce the Order's will.
   components:
   - type: WeaponClass
-    class: Polearm
+    class: MeleeWeapon # Arcane-Edit: class: Polearm > class: MeleeWeapon
   - type: Sharp
   - type: Tool
     qualities:

@@ -6,10 +6,7 @@
   category: construction-category-utilities
   objectType: Item
   # <Trauma>
-  theory:
-    BotsKnowledge: 0
-  practical:
-    ElectronicsKnowledge: 1
+  theory: {} # Arcane-Edit
   # </Trauma>
 # endregion Base
 
@@ -29,7 +26,7 @@
   graph: HonkBot
   # <Trauma>
   theory:
-    BotsKnowledge: 0
+#     BotsKnowledge: 0 # Arcane-Edit: BotsKnowledge: 0 > #     BotsKnowledge: 0
     BananiumKnowledge: 0
   # </Trauma>
 
@@ -43,11 +40,7 @@
   id: medibot
   graph: MediBot
   # <Trauma>
-  theory:
-    BotsKnowledge: 0
-    ChemistryKnowledge: 0
-  practical:
-    ElectronicsKnowledge: 1
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction

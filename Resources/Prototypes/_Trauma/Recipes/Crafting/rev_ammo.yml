@@ -7,10 +7,12 @@
   targetNode: HE
   theory:
     RevolutionaryKnowledge: 2
-    WeaponsKnowledge: 2
-  practical:
-    MechanicsKnowledge: 1
-    WeaponsKnowledge: 2
+# Arcane-Edit-Start
+#     WeaponsKnowledge: 2
+#   practical:
+#     MechanicsKnowledge: 1
+#     WeaponsKnowledge: 2
+# Arcane-Edit-End
 
 - type: construction
   parent: RevRPG2HE

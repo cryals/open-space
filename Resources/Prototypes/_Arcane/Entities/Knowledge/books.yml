@@ -1,0 +1,30 @@
+- type: entity
+  parent: BookSkillbook
+  id: BookSurgery
+  name: practical surgery handbook
+  description: A beginner handbook explaining surgical preparation and procedures.
+  components:
+  - type: Sprite
+    layers:
+    - state: surgery
+  - type: KnowledgeGrantOnUse
+    skills:
+      SurgeryKnowledge: 1
+    experience:
+      SurgeryKnowledge: 15
+
+- type: entity
+  parent: BookSkillbook
+  id: BookShield
+  name: shield training handbook
+  description: An illustrated guide to blocking attacks with a shield.
+  components:
+  - type: Sprite
+    sprite: _Arcane/Objects/Misc/skillbooks.rsi
+    layers:
+    - state: shield
+  - type: KnowledgeGrantOnUse
+    skills:
+      ShieldKnowledge: 1
+    experience:
+      ShieldKnowledge: 15

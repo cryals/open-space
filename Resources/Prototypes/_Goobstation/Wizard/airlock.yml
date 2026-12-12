@@ -10,6 +10,7 @@
     access: [["Wizard"]]
 
 # Airlock
+
 - type: entity
   parent: Airlock
   id: AirlockUranium
@@ -41,6 +42,7 @@
     price: 600
 
 # Access
+
 - type: entity
   parent: AirlockUranium
   id: AirlockUraniumWizardLocked
@@ -60,6 +62,7 @@
       board: [ DoorElectronicsWizard ]
 
 # Assembly
+
 - type: entity
   id: AirlockUraniumAssembly
   name: airlock assembly
@@ -85,6 +88,7 @@
     state: "assembly"
 
 # Recipes
+
 - type: construction
   id: AirlockUranium
   graph: AirlockUranium
@@ -95,8 +99,7 @@
   canBuildInImpassable: false
   conditions:
     - !type:TileNotBlocked
-  theory:
-    AirlocksKnowledge: 0
+  theory: {} # Arcane-Edit
 
 - type: construction
   id: AirlockUraniumGlass
@@ -108,10 +111,10 @@
   canBuildInImpassable: false
   conditions:
     - !type:TileNotBlocked
-  theory:
-    AirlocksKnowledge: 0
+  theory: {} # Arcane-Edit
 
 # Construction
+
 - type: constructionGraph
   id: AirlockUranium
   graph:
@@ -123,6 +126,10 @@
         value: false
       steps:
       - material: Uranium
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 4
         doAfter: 2
 
@@ -137,6 +144,10 @@
       - !type:EntityAnchored {}
       steps:
       - material: Cable
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 5
         doAfter: 2.5
     - to: start
@@ -150,6 +161,10 @@
       - !type:DeleteEntity {}
       steps:
       - tool: Welding
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 3
 
   - node: wired
@@ -160,6 +175,10 @@
       - !type:EntityAnchored {}
       steps:
       - tag: DoorElectronics
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         store: board
         name: construction-graph-tag-door-electronics-circuit-board
         icon:
@@ -173,6 +192,10 @@
         amount: 5
       steps:
       - tool: Cutting
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 2.5
 
   - node: electronics
@@ -182,12 +205,20 @@
       - !type:EntityAnchored {}
       steps:
       - tool: Screwing
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 2.5
     - to: glassElectronics
       conditions:
       - !type:EntityAnchored {}
       steps:
       - material: ReinforcedUraniumGlass
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 1
         doAfter: 2
     - to: wired
@@ -199,6 +230,10 @@
         emptyAtUser: true
       steps:
       - tool: Prying
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 5
 
   - node: glassElectronics
@@ -209,9 +244,17 @@
       - !type:EntityAnchored {}
       steps:
       - material: ReinforcedUraniumGlass
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 1
         doAfter: 2
       - tool: Screwing
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 2.5
     - to: wired
       conditions:
@@ -225,6 +268,10 @@
         amount: 1
       steps:
       - tool: Prying
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 5
 
 ## Glass airlock
@@ -249,6 +296,10 @@
         amount: 1
       steps:
       - tool: Prying
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 2
 
 ## Standard airlock
@@ -273,4 +324,8 @@
         emptyAtUser: true
       steps:
       - tool: Prying
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 5

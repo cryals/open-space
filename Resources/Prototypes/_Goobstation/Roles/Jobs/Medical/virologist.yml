@@ -23,15 +23,21 @@
   extendedAccess:
   - Chemistry
   special:
+  # Arcane-Start
+  - !type:RoleKnowledgeSpecial
+    skills:
+      FirstAidKnowledge: 2
+    chipPenaltyImmunity:
+      Medical: 0.5
+  # Arcane-End
   - !type:OrganChipsSpecial
     chips:
-    - SkillChipEducation
-    - SkillChipDoctor
+    - SkillChipFirstAidT2 # Arcane-Edit
   - !type:AddComponentSpecial
     components:
     - type: SurgerySpeedModifier
       speedModifier: 1.75
-
+# # Arcane-Edit:  > #
 
 - type: startingGear
   id: VirologistGear

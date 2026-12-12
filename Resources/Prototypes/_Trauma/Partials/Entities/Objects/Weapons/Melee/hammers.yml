@@ -4,7 +4,7 @@
   id: Sledgehammer
   components:
   - type: WeaponClass
-    class: Bludgeon
+    class: MeleeWeapon # Arcane-Edit: class: Bludgeon > class: MeleeWeapon
   - type: MeleeWeapon
     damage:
       types:
@@ -20,7 +20,7 @@
   id: Mjollnir
   components:
   - type: WeaponClass
-    class: Bludgeon
+    class: MeleeWeapon # Arcane-Edit: class: Bludgeon > class: MeleeWeapon
   - type: MeleeRequiresWield
   - type: Boomerang
     maxHops: 20
@@ -54,7 +54,7 @@
   id: SingularityHammer
   components:
   - type: WeaponClass
-    class: Bludgeon
+    class: MeleeWeapon # Arcane-Edit: class: Bludgeon > class: MeleeWeapon
   - type: StaticPrice
     price: 30000
   - !Remove type: UseDelay

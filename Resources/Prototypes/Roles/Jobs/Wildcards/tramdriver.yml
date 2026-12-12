@@ -14,6 +14,12 @@
   - Maintenance
   - Service # the tram has command + service access
   - External # to pick up people trapped in the tramway's space
+  # Arcane-Start
+  special:
+  - !type:RoleKnowledgeSpecial
+    skills: {}
+    chipPenaltyImmunity: {}
+  # Arcane-End
 
 - type: startingGear
   id: TramDriverGear

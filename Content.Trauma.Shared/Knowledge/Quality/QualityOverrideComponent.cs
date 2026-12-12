@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+/* // Arcane-Edit-Start
 
 namespace Content.Trauma.Shared.Knowledge.Quality;
 
@@ -9,3 +10,4 @@ public sealed partial class QualityOverrideComponent : Component
     [DataField, AutoNetworkedField]
     public float QualityOverride = 1;
 }
+*/ // Arcane-Edit-End

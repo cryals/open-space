@@ -36,6 +36,10 @@
     - Cargo
     - Medical
   special:
+  - !type:RoleKnowledgeSpecial
+    skills:
+      ThrowingKnowledge: 1
+    chipPenaltyImmunity: {}
   - !type:AddComponentSpecial
     components:
       - type: CommandStaff

@@ -28,7 +28,6 @@ public sealed partial class KnowledgeTab : Control
     private readonly SpriteSystem _sprite;
     // Arcane-Start
     private const float RefreshDelay = 0.25f;
-    private const int ExpertMastery = 3;
 
     private static readonly ProtoId<KnowledgeCategoryPrototype> LanguageCategory = "Language";
 
@@ -113,7 +112,6 @@ public sealed partial class KnowledgeTab : Control
         var groupIndex = -1;
         var entryIndex = 0;
         var count = 0;
-        var experts = 0;
         // the only sort on this path, GrabAllKnowledge leaves it to here
         var sorted = (knowledge ?? []).OrderBy(skill => skill.Category).ThenBy(skill => skill.Info.Name).ThenBy(skill => skill.Info.Id);
         foreach (var (groupId, info) in sorted)
@@ -146,13 +144,11 @@ public sealed partial class KnowledgeTab : Control
                 continue;
 
             count++;
-            if (_knowledge.GetMastery(info.NetLevel) >= ExpertMastery)
-                experts++;
         }
 
         RemoveStale();
         UpdateTitles();
-        KnowledgeSummary.Text = Loc.GetString("knowledge-tab-summary", ("count", count), ("experts", experts));
+        KnowledgeSummary.Text = Loc.GetString("knowledge-tab-summary", ("count", count));
     }
 
     private (Collapsible Group, BoxContainer Stack) EnsureGroup(ProtoId<KnowledgeCategoryPrototype> id)

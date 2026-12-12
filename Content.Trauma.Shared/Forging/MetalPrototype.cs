@@ -113,10 +113,12 @@ public sealed partial class MetalPrototype : IPrototype
     [DataField(required: true)]
     public EntProtoId Overheated;
 
+    /* // Arcane-Edit-Start
     /// <summary>
     /// Offset applied to required practical skills for quality rolling.
     /// Basically how hard this metal is to work with.
     /// </summary>
     [DataField]
     public int MasteryOffset;
+    */ // Arcane-Edit-End
 }

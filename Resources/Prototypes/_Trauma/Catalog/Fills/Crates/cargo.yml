@@ -11,5 +11,13 @@
     containers:
       entity_storage: !type:AllSelector
         children:
-        - id: SkillChipMining
-          amount: 3
+        # Arcane-Edit-Start
+        - id: SkillChipShootingT1
+        - id: SkillChipMeleeWeaponT1
+        - id: SkillChipUnarmedT1
+        - id: SkillChipThrowingT1
+        - id: SkillChipShieldT1
+        - id: SkillChipEngineeringT1
+        - id: SkillChipFirstAidT1
+        - id: SkillChipSurgeryT1
+        # Arcane-Edit-End

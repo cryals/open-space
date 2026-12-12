@@ -4,9 +4,5 @@
   graph: DefibrillatorCabinet
   targetNode: done
   # <Trauma>
-  theory:
-    ElectronicsKnowledge: 0
-  practical:
-    MetalworkingKnowledge: 1
-  useQuality: false
+  theory: {} # Arcane-Edit
   # </Trauma>

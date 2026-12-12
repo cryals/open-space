@@ -167,7 +167,7 @@
   - type: BloodSplatterer
   - type: KnowledgeGrant
     skills:
-      ThrowingKnowledge: 50
+      ThrowingKnowledge: 2 # Arcane-Edit: ThrowingKnowledge: 50 > ThrowingKnowledge: 2
 
 - type: entity
   parent: [BaseMobXenomorph, StripableInventoryBase]

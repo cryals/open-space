@@ -220,7 +220,7 @@
   name: uplink-contractor-baton-name
   description: uplink-contractor-baton-desc
   icon: { sprite: /Textures/_Goobstation/Objects/Weapons/Melee/contractor_baton.rsi, state: uplink }
-  productEntity: BriefcaseWeaponContractorBatonFilled
+  productEntity: ContractorBaton # Arcane-Edit: productEntity: BriefcaseWeaponContractorBatonFilled > productEntity: ContractorBaton
   cost:
     Telecrystal: 35
   categories:
@@ -262,7 +262,7 @@
   name: uplink-fire-axe-flaming-name
   description: uplink-fire-axe-flaming-desc
   icon: { sprite: /Textures/Objects/Weapons/Melee/fireaxeflaming.rsi, state: icon }
-  productEntity: BriefcaseWeaponFireaxeFilled
+  productEntity: FireAxeFlaming # Arcane-Edit: productEntity: BriefcaseWeaponFireaxeFilled > productEntity: FireAxeFlaming
   cost:
     Telecrystal: 65
   categories:
@@ -331,7 +331,7 @@
   name: uplink-anaconda-name
   description: uplink-anaconda-desc
   icon: { sprite:  /Textures/_Goobstation/Objects/Weapons/Guns/Pistols/anaconda.rsi, state: icon }
-  productEntity: BriefcaseWeaponAnacondaFilled
+  productEntity: WeaponPistolAnaconda # Arcane-Edit: productEntity: BriefcaseWeaponAnacondaFilled > productEntity: WeaponPistolAnaconda
   cost:
     Telecrystal: 40
   categories:
@@ -1272,7 +1272,7 @@
   name: uplink-energy-pickaxe-name
   description: uplink-energy-pickaxe-desc
   icon: { sprite: /Textures/_NF/Objects/Weapons/Melee/energy_pickaxe.rsi, state: icon }
-  productEntity: BriefcaseWeaponEnergyPickaxeFilled
+  productEntity: NFEnergyPickaxe # Arcane-Edit: productEntity: BriefcaseWeaponEnergyPickaxeFilled > productEntity: NFEnergyPickaxe
   cost:
     Telecrystal: 32 # Worse than esword for combat, better for breaching
   categories:

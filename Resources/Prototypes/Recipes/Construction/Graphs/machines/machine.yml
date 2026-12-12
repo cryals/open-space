@@ -14,11 +14,19 @@
               value: false
           steps:
             - material: Steel
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               amount: 5
               doAfter: 2.5
         - to: destroyedMachineFrame
           steps:
             - material: Steel
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               amount: 5
               doAfter: 2.5
 
@@ -32,6 +40,10 @@
             - !type:EntityAnchored
           steps:
             - material: Cable
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
         - to: start
           completed:
             - !type:SpawnPrototype
@@ -40,6 +52,10 @@
             - !type:DeleteEntity
           steps:
             - tool: Screwing
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               doAfter: 2
 
     - node: machineFrame
@@ -63,6 +79,10 @@
                 state: scan_module
           steps:
             - tool: Screwing
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               doAfter: 0.5
 
         - to: machineFrame
@@ -72,6 +92,10 @@
               container: machine_board
           steps:
             - tool: Prying
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               doAfter: 2
               completed:
                 - !type:EmptyAllContainers
@@ -88,6 +112,10 @@
               prototype: CableApcStack1
           steps:
             - tool: Cutting
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               doAfter: 0.25
 
     - node: machine
@@ -106,6 +134,10 @@
               locked: false
           steps:
             - tool: Prying
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               doAfter: 2
 
     - node: destroyedMachineFrame
@@ -114,6 +146,10 @@
         - to: start
           steps:
             - tool: Welding
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               doAfter: 5
           completed:
             - !type:SpawnPrototype

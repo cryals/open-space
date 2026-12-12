@@ -7,6 +7,10 @@
       - to: frame
         steps:
         - material: Steel
+          # Arcane-Start
+          skills:
+            EngineeringKnowledge: 1
+          # Arcane-End
           amount: 5
           doAfter: 2
 
@@ -16,6 +20,10 @@
       - to: start
         steps:
         - tool: Welding
+          # Arcane-Start
+          skills:
+            EngineeringKnowledge: 1
+          # Arcane-End
           doAfter: 4
         completed:
         - !type:GivePrototype
@@ -25,9 +33,17 @@
       - to: parts
         steps:
         - material: Cable
+          # Arcane-Start
+          skills:
+            EngineeringKnowledge: 1
+          # Arcane-End
           amount: 5
           doAfter: 2
         - tool: Screwing
+          # Arcane-Start
+          skills:
+            EngineeringKnowledge: 1
+          # Arcane-End
           doAfter: 2
 
     - node: parts
@@ -36,6 +52,10 @@
       - to: electronics
         steps:
         - tag: WallmountGeneratorElectronics
+          # Arcane-Start
+          skills:
+            EngineeringKnowledge: 1
+          # Arcane-End
           store: board
           name: construction-graph-tag-wallmount-generator-circuit-board
           icon:
@@ -45,6 +65,10 @@
       - to: electronicsAPU
         steps:
         - tag: WallmountGeneratorAPUElectronics
+          # Arcane-Start
+          skills:
+            EngineeringKnowledge: 1
+          # Arcane-End
           store: board
           name: construction-graph-tag-wallmount-apu-circuit-board
           icon:
@@ -58,6 +82,10 @@
           amount: 5
         steps:
         - tool: Cutting
+          # Arcane-Start
+          skills:
+            EngineeringKnowledge: 1
+          # Arcane-End
           doAfter: 1
 
 
@@ -66,6 +94,10 @@
       - to: generator
         steps:
         - tool: Screwing
+          # Arcane-Start
+          skills:
+            EngineeringKnowledge: 1
+          # Arcane-End
           doAfter: 2
 
     - node: electronicsAPU
@@ -73,6 +105,10 @@
       - to: APU
         steps:
         - tool: Screwing
+          # Arcane-Start
+          skills:
+            EngineeringKnowledge: 1
+          # Arcane-End
           doAfter: 2
 
     - node: generator
@@ -89,6 +125,10 @@
           emptyAtUser: true
         steps:
         - tool: Prying
+          # Arcane-Start
+          skills:
+            EngineeringKnowledge: 1
+          # Arcane-End
           doAfter: 1
 
     - node: APU
@@ -105,4 +145,8 @@
           emptyAtUser: true
         steps:
         - tool: Prying
+          # Arcane-Start
+          skills:
+            EngineeringKnowledge: 1
+          # Arcane-End
           doAfter: 1

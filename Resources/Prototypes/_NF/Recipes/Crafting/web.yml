@@ -9,8 +9,10 @@
   objectType: Item
   theory:
     SpiderCraftKnowledge: 2
-  practical:
-    TailoringKnowledge: 3
+# Arcane-Edit-Start
+#   practical:
+#     TailoringKnowledge: 3
+# Arcane-Edit-End
 
 - type: construction
   id: ClothingNeckClassicPonchoWeb
@@ -21,8 +23,10 @@
   objectType: Item
   theory:
     SpiderCraftKnowledge: 2
-  practical:
-    TailoringKnowledge: 4
+# Arcane-Edit-Start
+#   practical:
+#     TailoringKnowledge: 4
+# Arcane-Edit-End
 
 - type: construction
   id: ClothingNeckPonchoWeb
@@ -33,8 +37,10 @@
   objectType: Item
   theory:
     SpiderCraftKnowledge: 2
-  practical:
-    TailoringKnowledge: 4
+# Arcane-Edit-Start
+#   practical:
+#     TailoringKnowledge: 4
+# Arcane-Edit-End
 
 - type: construction
   id: ClothingNeckCloakWeb
@@ -45,5 +51,7 @@
   objectType: Item
   theory:
     SpiderCraftKnowledge: 2
-  practical:
-    TailoringKnowledge: 4
+# Arcane-Edit-Start
+#   practical:
+#     TailoringKnowledge: 4
+# Arcane-Edit-End

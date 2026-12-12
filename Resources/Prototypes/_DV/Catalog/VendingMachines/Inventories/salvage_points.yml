@@ -89,8 +89,10 @@
     cost: 1500
   - id: LuxuryMedipen
     cost: 1500
-  - id: SkillChipMining
-    cost: 1500
+# Arcane-Edit-Start
+#   - id: SkillChipMining
+#     cost: 1500
+# Arcane-Edit-End
   - id: WeaponPlasmaCutter
     cost: 1700
   - id: BorgModuleAdvancedMining
@@ -121,4 +123,14 @@
   # Arcane-Start
   - id: OreBagMagnetic
     cost: 800
+  # Arcane-End
+  # Arcane-Start
+  - id: SkillChipFirstAidT2
+    cost: 1000
+  - id: SkillChipMeleeWeaponT2
+    cost: 1000
+  - id: SkillChipUnarmedT2
+    cost: 1000
+  - id: SkillChipThrowingT2
+    cost: 500
   # Arcane-End

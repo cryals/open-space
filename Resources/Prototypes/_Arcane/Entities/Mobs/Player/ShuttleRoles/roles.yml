@@ -60,7 +60,7 @@
         - type: IdBind
         - type: KnowledgeGrant
           skills:
-            LanguageSpaceItalian: 100
+            LanguageSpaceItalian: 2
         - type: RandomMetadata
           nameSegments:
           - NamesFirst

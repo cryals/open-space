@@ -7,9 +7,7 @@
   objectType: Structure
   canRotate: true
   # <Trauma>
-  theory:
-    ElectronicsKnowledge: 0
-    InfrastructureKnowledge: 0
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -20,10 +18,7 @@
   graph: GasPipe
   canBuildInImpassable: true # for player convenience
   # <Trauma>
-  theory:
-    InfrastructureKnowledge: 0
-  practical:
-    MetalworkingKnowledge: 1
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -33,10 +28,7 @@
   conditions:
   - !type:NoUnstackableInTile
   # <Trauma>
-  theory:
-    InfrastructureKnowledge: 0
-  practical:
-    MetalworkingKnowledge: 1
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -65,16 +57,12 @@
   id: BaseGasTrinary
   graph: GasTrinary
   # <Trauma>
-  theory:
-    InfrastructureKnowledge: 0
-    ElectronicsKnowledge: 0
-  practical:
-    MetalworkingKnowledge: 1
-    ElectronicsKnowledge: 1
+  theory: {} # Arcane-Edit
   # </Trauma>
 # endregion Base
 
 # region Machines
+
 - type: construction
   parent: BaseAtmos
   id: AirAlarmFixture
@@ -116,6 +104,7 @@
 # endregion Machines
 
 # region Pipes
+
 - type: construction
   parent: BaseGasPipe
   id: !type:CreateVariants
@@ -173,14 +162,12 @@
   targetNode: manifold
   placementMode: SnapgridCenter
   # <Trauma>
-  theory:
-    InfrastructureKnowledge: 0
-  practical:
-    MetalworkingKnowledge: 2 # way more intricate
+  theory: {} # Arcane-Edit
   # </Trauma>
 # endregion Pipes
 
 # region Unary
+
 - type: construction
   parent: BaseGasUnary
   id: !type:CreateVariants
@@ -211,12 +198,7 @@
     values: [ GasUnary, GasUnaryAlt1, GasUnaryAlt2 ]
   targetNode: ventscrubber
   # <Trauma>
-  theory:
-    InfrastructureKnowledge: 0
-    ElectronicsKnowledge: 0
-  practical:
-    MetalworkingKnowledge: 1
-    ElectronicsKnowledge: 1
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -229,16 +211,12 @@
     values: [ GasUnary, GasUnaryAlt1, GasUnaryAlt2 ]
   targetNode: outletinjector
   # <Trauma>
-  theory:
-    InfrastructureKnowledge: 0
-    ElectronicsKnowledge: 0
-  practical:
-    InfrastructureKnowledge: 1
-    ElectronicsKnowledge: 1
+  theory: {} # Arcane-Edit
   # </Trauma>
 # endregion Unary
 
 # region Binary
+
 - type: construction
   parent: BaseGasBinary
   id: !type:CreateVariants
@@ -249,12 +227,7 @@
     values: [ GasBinary, GasBinaryAlt1, GasBinaryAlt2 ]
   targetNode: pressurepump
   # <Trauma>
-  theory:
-    InfrastructureKnowledge: 0
-    ElectronicsKnowledge: 0
-  practical:
-    InfrastructureKnowledge: 1
-    ElectronicsKnowledge: 1
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -267,12 +240,7 @@
     values: [ GasBinary, GasBinaryAlt1, GasBinaryAlt2 ]
   targetNode: volumepump
   # <Trauma>
-  theory:
-    InfrastructureKnowledge: 0
-    ElectronicsKnowledge: 0
-  practical:
-    InfrastructureKnowledge: 1
-    ElectronicsKnowledge: 1
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -295,12 +263,7 @@
     values: [ GasBinary, GasBinaryAlt1, GasBinaryAlt2 ]
   targetNode: pressureregulator
   # <Trauma>
-  theory:
-    InfrastructureKnowledge: 0
-    ElectronicsKnowledge: 0
-  practical:
-    InfrastructureKnowledge: 1
-    ElectronicsKnowledge: 1
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -313,10 +276,7 @@
     values: [ GasBinary, GasBinaryAlt1, GasBinaryAlt2 ]
   targetNode: valve
   # <Trauma>
-  theory:
-    InfrastructureKnowledge: 0
-  practical:
-    MetalworkingKnowledge: 1
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -329,12 +289,7 @@
     values: [ GasBinary, GasBinaryAlt1, GasBinaryAlt2 ]
   targetNode: signalvalve
   # <Trauma>
-  theory:
-    InfrastructureKnowledge: 0
-    ElectronicsKnowledge: 0
-  practical:
-    MetalworkingKnowledge: 1
-    ElectronicsKnowledge: 1
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -372,6 +327,7 @@
 # endregion Binary
 
 # region Trinary
+
 - type: construction
   parent: BaseGasTrinary
   id: !type:CreateVariants

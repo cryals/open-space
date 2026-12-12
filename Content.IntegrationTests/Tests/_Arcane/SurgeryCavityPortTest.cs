@@ -33,7 +33,7 @@ public sealed class SurgeryCavityPortTest : GameTest
             var untrained = new SurgeryStepTimingEvent(surgeon, patient, torso, 1f, 10f);
             SEntMan.EventBus.RaiseLocalEvent(step, ref untrained);
 
-            knowledge.EnsureKnowledge(brain, Surgery, 100);
+            knowledge.EnsureKnowledge(brain, Surgery, 5);
             var expert = new SurgeryStepTimingEvent(surgeon, patient, torso, 1f, 10f);
             SEntMan.EventBus.RaiseLocalEvent(step, ref expert);
 

@@ -308,7 +308,7 @@
     # <Trauma>
     - type: KnowledgeGrant
       skills:
-        MeleeKnowledge: 26
+        MeleeKnowledge: 1 # Arcane-Edit: MeleeKnowledge: 26 > MeleeKnowledge: 1
     # </Trauma>
 
 - type: entity
@@ -322,9 +322,7 @@
       settings: VisitorChaplain
     # <Trauma>
     - type: KnowledgeGrant
-      skills:
-        LiteracyKnowledge: 26
-        MagicalLiteracyKnowledge: 50
+      skills: {} # Arcane-Edit
     # </Trauma>
 
 - type: entity

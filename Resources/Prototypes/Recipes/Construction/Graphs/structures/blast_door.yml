@@ -10,6 +10,10 @@
               value: false
           steps:
             - material: Plasteel
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               amount: 10
               doAfter: 3
 
@@ -24,6 +28,10 @@
             - !type:EntityAnchored {}
           steps:
             - material: Cable
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               amount: 5
               doAfter: 2
         - to: start
@@ -37,6 +45,10 @@
             - !type:DeleteEntity {}
           steps:
             - tool: Welding
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               doAfter: 4
 
     - node: frame2
@@ -46,6 +58,10 @@
             - !type:EntityAnchored {}
           steps:
             - tag: DoorElectronics
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               store: board
               name: construction-graph-tag-door-electronics-circuit-board
               icon:
@@ -59,8 +75,16 @@
               amount: 5
           steps:
             - tool: Cutting
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               doAfter: 4
             - tool: Prying
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               doAfter: 2
 
     - node: frame3
@@ -70,8 +94,16 @@
             - !type:EntityAnchored {}
           steps:
             - tool: Screwing
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               doAfter: 2
             - tool: Prying
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               doAfter: 3
 
     - node: frame4
@@ -81,6 +113,10 @@
             - !type:EntityAnchored {}
           steps:
             - tool: Anchoring
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               doAfter: 2
         - to: frame2
           conditions:
@@ -91,10 +127,22 @@
               emptyAtUser: true
           steps:
             - tool: Screwing
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               doAfter: 4
             - tool: Anchoring
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               doAfter: 3
             - tool: Prying
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               doAfter: 3
 
     - node: blastdoor
@@ -106,4 +154,8 @@
               welded: true
           steps:
             - tool: Anchoring
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               doAfter: 2

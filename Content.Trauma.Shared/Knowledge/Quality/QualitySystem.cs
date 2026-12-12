@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+/* // Arcane-Edit-Start
 using Content.Shared.Armor;
 using Content.Shared.Blocking.Components;
 using Content.Shared.Clothing.Components;
@@ -371,3 +372,4 @@ public record struct ApplyQualityEvent(int Quality, QualityPrototype Proto)
     public float Modifier(float power = 1.1f)
         => QualitySystem.QualityModifier((float) Quality, power);
 }
+*/ // Arcane-Edit-End

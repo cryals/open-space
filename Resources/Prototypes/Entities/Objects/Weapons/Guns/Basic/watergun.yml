@@ -114,7 +114,7 @@
   components:
   # <Trauma>
   - type: WeaponClass
-    class: Rifle # big boy toy
+    class: Ranged # big boy toy # Arcane-Edit: class: Rifle # big boy toy > class: Ranged # big boy toy
   # </Trauma>
   - type: Gun
     cameraRecoilScalar: 0 #no recoil

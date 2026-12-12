@@ -9,8 +9,7 @@
   targetNode: augment
   category: construction-category-utilities
   canBuildInImpassable: false
-  theory:
-    ElectronicsKnowledge: 2
+  theory: {} # Arcane-Edit
 
 - type: construction
   id: AugmentRechargerAPC
@@ -19,8 +18,7 @@
   targetNode: apc
   category: construction-category-utilities
   canBuildInImpassable: false
-  theory:
-    ElectronicsKnowledge: 2
+  theory: {} # Arcane-Edit
 
 - type: construction
   id: AugmentRechargerStation
@@ -29,8 +27,7 @@
   targetNode: station
   category: construction-category-utilities
   canBuildInImpassable: false
-  theory:
-    ElectronicsKnowledge: 2
+  theory: {} # Arcane-Edit
 
 # Arm
 
@@ -41,8 +38,7 @@
   targetNode: "utility tools panel"
   category: construction-category-utilities
   canBuildInImpassable: false
-  theory:
-    ElectronicsKnowledge: 2
+  theory: {} # Arcane-Edit
 
 - type: construction
   id: AugmentBotanyPanel
@@ -51,8 +47,7 @@
   targetNode: "botany tools panel"
   category: construction-category-utilities
   canBuildInImpassable: false
-  theory:
-    ElectronicsKnowledge: 2
+  theory: {} # Arcane-Edit
 
 - type: construction
   id: AugmentSurgicalPanel
@@ -61,8 +56,7 @@
   targetNode: "surgery tools panel"
   category: construction-category-utilities
   canBuildInImpassable: false
-  theory:
-    ElectronicsKnowledge: 2
+  theory: {} # Arcane-Edit
 
 - type: construction
   id: AugmentStrength
@@ -71,7 +65,4 @@
   targetNode: augment
   category: construction-category-utilities
   canBuildInImpassable: false
-  theory:
-    ElectronicsKnowledge: 2
-  practical:
-    ElectronicsKnowledge: 3
+  theory: {} # Arcane-Edit

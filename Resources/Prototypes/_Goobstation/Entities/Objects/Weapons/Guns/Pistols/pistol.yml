@@ -65,7 +65,7 @@
   description: A heavy pistol capable of supplying itself with the ammo on the way using a built-in fabricator.
   components:
   - type: WeaponClass
-    class: Pistol
+    class: Ranged # Arcane-Edit: class: Pistol > class: Ranged
   - type: Item
     size: Small
     shape:

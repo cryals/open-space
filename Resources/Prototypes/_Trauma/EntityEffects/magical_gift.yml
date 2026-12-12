@@ -13,8 +13,7 @@
       - Silicon # lol
   effects:
   - !type:GrantSkills
-    skills:
-      MagicalLiteracyKnowledge: 90 # need to already have a point in it to become master
+    skills: {} # Arcane-Edit
   - !type:ChatMessage
     channel: Server
     message: "Something deep inside your spirit has just awoken... You have an epiphany with magic!"

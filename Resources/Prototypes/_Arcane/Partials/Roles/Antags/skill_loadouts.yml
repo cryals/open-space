@@ -1,0 +1,239 @@
+- type: antagSpecifier
+  id: SpaceNinja
+  components:
+  - type: SkillLoadout
+    roleBonuses:
+      FirstAidKnowledge: 1
+      ShootingKnowledge: -1
+    antagBonuses:
+      ShootingKnowledge: 2
+      ThrowingKnowledge: 2
+      MeleeKnowledge: 2
+      MeleeWeaponKnowledge: 2
+      ShieldKnowledge: 2
+      SurgeryKnowledge: 2
+      FirstAidKnowledge: 2
+      EngineeringKnowledge: 2
+    chipPenaltyImmunity: {}
+    chips:
+    - SkillChipMeleeWeaponT2
+    - SkillChipThrowingT3
+    - SkillChipEngineeringT2
+    limit: 3
+
+- type: antagSpecifier
+  id: BaseNukeops
+  components:
+  - type: SkillLoadout
+    roleBonuses: {}
+    antagBonuses:
+      ShootingKnowledge: 2
+      ThrowingKnowledge: 2
+      MeleeKnowledge: 2
+      MeleeWeaponKnowledge: 2
+      ShieldKnowledge: 2
+      SurgeryKnowledge: 2
+      FirstAidKnowledge: 2
+      EngineeringKnowledge: 2
+
+- type: antagSpecifier
+  id: NukeopsMedic
+  components:
+  - type: SkillLoadout
+    roleBonuses: {}
+    antagBonuses:
+      ShootingKnowledge: 2
+      ThrowingKnowledge: 2
+      MeleeKnowledge: 2
+      MeleeWeaponKnowledge: 2
+      ShieldKnowledge: 2
+      SurgeryKnowledge: 2
+      FirstAidKnowledge: 2
+      EngineeringKnowledge: 2
+    chipPenaltyImmunity: {}
+    chips:
+    - SkillChipSurgeryT3
+
+- type: antagSpecifier
+  id: BaseHonkops
+  components:
+  - type: SkillLoadout
+    roleBonuses: {}
+    antagBonuses:
+      ShootingKnowledge: 2
+      ThrowingKnowledge: 2
+      MeleeKnowledge: 2
+      MeleeWeaponKnowledge: 2
+      ShieldKnowledge: 2
+      SurgeryKnowledge: 2
+      FirstAidKnowledge: 2
+      EngineeringKnowledge: 2
+    chipPenaltyImmunity: {}
+    chips:
+    - SkillChipClown
+
+- type: antagSpecifier
+  id: HonkopsMedic
+  components:
+  - type: SkillLoadout
+    roleBonuses: {}
+    antagBonuses:
+      ShootingKnowledge: 2
+      ThrowingKnowledge: 2
+      MeleeKnowledge: 2
+      MeleeWeaponKnowledge: 2
+      ShieldKnowledge: 2
+      SurgeryKnowledge: 2
+      FirstAidKnowledge: 2
+      EngineeringKnowledge: 2
+    chipPenaltyImmunity: {}
+    chips:
+    - SkillChipClown
+    - SkillChipSurgeryT3
+
+- type: antagSpecifier
+  id: Wizard
+  components:
+  - type: SkillLoadout
+    roleBonuses: {}
+    antagBonuses:
+      ShootingKnowledge: 2
+      ThrowingKnowledge: 2
+      MeleeKnowledge: 2
+      MeleeWeaponKnowledge: 2
+      ShieldKnowledge: 2
+      SurgeryKnowledge: 2
+      FirstAidKnowledge: 2
+      EngineeringKnowledge: 2
+
+- type: antagSpecifier
+  id: Contractor
+  components:
+  - type: SkillLoadout
+    roleBonuses: {}
+    antagBonuses:
+      ShootingKnowledge: 2
+      ThrowingKnowledge: 2
+      MeleeKnowledge: 2
+      MeleeWeaponKnowledge: 2
+      ShieldKnowledge: 2
+      SurgeryKnowledge: 2
+      FirstAidKnowledge: 2
+      EngineeringKnowledge: 2
+
+- type: antagSpecifier
+  id: Insurgent
+  components:
+  - type: SkillLoadout
+    roleBonuses: {}
+    antagBonuses:
+      ShootingKnowledge: 2
+      ThrowingKnowledge: 2
+      MeleeKnowledge: 2
+      MeleeWeaponKnowledge: 2
+      ShieldKnowledge: 2
+      SurgeryKnowledge: 2
+      FirstAidKnowledge: 2
+      EngineeringKnowledge: 2
+
+- type: antagSpecifier
+  id: PirateCaptain
+  components:
+  - type: SkillLoadout
+    roleBonuses: {}
+    antagBonuses:
+      ShootingKnowledge: 2
+      ThrowingKnowledge: 2
+      MeleeKnowledge: 2
+      MeleeWeaponKnowledge: 2
+      ShieldKnowledge: 2
+      SurgeryKnowledge: 2
+      FirstAidKnowledge: 2
+      EngineeringKnowledge: 2
+    chipPenaltyImmunity: {}
+    chips:
+    - SkillChipMeleeWeaponT2
+    - SkillChipShootingT2
+    - SkillChipThrowingT1
+    limit: 3
+
+- type: antagSpecifier
+  id: BaseAbductor
+  components:
+  - type: SkillLoadout
+    roleBonuses: {}
+    antagBonuses:
+      ShootingKnowledge: 2
+      ThrowingKnowledge: 2
+      MeleeKnowledge: 2
+      MeleeWeaponKnowledge: 2
+      ShieldKnowledge: 2
+      SurgeryKnowledge: 2
+      FirstAidKnowledge: 2
+      EngineeringKnowledge: 2
+
+- type: antagSpecifier
+  id: AbductorScientist
+  components:
+  - type: SkillLoadout
+    roleBonuses: {}
+    antagBonuses:
+      ShootingKnowledge: 2
+      ThrowingKnowledge: 2
+      MeleeKnowledge: 2
+      MeleeWeaponKnowledge: 2
+      ShieldKnowledge: 2
+      SurgeryKnowledge: 2
+      FirstAidKnowledge: 2
+      EngineeringKnowledge: 2
+    chipPenaltyImmunity:
+      Medical: 1.0
+    chips:
+    - SkillChipFirstAidT2
+    - SkillChipSurgeryT2
+    - SkillChipUnarmedT2
+    limit: 3
+
+- type: antagSpecifier
+  id: AbductorAgent
+  components:
+  - type: SkillLoadout
+    roleBonuses: {}
+    antagBonuses:
+      ShootingKnowledge: 2
+      ThrowingKnowledge: 2
+      MeleeKnowledge: 2
+      MeleeWeaponKnowledge: 2
+      ShieldKnowledge: 2
+      SurgeryKnowledge: 2
+      FirstAidKnowledge: 2
+      EngineeringKnowledge: 2
+    chipPenaltyImmunity:
+      Engineering: 1.0
+    chips:
+    - SkillChipMeleeWeaponT2
+    - SkillChipUnarmedT2
+    - SkillChipEngineeringT2
+    limit: 3
+
+- type: antagSpecifier
+  id: LoneAbductor
+  components:
+  - type: SkillLoadout
+    roleBonuses: {}
+    antagBonuses:
+      ShootingKnowledge: 2
+      ThrowingKnowledge: 2
+      MeleeKnowledge: 2
+      MeleeWeaponKnowledge: 2
+      ShieldKnowledge: 2
+      SurgeryKnowledge: 2
+      FirstAidKnowledge: 2
+      EngineeringKnowledge: 2
+    chipPenaltyImmunity:
+      Medical: 1.0
+    chips:
+    - SkillChipSurgeryT2
+    - SkillChipMeleeWeaponT2
+    - SkillChipUnarmedT2
+    limit: 3

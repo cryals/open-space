@@ -4,7 +4,6 @@
   targetNode: bananiumDoor
   # <Trauma>
   theory:
-    DoorsKnowledge: 0
     BananiumKnowledge: 0
   # </Trauma>
 
@@ -14,7 +13,6 @@
   targetNode: bananiumWall
   # <Trauma>
   theory:
-    WallsKnowledge: 0
     BananiumKnowledge: 0
   # </Trauma>
 
@@ -37,7 +35,6 @@
   # <Trauma>
   theory:
     BananiumKnowledge: 0
-  useQuality: false
   # </Trauma>
 
 - type: construction
@@ -47,10 +44,7 @@
   graph: ArcanePinionAirlock
   targetNode: airlock
   # <Trauma>
-  theory:
-    AirlocksKnowledge: 0
-  practical:
-    MechanicsKnowledge: 2
+  theory: {}
   # </Trauma>
 
 - type: construction
@@ -66,8 +60,7 @@
   objectType: Structure
   placementMode: SnapgridCenter
   # <Trauma>
-  theory:
-    FabricationKnowledge: 0
+  theory: {}
   # </Trauma>
 
 - type: construction
@@ -83,8 +76,7 @@
   objectType: Structure
   placementMode: SnapgridCenter
   # <Trauma>
-  theory:
-    FabricationKnowledge: 0
+  theory: {}
   # </Trauma>
 
 - type: construction
@@ -131,8 +123,7 @@
   startNode: start
   targetNode: BluespaceFloor
   category: construction-category-structures
-  theory:
-    InfrastructureKnowledge: 0
+  theory: {}
   conditions:
   - !type:TileNotBlocked
     failIfSpace: false
@@ -154,6 +145,5 @@
   conditions:
     - !type:TileNotBlocked
   # <Trauma>
-  theory:
-    WallsKnowledge: 0
+  theory: {}
   # </Trauma>

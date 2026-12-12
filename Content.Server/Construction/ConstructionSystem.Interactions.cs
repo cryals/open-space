@@ -216,6 +216,7 @@ namespace Content.Server.Construction
 
             UpdatePathfinding(uid, construction);
 
+            /* // Arcane-Edit-Start
             // <Trauma>
             if (user is { } trueUser)
             {
@@ -223,6 +224,7 @@ namespace Content.Server.Construction
                 RaiseLocalEvent(uid, ref evKnowledge);
             }
             // </Trauma>
+            */ // Arcane-Edit-End
             return HandleResult.True;
         }
 
@@ -256,6 +258,16 @@ namespace Content.Server.Construction
                     GetCoordinates(interactDoAfter.ClickLocation));
 
                 doAfterState = DoAfterState.Completed;
+            // Arcane-Start
+            }
+
+            if (ev is InteractUsingEvent actorInteraction)
+            {
+                var attempt = new ConstructionStepAttemptEvent(step, !validation);
+                RaiseLocalEvent(actorInteraction.User, ref attempt);
+                if (attempt.Cancelled)
+                    return HandleResult.False;
+            // Arcane-End
             }
 
             // The cases in this switch will handle the interaction and return
@@ -300,7 +312,11 @@ namespace Content.Server.Construction
                     {
                         var doAfterEv = new ConstructionInteractDoAfterEvent(EntityManager, interactUsing);
 
-                        var doAfterEventArgs = new DoAfterArgs(EntityManager, interactUsing.User, step.DoAfter, doAfterEv, uid, uid, interactUsing.Used)
+                        // Arcane-Edit-Start
+                        var delay = new GetConstructionDelayEvent(TimeSpan.FromSeconds(step.DoAfter));
+                        RaiseLocalEvent(interactUsing.User, ref delay);
+                        var doAfterEventArgs = new DoAfterArgs(EntityManager, interactUsing.User, delay.Delay, doAfterEv, uid, uid, interactUsing.Used)
+                        // Arcane-Edit-End
                         {
                             BreakOnDamage = false,
                             BreakOnMove = true,

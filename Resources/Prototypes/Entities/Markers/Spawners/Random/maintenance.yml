@@ -20,6 +20,10 @@
         - id: ClothingEyesGlassesGar
         - id: ClothingEyesGlassesGarOrange
         - id: ClothingEyesGlassesGarGiga
+      # Arcane-Start
+      - !type:NestedSelector
+        tableId: MaintenanceSkillChips
+      # Arcane-End
       - id: Wristwatch
         weight: 0.5
       - id: ClothingHeadHatCake

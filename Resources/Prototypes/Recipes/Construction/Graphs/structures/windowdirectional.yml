@@ -14,12 +14,20 @@
         - to: windowReinforcedDirectional
           steps:
             - material: ReinforcedGlass
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               amount: 1
               doAfter: 3
 
         - to: plasmaWindowDirectional
           steps:
             - material: PlasmaGlass
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               amount: 1
               doAfter: 2
 
@@ -34,17 +42,29 @@
         - to: plasmaReinforcedWindowDirectional
           steps:
             - material: ReinforcedPlasmaGlass
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               amount: 1
               doAfter: 3
         - to: uraniumWindowDirectional
           steps:
             - material: UraniumGlass
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               amount: 1
               doAfter: 2
 
         - to: uraniumReinforcedWindowDirectional
           steps:
             - material: ReinforcedUraniumGlass
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               amount: 1
               doAfter: 3
 
@@ -74,12 +94,28 @@
             - !type:DeleteEntity {}
           steps:
             - tool: Screwing
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               doAfter: 1
             - tool: Prying
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               doAfter: 2
             - tool: Screwing
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               doAfter: 1
             - tool: Anchoring
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               doAfter: 2
 
     - node: plasmaWindowDirectional
@@ -93,12 +129,28 @@
             - !type:DeleteEntity {}
           steps:
             - tool: Screwing
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               doAfter: 2
             - tool: Prying
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               doAfter: 3
             - tool: Screwing
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               doAfter: 2
             - tool: Anchoring
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               doAfter: 3
 
     # Arcane-Start
@@ -133,12 +185,28 @@
             - !type:DeleteEntity {}
           steps:
             - tool: Screwing
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               doAfter: 2
             - tool: Prying
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               doAfter: 3
             - tool: Screwing
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               doAfter: 2
             - tool: Anchoring
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               doAfter: 3
     - node: uraniumWindowDirectional
       entity: UraniumWindowDirectional
@@ -151,12 +219,28 @@
             - !type:DeleteEntity {}
           steps:
             - tool: Screwing
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               doAfter: 2
             - tool: Prying
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               doAfter: 3
             - tool: Screwing
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               doAfter: 2
             - tool: Anchoring
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               doAfter: 3
 
     - node: uraniumReinforcedWindowDirectional
@@ -170,10 +254,26 @@
             - !type:DeleteEntity {}
           steps:
             - tool: Screwing
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               doAfter: 2
             - tool: Prying
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               doAfter: 3
             - tool: Screwing
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               doAfter: 2
             - tool: Anchoring
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               doAfter: 3

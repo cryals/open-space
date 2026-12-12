@@ -17,8 +17,7 @@
       - !Remove XenoborgModuleSword
       - XenoborgModuleSaw
   - type: ModifyKnowledgeGrant
-    skills:
-      KnowledgeWeaponsEnergy: 51
+    skills: {} # Arcane-Edit
 
 - type: entity
   id: XenoborgStealth
@@ -37,8 +36,7 @@
       borg_module:
       - XenoborgModuleJammer
   - type: ModifyKnowledgeGrant
-    skills:
-      KnowledgeWeaponsShortBlade: 51
+    skills: {} # Arcane-Edit
 
 - type: entity
   id: XenoborgHeavyPrinted

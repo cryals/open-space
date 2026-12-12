@@ -8,10 +8,12 @@
   objectType: Item
   theory:
     RevolutionaryKnowledge: 2
-    GunsmithingKnowledge: 0
-  practical:
-    WeaponsKnowledge: 2
-    GunsmithingKnowledge: 2
+# Arcane-Edit-Start
+#     GunsmithingKnowledge: 0
+#   practical:
+#     WeaponsKnowledge: 2
+#     GunsmithingKnowledge: 2
+# Arcane-Edit-End
 
 - type: construction
   parent: BaseRevGun
@@ -29,11 +31,13 @@
   targetNode: RPG2
   theory:
     RevolutionaryKnowledge: 2
-    GunsmithingKnowledge: 1
-    WeaponsKnowledge: 1
-  practical:
-    GunsmithingKnowledge: 4
-    WeaponsKnowledge: 3
+# Arcane-Edit-Start
+#     GunsmithingKnowledge: 1
+#     WeaponsKnowledge: 1
+#   practical:
+#     GunsmithingKnowledge: 4
+#     WeaponsKnowledge: 3
+# Arcane-Edit-End
 
 - type: construction
   parent: RevRPG2
@@ -55,6 +59,8 @@
   id: RevIED
   graph: RevIED
   targetNode: IED
-  practical:
-    MechanicsKnowledge: 2
-    WeaponsKnowledge: 2
+# Arcane-Edit-Start
+#   practical:
+#     MechanicsKnowledge: 2
+#     WeaponsKnowledge: 2
+# Arcane-Edit-End

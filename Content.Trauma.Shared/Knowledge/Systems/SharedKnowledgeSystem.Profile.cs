@@ -10,28 +10,19 @@ namespace Content.Trauma.Shared.Knowledge.Systems;
 /// </summary>
 public abstract partial class SharedKnowledgeSystem
 {
+    /* // Arcane-Edit-Start
     private List<EntProtoId> _invalid = new();
 
+    */ // Arcane-Edit-End
     public override void EnsureProfileValid([ForbidLiteral] ProtoId<KnowledgeProfilePrototype> parentId, ref KnowledgeProfile profile)
     {
-        if (!SkillsEnabled)
-            return;
+        // Arcane-Edit-Start
+        var selections = new Dictionary<string, int>();
+        foreach (var (id, level) in profile.Mastery)
+            selections[id.Id] = level;
+        // Arcane-Edit-End
 
-        var parent = ProtoMan.Index(parentId);
-
-        _invalid.Clear();
-        foreach (var (id, mastery) in profile.Mastery)
-        {
-            // remove any masteries that go out of bounds when added to the parent, or if their skill is invalid/cant be bought
-            var net = mastery + parent.Profile.Mastery.GetValueOrDefault(id);
-            if (net < 0 || SkillCost(id, net) == null)
-                _invalid.Add(id);
-        }
-
-        foreach (var id in _invalid)
-        {
-            profile.Mastery.Remove(id);
-        }
+        profile = KnowledgeProfile.Verify(selections, ProtoMan); // Arcane-Edit
     }
 
     public override void ApplyProfile(EntityUid target, [ForbidLiteral] ProtoId<KnowledgeProfilePrototype> parentId, KnowledgeProfile profile)

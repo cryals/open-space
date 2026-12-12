@@ -7,7 +7,7 @@
   description: A very loud & slippery sword with a beam made of pure, concentrated bananium. Slips un-galoshed targets like butter.
   components:
   - type: WeaponClass
-    class: NonLethal
+    class: MeleeWeapon # Arcane-Edit: class: NonLethal > class: MeleeWeapon
   - type: EnergySword
     colorOptions:
       - Yellow

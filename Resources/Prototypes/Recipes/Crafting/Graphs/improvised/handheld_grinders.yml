@@ -37,6 +37,9 @@
     entity: MortarAndPestleMakeshift
 
 # Juicer
+# Arcane-Start
+
+# Arcane-End
 - type: constructionGraph
   id: MakeshiftJuicer
   start: start

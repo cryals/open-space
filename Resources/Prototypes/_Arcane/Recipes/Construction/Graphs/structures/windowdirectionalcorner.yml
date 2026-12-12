@@ -14,30 +14,40 @@
         - to: windowReinforcedDirectionalCorner
           steps:
             - material: ReinforcedGlass
+              skills:
+                EngineeringKnowledge: 2
               amount: 1
               doAfter: 3
 
         - to: plasmaWindowDirectionalCorner
           steps:
             - material: PlasmaGlass
+              skills:
+                EngineeringKnowledge: 2
               amount: 1
               doAfter: 2
 
         - to: plasmaReinforcedWindowDirectionalCorner
           steps:
             - material: ReinforcedPlasmaGlass
+              skills:
+                EngineeringKnowledge: 2
               amount: 1
               doAfter: 3
 
         - to: uraniumWindowDirectionalCorner
           steps:
             - material: UraniumGlass
+              skills:
+                EngineeringKnowledge: 2
               amount: 1
               doAfter: 2
 
         - to: uraniumReinforcedWindowDirectionalCorner
           steps:
             - material: ReinforcedUraniumGlass
+              skills:
+                EngineeringKnowledge: 2
               amount: 1
               doAfter: 3
 
@@ -67,12 +77,20 @@
             - !type:DeleteEntity {}
           steps:
             - tool: Screwing
+              skills:
+                EngineeringKnowledge: 2
               doAfter: 1
             - tool: Prying
+              skills:
+                EngineeringKnowledge: 2
               doAfter: 2
             - tool: Screwing
+              skills:
+                EngineeringKnowledge: 2
               doAfter: 1
             - tool: Anchoring
+              skills:
+                EngineeringKnowledge: 2
               doAfter: 2
 
     - node: plasmaWindowDirectionalCorner
@@ -86,12 +104,20 @@
             - !type:DeleteEntity {}
           steps:
             - tool: Screwing
+              skills:
+                EngineeringKnowledge: 2
               doAfter: 2
             - tool: Prying
+              skills:
+                EngineeringKnowledge: 2
               doAfter: 3
             - tool: Screwing
+              skills:
+                EngineeringKnowledge: 2
               doAfter: 2
             - tool: Anchoring
+              skills:
+                EngineeringKnowledge: 2
               doAfter: 3
 
     - node: plasmaReinforcedWindowDirectionalCorner
@@ -105,12 +131,20 @@
             - !type:DeleteEntity {}
           steps:
             - tool: Screwing
+              skills:
+                EngineeringKnowledge: 2
               doAfter: 2
             - tool: Prying
+              skills:
+                EngineeringKnowledge: 2
               doAfter: 3
             - tool: Screwing
+              skills:
+                EngineeringKnowledge: 2
               doAfter: 2
             - tool: Anchoring
+              skills:
+                EngineeringKnowledge: 2
               doAfter: 3
 
     - node: uraniumWindowDirectionalCorner
@@ -124,12 +158,20 @@
             - !type:DeleteEntity {}
           steps:
             - tool: Screwing
+              skills:
+                EngineeringKnowledge: 2
               doAfter: 2
             - tool: Prying
+              skills:
+                EngineeringKnowledge: 2
               doAfter: 3
             - tool: Screwing
+              skills:
+                EngineeringKnowledge: 2
               doAfter: 2
             - tool: Anchoring
+              skills:
+                EngineeringKnowledge: 2
               doAfter: 3
 
     - node: uraniumReinforcedWindowDirectionalCorner
@@ -143,10 +185,18 @@
             - !type:DeleteEntity {}
           steps:
             - tool: Screwing
+              skills:
+                EngineeringKnowledge: 2
               doAfter: 2
             - tool: Prying
+              skills:
+                EngineeringKnowledge: 2
               doAfter: 3
             - tool: Screwing
+              skills:
+                EngineeringKnowledge: 2
               doAfter: 2
             - tool: Anchoring
+              skills:
+                EngineeringKnowledge: 2
               doAfter: 3

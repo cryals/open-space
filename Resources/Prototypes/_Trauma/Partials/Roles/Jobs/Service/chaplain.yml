@@ -6,11 +6,15 @@
   - !Remove Service
   - Chaplain
   special:
+  # Arcane-Start
+  - !type:RoleKnowledgeSpecial
+    skills:
+      MeleeWeaponKnowledge: 1
+    chipPenaltyImmunity: {}
+  # Arcane-End
   - !type:OrganChipsSpecial
     chips:
-    - SkillChipEducation
-    - SkillChipMarksmanship
-    - SkillChipChaplain
+    - SkillChipMeleeWeaponT1 # Arcane-Edit
   - !type:AddComponentSpecial
     components:
     - type: Condemned

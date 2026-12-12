@@ -39,7 +39,7 @@
   name: uplink-esword-name
   description: uplink-esword-desc
   icon: { sprite: /Textures/Objects/Weapons/Melee/e_sword.rsi, state: icon }
-  productEntity: BriefcaseWeaponEnergySwordFilled # Trauma - briefcases
+  productEntity: EnergySword # Trauma - briefcases # Arcane-Edit: productEntity: BriefcaseWeaponEnergySwordFilled # Trauma - briefcases > productEntity: EnergySword # Trauma - briefcases
   cost:
     Telecrystal: 35 # Trauma - was 8, 5x and cheaper
   categories:
@@ -50,7 +50,7 @@
   name: uplink-edagger-name
   description: uplink-edagger-desc
   icon: { sprite: /Textures/Objects/Weapons/Melee/e_dagger.rsi, state: icon }
-  productEntity: BriefcaseWeaponEDaggerFilled # Trauma - briefcases
+  productEntity: EnergyDaggerBox # Trauma - briefcases # Arcane-Edit: productEntity: BriefcaseWeaponEDaggerFilled # Trauma - briefcases > productEntity: EnergyDaggerBox # Trauma - briefcases
   cost:
     Telecrystal: 10 # Trauma - was 2, 5x
   categories:
@@ -61,7 +61,7 @@
   name: uplink-energycrossbow-name
   description: uplink-energycrossbow-desc
   icon: { sprite: /Textures/Objects/Weapons/Guns/Basic/energy_crossbow.rsi, state: icon } # Trauma
-  productEntity: BriefcaseWeaponEnergyCrossbowFilled # Trauma - briefcases
+  productEntity: WeaponEnergyCrossbow # Trauma - briefcases # Arcane-Edit: productEntity: BriefcaseWeaponEnergyCrossbowFilled # Trauma - briefcases > productEntity: WeaponEnergyCrossbow # Trauma - briefcases
   cost:
     Telecrystal: 30 # Trauma - was 5, 5x and more expensive
   categories:
@@ -83,7 +83,7 @@
   name: uplink-gloves-north-star-name
   description: uplink-gloves-north-star-desc
   icon: { sprite: /Textures/Clothing/Hands/Gloves/northstar.rsi, state: icon } # Trauma
-  productEntity: BriefcaseWeaponNorthStarFilled # Trauma - briefcases
+  productEntity: ClothingHandsGlovesNorthStar # Trauma - briefcases # Arcane-Edit: productEntity: BriefcaseWeaponNorthStarFilled # Trauma - briefcases > productEntity: ClothingHandsGlovesNorthStar # Trauma - briefcases
   cost:
     Telecrystal: 30 # Trauma - was 8, 5x and cheaper
   categories:
@@ -107,7 +107,7 @@
   name: uplink-eshield-name
   description: uplink-eshield-desc
   icon: { sprite: /Textures/Objects/Weapons/Melee/e_shield.rsi, state: eshield-on }
-  productEntity: BriefcaseWeaponEnergyShieldFilled # Trauma - briefcases
+  productEntity: EnergyShield # Trauma - briefcases # Arcane-Edit: productEntity: BriefcaseWeaponEnergyShieldFilled # Trauma - briefcases > productEntity: EnergyShield # Trauma - briefcases
   cost:
     Telecrystal: 30 # Trauma - was 8, 5x and less expensive
   categories:
@@ -123,7 +123,7 @@
   name: uplink-rigged-boxing-gloves-name
   description: uplink-rigged-boxing-gloves-desc
   icon: { sprite: Clothing/Hands/Gloves/Boxing/boxingblue.rsi, state: icon }
-  productEntity: BriefcaseWeaponBoxingGlovesFilled # Trauma - briefcase
+  productEntity: UndeterminedSelectorBoxingRiggedRadial # Trauma - briefcase # Arcane-Edit: productEntity: BriefcaseWeaponBoxingGlovesFilled # Trauma - briefcase > productEntity: UndeterminedSelectorBoxingRiggedRadial # Trauma - briefcase
   cost:
     Telecrystal: 20 # Trauma - was 10, 5x and way cheaper, it's a gimmick item and not viable
   categories:

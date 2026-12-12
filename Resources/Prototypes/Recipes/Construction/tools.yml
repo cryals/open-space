@@ -5,23 +5,19 @@
   category: construction-category-tools
   objectType: Item
   # <Trauma>
-  theory:
-    FabricationKnowledge: 0
+  theory: {} # Arcane-Edit
   # </Trauma>
 # endregion Base
 
 # region Logic Gates
+
 - type: construction
   parent: BaseTool
   id: LogicGate
   graph: LogicGate
   targetNode: logic_gate
   # <Trauma>
-  theory:
-    ElectronicsKnowledge: 0
-  practical:
-    ElectronicsKnowledge: 1
-  useQuality: false
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -46,6 +42,7 @@
 # endregion Logic Gates
 
 # region Miscellaneous
+
 - type: construction
   parent: BaseTool
   id: LightTorch
@@ -58,8 +55,10 @@
   graph: MakeshiftMortarAndPestle
   targetNode: mortarAndPestle
   # <Trauma>
-  practical:
-    CarvingKnowledge: 2
+# Arcane-Edit-Start
+#   practical:
+#     CarvingKnowledge: 2
+# Arcane-Edit-End
   # </Trauma>
 
 - type: construction
@@ -68,8 +67,10 @@
   graph: MakeshiftJuicer
   targetNode: juicer
   # <Trauma>
-  practical:
-    CarvingKnowledge: 2
+# Arcane-Edit-Start
+#   practical:
+#     CarvingKnowledge: 2
+# Arcane-Edit-End
   # </Trauma>
 
 - type: construction
@@ -78,9 +79,7 @@
   graph: MakeshiftCentrifuge
   targetNode: makeshiftCentrifuge
   # <Trauma>
-  theory:
-    FabricationKnowledge: 0
-    ElectronicsKnowledge: 0
+  theory: {} # Arcane-Edit
     # TODO: some kind of knowledge that you know about separating liquids by centrifugal forces
   # </Trauma>
 # endregion Miscellaneous

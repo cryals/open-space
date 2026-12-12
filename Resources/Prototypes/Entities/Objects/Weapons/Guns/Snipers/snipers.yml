@@ -16,7 +16,7 @@
     sound:
       collection: SnipersDrop
   - type: WeaponClass
-    class: Sniper
+    class: Ranged # Arcane-Edit: class: Sniper > class: Ranged
   # </Trauma>
   - type: Sprite
     layers:

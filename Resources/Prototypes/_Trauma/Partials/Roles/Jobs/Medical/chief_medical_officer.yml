@@ -11,11 +11,20 @@
   - External
   - Paramedic # upstream missed it lol
   special:
+  # Arcane-Start
+  - !type:RoleKnowledgeSpecial
+    skills:
+      FirstAidKnowledge: 2
+      SurgeryKnowledge: 2
+    chipPenaltyImmunity:
+      Medical: 0.5
+  # Arcane-End
   - !type:OrganChipsSpecial
     chips:
-    - SkillChipCMO
-    - SkillChipPistol
-    - SkillChipEchelonEducation
+    # Arcane-Edit-Start
+    - SkillChipFirstAidT2
+    - SkillChipSurgeryT2
+    # Arcane-Edit-End
   - !type:AddComponentSpecial
     components:
     - type: Condemned # Nanotrasen owns your soul pal.

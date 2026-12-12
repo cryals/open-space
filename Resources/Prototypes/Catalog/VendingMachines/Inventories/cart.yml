@@ -1,6 +1,16 @@
 - type: vendingMachineInventory
   id: PTechInventory
   startingInventory:
+    # Arcane-Start
+    SkillChipShootingT1: 1
+    SkillChipMeleeWeaponT1: 1
+    SkillChipUnarmedT1: 1
+    SkillChipThrowingT1: 1
+    SkillChipShieldT1: 1
+    SkillChipEngineeringT1: 1
+    SkillChipFirstAidT1: 1
+    SkillChipSurgeryT1: 1
+    # Arcane-End
     PassengerPDA: 5
     ClearPDA: 5
     # <Trauma>
@@ -55,17 +65,19 @@
     ClothingHeadsetService: 2
     ClothingHeadsetCargo: 2
     ClothingHeadsetMedical: 2
-    SkillChipEducation: 10
-    SkillChipCombatEducation: 5
-    SkillChipEchelonEducation: 1
-    SkillChipDatabase: 5
-    SkillChipLibrarian: 2
-    SkillChipDoctor: 2
-    SkillChipChef: 2
-    SkillChipClown: 2
-    SkillChipJanitor: 2
-    SkillChipSurgeon: 2
-    SkillChipChemist: 2
+# Arcane-Edit-Start
+#     SkillChipEducation: 10
+#     SkillChipCombatEducation: 5
+#     SkillChipEchelonEducation: 1
+#     SkillChipDatabase: 5
+#     SkillChipLibrarian: 2
+#     SkillChipDoctor: 2
+#     SkillChipChef: 2
+#     SkillChipClown: 2
+#     SkillChipJanitor: 2
+#     SkillChipSurgeon: 2
+#     SkillChipChemist: 2
+# Arcane-Edit-End
     # </Trauma>
   contrabandInventory:
     BalloonNT: 2
@@ -73,7 +85,7 @@
   emaggedInventory: # Goobstation
     AgentIDCard: 1
     # <Trauma>
-    SkillChipNukie: 1
+#     SkillChipNukie: 1 # Arcane-Edit: SkillChipNukie: 1 > #     SkillChipNukie: 1
     SyndiPDANukie: 1
     CyberPen: 1
     # </Trauma>

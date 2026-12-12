@@ -99,7 +99,7 @@ public sealed partial class KnowledgeGrantSystem : EntitySystem
             {
                 foreach (var id in _knowledge.AllKnowledges.Keys)
                 {
-                    _knowledge.EnsureKnowledge(brain, id, 100);
+                    _knowledge.EnsureKnowledge(brain, id, KnowledgeComponent.MaxSkillLevel); // Arcane-Edit: _knowledge.EnsureKnowledge(brain, id, 100); > _knowledge.EnsureKnowledge(brain, id, KnowledgeComponent.MaxSkillLevel);
                 }
             }
             if (ent.Comp.SingleUse)

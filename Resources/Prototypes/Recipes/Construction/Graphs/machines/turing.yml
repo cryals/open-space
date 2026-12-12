@@ -11,12 +11,20 @@
         - to: a1
           steps:
             - material: Steel
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               amount: 1
               store: a0
         # Input 0
         - to: a1
           steps:
             - material: Glass
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               amount: 1
 
     - node: a1
@@ -28,12 +36,20 @@
         - to: b0
           steps:
             - material: Steel
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               amount: 1
               store: a1
         # Input 0
         - to: b0
           steps:
             - material: Glass
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               amount: 1
 
     - node: b0
@@ -45,12 +61,20 @@
         - to: b1
           steps:
             - material: Steel
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               amount: 1
               store: b0
         # Input 0
         - to: b1
           steps:
             - material: Glass
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               amount: 1
 
     - node: b1
@@ -62,12 +86,20 @@
         - to: result
           steps:
             - material: Steel
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               amount: 1
               store: b1
         # Input 0
         - to: result
           steps:
             - material: Glass
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               amount: 1
 
     - node: result
@@ -294,3 +326,7 @@
               container: ca0
           steps:
             - tool: Prying
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End

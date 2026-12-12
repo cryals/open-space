@@ -7,7 +7,7 @@
   description: Standard-issue Nanotrasen tool that fires high-velocity nails. Ideal for quick wall repairs, and occasionally for kicking tiders out of your department.
   components:
   - type: WeaponClass
-    class: Tool
+    class: MeleeWeapon # Arcane-Edit: class: Tool > class: MeleeWeapon
   - type: Sprite
     sprite: _Goobstation/Objects/Weapons/Guns/Nailgun/nailgun.rsi
     layers:

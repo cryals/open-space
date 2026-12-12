@@ -7,6 +7,10 @@
     - to: assembly
       steps:
       - material: Steel
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 2
         doAfter: 2.0
 
@@ -16,6 +20,10 @@
     - to: wired
       steps:
       - material: Cable
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 2
         doAfter: 1
       completed:
@@ -30,6 +38,10 @@
       - !type:DeleteEntity {}
       steps:
       - tool: Welding
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 2
 
   - node: wired
@@ -38,6 +50,10 @@
     - to: electronics
       steps:
       - tag: IntercomElectronics
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         store: board
         name: construction-graph-tag-intercom-electronics
         icon:
@@ -54,6 +70,10 @@
         data: 0
       steps:
       - tool: Cutting
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
 
   - node: electronics
@@ -61,6 +81,10 @@
     - to: intercom
       steps:
       - tool: Screwing
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 2
 
   - node: intercom
@@ -82,14 +106,26 @@
         emptyAtUser: true
       steps:
       - tool: Prying
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
     - to: intercomReinforced
       conditions:
       - !type:WirePanel
       steps:
       - material: Steel
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 1
       - tool: Welding
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
 
   - node: intercomReinforced
@@ -106,4 +142,8 @@
         prototype: SheetSteel1
       steps:
       - tool: Welding
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 5

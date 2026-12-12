@@ -96,7 +96,7 @@
   - type: DisarmMalus
   - type: CultItem
   - type: WeaponClass
-    class: Polearm
+    class: MeleeWeapon # Arcane-Edit: class: Polearm > class: MeleeWeapon
   - type: RecallableItem
     actionId: ActionBloodSpearRecall
     userWhitelist:

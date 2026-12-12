@@ -7,7 +7,7 @@
   description: Fill (split) your buddies' tummies (skulls) with this delicious candy (cold steel).
   components:
   - type: WeaponClass
-    class: Bludgeon
+    class: MeleeWeapon # Arcane-Edit: class: Bludgeon > class: MeleeWeapon
   - type: Tag
     tags:
     - FireAxe

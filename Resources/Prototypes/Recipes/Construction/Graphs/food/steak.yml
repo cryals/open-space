@@ -17,6 +17,9 @@
     entity: FoodMeatCooked
 
 # penguin steak
+# Arcane-Start
+
+# Arcane-End
 - type: constructionGraph
   id: PenguinSteak
   start: start
@@ -35,6 +38,9 @@
     entity: FoodMeatPenguinCooked
 
 # chicken steak
+# Arcane-Start
+
+# Arcane-End
 - type: constructionGraph
   id: ChickenSteak
   start: start
@@ -53,6 +59,9 @@
     entity: FoodMeatChickenCooked
 
 # duck steak
+# Arcane-Start
+
+# Arcane-End
 - type: constructionGraph
   id: DuckSteak
   start: start
@@ -71,6 +80,9 @@
     entity: FoodMeatDuckCooked
 
 # lizard steak
+# Arcane-Start
+
+# Arcane-End
 - type: constructionGraph
   id: LizardSteak
   start: start
@@ -89,6 +101,9 @@
     entity: FoodMeatLizardCooked
 
 # bear steak
+# Arcane-Start
+
+# Arcane-End
 - type: constructionGraph
   id: BearSteak
   start: start
@@ -107,6 +122,9 @@
     entity: FoodMeatBearCooked
 
 # crab steak
+# Arcane-Start
+
+# Arcane-End
 - type: constructionGraph
   id: CrabSteak
   start: start
@@ -125,6 +143,9 @@
     entity: FoodMeatCrabCooked
 
 # goliath steak
+# Arcane-Start
+
+# Arcane-End
 - type: constructionGraph
   id: GoliathSteak
   start: start
@@ -143,6 +164,9 @@
     entity: FoodMeatGoliathCooked
 
 # rouny steak
+# Arcane-Start
+
+# Arcane-End
 - type: constructionGraph
   id: RounySteak
   start: start
@@ -159,6 +183,9 @@
     entity: FoodMeatRounyCooked
 
 # bacon "steak"
+# Arcane-Start
+
+# Arcane-End
 - type: constructionGraph
   id: Bacon
   start: start
@@ -175,6 +202,9 @@
     entity: FoodMeatBaconCooked
 
 # anomaly meat steak
+# Arcane-Start
+
+# Arcane-End
 - type: constructionGraph
   id: AnomalyMeatSteak
   start: start

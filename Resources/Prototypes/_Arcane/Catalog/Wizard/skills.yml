@@ -1,0 +1,10 @@
+- type: listing
+  id: SpellbookUniversalSkillChip
+  name: spellbook-universal-skill-chip-name
+  description: spellbook-universal-skill-chip-desc
+  productEntity: SkillChipWizardUniversalT3
+  cost:
+    WizCoin: 1
+  categories:
+  - SpellbookEquipment
+  disableRefund: true

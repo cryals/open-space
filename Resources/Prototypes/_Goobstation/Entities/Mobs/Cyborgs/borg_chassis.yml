@@ -8,9 +8,7 @@
   components:
   - type: ModifyKnowledgeGrant
     skills:
-      MeleeKnowledge: 51
-      ShootingKnowledge: 50
-      WeaponsKnowledge: 51
+      ShootingKnowledge: 3 # Arcane-Edit
   - type: Speech
     speechSounds: SyndieBorg
   - type: Vocal
@@ -118,6 +116,9 @@
   - type: GhostTakeoverAvailable
 
 # Mining
+# Arcane-Start
+
+# Arcane-End
 - type: entity
   id: BorgChassisMiningBasic
   parent: BorgChassisMining
@@ -128,6 +129,9 @@
     borgSubtype: mining_basic
 
 # Engineer
+# Arcane-Start
+
+# Arcane-End
 - type: entity
   id: BorgChassisEngineerBasic
   parent: BorgChassisEngineer
@@ -138,6 +142,9 @@
     borgSubtype: engineer_basic
 
 # Janitor
+# Arcane-Start
+
+# Arcane-End
 - type: entity
   id: BorgChassisJanitorBasic
   parent: BorgChassisJanitor

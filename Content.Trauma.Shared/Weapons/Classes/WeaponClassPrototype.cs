@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+/* // Arcane-Edit-Start
 using Content.Trauma.Shared.Knowledge;
+*/ // Arcane-Edit-End
 
 namespace Content.Trauma.Shared.Weapons.Classes;
 
@@ -26,6 +28,7 @@ public sealed partial class WeaponClassPrototype : IPrototype
     [DataField(required: true)]
     public EntProtoId Knowledge;
 
+    /* // Arcane-Edit-Start
     /// <summary>
     /// Skill curve to scale melee weapon damage by.
     /// Default is [-21%, +43%] neutral at lvl 28
@@ -73,4 +76,5 @@ public sealed partial class WeaponClassPrototype : IPrototype
             },
         }
     };
+    */ // Arcane-Edit-End
 }

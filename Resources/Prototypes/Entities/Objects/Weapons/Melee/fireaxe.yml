@@ -15,7 +15,7 @@
   - type: CosmicTransmutable
     transmuteTo: ScytheCosmicCult
   - type: WeaponClass
-    class: Bludgeon # not really but you use it like one
+    class: MeleeWeapon # not really but you use it like one # Arcane-Edit: class: Bludgeon # not really but you use it like one > class: MeleeWeapon # not really but you use it like one
   - type: Sharp
   # </Trauma>
   - type: Tag

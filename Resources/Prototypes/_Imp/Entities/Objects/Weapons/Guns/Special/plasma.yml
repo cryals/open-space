@@ -6,7 +6,7 @@
   description: The future of stellar warfare in the palm of your hand. Uses echion, produced from advanced synthesizers.
   components:
   - type: WeaponClass
-    class: Pistol
+    class: Ranged # Arcane-Edit: class: Pistol > class: Ranged
   - type: EmitSoundOnPickup
     sound:
       collection: LasersPickUp
@@ -87,7 +87,7 @@
   description: A beautiful marriage of technology and malice in a single package. Uses echion, produced from advanced synthesizers.
   components:
   - type: WeaponClass
-    class: Rifle
+    class: Ranged # Arcane-Edit: class: Rifle > class: Ranged
   - type: Sprite
     sprite: _Impstation/Objects/Weapons/Guns/Special/akurra.rsi
     layers:

@@ -16,13 +16,16 @@ public sealed partial class ConstructionMenu
     // TODO: make this an event a trauma.client system injects with
     public void AddSkillRequirements(ConstructionPrototype proto)
     {
+        /* // Arcane-Edit-Start
         var same = proto.Practical == null;
+        */ // Arcane-Edit-End
         RecipeConstructionList.AddChild(new Label()
         {
-            Text = Loc.GetString("construction-menu-requirement-theory", ("same", same))
+            Text = Loc.GetString("construction-menu-requirement-theory", ("same", true)) // Arcane-Edit: Text = Loc.GetString("construction-menu-requirement-theory", ("same", same)) > Text = Loc.GetString("construction-menu-requirement-theory", ("same", true))
         });
         AddSkills(proto.Theory);
 
+        /* // Arcane-Edit-Start
         if (proto.Practical is {} practical)
         {
             RecipeConstructionList.AddChild(new Label()
@@ -31,6 +34,7 @@ public sealed partial class ConstructionMenu
             });
             AddSkills(practical);
         }
+        */ // Arcane-Edit-End
     }
 
     private void AddSkills(Dictionary<EntProtoId, int> skills)

@@ -22,8 +22,4 @@
     containers:
       entity_storage: !type:AllSelector
         children:
-        - id: SkillChipDatabase
-          amount: 3
-        - id: SkillChipTool
-          amount: 3
-        - id: SkillChipBludgeon
+        - id: SkillChipEngineeringT2 # Arcane-Edit

@@ -11,21 +11,28 @@
   # <Trauma>
   theory:
     SpiderCraftKnowledge: 0
-  practical:
-    TailoringKnowledge: 4
+# Arcane-Edit-Start
+#   practical:
+#     TailoringKnowledge: 4
+# Arcane-Edit-End
   # </Trauma>
 # endregion Base
 
 # region Web Objects
+# Arcane-Start
+
+# Arcane-End
 - type: construction
   parent: BaseWebObject
   id: TileWeb
   targetNode: tile
   category: construction-category-tiles
   # <Trauma>
-  practical:
-    TailoringKnowledge: 2
-  useQuality: false
+# Arcane-Edit-Start
+#   practical:
+#     TailoringKnowledge: 2
+#   useQuality: false
+# Arcane-Edit-End
   # </Trauma>
 
 - type: construction
@@ -50,8 +57,10 @@
   targetNode: cloth
   category: construction-category-materials
   # <Trauma>
-  practical: null
-  useQuality: false
+# Arcane-Edit-Start
+#   practical: null
+#   useQuality: false
+# Arcane-Edit-End
   # </Trauma>
 
 - type: construction

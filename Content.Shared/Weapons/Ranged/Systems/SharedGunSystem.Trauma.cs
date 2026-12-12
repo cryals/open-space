@@ -102,6 +102,10 @@ public abstract partial class SharedGunSystem
     /// </summary>
     public Angle GetRecoilAngle(TimeSpan curTime, Entity<GunComponent> ent, Angle direction, EntityUid? user = null)
     {
+        // Arcane-Start
+        // Proficiency can change while a weapon is held, and initialization has no shooter.
+        RefreshModifiers(ent.AsNullable(), user);
+        // Arcane-End
         var (uid, comp) = ent;
         var timeSinceLastFire = (curTime - comp.LastFire).TotalSeconds;
         var newTheta = MathHelper.Clamp(comp.CurrentAngle.Theta + comp.AngleIncreaseModified.Theta - comp.AngleDecayModified.Theta * timeSinceLastFire, comp.MinAngleModified.Theta, comp.MaxAngleModified.Theta);

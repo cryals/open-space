@@ -5,8 +5,7 @@
   category: construction-category-structures
   placementMode: SnapgridCenter
   # <Trauma>
-  theory:
-    FabricationKnowledge: 0
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -49,26 +48,19 @@
   graph: Shutters
   canBuildInImpassable: true
   # <Trauma>
-  theory:
-    AirlocksKnowledge: 0
-  practical:
-    MetalworkingKnowledge: 2
+  theory: {} # Arcane-Edit
   # </Trauma>
 # endregion Base
 
 # region Walls
+
 - type: construction
   parent: BaseStructureFullTile
   id: Girder
   graph: Girder
   targetNode: girder
   # <Trauma>
-  theory:
-    WallsKnowledge: 0
-    FabricationKnowledge: 0
-  practical:
-    MetalworkingKnowledge: 2
-  useQuality: false
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -138,12 +130,12 @@
   - !type:TileNotBlocked
     failIfSpace: false
   # <Trauma>
-  theory:
-    WallsKnowledge: 0
+  theory: {} # Arcane-Edit
   # </Trauma>
 # endregion Walls
 
 # region Grilles
+
 - type: construction
   parent: BaseStructureFullTile
   id: Grille
@@ -153,11 +145,7 @@
   - !type:TileNotBlocked
     failIfSpace: false
   # <Trauma>
-  theory:
-    WallsKnowledge: 0
-  practical:
-    MetalworkingKnowledge: 1
-  useQuality: false
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -169,6 +157,7 @@
 # endregion Grilles
 
 # region Windows
+
 - type: construction
   parent: BaseWindow
   id: Window
@@ -265,8 +254,7 @@
   objectType: Structure
   placementMode: SnapgridCenter
   # <Trauma>
-  theory:
-    FabricationKnowledge: 0
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -287,8 +275,7 @@
   objectType: Structure
   placementMode: SnapgridCenter
   # <Trauma>
-  theory:
-    FabricationKnowledge: 0
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -309,8 +296,7 @@
   objectType: Structure
   placementMode: SnapgridCenter
   # <Trauma>
-  theory:
-    FabricationKnowledge: 0
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -332,21 +318,18 @@
   objectType: Structure
   placementMode: SnapgridCenter
   # <Trauma>
-  theory:
-    FabricationKnowledge: 0
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 # region Firelocks
+
 - type: construction
   parent: BaseStructureFullTileDirectional
   id: Firelock
   graph: Firelock
   targetNode: Firelock
   # <Trauma>
-  theory:
-    InfrastructureKnowledge: 0
-  practical:
-    MetalworkingKnowledge: 2
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -362,6 +345,7 @@
 # endregion Firelocks
 
 # region Shutters
+
 - type: construction
   parent: BaseShutters
   id: Shutters
@@ -383,12 +367,15 @@
   graph: BlastDoor
   targetNode: blastdoor
   # <Trauma>
-  practical:
-    MetalworkingKnowledge: 3
+# Arcane-Edit-Start
+#   practical:
+#     MetalworkingKnowledge: 3
+# Arcane-Edit-End
   # </Trauma>
 # endregion Shutters
 
 # region Floors
+
 - type: construction
   parent: BaseStructureFullTile
   id: Catwalk
@@ -402,23 +389,19 @@
   #  targets:
   #  - Lattice
   #  - Plating
-  theory:
-    FurnitureKnowledge: 0
-  useQuality: false
+  theory: {} # Arcane-Edit
   # </Trauma>
 # endregion Floors
 
 # region Barricades
+
 - type: construction
   parent: BaseStructureFullTile
   id: Barricade
   graph: Barricade
   targetNode: barricadefull
   # <Trauma>
-  theory:
-    FurnitureKnowledge: 0
-  practical:
-    CarvingKnowledge: 2
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -428,24 +411,19 @@
   graph: BarricadeDirectional
   targetNode: barricadefull
   # <Trauma>
-  theory:
-    FurnitureKnowledge: 0
-  practical:
-    CarvingKnowledge: 2
+  theory: {} # Arcane-Edit
   # </Trauma>
 # endregion Barricades
 
 # region Railings
+
 - type: construction
   parent: BaseStructureFullTileDirectional
   id: Railing
   graph: Railing
   targetNode: railing
   # <Trauma>
-  theory:
-    FurnitureKnowledge: 0 # it's just rods
-  practical:
-    MetalworkingKnowledge: 1
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -469,16 +447,14 @@
 
 # region Fencing
 # Metal
+
 - type: construction
   parent: BaseStructureFullTileDirectional
   id: FenceMetal
   graph: FenceMetal
   targetNode: straight
   # <Trauma>
-  theory:
-    WallsKnowledge: 0
-  practical:
-    MetalworkingKnowledge: 1
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -500,16 +476,14 @@
   targetNode: gate
 
 # Wood
+
 - type: construction
   parent: BaseStructureFullTileDirectional
   id: FenceWood
   graph: FenceWood
   targetNode: straight
   # <Trauma>
-  theory:
-    WallsKnowledge: 0
-  practical:
-    CarvingKnowledge: 1
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -567,16 +541,14 @@
 # endregion Fencing
 
 # region Airlocks
+
 - type: construction
   parent: BaseStructureFullTileDirectional
   id: Airlock
   graph: Airlock
   targetNode: airlock
   # <Trauma>
-  theory:
-    AirlocksKnowledge: 0
-  practical:
-    MechanicsKnowledge: 2
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -589,10 +561,7 @@
   id: AirlockShuttle
   graph: AirlockShuttle
   # <Trauma>
-  theory:
-    AirlocksKnowledge: 0
-  practical:
-    MechanicsKnowledge: 2
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -601,29 +570,24 @@
   name: construction-recipe-airlock-glass-shuttle
   targetNode: airlockGlass
   # <Trauma>
-  theory:
-    AirlocksKnowledge: 0
-  practical:
-    MechanicsKnowledge: 2
+  theory: {} # Arcane-Edit
   # </Trauma>
 # endregion Airlocks
 
 # region Windoors
+
 - type: construction
   parent: BaseStructureFullTileDirectional
   id: Windoor
   graph: Windoor
   targetNode: windoor
   # <Trauma>
-  theory:
-    WindowsKnowledge: 0
-    AirlocksKnowledge: 0
-  practical:
-    MechanicsKnowledge: 2
+  theory: {} # Arcane-Edit
   # </Trauma>
 # endregion Windoors
 
 # region Lighting
+
 - type: construction
   parent: BaseStructureFullTileDirectional
   id: LightTubeFixture
@@ -633,9 +597,7 @@
   - !type:TileNotBlocked
   - !type:AgainstWall
   # <Trauma>
-  theory:
-    ElectronicsKnowledge: 0
-  useQuality: false
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -661,16 +623,14 @@
 # endregion Lighting
 
 # region Material Doors
+
 - type: construction
   parent: BaseStructureFullTileDirectional
   id: SilverDoor
   graph: DoorGraph
   targetNode: silverDoor
   # <Trauma>
-  theory:
-    DoorsKnowledge: 0
-  practical:
-    MetalworkingKnowledge: 2
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -678,10 +638,7 @@
   id: WoodDoor
   targetNode: woodDoor
   # <Trauma>
-  theory:
-    DoorsKnowledge: 0
-  practical:
-    CarvingKnowledge: 2
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -699,9 +656,7 @@
   id: PaperDoor
   targetNode: paperDoor
   # <Trauma>
-  theory:
-    DoorsKnowledge: 0
-  practical: {}
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -711,6 +666,7 @@
 # endregion Material Doors
 
 # region Plastic Flaps
+
 - type: construction
   parent: BaseStructureFullTileDirectional
   id: PlasticFlapsClear
@@ -726,14 +682,17 @@
 # endregion Plastic Flaps
 
 # region Decoration
+
 - type: construction
   parent: BaseStructureFullTile
   id: CarpStatue
   graph: CarpStatue
   targetNode: statue
   # <Trauma>
-  practical:
-    CarvingKnowledge: 4
+# Arcane-Edit-Start
+#   practical:
+#     CarvingKnowledge: 4
+# Arcane-Edit-End
   # </Trauma>
 
 - type: construction
@@ -744,8 +703,10 @@
   # <Trauma>
   theory:
     BananiumKnowledge: 0
-  practical:
-    CarvingKnowledge: 4
+# Arcane-Edit-Start
+#   practical:
+#     CarvingKnowledge: 4
+# Arcane-Edit-End
   # </Trauma>
 
 # <Trauma>
@@ -758,6 +719,7 @@
 # endregion Decoration
 
 # region Miscallaneous
+
 - type: construction
   parent: BaseStructureFullTileDirectional
   id: SolidSecretDoor
@@ -767,11 +729,7 @@
   targetNode: solidSecretDoor
   placementMode: SnapgridCenter
   # <Trauma>
-  theory:
-    WallsKnowledge: 0
-    DoorsKnowledge: 0
-    ElectronicsKnowledge: 0
-  useQuality: false
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -780,11 +738,7 @@
   graph: EnergyGate
   targetNode: energyGate
   # <Trauma>
-  theory:
-    DoorsKnowledge: 0
-  practical:
-    DoorsKnowledge: 1
-    MetalworkingKnowledge: 3
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -793,9 +747,7 @@
   graph: ConveyorGraph
   targetNode: entity
   # <Trauma>
-  theory:
-    ElectronicsKnowledge: 0
-  useQuality: false
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -804,7 +756,7 @@
   graph: Soil
   targetNode: fungalSoil
   # <Trauma>
-  useQuality: false
+#   useQuality: false # Arcane-Edit: useQuality: false > #   useQuality: false
   # </Trauma>
 
 - type: construction
@@ -813,10 +765,7 @@
   graph: StationAiCore
   targetNode: stationAiCore
   # <Trauma>
-  theory:
-    ElectronicsKnowledge: 3
-  practical:
-    ElectronicsKnowledge: 3
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -825,8 +774,7 @@
   graph: Bonfire
   targetNode: bonfire
   # <Trauma>
-  theory:
-    FurnitureKnowledge: 0
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -835,9 +783,6 @@
   graph: Bonfire
   targetNode: bonfireStake
   # <Trauma>
-  theory:
-    FurnitureKnowledge: 0
-  practical:
-    CarvingKnowledge: 2
+  theory: {} # Arcane-Edit
   # </Trauma>
 # endregion Miscallaneous

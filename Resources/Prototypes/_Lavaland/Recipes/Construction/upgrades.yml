@@ -6,8 +6,7 @@
   category: construction-category-weapons
   targetNode: crystal
   objectType: Item
-  theory:
-    WeaponsKnowledge: 1
+  theory: {} # Arcane-Edit
 
 - type: construction
   id: CrusherUpgradeLavaCrystalConstruction
@@ -15,8 +14,7 @@
   category: construction-category-weapons
   targetNode: crystal
   objectType: Item
-  theory:
-    WeaponsKnowledge: 1
+  theory: {} # Arcane-Edit
 
 - type: construction
   id: CrusherUpgradeIceCrystalConstruction
@@ -24,5 +22,4 @@
   category: construction-category-weapons
   targetNode: crystal
   objectType: Item
-  theory:
-    WeaponsKnowledge: 1
+  theory: {} # Arcane-Edit

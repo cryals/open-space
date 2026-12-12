@@ -27,29 +27,32 @@
   - type: MiningPoints # for mining borgs mostly
   - type: SpeechSynthesis
     voice: Borg
-  - type: KnowledgeGrantOnWear # gets added to the brain, modified when picking borg type
+  - type: KnowledgeGrantOnWear # Arcane-Edit: - type: KnowledgeGrantOnWear # gets added to the brain, modified when picking borg type > - type: KnowledgeGrantOnWear
     skills:
-      # robot basic stuff
-      FabricationKnowledge: 20
-      WallsKnowledge: 10
-      InfrastructureKnowledge: 10
-      ElectronicsKnowledge: 10
-      # Arcane-Start: Crew languages available while using this chassis
-      LanguageTauCetiBasic: 100
-      LanguageRobotTalk: 100
-      LanguageBubblish: 100
-      LanguageDraconic: 100
-      LanguageSolCommon: 100
-      LanguageRootSpeak: 100
-      LanguageMoffic: 100
-      LanguageSiikMaas: 100
-      LanguageMarish: 100
-      LanguageElyran: 100
-      LanguageFreespeak: 100
-      LanguageTradeband: 100
-      LanguageSchechi: 100
-      LanguageNewKinPidgin: 100
-      # Arcane-End
+      # Arcane-Edit-Start
+      LanguageTauCetiBasic: 2
+      LanguageRobotTalk: 2
+      LanguageBubblish: 2
+      LanguageDraconic: 2
+      LanguageSolCommon: 2
+      LanguageRootSpeak: 2
+      LanguageMoffic: 2
+      LanguageSiikMaas: 2
+      LanguageMarish: 2
+      LanguageElyran: 2
+      LanguageFreespeak: 2
+      LanguageTradeband: 2
+      LanguageSchechi: 2
+      LanguageNewKinPidgin: 2
+      ShootingKnowledge: 2
+      ThrowingKnowledge: 2
+      MeleeKnowledge: 2
+      MeleeWeaponKnowledge: 2
+      ShieldKnowledge: 2
+      SurgeryKnowledge: 2
+      FirstAidKnowledge: 2
+      EngineeringKnowledge: 2
+      # Arcane-Edit-End
   - type: TwistedConstructionTarget
     replacementProto: ConstructShell
   # </Trauma>

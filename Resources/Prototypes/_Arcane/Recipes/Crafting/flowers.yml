@@ -5,8 +5,7 @@
   targetNode: wreath
   category: construction-category-clothing
   objectType: Item
-  theory:
-    FabricationKnowledge: 0
+  theory: {}
 
 - type: construction
   id: ArcaneWreathGeranium
@@ -15,8 +14,7 @@
   targetNode: wreath
   category: construction-category-clothing
   objectType: Item
-  theory:
-    FabricationKnowledge: 0
+  theory: {}
 
 - type: construction
   id: ArcaneWreathLilyOfTheValley
@@ -25,8 +23,7 @@
   targetNode: wreath
   category: construction-category-clothing
   objectType: Item
-  theory:
-    FabricationKnowledge: 0
+  theory: {}
 
 - type: construction
   id: ArcaneWreathWhiteLily
@@ -35,8 +32,7 @@
   targetNode: wreath
   category: construction-category-clothing
   objectType: Item
-  theory:
-    FabricationKnowledge: 0
+  theory: {}
 
 - type: construction
   id: ArcaneWreathPinkLily
@@ -45,8 +41,7 @@
   targetNode: wreath
   category: construction-category-clothing
   objectType: Item
-  theory:
-    FabricationKnowledge: 0
+  theory: {}
 
 - type: construction
   id: ArcaneWreathPeony
@@ -55,8 +50,7 @@
   targetNode: wreath
   category: construction-category-clothing
   objectType: Item
-  theory:
-    FabricationKnowledge: 0
+  theory: {}
 
 - type: construction
   id: ArcaneWreathSunflower
@@ -65,8 +59,7 @@
   targetNode: wreath
   category: construction-category-clothing
   objectType: Item
-  theory:
-    FabricationKnowledge: 0
+  theory: {}
 
 - type: construction
   id: ArcaneWreathWhiteRose
@@ -75,8 +68,7 @@
   targetNode: wreath
   category: construction-category-clothing
   objectType: Item
-  theory:
-    FabricationKnowledge: 0
+  theory: {}
 
 - type: construction
   id: ArcaneWreathRedRose
@@ -85,8 +77,7 @@
   targetNode: wreath
   category: construction-category-clothing
   objectType: Item
-  theory:
-    FabricationKnowledge: 0
+  theory: {}
 
 - type: construction
   id: ArcaneWreathChamomile
@@ -95,8 +86,7 @@
   targetNode: wreath
   category: construction-category-clothing
   objectType: Item
-  theory:
-    FabricationKnowledge: 0
+  theory: {}
 
 - type: construction
   id: ArcaneWreathYellowTulip
@@ -105,8 +95,7 @@
   targetNode: wreath
   category: construction-category-clothing
   objectType: Item
-  theory:
-    FabricationKnowledge: 0
+  theory: {}
 
 - type: construction
   id: ArcaneWreathPinkTulip
@@ -115,8 +104,7 @@
   targetNode: wreath
   category: construction-category-clothing
   objectType: Item
-  theory:
-    FabricationKnowledge: 0
+  theory: {}
 
 - type: construction
   id: ArcaneBouquetCornflower
@@ -125,8 +113,7 @@
   targetNode: bouquet
   category: construction-category-misc
   objectType: Item
-  theory:
-    FabricationKnowledge: 0
+  theory: {}
 
 - type: construction
   id: ArcaneBouquetGeranium
@@ -135,8 +122,7 @@
   targetNode: bouquet
   category: construction-category-misc
   objectType: Item
-  theory:
-    FabricationKnowledge: 0
+  theory: {}
 
 - type: construction
   id: ArcaneBouquetLilyOfTheValley
@@ -145,8 +131,7 @@
   targetNode: bouquet
   category: construction-category-misc
   objectType: Item
-  theory:
-    FabricationKnowledge: 0
+  theory: {}
 
 - type: construction
   id: ArcaneBouquetWhiteLily
@@ -155,8 +140,7 @@
   targetNode: bouquet
   category: construction-category-misc
   objectType: Item
-  theory:
-    FabricationKnowledge: 0
+  theory: {}
 
 - type: construction
   id: ArcaneBouquetPinkLily
@@ -165,8 +149,7 @@
   targetNode: bouquet
   category: construction-category-misc
   objectType: Item
-  theory:
-    FabricationKnowledge: 0
+  theory: {}
 
 - type: construction
   id: ArcaneBouquetPeony
@@ -175,8 +158,7 @@
   targetNode: bouquet
   category: construction-category-misc
   objectType: Item
-  theory:
-    FabricationKnowledge: 0
+  theory: {}
 
 - type: construction
   id: ArcaneBouquetSunflower
@@ -185,8 +167,7 @@
   targetNode: bouquet
   category: construction-category-misc
   objectType: Item
-  theory:
-    FabricationKnowledge: 0
+  theory: {}
 
 - type: construction
   id: ArcaneBouquetWhiteRose
@@ -195,8 +176,7 @@
   targetNode: bouquet
   category: construction-category-misc
   objectType: Item
-  theory:
-    FabricationKnowledge: 0
+  theory: {}
 
 - type: construction
   id: ArcaneBouquetRedRose
@@ -205,8 +185,7 @@
   targetNode: bouquet
   category: construction-category-misc
   objectType: Item
-  theory:
-    FabricationKnowledge: 0
+  theory: {}
 
 - type: construction
   id: ArcaneBouquetChamomile
@@ -215,8 +194,7 @@
   targetNode: bouquet
   category: construction-category-misc
   objectType: Item
-  theory:
-    FabricationKnowledge: 0
+  theory: {}
 
 - type: construction
   id: ArcaneBouquetYellowTulip
@@ -225,8 +203,7 @@
   targetNode: bouquet
   category: construction-category-misc
   objectType: Item
-  theory:
-    FabricationKnowledge: 0
+  theory: {}
 
 - type: construction
   id: ArcaneBouquetPinkTulip
@@ -235,5 +212,4 @@
   targetNode: bouquet
   category: construction-category-misc
   objectType: Item
-  theory:
-    FabricationKnowledge: 0
+  theory: {}

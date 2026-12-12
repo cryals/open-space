@@ -71,6 +71,7 @@
     - id: ArmoryOverrideKeyComponents
     - id: SecAntagSummoner
     - id: ClothingHandsGlovesGorilla
+    - id: BoxSkillChipsSec # Arcane
 
 - type: entityTable
   id: LockerFillCaptainTrauma

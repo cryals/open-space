@@ -8,12 +8,7 @@
   category: construction-category-misc
   targetNode: stack
   objectType: Item
-  theory:
-    FabricationKnowledge: 0
-  practical:
-    MetalworkingKnowledge: 1
-    FabricationKnowledge: 1
-  useQuality: false
+  theory: {} # Arcane-Edit
 
 - type: construction
   id: ScrewDouble
@@ -21,9 +16,4 @@
   category: construction-category-misc
   targetNode: stack
   objectType: Item
-  theory:
-    FabricationKnowledge: 0
-  practical:
-    MetalworkingKnowledge: 1
-    FabricationKnowledge: 1
-  useQuality: false
+  theory: {} # Arcane-Edit

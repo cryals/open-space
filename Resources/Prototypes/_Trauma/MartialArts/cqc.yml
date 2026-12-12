@@ -25,7 +25,7 @@
     time: 2
     drop: true
   levelRequired: 0
-  levelExceeded: 26
+  levelExceeded: 1 # Arcane-Edit: 26 > 1
 
 - type: combo
   parent: BaseCQCSlam
@@ -42,7 +42,7 @@
     time: 5
     drop: true
     type: Update
-  levelRequired: 26
+  levelRequired: 2 # Arcane-Edit: 26 > 2
 
 # Kick
 
@@ -80,7 +80,7 @@
   - !type:ModifyKnockdown
     time: 1
   levelRequired: 0
-  levelExceeded: 26
+  levelExceeded: 1 # Arcane-Edit: 26 > 1
 
 - type: combo
   parent: BaseCQCKick
@@ -105,8 +105,8 @@
     falseEffects:
     - !type:TakeStaminaDamage
       amount: 20
-  levelRequired: 26
-  levelExceeded: 60
+  levelRequired: 2 # Arcane-Edit: 26 > 2
+  levelExceeded: 2 # Arcane-Edit: 60 > 2
 
 - type: combo
   parent: BaseCQCKick
@@ -131,7 +131,7 @@
     falseEffects:
     - !type:TakeStaminaDamage
       amount: 25
-  levelRequired: 60
+  levelRequired: 3 # Arcane-Edit: 60 > 3
 
 # Restrain
 
@@ -157,7 +157,7 @@
     time: 2
     type: Update
   levelRequired: 0
-  levelExceeded: 26
+  levelExceeded: 1 # Arcane-Edit: 26 > 1
 
 - type: combo
   parent: BaseCQCRestrain
@@ -173,7 +173,7 @@
     time: 3
     drop: true
     type: Update
-  levelRequired: 26
+  levelRequired: 2 # Arcane-Edit: 26 > 2
 
 # Pressure
 
@@ -195,7 +195,7 @@
   - !type:StealItem
     probability: 0.5
   levelRequired: 0
-  levelExceeded: 26
+  levelExceeded: 1 # Arcane-Edit: 26 > 1
 
 - type: combo
   parent: BaseCQCPressure
@@ -204,7 +204,7 @@
   - !type:TakeStaminaDamage
     amount: 60
   - !type:StealItem
-  levelRequired: 26
+  levelRequired: 2 # Arcane-Edit: 26 > 2
 
 # Consecutive
 
@@ -234,7 +234,7 @@
       types:
         Blunt: 5
   levelRequired: 0
-  levelExceeded: 26
+  levelExceeded: 1 # Arcane-Edit: 26 > 1
 
 - type: combo
   parent: BaseCQCConsecutive
@@ -247,8 +247,8 @@
     damage:
       types:
         Blunt: 10
-  levelRequired: 26
-  levelExceeded: 60
+  levelRequired: 2 # Arcane-Edit: 26 > 2
+  levelExceeded: 2 # Arcane-Edit: 60 > 2
 
 - type: combo
   parent: BaseCQCConsecutive
@@ -270,7 +270,7 @@
     time: 5
     drop: true
     type: Update
-  levelRequired: 60
+  levelRequired: 3 # Arcane-Edit: 60 > 3
 
 # Leg sweep
 
@@ -298,8 +298,8 @@
   opponentEffects:
   - !type:LegSweep
     time: 2
-  levelRequired: 10
-  levelExceeded: 35
+  levelRequired: 1 # Arcane-Edit: 10 > 1
+  levelExceeded: 1 # Arcane-Edit: 35 > 1
 
 - type: combo
   parent: BaseCQCLegSweep
@@ -307,7 +307,7 @@
   opponentEffects:
   - !type:LegSweep
     time: 5
-  levelRequired: 35
+  levelRequired: 2 # Arcane-Edit: 35 > 2
 
 # Neck snap
 
@@ -331,6 +331,6 @@
   attacks:
   - Harm
   # TODO: break neck, damage head until dead
-  levelRequired: 60
+  levelRequired: 3 # Arcane-Edit: 60 > 3
 
 # TODO: choke out

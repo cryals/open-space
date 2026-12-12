@@ -9,9 +9,18 @@
   access:
   - NanotrasenRepresentative
   special:
-  - !type:OrganChipsSpecial
-    chips:
-    - SkillChipERT
+  # Arcane-Edit-Start
+  - !type:RoleKnowledgeSpecial
+    skills:
+      ShootingKnowledge: 2
+      ThrowingKnowledge: 2
+      MeleeKnowledge: 2
+      MeleeWeaponKnowledge: 2
+      ShieldKnowledge: 2
+      SurgeryKnowledge: 2
+      FirstAidKnowledge: 2
+      EngineeringKnowledge: 2
+  # Arcane-Edit-End
 
 - type: startingGear
   id: CentcommGear

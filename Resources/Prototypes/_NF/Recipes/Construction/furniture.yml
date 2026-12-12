@@ -13,10 +13,7 @@
   conditions:
     - !type:TileNotBlocked
   # <Trauma>
-  theory:
-    FurnitureKnowledge: 1
-  practical:
-    TailoringKnowledge: 2
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -31,10 +28,7 @@
   conditions:
     - !type:TileNotBlocked
   # <Trauma>
-  theory:
-    FurnitureKnowledge: 1
-  practical:
-    TailoringKnowledge: 2
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -49,10 +43,7 @@
   conditions:
     - !type:TileNotBlocked
   # <Trauma>
-  theory:
-    FurnitureKnowledge: 1
-  practical:
-    TailoringKnowledge: 2
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -67,10 +58,7 @@
   conditions:
     - !type:TileNotBlocked
   # <Trauma>
-  theory:
-    FurnitureKnowledge: 1
-  practical:
-    TailoringKnowledge: 2
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -85,10 +73,7 @@
   conditions:
     - !type:TileNotBlocked
   # <Trauma>
-  theory:
-    FurnitureKnowledge: 1
-  practical:
-    TailoringKnowledge: 2
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -103,10 +88,7 @@
   conditions:
     - !type:TileNotBlocked
   # <Trauma>
-  theory:
-    FurnitureKnowledge: 1
-  practical:
-    TailoringKnowledge: 2
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -121,10 +103,7 @@
   conditions:
     - !type:TileNotBlocked
   # <Trauma>
-  theory:
-    FurnitureKnowledge: 1
-  practical:
-    TailoringKnowledge: 2
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -139,10 +118,7 @@
   conditions:
     - !type:TileNotBlocked
   # <Trauma>
-  theory:
-    FurnitureKnowledge: 1
-  practical:
-    TailoringKnowledge: 2
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -157,10 +133,7 @@
   conditions:
     - !type:TileNotBlocked
   # <Trauma>
-  theory:
-    FurnitureKnowledge: 1
-  practical:
-    MetalworkingKnowledge: 2
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -175,10 +148,7 @@
   conditions:
     - !type:TileNotBlocked
   # <Trauma>
-  theory:
-    FurnitureKnowledge: 1
-  practical:
-    MetalworkingKnowledge: 2
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -193,10 +163,7 @@
   conditions:
     - !type:TileNotBlocked
   # <Trauma>
-  theory:
-    FurnitureKnowledge: 1
-  practical:
-    MetalworkingKnowledge: 2
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -211,10 +178,7 @@
   conditions:
     - !type:TileNotBlocked
   # <Trauma>
-  theory:
-    FurnitureKnowledge: 1
-  practical:
-    CarvingKnowledge: 2
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -229,10 +193,7 @@
   conditions:
     - !type:TileNotBlocked
   # <Trauma>
-  theory:
-    FurnitureKnowledge: 1
-  practical:
-    CarvingKnowledge: 2
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -247,10 +208,7 @@
   conditions:
     - !type:TileNotBlocked
   # <Trauma>
-  theory:
-    FurnitureKnowledge: 1
-  practical:
-    CarvingKnowledge: 2
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -265,10 +223,7 @@
   conditions:
     - !type:TileNotBlocked
   # <Trauma>
-  theory:
-    FurnitureKnowledge: 1
-  practical:
-    CarvingKnowledge: 2
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -283,10 +238,7 @@
   conditions:
     - !type:TileNotBlocked
   # <Trauma>
-  theory:
-    FurnitureKnowledge: 1
-  practical:
-    CarvingKnowledge: 2
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -301,10 +253,7 @@
   conditions:
     - !type:TileNotBlocked
   # <Trauma>
-  theory:
-    FurnitureKnowledge: 1
-  practical:
-    CarvingKnowledge: 2
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -319,10 +268,7 @@
   conditions:
     - !type:TileNotBlocked
   # <Trauma>
-  theory:
-    FurnitureKnowledge: 1
-  practical:
-    MetalworkingKnowledge: 2
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -337,10 +283,7 @@
   conditions:
     - !type:TileNotBlocked
   # <Trauma>
-  theory:
-    FurnitureKnowledge: 1
-  practical:
-    MetalworkingKnowledge: 2
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -355,10 +298,7 @@
   conditions:
     - !type:TileNotBlocked
   # <Trauma>
-  theory:
-    FurnitureKnowledge: 1
-  practical:
-    MetalworkingKnowledge: 2
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -373,10 +313,7 @@
   conditions:
     - !type:TileNotBlocked
   # <Trauma>
-  theory:
-    FurnitureKnowledge: 1
-  practical:
-    CarvingKnowledge: 2
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -391,10 +328,7 @@
   conditions:
     - !type:TileNotBlocked
   # <Trauma>
-  theory:
-    FurnitureKnowledge: 1
-  practical:
-    CarvingKnowledge: 2
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -409,13 +343,11 @@
   conditions:
     - !type:TileNotBlocked
   # <Trauma>
-  theory:
-    FurnitureKnowledge: 1
-  practical:
-    CarvingKnowledge: 2
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 # Decorations (bonfire, fireplace)
+
 - type: construction
   id: Fireplace
   graph: FiresGraph
@@ -428,11 +360,11 @@
   conditions:
     - !type:TileNotBlocked
   # <Trauma>
-  theory:
-    FurnitureKnowledge: 1
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 # Banners
+
 - type: construction
   id: BannerNanotrasen
   graph: BannersGraph
@@ -445,10 +377,7 @@
   conditions:
     - !type:TileNotBlocked
   # <Trauma>
-  theory:
-    FurnitureKnowledge: 1
-  practical:
-    TailoringKnowledge: 2
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -463,10 +392,7 @@
   conditions:
     - !type:TileNotBlocked
   # <Trauma>
-  theory:
-    FurnitureKnowledge: 1
-  practical:
-    TailoringKnowledge: 2
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -481,10 +407,7 @@
   conditions:
     - !type:TileNotBlocked
   # <Trauma>
-  theory:
-    FurnitureKnowledge: 1
-  practical:
-    TailoringKnowledge: 2
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -499,10 +422,7 @@
   conditions:
     - !type:TileNotBlocked
   # <Trauma>
-  theory:
-    FurnitureKnowledge: 1
-  practical:
-    TailoringKnowledge: 2
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -517,10 +437,7 @@
   conditions:
     - !type:TileNotBlocked
   # <Trauma>
-  theory:
-    FurnitureKnowledge: 1
-  practical:
-    TailoringKnowledge: 2
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -535,10 +452,7 @@
   conditions:
     - !type:TileNotBlocked
   # <Trauma>
-  theory:
-    FurnitureKnowledge: 1
-  practical:
-    TailoringKnowledge: 2
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -553,10 +467,7 @@
   conditions:
     - !type:TileNotBlocked
   # <Trauma>
-  theory:
-    FurnitureKnowledge: 1
-  practical:
-    TailoringKnowledge: 2
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -571,10 +482,7 @@
   conditions:
     - !type:TileNotBlocked
   # <Trauma>
-  theory:
-    FurnitureKnowledge: 1
-  practical:
-    TailoringKnowledge: 2
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -589,10 +497,7 @@
   conditions:
     - !type:TileNotBlocked
   # <Trauma>
-  theory:
-    FurnitureKnowledge: 1
-  practical:
-    TailoringKnowledge: 2
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -607,10 +512,7 @@
   conditions:
     - !type:TileNotBlocked
   # <Trauma>
-  theory:
-    FurnitureKnowledge: 1
-  practical:
-    TailoringKnowledge: 2
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -625,10 +527,7 @@
   conditions:
     - !type:TileNotBlocked
   # <Trauma>
-  theory:
-    FurnitureKnowledge: 1
-  practical:
-    TailoringKnowledge: 2
+  theory: {} # Arcane-Edit
   # </Trauma>
 
 - type: construction
@@ -643,8 +542,5 @@
   conditions:
     - !type:TileNotBlocked
   # <Trauma>
-  theory:
-    FurnitureKnowledge: 1
-  practical:
-    TailoringKnowledge: 2
+  theory: {} # Arcane-Edit
   # </Trauma>

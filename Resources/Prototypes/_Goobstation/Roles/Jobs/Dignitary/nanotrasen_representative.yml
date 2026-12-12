@@ -36,11 +36,13 @@
   - Theatre
   - NanotrasenRepresentative
   special:
-  - !type:OrganChipsSpecial
-    chips:
-    - SkillChipEchelonEducation
-    - SkillChipLongBlade
-    - SkillChipLaser
+  # Arcane-Edit-Start
+  - !type:RoleKnowledgeSpecial
+    skills:
+      MeleeWeaponKnowledge: 1
+      ThrowingKnowledge: 1
+    chipPenaltyImmunity: {}
+  # Arcane-Edit-End
   - !type:AddImplantSpecial
     implants: [ MindShieldImplant ]
   - !type:AddComponentSpecial

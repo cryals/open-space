@@ -8,10 +8,12 @@
   id: BaseRevParts
   graph: RevParts
   objectType: Item
-  practical:
-    FabricationKnowledge: 1
-    MetalworkingKnowledge: 1
-  useQuality: false
+# Arcane-Edit-Start
+#   practical:
+#     FabricationKnowledge: 1
+#     MetalworkingKnowledge: 1
+#   useQuality: false
+# Arcane-Edit-End
 
 - type: construction
   parent: BaseRevParts

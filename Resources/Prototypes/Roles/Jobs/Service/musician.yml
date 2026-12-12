@@ -11,11 +11,18 @@
   - Maintenance # TODO Remove maint access for all gimmick jobs once access work is completed
   - Theatre
   special:
+  # Arcane-Start
+  - !type:RoleKnowledgeSpecial
+    skills: {}
+    chipPenaltyImmunity: {}
+  # Arcane-End
   # <Trauma>
-  - !type:OrganChipsSpecial
-    chips:
-    - SkillChipEducation
-  # </Trauma>
+# Arcane-Edit-Start
+#   - !type:OrganChipsSpecial
+#     chips:
+#     - SkillChipEducation
+#   # </Trauma>
+# Arcane-Edit-End
   - !type:GiveItemOnHolidaySpecial
     holiday: MikuDay
     prototype: BoxPerformer

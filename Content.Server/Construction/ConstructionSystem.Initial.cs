@@ -179,6 +179,16 @@ namespace Content.Server.Construction
 
             foreach (var step in edge.Steps)
             {
+                // Arcane-Start
+                var attempt = new ConstructionStepAttemptEvent(step, true);
+                RaiseLocalEvent(user, ref attempt);
+                if (attempt.Cancelled)
+                {
+                    failed = true;
+                    break;
+                }
+
+                // Arcane-End
                 doAfterTime += step.DoAfter;
 
                 var handled = false;
@@ -262,7 +272,11 @@ namespace Content.Server.Construction
                 return null;
             }
 
-            var doAfterArgs = new DoAfterArgs(EntityManager, user, doAfterTime, new AwaitedDoAfterEvent(), null)
+            // Arcane-Edit-Start
+            var skillDelay = new GetConstructionDelayEvent(TimeSpan.FromSeconds(doAfterTime));
+            RaiseLocalEvent(user, ref skillDelay);
+            var doAfterArgs = new DoAfterArgs(EntityManager, user, skillDelay.Delay, new AwaitedDoAfterEvent(), null)
+            // Arcane-Edit-End
             {
                 BreakOnDamage = true,
                 BreakOnMove = true,
@@ -276,6 +290,19 @@ namespace Content.Server.Construction
             {
                 FailCleanup();
                 return null;
+            // Arcane-Start
+            }
+
+            foreach (var step in steps)
+            {
+                var attempt = new ConstructionStepAttemptEvent(step, true);
+                RaiseLocalEvent(user, ref attempt);
+                if (attempt.Cancelled)
+                {
+                    FailCleanup();
+                    return null;
+                }
+            // Arcane-End
             }
 
             var newEntityProto = graph.Nodes[edge.Target].Entity.GetId(null, user, new(EntityManager));

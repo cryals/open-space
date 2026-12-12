@@ -9,6 +9,8 @@
           steps:
             # Arcane-Start
             - machinePart: Servo
+              skills:
+                EngineeringKnowledge: 1
               name: construction-graph-tag-servo
               icon:
                 sprite: "Objects/Misc/stock_parts.rsi"
@@ -16,17 +18,33 @@
               doAfter: 1
             # Arcane-End
             - material: Steel
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               amount: 2
               doAfter: 1
             - material: MetalRod
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               amount: 2
               doAfter: 1
             - material: Cable
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               amount: 2
               doAfter: 1
         - to: solarassembly
           steps:
             - tag: SolarAssemblyFlatpack
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               name: construction-graph-tag-solar-assembly-parts
               icon:
                 sprite: Objects/Devices/flatpack.rsi
@@ -44,12 +62,20 @@
             - !type:DeleteEntity {}
           steps:
             - tool: Screwing
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               doAfter: 2
         - to: solarpanelplasma
           conditions:
             - !type:EntityAnchored
           steps:
             - material: PlasmaGlass
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               amount: 2
               doAfter: 0.5
           completed:
@@ -59,6 +85,10 @@
             - !type:EntityAnchored
           steps:
             - material: UraniumGlass
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               amount: 2
               doAfter: 0.5
           completed:
@@ -68,6 +98,10 @@
             - !type:EntityAnchored
           steps:
             - material: Glass
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               amount: 2
               doAfter: 0.5
           completed:
@@ -77,12 +111,20 @@
             - !type:EntityAnchored
           steps:
             - tag: SolarTrackerElectronics
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               name: construction-graph-tag-solar-tracker-electronics
               icon:
                 sprite: Objects/Misc/module.rsi
                 state: engineering
               doAfter: 1
             - material: Glass
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               amount: 2
               doAfter: 2
           completed:
@@ -103,6 +145,10 @@
               anchored: true
           steps:
             - tool: Prying
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               doAfter: 0.5
 
     - node: solarpaneluranium
@@ -120,6 +166,10 @@
               anchored: true
           steps:
             - tool: Prying
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               doAfter: 0.5
 
     - node: solarpanel
@@ -137,6 +187,10 @@
               anchored: true
           steps:
             - tool: Prying
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               doAfter: 0.5
 
     - node: solarpanel_broken
@@ -154,6 +208,10 @@
               anchored: true
           steps:
             - tool: Prying
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               doAfter: 0.5
 
     - node: solarpanelplasma_broken
@@ -171,6 +229,10 @@
           anchored: true
         steps:
         - tool: Prying
+          # Arcane-Start
+          skills:
+            EngineeringKnowledge: 1
+          # Arcane-End
           doAfter: 0.5
 
     - node: solarpaneluranium_broken
@@ -188,6 +250,10 @@
           anchored: true
         steps:
         - tool: Prying
+          # Arcane-Start
+          skills:
+            EngineeringKnowledge: 1
+          # Arcane-End
           doAfter: 0.5
 
     - node: solartracker
@@ -208,4 +274,8 @@
               anchored: true
           steps:
             - tool: Prying
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               doAfter: 1

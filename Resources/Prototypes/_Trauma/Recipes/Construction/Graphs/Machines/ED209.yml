@@ -9,44 +9,86 @@
     - to: ed209
       steps:
       - assemblyId: generic
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         guideString: ed209-construction-guide-string
 
       - tool: Screwing
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
 
       - material: Cable
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
       - tool: Cutting
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
 
       - tag: Ed209AiControl
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         name: construction-graph-tag-ed-ai-control-module
         icon:
           sprite: "Objects/Misc/module.rsi"
           state: "mainboard"
 
       - tool: Screwing
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
 
       - tag: Ed209IFF
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         name: construction-graph-tag-ed-iff-module
         icon:
           sprite: "Objects/Misc/module.rsi"
           state: id_mod
 
       - tool: Screwing
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
 
       - tag: Ed209WeaponsControl
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         name: construction-graph-tag-ed-weapon-control-module
         icon:
           sprite: "Objects/Misc/module.rsi"
           state: mcontroller
 
       - tool: Screwing
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
 
       # Arcane-Edit-Start: the manipulator stack was replaced by the servo (Orion #385)
       - machinePart: Servo
+        skills:
+          EngineeringKnowledge: 1
         name: construction-graph-tag-servo
         icon:
           sprite: "Objects/Misc/stock_parts.rsi"
@@ -54,9 +96,17 @@
       # Arcane-Edit-End
 
       - tool: Screwing
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
 
       - component: PowerCell
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         name: construction-graph-component-power-cell
         store: battery-container
         icon:
@@ -64,24 +114,52 @@
           state: small
 
       - tool: Screwing
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
 
       - material: Steel
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 5
 
       - tool: Anchoring
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
 
       - tool: Welding
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
 
       - material: Plasteel
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 20
 
       - tool: Anchoring
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 2
 
       - tool: Welding
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
 
   - node: ed209

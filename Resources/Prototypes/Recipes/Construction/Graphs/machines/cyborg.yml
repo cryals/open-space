@@ -8,14 +8,26 @@
     - to: cyborg
       steps:
       - assemblyId: generic
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         guideString: borg-construction-guide-string
 
       - material: Cable
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 1
         doAfter: 1
         store: part-container
 
       - component: Flash
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         name: construction-graph-component-flash
         store: part-container
         icon:
@@ -23,6 +35,10 @@
           state: flash
 
       - component: Flash
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         name: construction-graph-component-second-flash
         store: part-container
         icon:
@@ -30,6 +46,10 @@
           state: flash
 
       - tool: Screwing
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 0.5
 
   - node: cyborg

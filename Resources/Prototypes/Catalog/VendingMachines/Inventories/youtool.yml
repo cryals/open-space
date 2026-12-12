@@ -1,6 +1,7 @@
 - type: vendingMachineInventory
   id: YouToolInventory
   startingInventory:
+    SkillChipEngineeringT1: 2 # Arcane
     CableApcStack: 5
     Crowbar: 5
     Welder: 4

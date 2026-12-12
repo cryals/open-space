@@ -7,7 +7,7 @@
   components:
   # <Trauma>
   - type: WeaponClass
-    class: Heavy
+    class: Ranged # Arcane-Edit: class: Heavy > class: Ranged
   # </Trauma>
   - type: Sprite
   - type: ContainerContainer

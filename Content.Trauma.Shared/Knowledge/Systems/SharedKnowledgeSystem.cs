@@ -5,7 +5,9 @@ using Content.Trauma.Shared.Language.Systems;
 using Content.Shared.Body;
 using Content.Shared.Mind.Components;
 using Content.Shared.Polymorph;
+/* // Arcane-Edit-Start
 using Content.Shared.Random.Helpers;
+*/ // Arcane-Edit-End
 using Content.Shared.Whitelist;
 using Content.Trauma.Common.CCVar;
 using Content.Trauma.Common.Knowledge;
@@ -19,6 +21,10 @@ using Robust.Shared.Configuration;
 using Robust.Shared.Containers;
 using Robust.Shared.Player;
 using Robust.Shared.Timing;
+// Arcane-Start
+using Content.Shared.Silicons.Borgs.Components;
+using Content.Shared.Silicons.Borgs;
+// Arcane-End
 
 namespace Content.Trauma.Shared.Knowledge.Systems;
 
@@ -43,6 +49,7 @@ public abstract partial class SharedKnowledgeSystem : CommonKnowledgeSystem
     /// Every knowledge prototype and its data.
     /// </summary>
     public Dictionary<EntProtoId, KnowledgeComponent> AllKnowledges = new();
+    /* // Arcane-Edit-Start
     public static readonly string[] MasteryNames = [
         "Unskilled",
         "Average",
@@ -50,6 +57,7 @@ public abstract partial class SharedKnowledgeSystem : CommonKnowledgeSystem
         "Expert",
         "Master"
     ];
+    */ // Arcane-Edit-End
     /// <summary>
     /// When knowledge is disabled only these skills can be added.
     /// </summary>
@@ -66,9 +74,11 @@ public abstract partial class SharedKnowledgeSystem : CommonKnowledgeSystem
 
     public bool SkillsEnabled;
     private bool _skillGain;
+    /* // Arcane-Edit-Start
     private TimeSpan _nextUpdate;
     private TimeSpan _updateDelay = TimeSpan.FromSeconds(1);
     private float _learnChance = 0.2f;
+    */ // Arcane-Edit-End
 
     /// <inheritdoc/>
     public override void Initialize()
@@ -78,11 +88,16 @@ public abstract partial class SharedKnowledgeSystem : CommonKnowledgeSystem
         InitializeMartialArts();
         InitializeLanguage();
         InitializeOnWear();
+        // Arcane-Start
+        SubscribeLocalEvent<KnowledgeHolderComponent, EntInsertedIntoContainerMessage>(OnMmiBrainInserted, after: [typeof(SharedBorgSystem)]);
+        SubscribeLocalEvent<KnowledgeHolderComponent, EntRemovedFromContainerMessage>(OnMmiBrainRemoved, after: [typeof(SharedBorgSystem)]);
+        // Arcane-End
 
         Subs.CVar(_cfg, TraumaCVars.SkillsEnabled, x => SkillsEnabled = x, true);
         Subs.CVar(_cfg, TraumaCVars.SkillGain, x => _skillGain = x, true);
 
         LoadSkillPrototypes();
+    /* // Arcane-Edit-Start
     }
 
     public override void Update(float frameTime)
@@ -118,6 +133,7 @@ public abstract partial class SharedKnowledgeSystem : CommonKnowledgeSystem
             if (RollForLevelUp(knowledgeUnit, ent))
                 return;
         }
+    */ // Arcane-Edit-End
     }
 
     [SubscribeLocalEvent]
@@ -142,6 +158,11 @@ public abstract partial class SharedKnowledgeSystem : CommonKnowledgeSystem
         var holder = EnsureComp<KnowledgeHolderComponent>(target);
         if (holder.KnowledgeEntity == ent.Owner)
             return; // no change
+        // Arcane-Start
+
+        if (ent.Comp.Holder is { } previous && previous != target)
+            UnlinkContainer(previous, ent);
+        // Arcane-End
 
         DebugTools.Assert(ent.Comp.Holder == null,
             $"Tried to link {ToPrettyString(target)} to {ToPrettyString(ent)} but it was already linked to another holder {ToPrettyString(ent.Comp.Holder)}!");
@@ -195,12 +216,33 @@ public abstract partial class SharedKnowledgeSystem : CommonKnowledgeSystem
     private void OnBorgBrainRemoved(Entity<KnowledgeContainerComponent> ent, ref BorgBrainRemovedEvent args)
     {
         UnlinkContainer(args.Chassis, ent);
+        // Arcane-Start
+        if (TryComp<MMIComponent>(Transform(ent).ParentUid, out _))
+            LinkContainer(Transform(ent).ParentUid, ent);
+        // Arcane-End
     }
 
-    [SubscribeLocalEvent]
-    private void OnCloneTransfer(Entity<KnowledgeContainerComponent> ent, ref TransferredToCloneEvent args)
+    private void OnMmiBrainInserted(Entity<KnowledgeHolderComponent> ent, ref EntInsertedIntoContainerMessage args) // Arcane-Edit
     {
-        TransferKnowledge(ent, args.Cloned);
+        // Arcane-Edit-Start
+        if (_timing.ApplyingState || !TryComp<MMIComponent>(ent, out var mmi) || args.Container.ID != mmi.BrainSlotId ||
+            !_containerQuery.TryComp(args.Entity, out var brain))
+            return;
+
+        if (brain.Holder == null)
+            LinkContainer(ent, (args.Entity, brain));
+        RefreshBorgLanguages(ent);
+    }
+
+    private void OnMmiBrainRemoved(Entity<KnowledgeHolderComponent> ent, ref EntRemovedFromContainerMessage args)
+    {
+        if (_timing.ApplyingState || !TryComp<MMIComponent>(ent, out var mmi) || args.Container.ID != mmi.BrainSlotId ||
+            !_containerQuery.TryComp(args.Entity, out var brain))
+            return;
+
+        UnlinkContainer(ent, (args.Entity, brain));
+        RefreshBorgLanguages(ent);
+        // Arcane-Edit-End
     }
 
     [SubscribeLocalEvent]
@@ -248,17 +290,45 @@ public abstract partial class SharedKnowledgeSystem : CommonKnowledgeSystem
             return;
 
         var mobContainer = EnsureKnowledgeContainer(otherHolder);
-        if (mobContainer.Comp.Container is not { } container)
+        if (mobContainer.Comp.Container is not { } container || GetContainer(ent)?.Owner == mobContainer.Owner) // Arcane-Edit: if (mobContainer.Comp.Container is not { } container) > if (mobContainer.Comp.Container is not { } container || GetContainer(ent)?.Owner == mobContainer.Owner)
             return;
+        // Arcane-Start
+
+        // The new body's native units must not remain beside the transferred units.
+        foreach (var id in new List<EntProtoId>(mobContainer.Comp.KnowledgeDict.Keys))
+            RemoveKnowledge(mobContainer, id, force: true);
+
+        var activeArt = GetContainer(ent)?.Comp.ActiveMartialArt;
+        if (GetContainer(ent) is { } source)
+        {
+            mobContainer.Comp.RoleBonuses = new(source.Comp.RoleBonuses);
+            mobContainer.Comp.AntagBonuses = new(source.Comp.AntagBonuses);
+            mobContainer.Comp.ChipDebuffResistances = new(source.Comp.ChipDebuffResistances);
+            source.Comp.RoleBonuses.Clear();
+            source.Comp.AntagBonuses.Clear();
+            source.Comp.ChipDebuffResistances.Clear();
+            Dirty(source);
+        }
+        // Arcane-End
 
         foreach (var knowledgeEnt in found)
         {
+            // Arcane-Start
+            knowledgeEnt.Comp.TemporaryLevel = 0;
+            knowledgeEnt.Comp.EquipmentLevel = 0;
+            Dirty(knowledgeEnt);
+            // Arcane-End
             _container.Insert(knowledgeEnt.Owner, container);
             var protoId = Prototype(knowledgeEnt)?.ID;
             if (protoId is { } id)
                 mobContainer.Comp.KnowledgeDict[id] = knowledgeEnt.Owner;
         }
+        Dirty(mobContainer); // Arcane
         ClearKnowledge(ent, false);
+        // Arcane-Start
+        if (activeArt is { } selected)
+            ChangeMartialArts(mobContainer, otherHolder, selected);
+        // Arcane-End
     }
 
     /// <summary>
@@ -275,78 +345,77 @@ public abstract partial class SharedKnowledgeSystem : CommonKnowledgeSystem
             RaiseLocalEvent(ev);
     }
 
-    public void AddExperience(Entity<KnowledgeContainerComponent> ent, [ForbidLiteral] EntProtoId id, int xp, int levelCap = 100, bool popup = true)
+    public void AddExperience(Entity<KnowledgeContainerComponent> ent, [ForbidLiteral] EntProtoId id, int xp, int levelCap = KnowledgeComponent.MaxSkillLevel, bool popup = true) // Arcane-Edit
     {
-        if (!_skillGain)
+        if (!_skillGain || _timing.ApplyingState || ent.Comp.Holder is not { } holder) // Arcane-Edit: if (!_skillGain) > if (!_skillGain || _timing.ApplyingState || ent.Comp.Holder is not { } holder)
             return;
 
-        if (GetKnowledge(ent, id) is not { } unit)
+        // Arcane-Edit-Start
+        var unit = GetKnowledge(ent, id);
+        if (unit == null)
+        // Arcane-Edit-End
         {
-            // Can't add it with experience if you can't comprehend complexity.
-            if (ProtoMan.Index(id).TryGetComponent<KnowledgeComponent>(out var knowledge, Factory) && knowledge?.Complex == true)
+            if (!AllKnowledges.TryGetValue(id, out var prototype) || prototype.Complex) // Arcane-Edit
                 return;
 
-            // if you don't have it, you have a small change to learn it when gaining some xp
-            if (SharedRandomExtensions.PredictedProb(_timing, _learnChance, GetNetEntity(ent)))
-                EnsureKnowledge(ent, id, 0, popup);
-            return;
+            unit = EnsureKnowledge(ent, id, popup: popup); // Arcane-Edit
         }
 
-        if (ent.Comp.Holder is { } holder)
-        {
-            AddExperience(unit.AsNullable(), holder, xp, levelCap);
-
-            var updateEv = new UpdateExperienceEvent();
-            RaiseLocalEvent(holder, ref updateEv);
-        }
+        // Arcane-Edit-Start
+        if (unit is { } skill)
+            AddExperience(skill.AsNullable(), holder, xp, levelCap);
+        // Arcane-Edit-End
     }
 
-    public void AddExperience(Entity<KnowledgeComponent?> ent, EntityUid target, int added, int limit = 100, bool practice = true) // Arcane-Edit: no practice flag > practice flag
+    public void AddExperience(Entity<KnowledgeComponent?> ent, EntityUid target, int added, int limit = KnowledgeComponent.MaxSkillLevel, bool practice = true) // Arcane-Edit
     {
-        if (!_skillGain || !_query.Resolve(ent, ref ent.Comp))
+        if (!_skillGain || _timing.ApplyingState || added <= 0 || !_query.Resolve(ent, ref ent.Comp)) // Arcane-Edit: if (!_skillGain || !_query.Resolve(ent, ref ent.Comp)) > if (!_skillGain || _timing.ApplyingState || added <= 0 || !_query.Resolve(ent, ref ent.Comp))
             return;
 
+        var cap = limit < 0 ? ent.Comp.MaxLevel : Math.Min(limit, ent.Comp.MaxLevel); // Arcane
         var now = _timing.CurTime;
-        if (now < ent.Comp.TimeToNextExperience || ent.Comp.LearnedLevel >= Math.Min(limit, 100))
+        if (now < ent.Comp.TimeToNextExperience || ent.Comp.LearnedLevel >= cap) // Arcane-Edit: if (now < ent.Comp.TimeToNextExperience || ent.Comp.LearnedLevel >= Math.Min(limit, 100)) > if (now < ent.Comp.TimeToNextExperience || ent.Comp.LearnedLevel >= cap)
             return;
 
         ent.Comp.TimeToNextExperience = now + ent.Comp.TimeBetweenExperience;
-        ent.Comp.Experience += (practice ? added * PracticeExperienceMultiplier : added) + ent.Comp.BonusExperience; // Arcane-Edit: added > doubled for practice
+        // Arcane-Edit-Start
+        ent.Comp.Experience += (practice ? added * PracticeExperienceMultiplier : added) + ent.Comp.BonusExperience;
+        ProcessExperience((ent, ent.Comp), target, cap);
+        // Arcane-Edit-End
         Dirty(ent);
 
-        RollForLevelUp((ent, ent.Comp), target);
+        // Arcane-Edit-Start
+        var update = new UpdateExperienceEvent();
+        RaiseLocalEvent(target, ref update);
+        // Arcane-Edit-End
     }
 
     /// <summary>
-    /// Rolls Levelup. True on roll. False on not.
+    /// Consumes deterministic level thresholds without exceeding the source's learning cap. <!-- Arcane-Edit -->
     /// </summary>
-    public bool RollForLevelUp(Entity<KnowledgeComponent> ent, EntityUid target)
+    public void ProcessExperience(Entity<KnowledgeComponent> ent, EntityUid target, int cap) // Arcane-Edit: public bool RollForLevelUp(Entity<KnowledgeComponent> ent, EntityUid target) > public void ProcessExperience(Entity<KnowledgeComponent> ent, EntityUid target, int cap)
     {
-        // If we don't have enough experience or level is max, return.
-        if (ent.Comp.Experience < ent.Comp.ExperienceCost || ent.Comp.LearnedLevel >= 100)
-            return false;
-
-        var oldMastery = GetMastery(ent.Comp.NetLevel);
-        (int, bool) rollResult = (0, false);
-
-        // This should roll as many times as experience cached experience.
-        int timesToRoll = ent.Comp.Experience / ent.Comp.ExperienceCost;
-        ent.Comp.Experience -= ent.Comp.ExperienceCost * timesToRoll;
-        (int, bool) rollInnard;
-        for (int i = 0; i < timesToRoll && ent.Comp.LearnedLevel < 100; i++)
+        // Arcane-Edit-Start
+        var previous = ent.Comp.LearnedLevel;
+        while (ent.Comp.LearnedLevel < cap && ent.Comp.Experience >= ent.Comp.ExperienceCost)
+        // Arcane-Edit-End
         {
-            rollInnard = RollPenetrating(ent);
-            rollResult = (rollInnard.Item1, rollInnard.Item2 || rollResult.Item2);
-            ent.Comp.LearnedLevel += rollResult.Item1;
+            // Arcane-Edit-Start
+            ent.Comp.Experience -= ent.Comp.ExperienceCost;
+            ent.Comp.LearnedLevel++;
+            // Arcane-Edit-End
         }
 
-        if (ent.Comp.LearnedLevel > 100) // Ensures Level doesn't go above 100.
-            ent.Comp.LearnedLevel = 100;
+        // Arcane-Edit-Start
+        // Books cannot bank experience past their cap for a later practice action.
+        if (ent.Comp.LearnedLevel >= cap)
+            ent.Comp.Experience = 0;
+        // Arcane-Edit-End
 
-        if (oldMastery != GetMastery(ent.Comp.NetLevel))
-            SkillPopup(Loc.GetString("knowledge-level-up-popup", ("knowledge", Name(ent)), ("mastery", GetMasteryString(ent).ToLower())), target);
-
-        return true;
+        // Arcane-Edit-Start
+        if (previous != ent.Comp.LearnedLevel)
+            SkillPopup(Loc.GetString("knowledge-level-up-popup", ("knowledge", Name(ent)), ("mastery", ent.Comp.LearnedLevel)), target);
+        // Arcane-Edit-End
     }
 
     public (ProtoId<KnowledgeCategoryPrototype> Category, KnowledgeInfo Info) GetKnowledgeInfo(Entity<KnowledgeComponent> ent)
@@ -355,17 +424,19 @@ public abstract partial class SharedKnowledgeSystem : CommonKnowledgeSystem
         var name = meta.EntityName;
         var desc = meta.EntityDescription;
         // Arcane-Edit-Start: the UI formats a level once per changed row
-        var knowledgeInfo = new KnowledgeInfo(name, desc, ent.Comp.Color, ent.Comp.Sprite, ent.Comp.LearnedLevel, ent.Comp.NetLevel, ent.Comp.Experience, ent.Comp.ExperienceCost, meta.EntityPrototype?.ID ?? name);
+        var knowledgeInfo = new KnowledgeInfo(name, desc, ent.Comp.Color, ent.Comp.Sprite, ent.Comp.LearnedLevel, ent.Comp.NetLevel, ent.Comp.Experience, ent.Comp.ExperienceCost, meta.EntityPrototype?.ID ?? name, ent.Comp.RoleBonus, ent.Comp.AntagBonus, ent.Comp.TemporaryLevel, ent.Comp.EquipmentLevel, ent.Comp.MaxLevel);
         // Arcane-Edit-End
         // TODO: make this an event raised on ent
         if (_langQuery.TryComp(ent, out var languageKnowledge))
         {
-            var locKey = (languageKnowledge.Speaks, languageKnowledge.Understands) switch
+            // Arcane-Edit-Start
+            var locKey = ent.Comp.NetLevel switch
             {
-                (true, true) => "knowledge-language-speaks-understands",
-                (true, false) => "knowledge-language-speaks",
-                _ => "knowledge-language-understands"
+                0 => "knowledge-language-unknown",
+                1 => "knowledge-language-understands",
+                _ => "knowledge-language-speaks-understands",
             };
+            // Arcane-Edit-End
 
             knowledgeInfo.Name = Loc.GetString(locKey, ("language", name));
         }
@@ -397,8 +468,12 @@ public abstract partial class SharedKnowledgeSystem : CommonKnowledgeSystem
         {
             if (existing.Comp.LearnedLevel < level)
             {
-                existing.Comp.LearnedLevel = level;
+                existing.Comp.LearnedLevel = Math.Clamp(level, KnowledgeComponent.MinSkillLevel, existing.Comp.MaxLevel); // Arcane-Edit: existing.Comp.LearnedLevel = level; > existing.Comp.LearnedLevel = Math.Clamp(level, KnowledgeComponent.MinSkillLevel, existing.Comp.MaxLevel);
                 Dirty(existing, existing.Comp);
+                // Arcane-Start
+                if (_langQuery.HasComp(existing) && ent.Comp.Holder is { } speaker)
+                    RefreshBorgLanguages(speaker);
+                // Arcane-End
             }
             return existing;
         }
@@ -411,7 +486,7 @@ public abstract partial class SharedKnowledgeSystem : CommonKnowledgeSystem
         }
 
         var comp = _query.Comp(unit);
-        comp.LearnedLevel = level;
+        comp.LearnedLevel = Math.Clamp(level, KnowledgeComponent.MinSkillLevel, comp.MaxLevel); // Arcane-Edit: comp.LearnedLevel = level; > comp.LearnedLevel = Math.Clamp(level, KnowledgeComponent.MinSkillLevel, comp.MaxLevel);
         Dirty(unit, comp);
 
         ent.Comp.KnowledgeDict[id] = unit;
@@ -442,7 +517,7 @@ public abstract partial class SharedKnowledgeSystem : CommonKnowledgeSystem
 
         mastery += GetMastery(unit.Comp.LearnedLevel);
         var level = GetInverseMastery(mastery);
-        unit.Comp.LearnedLevel = Math.Min(level, 100);
+        unit.Comp.LearnedLevel = Math.Clamp(level, KnowledgeComponent.MinSkillLevel, unit.Comp.MaxLevel); // Arcane-Edit: unit.Comp.LearnedLevel = Math.Min(level, 100); > unit.Comp.LearnedLevel = Math.Clamp(level, KnowledgeComponent.MinSkillLevel, unit.Comp.MaxLevel);
         Dirty(unit);
         return unit;
     }
@@ -611,6 +686,12 @@ public abstract partial class SharedKnowledgeSystem : CommonKnowledgeSystem
     /// </summary>
     public Entity<KnowledgeContainerComponent>? GetContainer(EntityUid uid)
     {
+        // Arcane-Start
+        if (TryComp<MMIComponent>(uid, out var mmi) && mmi.BrainSlot.ContainerSlot?.ContainedEntity is { } brain &&
+            _containerQuery.TryComp(brain, out var brainKnowledge))
+            return (brain, brainKnowledge);
+
+        // Arcane-End
         // if called with a brain, return itself
         if (_containerQuery.TryComp(uid, out var comp))
             return (uid, comp);
@@ -683,63 +764,35 @@ public abstract partial class SharedKnowledgeSystem : CommonKnowledgeSystem
         => GetMasteryString(GetMastery(ent.Comp.NetLevel));
 
     public override string GetMasteryString(int mastery)
-        => MasteryNames[Math.Clamp(mastery, 0, 4)];
+        => Math.Clamp(mastery, KnowledgeComponent.MinSkillLevel, KnowledgeComponent.MaxSkillLevel).ToString(); // Arcane-Edit: => MasteryNames[Math.Clamp(mastery, 0, 4)]; > => Math.Clamp(mastery, KnowledgeComponent.MinSkillLevel, KnowledgeComponent.MaxSkillLevel).ToString();
 
     public override int GetMastery(int level)
-        => level switch
-        {
-            >= 100 => 5, // 5th mastery doesn't exist, but we can use this to say max level
-            >= 88 => 4,
-            >= 75 => 3,
-            >= 50 => 2,
-            >= 25 => 1,
-            _ => 0,
-        };
+        => Math.Clamp(level, KnowledgeComponent.MinSkillLevel, KnowledgeComponent.MaxSkillLevel); // Arcane-Edit
 
     public override int GetMastery(EntityUid uid)
-        => GetMastery(GetLevel(uid));
+        => GetLevel(uid); // Arcane-Edit: => GetMastery(GetLevel(uid)); > => GetLevel(uid);
 
     /// <summary>
-    /// Get the level of a knowledge entity, defaulting to 0 for bad entities.
-    /// Applies temporary levels from e.g. equipment.
+    /// Gets effective proficiency, including independent role, antagonist and physical modifiers. <!-- Arcane-Edit -->
     /// </summary>
     public int GetLevel(EntityUid uid)
-        => _query.TryComp(uid, out var comp)
-            ? Math.Clamp(comp.NetLevel, 0, 100)
-            : 0;
+        => _query.TryComp(uid, out var comp) ? comp.NetLevel : KnowledgeComponent.MinSkillLevel; // Arcane-Edit
 
     public override int GetInverseMastery(int mastery)
-        => mastery switch
-        {
-            >= 5 => 100, // 5th mastery doesn't exist, but we can use this to say max level
-            >= 4 => 88,
-            >= 3 => 75,
-            >= 2 => 50,
-            >= 1 => 25,
-            _ => 0,
-        };
+        => GetMastery(mastery); // Arcane-Edit
 
-    private int DiceDictionary(Entity<KnowledgeComponent> ent, int shift = 0)
-    {
-        return (GetMastery(ent.Comp) + shift) switch
-        {
-            >= 4 => 3,
-            >= 3 => 4,
-            >= 2 => 6,
-            >= 1 => 8,
-            _ => 12,
-        };
-    }
-
-    public override float SharpCurve(Entity<KnowledgeComponent> knowledge, int offset = 0, float inverseScale = 100.0f)
+    public override float SharpCurve(Entity<KnowledgeComponent> knowledge, int offset = 0, float inverseScale = KnowledgeComponent.MaxSkillLevel) // Arcane-Edit
         => SharpCurve(knowledge.Comp.NetLevel, offset, inverseScale);
 
-    public float SharpCurve(int level, int offset = 0, float inverseScale = 100f)
+    public float SharpCurve(int level, int offset = 0, float inverseScale = KnowledgeComponent.MaxSkillLevel) // Arcane-Edit: public float SharpCurve(int level, int offset = 0, float inverseScale = 100f) > public float SharpCurve(int level, int offset = 0, float inverseScale = KnowledgeComponent.MaxSkillLevel)
     {
+        /* // Arcane-Edit-Start
         // ((level + offset)/inverseScale)^2
         // for level: [0, 100] and inverseScale = 100, this is just the graph of x^2 on [0, 1] :)
+        */ // Arcane-Edit-End
         var linear = (float) (level + offset) / inverseScale;
         return linear * linear;
+    /* // Arcane-Edit-Start
     }
 
     public (int, bool) RollPenetrating(Entity<KnowledgeComponent> ent)
@@ -761,6 +814,7 @@ public abstract partial class SharedKnowledgeSystem : CommonKnowledgeSystem
         }
 
         return (total, isCritical);
+    */ // Arcane-Edit-End
     }
 
     private Container EnsureContainer(Entity<KnowledgeContainerComponent> ent)

@@ -6,7 +6,7 @@
   graph: SheetPaper
   targetNode: paper sheet
   theory: {} # it's folding paper bro
-  useQuality: false
+#   useQuality: false # Arcane-Edit: useQuality: false > #   useQuality: false
 
 - type: construction
   parent: BaseRev
@@ -25,9 +25,7 @@
   canBuildInImpassable: false
   targetNode: finish
   category: construction-category-structures
-  theory:
-    FabricationKnowledge: 0
-  useQuality: false
+  theory: {} # Arcane-Edit
 
 - type: construction
   id: TripWire
@@ -37,10 +35,7 @@
   canBuildInImpassable: false
   targetNode: finish
   category: construction-category-structures
-  theory:
-    ElectronicsKnowledge: 1
-    MechanicsKnowledge: 1
-  useQuality: false
+  theory: {} # Arcane-Edit
 
 - type: construction
   id: PipeBombTrap
@@ -50,10 +45,7 @@
   canBuildInImpassable: false
   targetNode: finish
   category: construction-category-structures
-  theory:
-    ElectronicsKnowledge: 1
-    MechanicsKnowledge: 1
-  useQuality: false
+  theory: {} # Arcane-Edit
 
 - type: construction
   parent: BaseMaterial
@@ -78,9 +70,7 @@
   targetNode: finish
   category: construction-category-tools
   objectType: Item
-  theory:
-    FabricationKnowledge: 1
-  useQuality: false
+  theory: {} # Arcane-Edit
 
 - type: construction
   parent: BaseRepairItem
@@ -98,7 +88,4 @@
   targetNode: Shanker
   category: construction-category-clothing
   objectType: Item
-  theory:
-    FabricationKnowledge: 1
-  practical:
-    TailoringKnowledge: 1
+  theory: {} # Arcane-Edit

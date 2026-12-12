@@ -7,7 +7,7 @@
   description: A lightweight wooden baton for incapacitating people with. Delivers less-than-lethal force for incapacitation.
   components:
   - type: WeaponClass
-    class: NonLethal
+    class: MeleeWeapon # Arcane-Edit: class: NonLethal > class: MeleeWeapon
   - type: Sprite
     sprite: _Trauma/Objects/Weapons/Melee/billy_club.rsi
     state: icon

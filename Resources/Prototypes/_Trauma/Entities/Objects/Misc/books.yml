@@ -35,7 +35,7 @@
   - type: UseRequiresSight
   - type: KnowledgeGrantOnUse
     skills:
-      LanguageCodespeak: 100
+      LanguageCodespeak: 2 # Arcane-Edit: LanguageCodespeak: 100 > LanguageCodespeak: 2
   - type: Tag
     tags:
     - Book
@@ -55,7 +55,7 @@
   - type: UseRequiresSight
   - type: KnowledgeGrantOnUse
     skills:
-      LanguageMiltech: 100
+      LanguageMiltech: 2 # Arcane-Edit: LanguageMiltech: 100 > LanguageMiltech: 2
     singleUse: false
   - type: Tag
     tags:

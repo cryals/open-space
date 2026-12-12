@@ -6,7 +6,7 @@
   components:
   # <Trauma>
   - type: WeaponClass
-    class: Mining
+    class: MeleeWeapon # Arcane-Edit: class: Mining > class: MeleeWeapon
   # </Trauma>
   - type: Tag
     tags:
@@ -53,7 +53,7 @@
   components:
   # <Trauma>
   - type: WeaponClass
-    class: Mining
+    class: MeleeWeapon # Arcane-Edit: class: Mining > class: MeleeWeapon
   - type: PhysicalComposition
     materialComposition:
       Steel: 125

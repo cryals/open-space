@@ -33,12 +33,13 @@
     containers:
       entity_storage: !type:AllSelector
         children:
-        - id: SkillChipMarksmanship
-          amount: 3
-        - id: SkillChipNonLethal
-          amount: 3
-        - id: SkillChipShortBlade
-          amount: 3
+        # Arcane-Edit-Start
+        - id: SkillChipShootingT2
+        - id: SkillChipMeleeWeaponT2
+        - id: SkillChipShieldT2
+        - id: SkillChipUnarmedT2
+        - id: SkillChipThrowingT2
+        # Arcane-Edit-End
 
 - type: entity
   parent: GunSafeBaseSecure

@@ -1,0 +1,552 @@
+- type: entity
+  abstract: true
+  parent: BaseBrainChip
+  id: BaseArcaneSkillChip
+  components:
+  - type: SkillChipModifiers
+    skills: {}
+
+- type: entity
+  parent: BaseArcaneSkillChip
+  id: SkillChipShootingT1
+  name: shooting skill chip T1
+  description: A neural training chip that improves shooting proficiency by 1 level.
+  components:
+  - type: Sprite
+    sprite: _Arcane/Objects/Specific/brain_chips.rsi
+    layers:
+    - state: icon_t1
+  - type: SkillChipModifiers
+    debuffCategory: Combat
+    skills:
+      ShootingKnowledge: 1
+      FirstAidKnowledge: -1
+
+- type: entity
+  parent: BaseArcaneSkillChip
+  id: SkillChipShootingT2
+  name: shooting skill chip T2
+  description: A neural training chip that improves shooting proficiency by 2 levels.
+  components:
+  - type: Sprite
+    layers:
+    - state: icon
+  - type: SkillChipModifiers
+    debuffCategory: Combat
+    skills:
+      ShootingKnowledge: 2
+      FirstAidKnowledge: -1
+  - type: Contraband
+    allowedDepartments:
+    - Security
+    severity: Restricted
+
+- type: entity
+  parent: [BaseArcaneSkillChip, BaseSyndicateContraband]
+  id: SkillChipShootingT3
+  name: shooting skill chip T3
+  description: A neural training chip that improves shooting proficiency by 3 levels.
+  components:
+  - type: Sprite
+    sprite: _Trauma/Objects/Syndicate/syndicate_brain_chip.rsi
+    layers:
+    - state: icon
+  - type: SkillChipModifiers
+    debuffCategory: Combat
+    skills:
+      ShootingKnowledge: 3
+      FirstAidKnowledge: -1
+
+- type: entity
+  parent: BaseArcaneSkillChip
+  id: SkillChipMeleeWeaponT1
+  name: melee weapon skill chip T1
+  description: A neural training chip that improves melee weapon proficiency by 1 level.
+  components:
+  - type: Sprite
+    sprite: _Arcane/Objects/Specific/brain_chips.rsi
+    layers:
+    - state: icon_t1
+  - type: SkillChipModifiers
+    debuffCategory: None
+    skills:
+      MeleeWeaponKnowledge: 1
+
+- type: entity
+  parent: BaseArcaneSkillChip
+  id: SkillChipMeleeWeaponT2
+  name: melee weapon skill chip T2
+  description: A neural training chip that improves melee weapon proficiency by 2 levels.
+  components:
+  - type: Sprite
+    layers:
+    - state: icon
+  - type: SkillChipModifiers
+    debuffCategory: None
+    skills:
+      MeleeWeaponKnowledge: 2
+  - type: Contraband
+    allowedDepartments:
+    - Security
+    severity: Restricted
+
+- type: entity
+  parent: [BaseArcaneSkillChip, BaseSyndicateContraband]
+  id: SkillChipMeleeWeaponT3
+  name: melee weapon skill chip T3
+  description: A neural training chip that improves melee weapon proficiency by 3 levels.
+  components:
+  - type: Sprite
+    sprite: _Trauma/Objects/Syndicate/syndicate_brain_chip.rsi
+    layers:
+    - state: icon
+  - type: SkillChipModifiers
+    debuffCategory: None
+    skills:
+      MeleeWeaponKnowledge: 3
+
+- type: entity
+  parent: BaseArcaneSkillChip
+  id: SkillChipUnarmedT1
+  name: unarmed skill chip T1
+  description: A neural training chip that improves unarmed proficiency by 1 level.
+  components:
+  - type: Sprite
+    sprite: _Arcane/Objects/Specific/brain_chips.rsi
+    layers:
+    - state: icon_t1
+  - type: SkillChipModifiers
+    debuffCategory: None
+    skills:
+      MeleeKnowledge: 1
+
+- type: entity
+  parent: BaseArcaneSkillChip
+  id: SkillChipUnarmedT2
+  name: unarmed skill chip T2
+  description: A neural training chip that improves unarmed proficiency by 2 levels.
+  components:
+  - type: Sprite
+    layers:
+    - state: icon
+  - type: SkillChipModifiers
+    debuffCategory: None
+    skills:
+      MeleeKnowledge: 2
+  - type: Contraband
+    allowedDepartments:
+    - Security
+    - Cargo
+    severity: Restricted
+
+- type: entity
+  parent: [BaseArcaneSkillChip, BaseSyndicateContraband]
+  id: SkillChipUnarmedT3
+  name: unarmed skill chip T3
+  description: A neural training chip that improves unarmed proficiency by 3 levels.
+  components:
+  - type: Sprite
+    sprite: _Trauma/Objects/Syndicate/syndicate_brain_chip.rsi
+    layers:
+    - state: icon
+  - type: SkillChipModifiers
+    debuffCategory: None
+    skills:
+      MeleeKnowledge: 3
+
+- type: entity
+  parent: BaseArcaneSkillChip
+  id: SkillChipThrowingT1
+  name: throwing skill chip T1
+  description: A neural training chip that improves throwing proficiency by 1 level.
+  components:
+  - type: Sprite
+    sprite: _Arcane/Objects/Specific/brain_chips.rsi
+    layers:
+    - state: icon_t1
+  - type: SkillChipModifiers
+    debuffCategory: None
+    skills:
+      ThrowingKnowledge: 1
+
+- type: entity
+  parent: BaseArcaneSkillChip
+  id: SkillChipThrowingT2
+  name: throwing skill chip T2
+  description: A neural training chip that improves throwing proficiency by 2 levels.
+  components:
+  - type: Sprite
+    layers:
+    - state: icon
+  - type: SkillChipModifiers
+    debuffCategory: None
+    skills:
+      ThrowingKnowledge: 2
+  - type: Contraband
+    allowedDepartments:
+    - Security
+    - Cargo
+    severity: Restricted
+
+- type: entity
+  parent: [BaseArcaneSkillChip, BaseSyndicateContraband]
+  id: SkillChipThrowingT3
+  name: throwing skill chip T3
+  description: A neural training chip that improves throwing proficiency by 3 levels.
+  components:
+  - type: Sprite
+    sprite: _Trauma/Objects/Syndicate/syndicate_brain_chip.rsi
+    layers:
+    - state: icon
+  - type: SkillChipModifiers
+    debuffCategory: None
+    skills:
+      ThrowingKnowledge: 3
+
+- type: entity
+  parent: BaseArcaneSkillChip
+  id: SkillChipShieldT1
+  name: shield skill chip T1
+  description: A neural training chip that improves shield proficiency by 1 level.
+  components:
+  - type: Sprite
+    sprite: _Arcane/Objects/Specific/brain_chips.rsi
+    layers:
+    - state: icon_t1
+  - type: SkillChipModifiers
+    debuffCategory: None
+    skills:
+      ShieldKnowledge: 1
+
+- type: entity
+  parent: BaseArcaneSkillChip
+  id: SkillChipShieldT2
+  name: shield skill chip T2
+  description: A neural training chip that improves shield proficiency by 2 levels.
+  components:
+  - type: Sprite
+    layers:
+    - state: icon
+  - type: SkillChipModifiers
+    debuffCategory: None
+    skills:
+      ShieldKnowledge: 2
+  - type: Contraband
+    allowedDepartments:
+    - Security
+    severity: Restricted
+
+- type: entity
+  parent: [BaseArcaneSkillChip, BaseSyndicateContraband]
+  id: SkillChipShieldT3
+  name: shield skill chip T3
+  description: A neural training chip that improves shield proficiency by 3 levels.
+  components:
+  - type: Sprite
+    sprite: _Trauma/Objects/Syndicate/syndicate_brain_chip.rsi
+    layers:
+    - state: icon
+  - type: SkillChipModifiers
+    debuffCategory: None
+    skills:
+      ShieldKnowledge: 3
+
+- type: entity
+  parent: BaseArcaneSkillChip
+  id: SkillChipEngineeringT1
+  name: engineering skill chip T1
+  description: A neural training chip that improves engineering proficiency by 1 level.
+  components:
+  - type: Sprite
+    sprite: _Arcane/Objects/Specific/brain_chips.rsi
+    layers:
+    - state: icon_t1
+  - type: SkillChipModifiers
+    debuffCategory: Engineering
+    skills:
+      EngineeringKnowledge: 1
+      ShootingKnowledge: -1
+
+- type: entity
+  parent: BaseArcaneSkillChip
+  id: SkillChipEngineeringT2
+  name: engineering skill chip T2
+  description: A neural training chip that improves engineering proficiency by 2 levels.
+  components:
+  - type: Sprite
+    layers:
+    - state: icon
+  - type: SkillChipModifiers
+    debuffCategory: Engineering
+    skills:
+      EngineeringKnowledge: 2
+      ShootingKnowledge: -1
+  - type: Contraband
+    allowedDepartments:
+    - Engineering
+    - Science
+    - Cargo
+    severity: Restricted
+
+- type: entity
+  parent: [BaseArcaneSkillChip, BaseSyndicateContraband]
+  id: SkillChipEngineeringT3
+  name: engineering skill chip T3
+  description: A neural training chip that improves engineering proficiency by 3 levels.
+  components:
+  - type: Sprite
+    sprite: _Trauma/Objects/Syndicate/syndicate_brain_chip.rsi
+    layers:
+    - state: icon
+  - type: SkillChipModifiers
+    debuffCategory: Engineering
+    skills:
+      EngineeringKnowledge: 3
+      ShootingKnowledge: -1
+
+- type: entity
+  parent: BaseArcaneSkillChip
+  id: SkillChipFirstAidT1
+  name: first aid skill chip T1
+  description: A neural training chip that improves first aid proficiency by 1 level.
+  components:
+  - type: Sprite
+    sprite: _Arcane/Objects/Specific/brain_chips.rsi
+    layers:
+    - state: icon_t1
+  - type: SkillChipModifiers
+    debuffCategory: Medical
+    skills:
+      FirstAidKnowledge: 1
+      ShootingKnowledge: -1
+      MeleeKnowledge: -1
+      MeleeWeaponKnowledge: -1
+
+- type: entity
+  parent: BaseArcaneSkillChip
+  id: SkillChipFirstAidT2
+  name: first aid skill chip T2
+  description: A neural training chip that improves first aid proficiency by 2 levels.
+  components:
+  - type: Sprite
+    layers:
+    - state: icon
+  - type: SkillChipModifiers
+    debuffCategory: Medical
+    skills:
+      FirstAidKnowledge: 2
+      ShootingKnowledge: -1
+      MeleeKnowledge: -1
+      MeleeWeaponKnowledge: -1
+  - type: Contraband
+    allowedDepartments:
+    - Medical
+    severity: Restricted
+
+- type: entity
+  parent: [BaseArcaneSkillChip, BaseSyndicateContraband]
+  id: SkillChipFirstAidT3
+  name: first aid skill chip T3
+  description: A neural training chip that improves first aid proficiency by 3 levels.
+  components:
+  - type: Sprite
+    sprite: _Trauma/Objects/Syndicate/syndicate_brain_chip.rsi
+    layers:
+    - state: icon
+  - type: SkillChipModifiers
+    debuffCategory: Medical
+    skills:
+      FirstAidKnowledge: 3
+      ShootingKnowledge: -1
+      MeleeKnowledge: -1
+      MeleeWeaponKnowledge: -1
+
+- type: entity
+  parent: BaseArcaneSkillChip
+  id: SkillChipSurgeryT1
+  name: surgery skill chip T1
+  description: A neural training chip that improves surgery proficiency by 1 level.
+  components:
+  - type: Sprite
+    sprite: _Arcane/Objects/Specific/brain_chips.rsi
+    layers:
+    - state: icon_t1
+  - type: SkillChipModifiers
+    debuffCategory: Medical
+    skills:
+      SurgeryKnowledge: 1
+      ShootingKnowledge: -1
+      MeleeKnowledge: -1
+      MeleeWeaponKnowledge: -1
+
+- type: entity
+  parent: BaseArcaneSkillChip
+  id: SkillChipSurgeryT2
+  name: surgery skill chip T2
+  description: A neural training chip that improves surgery proficiency by 2 levels.
+  components:
+  - type: Sprite
+    layers:
+    - state: icon
+  - type: SkillChipModifiers
+    debuffCategory: Medical
+    skills:
+      SurgeryKnowledge: 2
+      ShootingKnowledge: -1
+      MeleeKnowledge: -1
+      MeleeWeaponKnowledge: -1
+  - type: Contraband
+    allowedDepartments:
+    - Medical
+    severity: Restricted
+
+- type: entity
+  parent: [BaseArcaneSkillChip, BaseSyndicateContraband]
+  id: SkillChipSurgeryT3
+  name: surgery skill chip T3
+  description: A neural training chip that improves surgery proficiency by 3 levels.
+  components:
+  - type: Sprite
+    sprite: _Trauma/Objects/Syndicate/syndicate_brain_chip.rsi
+    layers:
+    - state: icon
+  - type: SkillChipModifiers
+    debuffCategory: Medical
+    skills:
+      SurgeryKnowledge: 3
+      ShootingKnowledge: -1
+      MeleeKnowledge: -1
+      MeleeWeaponKnowledge: -1
+
+- type: entity
+  parent: BaseArcaneSkillChip
+  id: SkillChipClown
+  name: clown skill chip
+  description: Teaches the secrets of bananium craftsmanship.
+  components:
+  - type: SkillChipModifiers
+    skills:
+      BananiumKnowledge: 5
+
+- type: entity
+  parent: BaseArcaneSkillChip
+  id: SkillChipChef
+  name: chef skill chip
+  description: Teaches kitchen combat and Space Italian.
+  components:
+  - type: SkillChipModifiers
+    skills:
+      MartialArtCQCChef: 1
+      LanguageSpaceItalian: 2
+
+- type: entity
+  parent: BaseArcaneSkillChip
+  id: SkillChipLibrarian
+  name: librarian skill chip
+  description: Teaches forty-two languages. Tau Ceti Basic is known natively.
+  components:
+  - type: SkillChipModifiers
+    skills:
+      LanguageCat: 2
+      LanguageDog: 2
+      LanguageFox: 2
+      LanguageXeno: 2
+      LanguageMonkey: 2
+      LanguageMouse: 2
+      LanguageChicken: 2
+      LanguageDuck: 2
+      LanguageCow: 2
+      LanguageSheep: 2
+      LanguageKangaroo: 2
+      LanguagePig: 2
+      LanguageCrab: 2
+      LanguageKobold: 2
+      LanguageHissing: 2
+      LanguagePenguin: 2
+      LanguageDeer: 2
+      LanguageUniversal: 2
+      LanguageRobotTalk: 2
+      LanguageDroneTalk: 2
+      LanguagePsychomantic: 2
+      LanguageBlob: 2
+      LanguageEldritch: 2
+      LanguageRootSpeak: 2
+      LanguageMoffic: 2
+      LanguageDraconic: 2
+      LanguageBubblish: 2
+      LanguageNewKinPidgin: 2
+      LanguageXeeplian: 2
+      LanguageElyran: 2
+      LanguageFreespeak: 2
+      LanguageNovuNederic: 2
+      LanguageSolCommon: 2
+      LanguageTradeband: 2
+      LanguageSpaceItalian: 2
+      LanguageCarptongue: 2
+      LanguageFloorGoblin: 2
+      LanguageCheval: 2
+      LanguageBingle: 2
+      LanguageXenoHivemind: 2
+      LanguageAzaziba: 2
+      LanguageCalcic: 2
+
+- type: entity
+  parent: BaseArcaneSkillChip
+  id: SkillChipWizardUniversalT3
+  name: universal skill chip T3
+  description: Magically improves all eight main skills by three levels.
+  components:
+  - type: SkillChipModifiers
+    skills:
+      ShootingKnowledge: 3
+      MeleeWeaponKnowledge: 3
+      MeleeKnowledge: 3
+      ThrowingKnowledge: 3
+      ShieldKnowledge: 3
+      EngineeringKnowledge: 3
+      FirstAidKnowledge: 3
+      SurgeryKnowledge: 3
+
+- type: entity
+  parent: BaseArcaneSkillChip
+  id: SkillChipTiderDampener
+  name: neural combat dampener
+  description: Suppresses five combat skills. It cannot be removed by its wearer.
+  components:
+  - type: SkillChipModifiers
+    skills:
+      ShootingKnowledge: -5
+      MeleeWeaponKnowledge: -5
+      MeleeKnowledge: -5
+      ThrowingKnowledge: -5
+      ShieldKnowledge: -5
+  - type: OrganChip
+    canSelfRemove: false
+
+- type: entity
+  parent: BaseArcaneSkillChip
+  id: SkillChipCombatDampener
+  name: combat dampener
+  description: Suppresses five combat skills independently of chip resistance.
+  components:
+  - type: SkillChipModifiers
+    skills:
+      ShootingKnowledge: -5
+      MeleeWeaponKnowledge: -5
+      MeleeKnowledge: -5
+      ThrowingKnowledge: -5
+      ShieldKnowledge: -5
+
+- type: entity
+  parent: BaseArcaneSkillChip
+  id: SkillChipMindPurge
+  name: mind purge chip
+  description: Suppresses five combat skills independently of chip resistance.
+  components:
+  - type: SkillChipModifiers
+    skills:
+      ShootingKnowledge: -5
+      MeleeWeaponKnowledge: -5
+      MeleeKnowledge: -5
+      ThrowingKnowledge: -5
+      ShieldKnowledge: -5

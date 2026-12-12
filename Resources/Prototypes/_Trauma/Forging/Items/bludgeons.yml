@@ -9,9 +9,11 @@
   sprite: _Trauma/Objects/Specific/Forging/Unfinished/morningstar_head.rsi
   work: 300 # its a fucking morningstar
   cost: 2
-  skills:
-    MetalworkingKnowledge: 2
-    WeaponsKnowledge: 2
+# Arcane-Edit-Start
+#   skills:
+#     MetalworkingKnowledge: 2
+#     WeaponsKnowledge: 2
+# Arcane-Edit-End
 
 - type: forgedItem
   id: WarhammerHead
@@ -22,6 +24,8 @@
   sprite: _Trauma/Objects/Specific/Forging/Unfinished/warhammer_head.rsi
   work: 200 # its a fucking warhammer
   cost: 2
-  skills:
-    MetalworkingKnowledge: 2
-    WeaponsKnowledge: 2
+# Arcane-Edit-Start
+#   skills:
+#     MetalworkingKnowledge: 2
+#     WeaponsKnowledge: 2
+# Arcane-Edit-End

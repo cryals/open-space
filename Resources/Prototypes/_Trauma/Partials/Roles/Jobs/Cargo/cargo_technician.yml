@@ -5,6 +5,16 @@
   extendedAccess:
   - External
   special:
+  # Arcane-Start
+  - !type:RoleKnowledgeSpecial
+    skills:
+      MeleeWeaponKnowledge: 1
+      MeleeKnowledge: 2
+    chipPenaltyImmunity: {}
+  # Arcane-End
   - !type:OrganChipsSpecial
     chips:
-    - SkillChipEducation
+    # Arcane-Edit-Start
+    - SkillChipEngineeringT1
+    - SkillChipUnarmedT1
+    # Arcane-Edit-End

@@ -7,9 +7,7 @@
   category: construction-category-utilities
   placementMode: SnapgridCenter
   canBuildInImpassable: false
-  theory:
-    InfrastructureKnowledge: 0
-    ElectronicsKnowledge: 0
+  theory: {} # Arcane-Edit
 
 - type: construction
   parent: GasFilter

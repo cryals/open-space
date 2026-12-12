@@ -16,14 +16,13 @@ using Robust.Shared.Prototypes;
 namespace Content.IntegrationTests.Tests._Arcane.Knowledge;
 
 [TestOf(typeof(PracticeExperienceSystem))]
-public sealed class PracticeExperienceTest : GameTest
+public sealed partial class PracticeExperienceTest : GameTest
 {
     private static readonly EntProtoId Human = "MobHuman";
     private static readonly EntProtoId BoxingGloves = "ClothingHandsGlovesBoxingRed";
     private static readonly EntProtoId Capoeira = "MartialArtCapoeira";
     private static readonly EntProtoId Shooting = "ShootingKnowledge";
     private static readonly EntProtoId Pistol = "WeaponPistolMk58";
-    private static readonly EntProtoId PistolSkill = "KnowledgeWeaponsPistol";
     private static readonly EntProtoId Unarmed = SharedMeleeWeaponSystem.MeleeKnowledge;
 
     [SidedDependency(Side.Server)] private readonly SharedKnowledgeSystem _knowledge = null!;
@@ -61,24 +60,21 @@ public sealed class PracticeExperienceTest : GameTest
     }
 
     [Test]
-    public async Task ConfirmedShotTrainsGeneralAndWeaponClassSkillsAboveOldCap()
+    public async Task ConfirmedShotTrainsOnlyShooting()
     {
         await Server.WaitPost(() =>
         {
             var user = SSpawn(Human);
             var pistol = SSpawn(Pistol);
-            Learn(user, Shooting, 50);
-            Learn(user, PistolSkill, 50);
+            Learn(user, Shooting, 2);
 
             var ev = new AmmoShotUserEvent(pistol, new List<EntityUid>());
             SEntMan.EventBus.RaiseLocalEvent(user, ref ev);
             Assert.That(Experience(user, Shooting), Is.Zero);
-            Assert.That(Experience(user, PistolSkill), Is.Zero);
 
             ev.FiredProjectiles.Add(SSpawn(null));
             SEntMan.EventBus.RaiseLocalEvent(user, ref ev);
             Assert.That(Experience(user, Shooting), Is.EqualTo(2));
-            Assert.That(Experience(user, PistolSkill), Is.EqualTo(2));
 
             SDel(ev.FiredProjectiles[0]);
             SDel(pistol);
@@ -95,7 +91,7 @@ public sealed class PracticeExperienceTest : GameTest
             var target = SSpawn(Human);
             var gloves = SSpawn(BoxingGloves);
             var brain = _knowledge.GetContainer(user)!.Value;
-            var art = _knowledge.EnsureKnowledge(brain, Capoeira, 95)!.Value;
+            var art = _knowledge.EnsureKnowledge(brain, Capoeira)!.Value;
             _knowledge.ChangeMartialArts(brain, user, art.Owner);
 
             var hands = SComp<MeleeWeaponComponent>(user);
@@ -110,6 +106,10 @@ public sealed class PracticeExperienceTest : GameTest
             var attempts = SComp<CapoeiraParryWindowComponent>(user).Attempts;
             Assert.That(attempts, Has.Count.EqualTo(1));
             Assert.That(attempts[0].Chance, Is.EqualTo(0.1f));
+
+            art.Comp.LearnedLevel = 5;
+            SEntMan.EventBus.RaiseLocalEvent(gloves, hit, true);
+            Assert.That(attempts[^1].Chance, Is.EqualTo(0.5f));
 
             SDel(gloves);
             SDel(target);

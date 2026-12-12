@@ -9,9 +9,11 @@
   sprite: _Trauma/Objects/Specific/Forging/Unfinished/halberd_head.rsi
   work: 200 # its a fucking halberd
   cost: 3
-  skills:
-    MetalworkingKnowledge: 2
-    WeaponsKnowledge: 3
+# Arcane-Edit-Start
+#   skills:
+#     MetalworkingKnowledge: 2
+#     WeaponsKnowledge: 3
+# Arcane-Edit-End
 
 - type: forgedItem
   id: SpearHead
@@ -22,6 +24,8 @@
   sprite: _Trauma/Objects/Specific/Forging/Unfinished/spear_head.rsi
   work: 150
   cost: 2
-  skills:
-    MetalworkingKnowledge: 1
-    WeaponsKnowledge: 2
+# Arcane-Edit-Start
+#   skills:
+#     MetalworkingKnowledge: 1
+#     WeaponsKnowledge: 2
+# Arcane-Edit-End

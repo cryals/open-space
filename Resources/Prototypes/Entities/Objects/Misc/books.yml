@@ -332,6 +332,15 @@
   - type: GuideHelp
     guides:
     - Medical
+  # Arcane-Start
+  - type: KnowledgeGrantOnUse
+    singleUse: false
+    instant: false
+    skills:
+      FirstAidKnowledge: 1
+    experience:
+      FirstAidKnowledge: 15
+  # Arcane-End
 
 - type: entity
   id: BookHowToSurvive

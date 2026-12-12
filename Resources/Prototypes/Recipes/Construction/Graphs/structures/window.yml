@@ -7,36 +7,60 @@
         - to: plasmaWindow
           steps:
             - material: PlasmaGlass
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               amount: 2
               doAfter: 2
 
         - to: reinforcedWindow
           steps:
             - material: ReinforcedGlass
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               amount: 2
               doAfter: 2
 
         - to: tintedWindow
           steps:
             - material: ReinforcedGlass
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               amount: 2
               doAfter: 2
 
         - to: reinforcedPlasmaWindow
           steps:
             - material: ReinforcedPlasmaGlass
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               amount: 2
               doAfter: 3
 
         - to: uraniumWindow
           steps:
             - material: UraniumGlass
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               amount: 2
               doAfter: 2
 
         - to: reinforcedUraniumWindow
           steps:
             - material: ReinforcedUraniumGlass
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               amount: 2
               doAfter: 3
 
@@ -57,8 +81,16 @@
         - to: shuttleWindow
           steps:
             - material: Plasteel
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               amount: 2
             - material: ReinforcedGlass
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               amount: 2
               doAfter: 4
 
@@ -88,16 +120,40 @@
             - !type:DeleteEntity {}
           steps:
             - tool: Welding
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               doAfter: 5
             - tool: Screwing
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               doAfter: 1
             - tool: Prying
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               doAfter: 2
             - tool: Welding
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               doAfter: 5
             - tool: Screwing
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               doAfter: 1
             - tool: Anchoring
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               doAfter: 2
 
     - node: tintedWindow
@@ -111,12 +167,28 @@
             - !type:DeleteEntity {}
           steps:
             - tool: Screwing
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               doAfter: 1
             - tool: Prying
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               doAfter: 2
             - tool: Screwing
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               doAfter: 1
             - tool: Anchoring
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               doAfter: 2
 
     - node: plasmaWindow
@@ -130,12 +202,28 @@
             - !type:DeleteEntity {}
           steps:
             - tool: Screwing
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               doAfter: 2
             - tool: Prying
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               doAfter: 3
             - tool: Screwing
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               doAfter: 2
             - tool: Anchoring
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               doAfter: 3
 
     - node: reinforcedPlasmaWindow
@@ -149,16 +237,40 @@
             - !type:DeleteEntity {}
           steps:
             - tool: Welding
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               doAfter: 5
             - tool: Screwing
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               doAfter: 2
             - tool: Prying
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               doAfter: 3
             - tool: Welding
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               doAfter: 5
             - tool: Screwing
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               doAfter: 2
             - tool: Anchoring
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               doAfter: 3
 
     - node: uraniumWindow
@@ -172,12 +284,28 @@
             - !type:DeleteEntity {}
           steps:
             - tool: Screwing
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               doAfter: 2
             - tool: Prying
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               doAfter: 3
             - tool: Screwing
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               doAfter: 2
             - tool: Anchoring
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               doAfter: 3
 
     - node: reinforcedUraniumWindow
@@ -191,16 +319,40 @@
             - !type:DeleteEntity {}
           steps:
             - tool: Welding
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               doAfter: 5
             - tool: Screwing
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               doAfter: 2
             - tool: Prying
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               doAfter: 3
             - tool: Welding
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               doAfter: 5
             - tool: Screwing
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               doAfter: 2
             - tool: Anchoring
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               doAfter: 3
 
     # Arcane-Start
@@ -243,18 +395,50 @@
           steps:
           #To-Do: Add deconstruct visuals
             - tool: Welding
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               doAfter: 6
             - tool: Screwing
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               doAfter: 2
             - tool: Prying
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               doAfter: 3
             - tool: Welding
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               doAfter: 5
             - tool: Screwing
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               doAfter: 1
             - tool: Prying
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               doAfter: 2
             - tool: Welding
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               doAfter: 4
             - tool: Anchoring
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 2
+              # Arcane-End
               doAfter: 1

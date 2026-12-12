@@ -6,9 +6,7 @@
   graph: AutomationFilter
   category: construction-category-misc
   objectType: Item
-  theory:
-    ElectronicsKnowledge: 0
-  useQuality: false
+  theory: {} # Arcane-Edit
 
 - type: construction
   parent: BaseAutomationFilter

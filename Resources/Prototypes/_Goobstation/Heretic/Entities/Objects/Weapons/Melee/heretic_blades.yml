@@ -77,7 +77,7 @@
   description: A sickly green crescent blade, decorated with an ornamental eye. You feel like you're being watched...
   components:
   - type: WeaponClass
-    class: Knife # not a knife but uses short blade knowledge
+    class: MeleeWeapon # not a knife but uses short blade knowledge # Arcane-Edit: class: Knife # not a knife but uses short blade knowledge > class: MeleeWeapon # not a knife but uses short blade knowledge
   - type: LandAtCursor
   - type: UnholyItem
   - type: HereticBlade

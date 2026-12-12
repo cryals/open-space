@@ -6,7 +6,9 @@ using Content.Shared.Item;
 using Content.Shared.Popups;
 using Content.Shared.Stacks;
 using Content.Shared.Whitelist;
+/* // Arcane-Edit-Start
 using Content.Trauma.Common.Knowledge.Systems;
+*/ // Arcane-Edit-End
 using Robust.Shared.Containers;
 using System.Linq;
 
@@ -20,7 +22,9 @@ public sealed partial class EnchantingSystem : EntitySystem
     [Dependency] private EntityLookupSystem _lookup = default!;
     [Dependency] private EntityWhitelistSystem _whitelist = default!;
     [Dependency] private SharedContainerSystem _container = default!;
+    /* // Arcane-Edit-Start
     [Dependency] private CommonKnowledgeSystem _knowledge = default!;
+    */ // Arcane-Edit-End
     [Dependency] private EntityQuery<EnchantComponent> _query = default!;
     [Dependency] private EntityQuery<EnchantedComponent> _enchantedQuery = default!;
     [Dependency] private EntityQuery<ItemComponent> _itemQuery = default!;
@@ -32,7 +36,9 @@ public sealed partial class EnchantingSystem : EntitySystem
     private HashSet<Entity<EnchanterComponent>> _enchanters = new();
     private HashSet<Entity<EnchantedComponent>> _enchantedItems = new();
 
+    /* // Arcane-Edit-Start
     private static readonly EntProtoId MagicalLiteracy = "MagicalLiteracyKnowledge";
+    */ // Arcane-Edit-End
 
     public override void Initialize()
     {
@@ -55,18 +61,22 @@ public sealed partial class EnchantingSystem : EntitySystem
         if (!args.IsInDetailsRange)
             return;
 
+        /* // Arcane-Edit-Start
         var mastery = 0;
         if (_knowledge.GetKnowledge(args.Examiner, MagicalLiteracy) is { } skill)
             mastery = _knowledge.GetMastery(skill.Comp);
 
+        */ // Arcane-Edit-End
         using (args.PushGroup(nameof(EnchantedComponent)))
         {
             foreach (var uid in ent.Comp.Enchants)
             {
                 var comp = _query.Comp(uid);
+                /* // Arcane-Edit-Start
                 if (mastery < comp.Level)
                     continue;
 
+                */ // Arcane-Edit-End
                 var key = comp.ShowLevel ? "enchant-examine-level" : "enchant-examine";
                 args.PushMarkup(Loc.GetString(key, ("enchant", uid), ("level", comp.Level)));
             }

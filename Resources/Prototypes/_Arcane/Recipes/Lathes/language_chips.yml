@@ -1,0 +1,109 @@
+- type: latheRecipe
+  id: SkillChipLanguageTauCetiBasic
+  result: SkillChipLanguageTauCetiBasic
+  completetime: 2
+  materials:
+    Steel: 500
+    Glass: 500
+    Plastic: 100
+    Gold: 50
+    Silver: 50
+
+- type: latheRecipe
+  id: SkillChipLanguageBubblish
+  result: SkillChipLanguageBubblish
+  completetime: 2
+  materials:
+    Steel: 500
+    Glass: 500
+    Plastic: 100
+    Gold: 50
+    Silver: 50
+
+- type: latheRecipe
+  id: SkillChipLanguageDraconic
+  result: SkillChipLanguageDraconic
+  completetime: 2
+  materials:
+    Steel: 500
+    Glass: 500
+    Plastic: 100
+    Gold: 50
+    Silver: 50
+
+- type: latheRecipe
+  id: SkillChipLanguageSolCommon
+  result: SkillChipLanguageSolCommon
+  completetime: 2
+  materials:
+    Steel: 500
+    Glass: 500
+    Plastic: 100
+    Gold: 50
+    Silver: 50
+
+- type: latheRecipe
+  id: SkillChipLanguageRootSpeak
+  result: SkillChipLanguageRootSpeak
+  completetime: 2
+  materials:
+    Steel: 500
+    Glass: 500
+    Plastic: 100
+    Gold: 50
+    Silver: 50
+
+- type: latheRecipe
+  id: SkillChipLanguageMoffic
+  result: SkillChipLanguageMoffic
+  completetime: 2
+  materials:
+    Steel: 500
+    Glass: 500
+    Plastic: 100
+    Gold: 50
+    Silver: 50
+
+- type: latheRecipe
+  id: SkillChipLanguageCheval
+  result: SkillChipLanguageCheval
+  completetime: 2
+  materials:
+    Steel: 500
+    Glass: 500
+    Plastic: 100
+    Gold: 50
+    Silver: 50
+
+- type: latheRecipe
+  id: SkillChipLanguageNewKinPidgin
+  result: SkillChipLanguageNewKinPidgin
+  completetime: 2
+  materials:
+    Steel: 500
+    Glass: 500
+    Plastic: 100
+    Gold: 50
+    Silver: 50
+
+- type: latheRecipe
+  id: SkillChipLanguageKarshan
+  result: SkillChipLanguageKarshan
+  completetime: 2
+  materials:
+    Steel: 500
+    Glass: 500
+    Plastic: 100
+    Gold: 50
+    Silver: 50
+
+- type: latheRecipe
+  id: SkillChipLanguageDwarvish
+  result: SkillChipLanguageDwarvish
+  completetime: 2
+  materials:
+    Steel: 500
+    Glass: 500
+    Plastic: 100
+    Gold: 50
+    Silver: 50

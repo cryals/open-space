@@ -1,6 +1,7 @@
 - type: vendingMachineInventory
   id: EngiVendInventory
   startingInventory:
+    SkillChipEngineeringT2: 2 # Arcane
     ClothingEyesGlassesMeson: 4
     ClothingEyesGlassesThermal: 4
     ClothingEyesHudDiagnostic: 8 # Trauma - was 4

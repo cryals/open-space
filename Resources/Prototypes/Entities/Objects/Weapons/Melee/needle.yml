@@ -7,7 +7,7 @@
   # <Trauma>
   - type: ThrowableBlocked
   - type: WeaponClass
-    class: Polearm # :^)
+    class: MeleeWeapon # :^) # Arcane-Edit: class: Polearm # :^) > class: MeleeWeapon # :^)
   # </Trauma>
   - type: Sprite
     sprite: Objects/Weapons/Melee/needle.rsi

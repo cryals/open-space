@@ -1,0 +1,123 @@
+- type: entity
+  parent: BaseKnowledge
+  id: ShootingKnowledge
+  name: Shooting
+  description: Controls firearm spread, spread accumulation and camera recoil.
+  components:
+  - type: Knowledge
+    category: RangedCombat
+    color: "#f71818"
+    costs: [0, 1, 2, 3]
+    timeBetweenExperience: 1
+
+- type: entity
+  parent: BaseKnowledge
+  id: ThrowingKnowledge
+  name: Throwing
+  description: Improves the speed and precision of thrown objects.
+  components:
+  - type: Knowledge
+    category: Physical
+    color: "#5cff5c"
+    costs: [0, 1, 2, 3]
+    timeBetweenExperience: 1
+  - type: ThrowInsertKnowledge
+    curve: !type:LinearSkillCurve
+      curveScale: 0.5
+      curveOffset: 0.8
+
+- type: entity
+  parent: BaseKnowledge
+  id: MeleeKnowledge
+  name: Unarmed combat
+  description: Adds one point of punch and shove stamina damage per level.
+  components:
+  - type: Knowledge
+    category: MeleeCombat
+    color: "#f71818"
+    costs: [0, 1, 2, 3]
+    timeBetweenExperience: 1
+
+- type: entity
+  parent: BaseKnowledge
+  id: MeleeWeaponKnowledge
+  name: Melee weapons
+  description: Improves regular damage with melee weapons.
+  components:
+  - type: Knowledge
+    category: MeleeCombat
+    color: "#f71818"
+    costs: [0, 1, 2, 3]
+    timeBetweenExperience: 1
+
+- type: entity
+  parent: BaseKnowledge
+  id: ShieldKnowledge
+  name: Shields
+  description: Improves the fraction of incoming damage blocked by shields.
+  components:
+  - type: Knowledge
+    category: MeleeCombat
+    color: "#f71818"
+    costs: [0, 1, 2, 3]
+    timeBetweenExperience: 1
+  - type: BlockFractionKnowledge
+    curve: !type:LinearSkillCurve
+      curveScale: 0.5
+      curveOffset: 0.8
+
+- type: entity
+  parent: BaseKnowledge
+  id: SurgeryKnowledge
+  name: Surgery
+  description: Improves the speed of surgery steps.
+  components:
+  - type: Knowledge
+    category: Medical
+    color: "#1865d8"
+    costs: [0, 1, 2, 3]
+    timeBetweenExperience: 1
+  - type: MedicalTimeKnowledge
+    multipliers:
+      0: 1.2
+      1: 1.1
+      2: 1
+      3: 0.9
+      4: 0.8
+      5: 0.7
+
+- type: entity
+  parent: BaseKnowledge
+  id: FirstAidKnowledge
+  name: First aid
+  description: Improves injection speed and treatment with ointments and bandages.
+  components:
+  - type: Knowledge
+    category: Medical
+    color: "#1865d8"
+    costs: [0, 1, 2, 3]
+    timeBetweenExperience: 1
+  - type: InjectTimeKnowledge
+    curve: !type:LinearSkillCurve
+      curveScale: -0.5
+      curveOffset: 1.2
+  - type: MedicalTimeKnowledge
+    multipliers:
+      0: 1.2
+      1: 1.1
+      2: 1
+      3: 0.9
+      4: 0.8
+      5: 0.7
+
+- type: entity
+  parent: BaseKnowledge
+  id: EngineeringKnowledge
+  name: Engineering
+  description: Improves tool and construction speed and unlocks advanced construction.
+  components:
+  - type: Knowledge
+    category: Crafting
+    color: "#0ba881"
+    costs: [0, 1, 2, 3]
+    timeBetweenExperience: 1

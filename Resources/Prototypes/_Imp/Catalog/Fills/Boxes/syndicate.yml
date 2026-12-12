@@ -59,7 +59,7 @@
       storagebase: !type:AllSelector
         children:
         - id: WeaponPlasmaAdder
-        - id: SkillChipPistol
+#         - id: SkillChipPistol # Arcane-Edit: - id: SkillChipPistol > #         - id: SkillChipPistol
         - id: EchionCanister
 
 - type: entity
@@ -72,6 +72,6 @@
       storagebase: !type:AllSelector
         children:
         - id: WeaponPlasmaAkurra
-        - id: SkillChipRifle
+#         - id: SkillChipRifle # Arcane-Edit: - id: SkillChipRifle > #         - id: SkillChipRifle
         - id: EchionCanister
           amount: 4

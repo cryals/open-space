@@ -6,9 +6,7 @@
   targetNode: finish
   category: construction-category-demonology
   objectType: Item
-  theory:
-    MagicalLiteracyKnowledge: 1
-  useQuality: false
+  theory: {} # Arcane-Edit
 
 - type: construction
   parent: BaseDemonology

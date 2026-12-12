@@ -51,5 +51,8 @@
 - type: entity
   id: MobArachnid
   components:
+  - type: KnowledgeGrant
+    skills:
+      SpiderCraftKnowledge: 4
   - type: Damageable
     damageModifierSet: Arachnid

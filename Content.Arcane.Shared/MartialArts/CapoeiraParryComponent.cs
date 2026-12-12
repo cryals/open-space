@@ -10,13 +10,13 @@ public sealed partial class CapoeiraParryComponent : Component
     /// The level this starts working at, with <see cref="MinChance"/>.
     /// </summary>
     [DataField]
-    public int MinLevel = 95;
+    public int MinLevel = 0;
 
     /// <summary>
     /// The level that reaches <see cref="MaxChance"/>.
     /// </summary>
     [DataField]
-    public int MaxLevel = 100;
+    public int MaxLevel = 5;
 
     /// <summary>
     /// The chance to deflect an attack at <see cref="MinLevel"/>.

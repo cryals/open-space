@@ -27,7 +27,7 @@ public sealed partial class
         {
             if (_knowledge.EnsureKnowledge(brain, id) is { } unit)
             {
-                unit.Comp.TemporaryLevel += level;
+                unit.Comp.EquipmentLevel += level; // Arcane-Edit: effect bonuses are independent of physical chips
                 Dirty(unit);
             }
         }

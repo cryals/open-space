@@ -1,0 +1,99 @@
+- type: entity
+  parent: BaseArcaneSkillChip
+  id: SkillChipLanguageTauCetiBasic
+  name: Tau Ceti Basic language chip
+  description: A neural language chip that allows its wearer to understand and speak Tau Ceti Basic.
+  components:
+  - type: SkillChipModifiers
+    skills:
+      LanguageTauCetiBasic: 2
+
+- type: entity
+  parent: BaseArcaneSkillChip
+  id: SkillChipLanguageBubblish
+  name: Bubblish language chip
+  description: A neural language chip that allows its wearer to understand and speak Bubblish.
+  components:
+  - type: SkillChipModifiers
+    skills:
+      LanguageBubblish: 2
+
+- type: entity
+  parent: BaseArcaneSkillChip
+  id: SkillChipLanguageDraconic
+  name: Draconic language chip
+  description: A neural language chip that allows its wearer to understand and speak Draconic.
+  components:
+  - type: SkillChipModifiers
+    skills:
+      LanguageDraconic: 2
+
+- type: entity
+  parent: BaseArcaneSkillChip
+  id: SkillChipLanguageSolCommon
+  name: Sol Common language chip
+  description: A neural language chip that allows its wearer to understand and speak Sol Common.
+  components:
+  - type: SkillChipModifiers
+    skills:
+      LanguageSolCommon: 2
+
+- type: entity
+  parent: BaseArcaneSkillChip
+  id: SkillChipLanguageRootSpeak
+  name: Root Speak language chip
+  description: A neural language chip that allows its wearer to understand and speak Root Speak.
+  components:
+  - type: SkillChipModifiers
+    skills:
+      LanguageRootSpeak: 2
+
+- type: entity
+  parent: BaseArcaneSkillChip
+  id: SkillChipLanguageMoffic
+  name: Moffic language chip
+  description: A neural language chip that allows its wearer to understand and speak Moffic.
+  components:
+  - type: SkillChipModifiers
+    skills:
+      LanguageMoffic: 2
+
+- type: entity
+  parent: BaseArcaneSkillChip
+  id: SkillChipLanguageCheval
+  name: Cheval language chip
+  description: A neural language chip that allows its wearer to understand and speak Cheval.
+  components:
+  - type: SkillChipModifiers
+    skills:
+      LanguageCheval: 2
+
+- type: entity
+  parent: BaseArcaneSkillChip
+  id: SkillChipLanguageNewKinPidgin
+  name: New Kin Pidgin language chip
+  description: A neural language chip that allows its wearer to understand and speak New Kin Pidgin.
+  components:
+  - type: SkillChipModifiers
+    skills:
+      LanguageNewKinPidgin: 2
+
+- type: entity
+  parent: BaseArcaneSkillChip
+  id: SkillChipLanguageKarshan
+  name: Karshan language chip
+  description: A neural language chip that allows its wearer to understand and speak Karshan.
+  components:
+  - type: SkillChipModifiers
+    skills:
+      LanguageKarshan: 2
+
+- type: entity
+  parent: BaseArcaneSkillChip
+  id: SkillChipLanguageDwarvish
+  name: Dwarvish language chip
+  description: A neural language chip that allows its wearer to understand and speak Dwarvish.
+  components:
+  - type: SkillChipModifiers
+    skills:
+      LanguageDwarvish: 2

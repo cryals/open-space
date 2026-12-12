@@ -1,0 +1,12 @@
+- type: entityTable
+  id: MaintenanceSkillChips
+  table: !type:GroupSelector
+    children:
+    - id: SkillChipShootingT1
+    - id: SkillChipThrowingT1
+    - id: SkillChipUnarmedT1
+    - id: SkillChipMeleeWeaponT1
+    - id: SkillChipShieldT1
+    - id: SkillChipSurgeryT1
+    - id: SkillChipFirstAidT1
+    - id: SkillChipEngineeringT1

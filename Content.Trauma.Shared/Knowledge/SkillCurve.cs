@@ -3,7 +3,7 @@
 namespace Content.Trauma.Shared.Knowledge;
 
 /// <summary>
-/// A skill curve which takes skills from 0 to 100 and outputs a float around 1 by default.
+/// A skill curve which takes skills from zero to five and outputs a float around one by default. <!-- Arcane-Edit: 0..100 > 0..5 -->
 /// Use a graphing calculator when working with these.
 /// </summary>
 [ImplicitDataDefinitionForInheritors]
@@ -39,7 +39,7 @@ public abstract partial class SkillCurve
 
     public float GetCurve(int skill)
         // skill is always within [0, 1] before any variables are applied
-        => GetFinalValue(0.01f * skill);
+        => GetFinalValue((float) skill / Content.Trauma.Common.Knowledge.Components.KnowledgeComponent.MaxSkillLevel); // Arcane-Edit: 0.01 * skill > skill / maximum level
 
     internal float GetFinalValue(float x)
     {

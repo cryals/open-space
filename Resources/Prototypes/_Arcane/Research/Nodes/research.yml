@@ -210,13 +210,13 @@
   technologyPrerequisites:
   - FundamentalScience
   recipeUnlocks:
-  - BasicGalaticCommonTranslatorImplanter
+  - SkillChipLanguageTauCetiBasic
   - BubblishTranslator
   - DraconicTranslator
   - SolCommonTranslator
   - RootSpeakTranslator
   - MofficTranslator
-  - ChevalTranslatorImplanter
+  - SkillChipLanguageCheval
   - NewKinPidginTranslator
   - KarshanTranslator
   - DwarvishTranslator
@@ -227,8 +227,8 @@
   name: research-technology-advanced-translation
   description: research-technology-advanced-translation-desc
   icon:
-    sprite: Objects/Specific/Medical/implanter.rsi
-    state: implanter0
+    sprite: _Trauma/Objects/Specific/brain_chips.rsi
+    state: icon
   discipline: Scientific
   tier: 3
   pointCosts:
@@ -237,15 +237,14 @@
   technologyPrerequisites:
   - BasicTranslation
   recipeUnlocks:
-  - AdvancedGalaticCommonTranslatorImplanter
-  - BubblishTranslatorImplanter
-  - DraconicTranslatorImplanter
-  - SolCommonTranslatorImplanter
-  - RootSpeakTranslatorImplanter
-  - MofficTranslatorImplanter
-  - NewKinPidginTranslatorImplanter
+  - SkillChipLanguageBubblish
+  - SkillChipLanguageDraconic
+  - SkillChipLanguageSolCommon
+  - SkillChipLanguageRootSpeak
+  - SkillChipLanguageMoffic
+  - SkillChipLanguageNewKinPidgin
   - AnimalTranslator
   - XenoTranslator
-  - KarshanTranslatorImplanter
-  - DwarvishTranslatorImplanter
+  - SkillChipLanguageKarshan
+  - SkillChipLanguageDwarvish
   position: -1,9

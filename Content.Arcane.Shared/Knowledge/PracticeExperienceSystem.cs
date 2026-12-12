@@ -37,9 +37,9 @@ public sealed partial class PracticeExperienceSystem : EntitySystem
         if (!args.IsHit || args.Handled || !HitLivingTarget(args))
             return;
 
-        var skill = args.Weapon == args.User
+        EntProtoId? skill = _weaponClass.IsUnarmed(args.User, args.Weapon)
             ? SharedMeleeWeaponSystem.MeleeKnowledge
-            : _weaponClass.GetKnowledge(args.Weapon);
+            : WeaponClassSystem.MeleeWeaponKnowledge;
 
         if (skill is { } id)
             AddExperience(args.User, id, WeaponExperience);

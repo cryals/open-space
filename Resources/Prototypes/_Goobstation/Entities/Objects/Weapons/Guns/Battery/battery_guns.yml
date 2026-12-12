@@ -7,7 +7,7 @@
   abstract: true
   components:
   - type: WeaponClass
-    class: Laser
+    class: Ranged # Arcane-Edit: class: Laser > class: Ranged
   - type: Sprite
   - type: Item
     size: Huge

@@ -5,7 +5,7 @@
   id: BaseShield
   components:
   - type: WeaponClass
-    class: Shield
+    class: MeleeWeapon # Arcane-Edit: class: Shield > class: MeleeWeapon
   - type: DisarmMalus
     malus: 1
   - type: CosmicTransmutable

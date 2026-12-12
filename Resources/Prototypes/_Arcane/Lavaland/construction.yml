@@ -169,7 +169,6 @@
   id: AshFlowersCloth
   graph: ArcaneLavalandCloth
   theory: {}
-  useQuality: false
   startNode: start
   targetNode: cloth
   category: construction-category-materials
@@ -179,7 +178,6 @@
   id: PaleFlowersCloth
   graph: ArcaneLavalandCloth
   theory: {}
-  useQuality: false
   startNode: paleflower
   targetNode: cloth
   category: construction-category-materials
@@ -189,7 +187,6 @@
   id: AshwoodStick
   graph: AshwoodStick
   theory: {}
-  useQuality: false
   startNode: start
   targetNode: stick
   category: construction-category-materials
@@ -199,7 +196,6 @@
   id: WoodStick
   graph: WoodStick
   theory: {}
-  useQuality: false
   startNode: start
   targetNode: stick
   category: construction-category-materials

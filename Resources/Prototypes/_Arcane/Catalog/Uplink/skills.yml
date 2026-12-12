@@ -1,0 +1,87 @@
+- type: listing
+  id: UplinkSkillChipShootingT3
+  name: uplink-skill-chip-shooting-t3-name
+  description: uplink-skill-chip-shooting-t3-desc
+  productEntity: SkillChipShootingT3
+  cost:
+    Telecrystal: 5
+  discountCategory: null
+  categories:
+  - UplinkSkills
+
+- type: listing
+  id: UplinkSkillChipMeleeWeaponT3
+  name: uplink-skill-chip-meleeweapon-t3-name
+  description: uplink-skill-chip-meleeweapon-t3-desc
+  productEntity: SkillChipMeleeWeaponT3
+  cost:
+    Telecrystal: 5
+  discountCategory: null
+  categories:
+  - UplinkSkills
+
+- type: listing
+  id: UplinkSkillChipUnarmedT3
+  name: uplink-skill-chip-unarmed-t3-name
+  description: uplink-skill-chip-unarmed-t3-desc
+  productEntity: SkillChipUnarmedT3
+  cost:
+    Telecrystal: 5
+  discountCategory: null
+  categories:
+  - UplinkSkills
+
+- type: listing
+  id: UplinkSkillChipThrowingT3
+  name: uplink-skill-chip-throwing-t3-name
+  description: uplink-skill-chip-throwing-t3-desc
+  productEntity: SkillChipThrowingT3
+  cost:
+    Telecrystal: 5
+  discountCategory: null
+  categories:
+  - UplinkSkills
+
+- type: listing
+  id: UplinkSkillChipShieldT3
+  name: uplink-skill-chip-shield-t3-name
+  description: uplink-skill-chip-shield-t3-desc
+  productEntity: SkillChipShieldT3
+  cost:
+    Telecrystal: 5
+  discountCategory: null
+  categories:
+  - UplinkSkills
+
+- type: listing
+  id: UplinkSkillChipEngineeringT3
+  name: uplink-skill-chip-engineering-t3-name
+  description: uplink-skill-chip-engineering-t3-desc
+  productEntity: SkillChipEngineeringT3
+  cost:
+    Telecrystal: 5
+  discountCategory: null
+  categories:
+  - UplinkSkills
+
+- type: listing
+  id: UplinkSkillChipFirstAidT3
+  name: uplink-skill-chip-firstaid-t3-name
+  description: uplink-skill-chip-firstaid-t3-desc
+  productEntity: SkillChipFirstAidT3
+  cost:
+    Telecrystal: 5
+  discountCategory: null
+  categories:
+  - UplinkSkills
+
+- type: listing
+  id: UplinkSkillChipSurgeryT3
+  name: uplink-skill-chip-surgery-t3-name
+  description: uplink-skill-chip-surgery-t3-desc
+  productEntity: SkillChipSurgeryT3
+  cost:
+    Telecrystal: 5
+  discountCategory: null
+  categories:
+  - UplinkSkills

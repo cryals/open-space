@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+/* // Arcane-Edit-Start
 using Content.Trauma.Common.Quality;
+*/ // Arcane-Edit-End
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype.Array;
 
@@ -15,6 +17,7 @@ public sealed partial class ConstructionPrototype
     [DataField(required: true)]
     public Dictionary<EntProtoId, int> Theory = new();
 
+    /* // Arcane-Edit-Start
     /// <summary>
     /// If non-null, the skills you need to make a normal quality item.
     /// This lets you make something easy to understand how to make but hard to do well.
@@ -33,4 +36,5 @@ public sealed partial class ConstructionPrototype
     /// </summary>
     [DataField]
     public bool UseQuality = true;
+    */ // Arcane-Edit-End
 }

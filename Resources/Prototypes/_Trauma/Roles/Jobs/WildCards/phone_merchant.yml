@@ -12,6 +12,12 @@
   access:
   - Service
   - Maintenance
+  # Arcane-Start
+  special:
+  - !type:RoleKnowledgeSpecial
+    skills: {}
+    chipPenaltyImmunity: {}
+  # Arcane-End
 
 - type: startingGear
   id: PhoneMerchantGear

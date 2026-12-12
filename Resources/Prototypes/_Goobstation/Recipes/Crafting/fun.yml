@@ -6,7 +6,4 @@
   targetNode: toygrenade
   category: construction-category-misc
   objectType: Item
-  theory:
-    FabricationKnowledge: 0
-  practical:
-    MetalworkingKnowledge: 2
+  theory: {} # Arcane-Edit

@@ -25,19 +25,24 @@
   id: RandomSkillbook
   table: !type:GroupSelector
     children:
-    - id: BookJanitor
+#     - id: BookJanitor # Arcane-Edit: - id: BookJanitor > #     - id: BookJanitor
     - id: BookFabrication
     - id: BookSurvival
-    - id: BookDoors
+#     - id: BookDoors # Arcane-Edit: - id: BookDoors > #     - id: BookDoors
     - id: BookAirlocks
     - id: BookBananium
-    - id: BookBots
-    - id: BookFurniture
+# Arcane-Edit-Start
+#     - id: BookBots
+#     - id: BookFurniture
+# Arcane-Edit-End
     - id: BookInfrastructure
     - id: BookElectronics
     - id: BookWalls
     - id: BookWindows
-    - id: BookSmokeables
+    # Arcane-Edit-Start
+    - id: BookSurgery
+    - id: BookShield
+    # Arcane-Edit-End
 
 - type: entity
   parent: BaseItem
@@ -76,6 +81,7 @@
     instant: true
 
 # TODO: These should just give you an xp gain buff rather than make you stronger bruh
+
 - type: entity
   parent: BookSkillbook
   id: BookSchematic
@@ -99,24 +105,14 @@
     - state: melee
   - type: KnowledgeGrantOnUse
     skills:
-      MeleeKnowledge: 30
-      WeaponsKnowledge: 50
-      KnowledgeWeaponsPolearm: 30
-      KnowledgeWeaponsShortBlade: 30
-      KnowledgeWeaponsLongBlade: 30
-      KnowledgeWeaponsBludgeon: 30
-      KnowledgeWeaponsNonLethal: 30 # For Rev Mace
+      MeleeWeaponKnowledge: 1 # Arcane-Edit
     experience:
-      MeleeKnowledge: 15
-      WeaponsKnowledge: 15
-      KnowledgeWeaponsPolearm: 15
-      KnowledgeWeaponsShortBlade: 15
-      KnowledgeWeaponsLongBlade: 15
-      KnowledgeWeaponsBludgeon: 15
-      KnowledgeWeaponsNonLethal: 15
+      MeleeWeaponKnowledge: 15 # Arcane-Edit
     doAfter: 2
-
-# Shooting
+# Arcane-Edit-Start
+#
+# # Shooting
+# Arcane-Edit-End
 
 - type: entity
   parent: [BookSkillbook, BaseRevMinorContraband]
@@ -130,24 +126,14 @@
     - state: shooting
   - type: KnowledgeGrantOnUse
     skills:
-      ShootingKnowledge: 30
-      GunsmithingKnowledge: 30
-      KnowledgeWeaponsPistol: 30
-      KnowledgeWeaponsSMG: 30
-      KnowledgeWeaponsShotgun: 30
-      KnowledgeWeaponsRifle: 30
-      KnowledgeWeaponsHeavy: 30 # For Flamethrower/RPG
+      ShootingKnowledge: 1 # Arcane-Edit
     experience:
-      ShootingKnowledge: 5
-      GunsmithingKnowledge: 5
-      KnowledgeWeaponsPistol: 5
-      KnowledgeWeaponsSMG: 5
-      KnowledgeWeaponsShotgun: 5
-      KnowledgeWeaponsRifle: 5
-      KnowledgeWeaponsHeavy: 5
+      ShootingKnowledge: 15 # Arcane-Edit
     doAfter: 2
-
-# Magic
+# Arcane-Edit-Start
+#
+# # Magic
+# Arcane-Edit-End
 
 - type: entity
   parent: BookSkillbook
@@ -159,16 +145,7 @@
   - type: Sprite
     layers:
     - state: janitor
-  - type: KnowledgeGrantOnUse
-    skills:
-      ThrowingKnowledge: 25
-      JanitorKnowledge: 25
-    experience:
-      ThrowingKnowledge: 3
-      JanitorKnowledge: 3
-    doAfter: 2
-
-# Fabrication
+  - !Remove type: KnowledgeGrantOnUse # Arcane-Edit
 
 - type: entity
   parent: BookSkillbook
@@ -182,9 +159,9 @@
     - state: fabrication
   - type: KnowledgeGrantOnUse
     skills:
-      FabricationKnowledge: 10
+      EngineeringKnowledge: 1 # Arcane-Edit: FabricationKnowledge: 10 > EngineeringKnowledge: 1
     experience:
-      FabricationKnowledge: 3
+      EngineeringKnowledge: 5 # Arcane-Edit: FabricationKnowledge: 3 > EngineeringKnowledge: 5
     doAfter: 2
 
 - type: entity
@@ -199,12 +176,14 @@
     - state: fabrication
   - type: KnowledgeGrantOnUse
     skills:
-      FabricationKnowledge: 25
+      EngineeringKnowledge: 1 # Arcane-Edit: FabricationKnowledge: 25 > EngineeringKnowledge: 1
     experience:
-      FabricationKnowledge: 4
+      EngineeringKnowledge: 5 # Arcane-Edit: FabricationKnowledge: 4 > EngineeringKnowledge: 5
     doAfter: 2
-
-# Carving
+# Arcane-Edit-Start
+#
+# # Carving
+# Arcane-Edit-End
 
 - type: entity
   parent: BookSkillbook
@@ -218,9 +197,9 @@
     - state: fabrication
   - type: KnowledgeGrantOnUse
     skills:
-      CarvingKnowledge: 10
+      ThrowingKnowledge: 1 # Arcane-Edit: CarvingKnowledge: 10 > ThrowingKnowledge: 1
     experience:
-      CarvingKnowledge: 3
+      ThrowingKnowledge: 15 # Arcane-Edit: CarvingKnowledge: 3 > ThrowingKnowledge: 15
     doAfter: 2
 
 - type: entity
@@ -235,12 +214,14 @@
     - state: fabrication
   - type: KnowledgeGrantOnUse
     skills:
-      CarvingKnowledge: 25
+      ThrowingKnowledge: 1 # Arcane-Edit: CarvingKnowledge: 25 > ThrowingKnowledge: 1
     experience:
-      CarvingKnowledge: 4
+      ThrowingKnowledge: 15 # Arcane-Edit: CarvingKnowledge: 4 > ThrowingKnowledge: 15
     doAfter: 2
-
-# Blueprints
+# Arcane-Edit-Start
+#
+# # Blueprints
+# Arcane-Edit-End
 
 - type: entity
   parent: BookSchematic
@@ -248,12 +229,7 @@
   suffix: doors
   description: A blueprint with designs for doors.
   components:
-  - type: KnowledgeGrantOnUse
-    skills:
-      DoorsKnowledge: 25
-    experience:
-      DoorsKnowledge: 5
-    doAfter: 2
+  - !Remove type: KnowledgeGrantOnUse # Arcane-Edit
   - type: Sprite
     layers:
     - state: doors
@@ -266,9 +242,9 @@
   components:
   - type: KnowledgeGrantOnUse
     skills:
-      AirlocksKnowledge: 25
+      EngineeringKnowledge: 1 # Arcane-Edit: AirlocksKnowledge: 25 > EngineeringKnowledge: 1
     experience:
-      AirlocksKnowledge: 5
+      EngineeringKnowledge: 5 # Arcane-Edit: AirlocksKnowledge: 5 > EngineeringKnowledge: 5
     doAfter: 2
   - type: Sprite
     layers:
@@ -282,7 +258,7 @@
   components:
   - type: KnowledgeGrantOnUse
     skills:
-      BananiumKnowledge: 25
+      BananiumKnowledge: 1 # Arcane-Edit: BananiumKnowledge: 25 > BananiumKnowledge: 1
     experience:
       BananiumKnowledge: 5
     doAfter: 2
@@ -296,12 +272,7 @@
   suffix: bots
   description: A blueprint with designs for robots.
   components:
-  - type: KnowledgeGrantOnUse
-    skills:
-      BotsKnowledge: 25
-    experience:
-      BotsKnowledge: 5
-    doAfter: 2
+  - !Remove type: KnowledgeGrantOnUse # Arcane-Edit
   - type: Sprite
     layers:
     - state: bots
@@ -312,12 +283,7 @@
   suffix: furniture
   description: A blueprint with designs for furniture.
   components:
-  - type: KnowledgeGrantOnUse
-    skills:
-      FurnitureKnowledge: 25
-    experience:
-      FurnitureKnowledge: 5
-    doAfter: 2
+  - !Remove type: KnowledgeGrantOnUse # Arcane-Edit
   - type: Sprite
     layers:
     - state: furniture
@@ -330,9 +296,9 @@
   components:
   - type: KnowledgeGrantOnUse
     skills:
-      InfrastructureKnowledge: 25
+      EngineeringKnowledge: 1 # Arcane-Edit: InfrastructureKnowledge: 25 > EngineeringKnowledge: 1
     experience:
-      InfrastructureKnowledge: 5
+      EngineeringKnowledge: 5 # Arcane-Edit: InfrastructureKnowledge: 5 > EngineeringKnowledge: 5
     doAfter: 2
   - type: Sprite
     layers:
@@ -346,9 +312,9 @@
   components:
   - type: KnowledgeGrantOnUse
     skills:
-      ElectronicsKnowledge: 25
+      EngineeringKnowledge: 1 # Arcane-Edit: ElectronicsKnowledge: 25 > EngineeringKnowledge: 1
     experience:
-      ElectronicsKnowledge: 5
+      EngineeringKnowledge: 5 # Arcane-Edit: ElectronicsKnowledge: 5 > EngineeringKnowledge: 5
     doAfter: 2
   - type: Sprite
     layers:
@@ -362,9 +328,9 @@
   components:
   - type: KnowledgeGrantOnUse
     skills:
-      WallsKnowledge: 25
+      EngineeringKnowledge: 1 # Arcane-Edit: WallsKnowledge: 25 > EngineeringKnowledge: 1
     experience:
-      WallsKnowledge: 5
+      EngineeringKnowledge: 5 # Arcane-Edit: WallsKnowledge: 5 > EngineeringKnowledge: 5
     doAfter: 2
   - type: Sprite
     layers:
@@ -378,9 +344,9 @@
   components:
   - type: KnowledgeGrantOnUse
     skills:
-      WindowsKnowledge: 25
+      EngineeringKnowledge: 1 # Arcane-Edit: WindowsKnowledge: 25 > EngineeringKnowledge: 1
     experience:
-      WindowsKnowledge: 5
+      EngineeringKnowledge: 5 # Arcane-Edit: WindowsKnowledge: 5 > EngineeringKnowledge: 5
     doAfter: 2
   - type: Sprite
     layers:
@@ -392,12 +358,7 @@
   suffix: smokeables
   description: A blueprint with designs for blunts.
   components:
-  - type: KnowledgeGrantOnUse
-    skills:
-      SmokeablesKnowledge: 25
-    experience:
-      SmokeablesKnowledge: 5
-    doAfter: 2
+  - !Remove type: KnowledgeGrantOnUse # Arcane-Edit
   - type: Sprite
     layers:
     - state: smokeables

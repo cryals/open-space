@@ -12,13 +12,18 @@
   - Janitor
   - Maintenance
   special:
-  # <Trauma>
+  # Arcane-Edit-Start
+  - !type:RoleKnowledgeSpecial
+    skills:
+      ThrowingKnowledge: 2
+    chipPenaltyImmunity: {}
+  # Arcane-Edit-End
   - !type:OrganChipsSpecial
     chips:
-    - SkillChipEducation
-    - SkillChipJanitor
-    - SkillChipThrowing
-  # </Trauma>
+    # Arcane-Edit-Start
+    - SkillChipMeleeWeaponT1
+  # <Trauma>
+    # Arcane-Edit-End
   - !type:GiveItemOnHolidaySpecial
     holiday: GarbageDay
     prototype: WeaponRevolverInspector
@@ -43,7 +48,7 @@
     belt: ClothingBeltJanitorFilled
     pocket1: KeyRingJanitor # Goobstation
 
-
+# # Arcane-Edit:  > #
 - type: chameleonOutfit
   id: JanitorChameleonOutfit
   job: Janitor

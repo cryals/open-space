@@ -6,7 +6,7 @@
   id: BaseWeaponSubMachineGun
   components:
   - type: WeaponClass
-    class: SMG
+    class: Ranged # Arcane-Edit: class: SMG > class: Ranged
   - type: EmitSoundOnPickup
     sound:
       collection: SMGPickUp

@@ -8,6 +8,10 @@
     - to: frame
       steps:
       - material: Steel
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 5
         doAfter: 2
 
@@ -19,11 +23,19 @@
       - !type:EntityAnchored { }
       steps:
       - material: Cable
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 5
         doAfter: 1
     - to: start
       steps:
       - tool: Welding
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 4
       conditions:
       - !type:EntityAnchored
@@ -38,9 +50,17 @@
     - to: scanner
       steps:
       - material: Glass
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 2
         doAfter: 2
       - tag: ContrabandDetectorCircuitboard
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         name: construction-graph-tag-contraband-detector-circuitboard
         icon:
           sprite: "Objects/Misc/module.rsi"
@@ -49,6 +69,10 @@
     - to: frame
       steps:
       - tool: Cutting
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
       completed:
       - !type:SpawnPrototype
@@ -61,6 +85,10 @@
     - to: assemble
       steps:
       - tag: ProximitySensor
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         name: construction-graph-tag-proximity-sensor
         icon:
           sprite: Objects/Misc/proximity_sensor.rsi
@@ -69,6 +97,10 @@
     - to: electronics
       steps:
       - tool: Prying
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 2
       completed:
       - !type:SpawnPrototype
@@ -83,6 +115,10 @@
     - to: detector
       steps:
       - tool: Screwing
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 2
 
   - node: detector
@@ -98,6 +134,10 @@
       - !type:AllWiresCut
       steps:
       - tool: Prying
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 2
       completed:
       - !type:SpawnPrototype
@@ -108,8 +148,16 @@
       - !type:WirePanel {}
       steps:
       - material: Steel
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 1
       - tool: Welding
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 2
 
   - node: panelReinforced
@@ -126,4 +174,8 @@
         prototype: SheetSteel1
       steps:
       - tool: Welding
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 10

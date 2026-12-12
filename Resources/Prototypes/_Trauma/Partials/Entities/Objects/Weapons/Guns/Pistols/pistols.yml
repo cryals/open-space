@@ -6,7 +6,7 @@
   id: BaseWeaponPistol
   components:
   - type: WeaponClass
-    class: Pistol
+    class: Ranged # Arcane-Edit: class: Pistol > class: Ranged
   - type: EmitSoundOnPickup
     sound:
       collection: PistolsPickUp

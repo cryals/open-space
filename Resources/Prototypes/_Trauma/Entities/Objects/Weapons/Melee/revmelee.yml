@@ -32,7 +32,7 @@
   description: A robust mace, stuns enemies. Knocks the air out of targets and makes them struggle to speak.
   components:
   - type: WeaponClass
-    class: NonLethal # perfect for the clown
+    class: MeleeWeapon # perfect for the clown # Arcane-Edit: class: NonLethal # perfect for the clown > class: MeleeWeapon # perfect for the clown
   - type: Sprite
     sprite: _Trauma/Objects/Revs/mace.rsi
     state: icon
@@ -73,7 +73,7 @@
   description: A two handed sword, deals heavy damage.
   components:
   - type: WeaponClass
-    class: Sword
+    class: MeleeWeapon # Arcane-Edit: class: Sword > class: MeleeWeapon
   - type: Sprite
     sprite: _Trauma/Objects/Revs/sword.rsi
     state: icon
@@ -139,7 +139,7 @@
   description: A large pitchfork, can be thrown and has extended melee range.
   components:
   - type: WeaponClass
-    class: Polearm
+    class: MeleeWeapon # Arcane-Edit: class: Polearm > class: MeleeWeapon
   - type: Sprite
     sprite: _Trauma/Objects/Revs/pitchfork.rsi
     state: icon
@@ -181,7 +181,7 @@
   description: A small forged knife. It is concealable, can be tipped with poison and is usable with a shield.
   components:
   - type: WeaponClass
-    class: Knife
+    class: MeleeWeapon # Arcane-Edit: class: Knife > class: MeleeWeapon
   - type: Sprite
     sprite: _Trauma/Objects/Revs/knife.rsi
     layers:
@@ -265,7 +265,7 @@
   description: A refined torch mounted with a steel head. Lights enemies on fire when hit.
   components:
   - type: WeaponClass
-    class: Polearm # i imagine youd poke people with it
+    class: MeleeWeapon # i imagine youd poke people with it # Arcane-Edit: class: Polearm # i imagine youd poke people with it > class: MeleeWeapon # i imagine youd poke people with it
   - type: Sprite
     sprite: _Trauma/Objects/Revs/torch.rsi
     state: icon
@@ -355,7 +355,7 @@
   description: A robust maul, designed to hit through armor. Definitely not a non-lethal option.
   components:
   - type: WeaponClass
-    class: Bludgeon
+    class: MeleeWeapon # Arcane-Edit: class: Bludgeon > class: MeleeWeapon
   - type: Sprite
     sprite: _Trauma/Objects/Revs/maul.rsi
     state: icon
@@ -394,7 +394,7 @@
   description: A shovel often thrown by weebs, capable of a lot if you know what you're doing. The red handle wards off demons.
   components:
   - type: WeaponClass
-    class: Knife
+    class: MeleeWeapon # Arcane-Edit: class: Knife > class: MeleeWeapon
   - type: Sprite
     sprite: _Trauma/Objects/Revs/kunai.rsi
     layers:

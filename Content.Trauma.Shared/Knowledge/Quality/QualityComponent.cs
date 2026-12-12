@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+/* // Arcane-Edit-Start
 using Content.Trauma.Common.Quality;
 
 namespace Content.Trauma.Shared.Knowledge.Quality;
@@ -34,3 +35,4 @@ public sealed partial class QualityComponent : Component
     [DataField, AutoNetworkedField]
     public ProtoId<QualityPrototype> QualityFactors = "BaseQuality";
 }
+*/ // Arcane-Edit-End

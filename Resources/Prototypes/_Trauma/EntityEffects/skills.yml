@@ -3,106 +3,76 @@
 - type: entityEffect
   id: TraitorSkills
   effects:
-  - !type:GrantSkills
-    skills:
-      MeleeKnowledge: 50
-      ShootingKnowledge: 50
-      WeaponsKnowledge: 50
-      ThrowingKnowledge: 25
-      FirstAidKnowledge: 25
+  # Arcane-Edit-Start
+  - !type:AntagKnowledgeBonus
+    bonus: 1
+  # Arcane-Edit-End
 
 - type: entityEffect
   id: HereticSkills
   effects:
-  - !type:GrantSkills
-    skills:
-      KnowledgeWeaponsPolearm: 50 # Ice spear
-      KnowledgeWeaponsLongBlade: 50 # Ragged sword
-      KnowledgeWeaponsShortBlade: 50
-      MeleeKnowledge: 50
-      WeaponsKnowledge: 50
-      ThrowingKnowledge: 25
-      FirstAidKnowledge: 25
-      SurgeryKnowledge: 25
-      MagicalLiteracyKnowledge: 88
+  # Arcane-Edit-Start
+  - !type:AntagKnowledgeBonus
+    bonus: 1
+  # Arcane-Edit-End
 
 - type: entityEffect
   id: GhoulSkills
   effects:
   - !type:GrantTemporarySkills
     skills:
-      KnowledgeWeaponsPolearm: 50 # Ice spear
-      KnowledgeWeaponsLongBlade: 50 # Ragged sword
-      KnowledgeWeaponsShortBlade: 50
-      MeleeKnowledge: 50
-      WeaponsKnowledge: 50
-      ThrowingKnowledge: 25
-      FirstAidKnowledge: 25
-      SurgeryKnowledge: 25
-      MagicalLiteracyKnowledge: 88
+      # Arcane-Edit-Start
+      MeleeWeaponKnowledge: 2
+      MeleeKnowledge: 2
+      ThrowingKnowledge: 1
+      FirstAidKnowledge: 1
+      SurgeryKnowledge: 1
+      # Arcane-Edit-End
   # For heretic summons
   - !type:GrantSkills
     skills:
-      LiteracyKnowledge: 100
-      LanguageTauCetiBasic: 100
+      LanguageTauCetiBasic: 2 # Arcane-Edit
 
 - type: entityEffect
   id: GhoulSkillsRemove
   effects:
   - !type:RemoveTemporarySkills
     skills:
-      KnowledgeWeaponsPolearm: 50 # Ice spear
-      KnowledgeWeaponsLongBlade: 50 # Ragged sword
-      KnowledgeWeaponsShortBlade: 50
-      MeleeKnowledge: 50
-      WeaponsKnowledge: 50
-      ThrowingKnowledge: 25
-      FirstAidKnowledge: 25
-      SurgeryKnowledge: 25
-      MagicalLiteracyKnowledge: 88
+      # Arcane-Edit-Start
+      MeleeWeaponKnowledge: 2
+      MeleeKnowledge: 2
+      ThrowingKnowledge: 1
+      FirstAidKnowledge: 1
+      SurgeryKnowledge: 1
+      # Arcane-Edit-End
 
 - type: entityEffect
   id: ChangelingSkills
   effects:
-  - !type:GrantSkills
-    skills:
-      MeleeKnowledge: 50
-      WeaponsKnowledge: 50
-      ThrowingKnowledge: 25
-      FirstAidKnowledge: 25
+  # Arcane-Edit-Start
+  - !type:AntagKnowledgeBonus
+    bonus: 1
+  # Arcane-Edit-End
 
 - type: entityEffect
   id: WizardSkills
   effects:
-  - !type:GrantSkills
-    skills:
-      # Whatever can be sourced from grimoire or wizard den
-      MeleeKnowledge: 88
-      ShootingKnowledge: 88
-      KnowledgeWeaponsPolearm: 88
-      KnowledgeWeaponsLongBlade: 88
-      KnowledgeWeaponsShortBlade: 88
-      KnowledgeWeaponsBludgeon: 88
-      WeaponsKnowledge: 88
-      ThrowingKnowledge: 88
-      FirstAidKnowledge: 88
-      LiteracyKnowledge: 88
-      MagicalLiteracyKnowledge: 88
+  # Arcane-Edit-Start
+  - !type:AntagKnowledgeBonus
+    bonus: 2
+  # Arcane-Edit-End
 
 - type: entityEffect
   id: InsurgentSkills
   effects:
-  - !type:GrantSkills
-    skills:
-      MeleeKnowledge: 25
-      ShootingKnowledge: 25
-      WeaponsKnowledge: 25
-      ThrowingKnowledge: 25
-      FirstAidKnowledge: 25
+  # Arcane-Edit-Start
+  - !type:AntagKnowledgeBonus
+    bonus: 2
+  # Arcane-Edit-End
 
 - type: entityEffect
   id: SlaughterDemonSkills
   effects:
   - !type:GrantSkills
     skills:
-      MartialArtHellRip: 88
+      MartialArtHellRip: 4 # Arcane-Edit: MartialArtHellRip: 88 > MartialArtHellRip: 4

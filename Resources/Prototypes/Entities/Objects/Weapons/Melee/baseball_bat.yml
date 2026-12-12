@@ -9,7 +9,7 @@
     distance: 1
     speed: 5
   - type: WeaponClass
-    class: Bludgeon
+    class: MeleeWeapon # Arcane-Edit: class: Bludgeon > class: MeleeWeapon
   - type: UndetectableContraband # no metal
   # <Trauma>
   - type: Sprite

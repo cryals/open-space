@@ -1,0 +1,6 @@
+# M81 arrived after the skill rework base; do not create it on older bases.
+- type: !PartialOnly entity
+  id: WeaponLauncherM81
+  components:
+  - type: WeaponClass
+    class: Ranged

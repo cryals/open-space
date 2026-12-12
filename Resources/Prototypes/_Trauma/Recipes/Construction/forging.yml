@@ -10,16 +10,16 @@
   canBuildInImpassable: false
   conditions:
   - !type:TileNotBlocked
-  theory:
-    FabricationKnowledge: 0
-  useQuality: false
+  theory: {} # Arcane-Edit
 
 - type: construction
   parent: BaseForgingStructure
   id: CharcoalOven
   graph: CharcoalOven
-  practical:
-    MetalworkingKnowledge: 2
+# Arcane-Edit-Start
+#   practical:
+#     MetalworkingKnowledge: 2
+# Arcane-Edit-End
 
 - type: construction
   parent: BaseForgingStructure
@@ -32,13 +32,14 @@
   id: CharcoalForge
   graph: CharcoalForge
   targetNode: unlit
-  practical:
-    MetalworkingKnowledge: 2
+# TODO: this should just be a heat exchange system for any reagent so you can have water/oil(maybe fire)/napalm (definitely fire) with their own heat capacities # Arcane-Edit
 
-# TODO: this should just be a heat exchange system for any reagent so you can have water/oil(maybe fire)/napalm (definitely fire) with their own heat capacities
+# # TODO: this should just be a heat exchange system for any reagent so you can have water/oil(maybe fire)/napalm (definitely fire) with their own heat capacities # Arcane-Edit
 - type: construction
   parent: BaseForgingStructure
   id: QuenchingBarrel
   graph: QuenchingBarrel
-  practical:
-    MetalworkingKnowledge: 2
+# Arcane-Edit-Start
+#   practical:
+#     MetalworkingKnowledge: 2
+# Arcane-Edit-End

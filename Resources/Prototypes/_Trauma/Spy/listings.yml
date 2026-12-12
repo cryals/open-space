@@ -21,7 +21,7 @@
   name: uplink-double-esword-name
   description: uplink-double-esword-desc
   icon: { sprite: Objects/Weapons/Melee/e_sword_double.rsi, state: icon }
-  productEntity: BriefcaseWeaponEnergySwordDoubleFilled
+  productEntity: EnergySwordDouble # Arcane-Edit: productEntity: BriefcaseWeaponEnergySwordDoubleFilled > productEntity: EnergySwordDouble
   cost:
     Telecrystal: 70
   categories:

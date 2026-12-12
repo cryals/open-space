@@ -13,6 +13,12 @@
   - Service
   - Hydroponics
   - Maintenance
+  # Arcane-Start
+  special:
+  - !type:RoleKnowledgeSpecial
+    skills: {}
+    chipPenaltyImmunity: {}
+  # Arcane-End
 
 - type: startingGear
   id: RancherGear

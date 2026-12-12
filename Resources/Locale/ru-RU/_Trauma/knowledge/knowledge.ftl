@@ -1,4 +1,6 @@
-knowledge-level-up-popup = Новый уровень мастерства: { $mastery } (навык «{ $knowledge }»)!
+# Arcane-Edit-Start
+knowledge-level-up-popup = Вы достигли уровня { $mastery } в навыке «{ $knowledge }»!
+# Arcane-Edit-End
 knowledge-unit-learned-popup = Вы освоили навык «{ $knowledge }»!
 knowledge-unit-forgotten-popup = Вы забыли секреты навыка «{ $knowledge }»!
 knowledge-could-not-learn = Здесь для вас больше нет секретов.

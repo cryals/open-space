@@ -54,7 +54,10 @@ public abstract partial class SharedMeleeWeaponSystem
             null);
 
     private float CalculateShoveStaminaDamage(EntityUid disarmer, EntityUid disarmed)
-        => TryComp<ShovingComponent>(disarmer, out var shoving) ? shoving.StaminaDamage : ShovingComponent.DefaultStaminaDamage;
+        // Arcane-Edit-Start
+        => (TryComp<ShovingComponent>(disarmer, out var shoving) ? shoving.StaminaDamage : ShovingComponent.DefaultStaminaDamage)
+           + (_knowledge.GetKnowledge(disarmer, MeleeKnowledge)?.Comp.NetLevel ?? 0);
+        // Arcane-Edit-End
 
     private void PhysicalShove(EntityUid user, EntityUid target)
     {
@@ -68,6 +71,7 @@ public abstract partial class SharedMeleeWeaponSystem
         var animated = HasComp<ItemComponent>(target);
 
         _throwing.TryThrow(target, pushVector, _shoveRange * _shoveSpeed, animated: animated);
+    /* // Arcane-Edit-Start
     }
 
     private void AdjustStaminaDamage(EntityUid user, ref float staminaDamage)
@@ -77,6 +81,7 @@ public abstract partial class SharedMeleeWeaponSystem
         {
             staminaDamage *= 1 - _knowledge.SharpCurve(melee);
         }
+    */ // Arcane-Edit-End
     }
 
     private void AddExtraDamageExamine(MeleeWeaponComponent component, DamageSpecifier damageSpec, FormattedMessage message)

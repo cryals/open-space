@@ -198,7 +198,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: WeaponClass
-    class: Polearm
+    class: MeleeWeapon # Arcane-Edit: class: Polearm > class: MeleeWeapon
   - type: Sprite
     sprite: _Trauma/Objects/Specific/Forging/Unfinished/halberd_head.rsi
   - type: Item
@@ -263,7 +263,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: WeaponClass
-    class: Bludgeon
+    class: MeleeWeapon # Arcane-Edit: class: Bludgeon > class: MeleeWeapon
   - type: Sprite
     sprite: _Trauma/Objects/Specific/Forging/Unfinished/warhammer_head.rsi
   - type: Item
@@ -394,7 +394,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: WeaponClass
-    class: Bludgeon
+    class: MeleeWeapon # Arcane-Edit: class: Bludgeon > class: MeleeWeapon
   - type: Sprite
     sprite: _Trauma/Objects/Specific/Forging/Unfinished/morningstar_head.rsi
   - type: Item

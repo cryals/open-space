@@ -57,7 +57,7 @@
     Slash: 1.25 # decent knives
     Piercing: 1.25 # very pointy spears
   overheated: OverheatedPlasteel
-  masteryOffset: 1 # hard to make stuff with it
+#   masteryOffset: 1 # hard to make stuff with it # Arcane-Edit: masteryOffset: 1 # hard to make stuff with it > #   masteryOffset: 1 # hard to make stuff with it
 
 - type: metal
   id: Gold

@@ -28,7 +28,7 @@
         - id: ClothingHandsGlovesLatex
         - id: ClothingUniformJumpsuitLawyerBlack
         - id: BarberScissors
-        - id: SkillChipSniper # Trauma
+#         - id: SkillChipSniper # Trauma # Arcane-Edit: - id: SkillChipSniper # Trauma > #         - id: SkillChipSniper # Trauma
 
 - type: entity
   id: BriefcaseSyndieLobbyingBundleFilled
@@ -77,7 +77,7 @@
         children:
         - id: WeaponShotgunHushpup
         - id: TreasureCoinIron
-        - id: SkillChipShotgun # Trauma
+#         - id: SkillChipShotgun # Trauma # Arcane-Edit: - id: SkillChipShotgun # Trauma > #         - id: SkillChipShotgun # Trauma
         - id: MagazineShotgun # Trauma
 
 - type: entity
@@ -98,7 +98,7 @@
         children: # Trauma
         - id: WeaponSubMachineGunC20r
         - id: MagazinePistolSubMachineGun # Trauma
-        - id: SkillChipSMG # Trauma
+#         - id: SkillChipSMG # Trauma # Arcane-Edit: - id: SkillChipSMG # Trauma > #         - id: SkillChipSMG # Trauma
 
 - type: entity
   id: BriefcaseWeaponBulldogFilled
@@ -111,7 +111,7 @@
         children:
         - id: WeaponShotgunBulldog
         - id: MagazineShotgun # Trauma
-        - id: SkillChipShotgun # Trauma
+#         - id: SkillChipShotgun # Trauma # Arcane-Edit: - id: SkillChipShotgun # Trauma > #         - id: SkillChipShotgun # Trauma
 
 - type: entity
   id: BriefcaseWeaponChinaLakeFilled
@@ -125,4 +125,4 @@
         - id: WeaponLauncherChinaLake
         - id: GrenadeFrag
           amount: 2
-        - id: SkillChipHeavy
+#         - id: SkillChipHeavy # Arcane-Edit: - id: SkillChipHeavy > #         - id: SkillChipHeavy

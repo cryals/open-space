@@ -13,9 +13,11 @@
   - Journalism
   - Service
   special:
-  - !type:OrganChipsSpecial
-    chips:
-    - SkillChipEducation
+  # Arcane-Edit-Start
+  - !type:RoleKnowledgeSpecial
+    skills: {}
+    chipPenaltyImmunity: {}
+  # Arcane-Edit-End
 
 - type: startingGear
   id: RadioHostGear

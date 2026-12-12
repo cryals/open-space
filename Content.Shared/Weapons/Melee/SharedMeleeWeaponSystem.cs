@@ -914,7 +914,9 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
         {
             // <Trauma>
             var staminaDamage = component.HeavyStaminaCost * entities.Count;
+            /* // Arcane-Edit-Start
             AdjustStaminaDamage(user, ref staminaDamage);
+            */ // Arcane-Edit-End
             // </Trauma>
             // make it not immediate to prevent annoying stamcrits
             _stamina.TakeStaminaDamage(user, staminaDamage, stamina, visual: false, immediate: false);

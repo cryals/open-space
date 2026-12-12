@@ -16,7 +16,7 @@
     sound:
       collection: RiflesDrop
   - type: WeaponClass
-    class: Heavy # I am heavy weapons guy... and this, is my heavy weapon.
+    class: Ranged # I am heavy weapons guy... and this, is my heavy weapon. # Arcane-Edit: class: Heavy # I am heavy weapons guy... and this, is my heavy weapon. > class: Ranged # I am heavy weapons guy... and this, is my heavy weapon.
   # </Trauma>
   - type: Sprite
   - type: Item

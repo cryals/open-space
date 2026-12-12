@@ -33,8 +33,10 @@
   finished: ForgedPickaxe
   sprite: _Trauma/Objects/Specific/Forging/Unfinished/pickaxe_head.rsi
   work: 170 # need to stretch an ingot out a lot
-  skills:
-    MetalworkingKnowledge: 2
+# Arcane-Edit-Start
+#   skills:
+#     MetalworkingKnowledge: 2
+# Arcane-Edit-End
 
 - type: forgedItem
   id: Crowbar

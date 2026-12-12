@@ -15,4 +15,8 @@
       - !type:DeleteEntity {}
       steps:
         - tool: Screwing
+          # Arcane-Start
+          skills:
+            EngineeringKnowledge: 1
+          # Arcane-End
           doAfter: 5

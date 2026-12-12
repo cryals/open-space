@@ -1,9 +1,11 @@
-knowledge-tab-summary = Known: { $count } | Expert or above: { $experts }
+knowledge-tab-summary = Skills: { $count }
 knowledge-group-title = { $name } ({ $count })
 knowledge-entry-level-label = Level
 knowledge-entry-experience-label = XP
-knowledge-entry-level = { $level } / 100
-knowledge-entry-level-bonus = { $level } / 100 ({ $bonus })
+knowledge-entry-level = { $level } / { $max }
+knowledge-entry-level-bonus = { $level } / { $max } ({ $bonus })
 knowledge-entry-experience = { $experience } / { $cost }
-knowledge-entry-experience-max = Max
-knowledge-entry-tooltip = Learned: { $learned } | From equipment and chips: { $bonus }
+knowledge-entry-experience-max = MAX
+knowledge-entry-tooltip = Learned: { $learned } | Role: { $role } | Antagonist: { $antag } | Chips after resistance: { $chips }
+knowledge-entry-equipment-tooltip = Equipment: { $equipment }
+knowledge-language-unknown = { $language }: unknown

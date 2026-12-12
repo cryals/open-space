@@ -20,6 +20,10 @@
             - !type:DeleteEntity
           steps:
             - tool: Welding
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               doAfter: 3
 
         - to: startBroken
@@ -33,4 +37,8 @@
             - !type:DeleteEntity
           steps:
             - tool: Welding
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               doAfter: 3

@@ -15,12 +15,13 @@
 - type: latheRecipePack
   id: TranslatorImplanters
   recipes:
-  - BasicGalaticCommonTranslatorImplanter
-  - AdvancedGalaticCommonTranslatorImplanter
-  - BubblishTranslatorImplanter
-  - DraconicTranslatorImplanter
-  - SolCommonTranslatorImplanter
-  - RootSpeakTranslatorImplanter
-  - MofficTranslatorImplanter
-  - ChevalTranslatorImplanter
-  - NewKinPidginTranslatorImplanter
+  # Arcane-Edit-Start
+  - SkillChipLanguageTauCetiBasic
+  - SkillChipLanguageBubblish
+  - SkillChipLanguageDraconic
+  - SkillChipLanguageSolCommon
+  - SkillChipLanguageRootSpeak
+  - SkillChipLanguageMoffic
+  - SkillChipLanguageCheval
+  - SkillChipLanguageNewKinPidgin
+  # Arcane-Edit-End

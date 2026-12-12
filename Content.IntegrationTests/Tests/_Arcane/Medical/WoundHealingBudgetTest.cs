@@ -124,8 +124,10 @@ public sealed class WoundHealingBudgetTest : InteractionTest
         });
     }
 
-    [Test]
-    public async Task RepeatedHealingKeepsTheUsersDelayModifier()
+    [TestCase(0, 0.96)]
+    [TestCase(2, 0.8)]
+    [TestCase(5, 0.56)]
+    public async Task RepeatedHealingKeepsTheUsersDelayModifier(int level, double expectedDelay)
     {
         await SpawnTarget("MobHuman");
         var pack = await PlaceInHands("Brutepack", 3);
@@ -134,7 +136,7 @@ public sealed class WoundHealingBudgetTest : InteractionTest
             var patient = STarget!.Value;
             var hand = _body.GetOrgan(SPlayer, "HandLeft")!.Value;
             SEntMan.EnsureComponent<DoAfterDelayMultiplierComponent>(hand).Multiplier = 0.8f;
-            _knowledge.EnsureKnowledge(_knowledge.GetContainer(SPlayer)!.Value, FirstAid, 50);
+            _knowledge.EnsureKnowledge(_knowledge.GetContainer(SPlayer)!.Value, FirstAid, level);
 
             var selection = new GetTargetedPartEvent(patient);
             SEntMan.EventBus.RaiseLocalEvent(SPlayer, ref selection);
@@ -156,15 +158,15 @@ public sealed class WoundHealingBudgetTest : InteractionTest
         {
             var after = GetActiveHealing();
             started = after.StartTime;
-            Assert.That(after.Args.Delay.TotalSeconds, Is.EqualTo(0.8).Within(0.001), "first dose");
+            Assert.That(after.Args.Delay.TotalSeconds, Is.EqualTo(expectedDelay).Within(0.001), "first dose");
         });
 
-        await RunSeconds(0.9f);
+        await RunSeconds((float) expectedDelay + 0.1f);
         await Server.WaitPost(() =>
         {
             var after = GetActiveHealing();
             Assert.That(after.StartTime, Is.GreaterThan(started), "the first dose really completed");
-            Assert.That(after.Args.Delay.TotalSeconds, Is.EqualTo(0.8).Within(0.001), "repeated dose");
+            Assert.That(after.Args.Delay.TotalSeconds, Is.EqualTo(expectedDelay).Within(0.001), "repeated dose");
         });
 
         Content.Shared.DoAfter.DoAfter GetActiveHealing() => SComp<DoAfterComponent>(SPlayer).DoAfters.Values

@@ -9,6 +9,10 @@
       - !type:SnapToGrid { }
       steps:
       - material: Plasteel
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 2
+        # Arcane-End
         amount: 3
         doAfter: 1
 
@@ -23,6 +27,10 @@
         anchored: true
       steps:
       - material: Cable
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 2
+        # Arcane-End
         amount: 2
         doAfter: 1
     - to: start
@@ -36,6 +44,10 @@
         anchored: true
       steps:
       - tool: Welding
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 2
+        # Arcane-End
         doAfter: 1
 
   - node: frame2
@@ -48,6 +60,10 @@
         anchored: true
       steps:
       - tag: FirelockElectronics
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 2
+        # Arcane-End
         store: board
         name: construction-graph-tag-firelock-electronics-circuit-board
         icon:
@@ -63,6 +79,10 @@
         anchored: true
       steps:
       - tool: Cutting
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 2
+        # Arcane-End
         doAfter: 1.5
 
   - node: frame3
@@ -75,6 +95,10 @@
         anchored: true
       steps:
       - tool: Screwing
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 2
+        # Arcane-End
         doAfter: 0.25
     - to: frame2
       completed:
@@ -86,6 +110,10 @@
         anchored: true
       steps:
       - tool: Prying
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 2
+        # Arcane-End
         doAfter: 0.25
 
   - node: frame4
@@ -99,6 +127,10 @@
         anchored: true
       steps:
       - tool: Anchoring
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 2
+        # Arcane-End
         doAfter: 1
     - to: FirelockEdge
       conditions:
@@ -106,6 +138,10 @@
         anchored: true
       steps:
       - tool: Welding
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 2
+        # Arcane-End
         doAfter: 0.5
     - to: FirelockGlassFrame
       conditions:
@@ -113,6 +149,10 @@
         anchored: true
       steps:
       - material: Glass
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 2
+        # Arcane-End
         amount: 2
         doAfter: 2
     - to: frame3
@@ -121,6 +161,10 @@
         anchored: true
       steps:
       - tool: Screwing
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 2
+        # Arcane-End
         doAfter: 0.75
 
   - node: Firelock
@@ -132,6 +176,10 @@
         welded: true
       steps:
       - tool: Anchoring
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 2
+        # Arcane-End
         doAfter: 0.25
       completed:
       - !type:SnapToGrid
@@ -145,6 +193,10 @@
         anchored: true
       steps:
       - tool: Anchoring
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 2
+        # Arcane-End
         doAfter: 1
     - to: frame4
       completed:
@@ -153,6 +205,10 @@
         amount: 2
       steps:
       - tool: Prying
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 2
+        # Arcane-End
         doAfter: 1
 
   - node: FirelockGlass
@@ -164,6 +220,10 @@
         anchored: true
       steps:
       - tool: Anchoring
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 2
+        # Arcane-End
         doAfter: 1
       completed:
       - !type:SnapToGrid
@@ -178,4 +238,8 @@
         welded: true
       steps:
       - tool: Anchoring
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 2
+        # Arcane-End
         doAfter: 0.25

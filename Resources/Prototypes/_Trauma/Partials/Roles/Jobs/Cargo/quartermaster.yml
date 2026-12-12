@@ -6,11 +6,17 @@
   guides:
   - Cargo
   special:
+  # Arcane-Start
+  - !type:RoleKnowledgeSpecial
+    skills:
+      MeleeKnowledge: 1
+      MeleeWeaponKnowledge: 1
+      ThrowingKnowledge: 1
+    chipPenaltyImmunity: {}
+  # Arcane-End
   - !type:OrganChipsSpecial
     chips:
-    - SkillChipEchelonEducation
-    - SkillChipUnarmed
-    - SkillChipMining
+    - SkillChipEngineeringT1 # Arcane-Edit
   - !type:AddComponentSpecial
     components:
     - type: Condemned # Nanotrasen owns your soul pal.

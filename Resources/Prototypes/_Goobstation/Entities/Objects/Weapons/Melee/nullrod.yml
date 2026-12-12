@@ -57,7 +57,7 @@
   description: A weapon fit for a crusade! A sword capable of stealing life from evil-doers.
   components:
   - type: WeaponClass
-    class: Sword
+    class: MeleeWeapon # Arcane-Edit: class: Sword > class: MeleeWeapon
   - type: Item
     size: Large
   - type: Nullrod
@@ -230,7 +230,7 @@
   description: They say fear is the true mind killer, but stabbing them in the head works too. Slows you down and speeds you up randomly.
   components:
   - type: WeaponClass
-    class: Knife
+    class: MeleeWeapon # Arcane-Edit: class: Knife > class: MeleeWeapon
   - type: Nullrod
     damageOnUntrainedUse:
       types:
@@ -277,7 +277,7 @@
   description: A long, tall staff made of polished wood. Traditionally used in ancient old-Earth martial arts, now used to harass the clown.
   components:
   - type: WeaponClass
-    class: Polearm # not enough staves for its own class, close enough
+    class: MeleeWeapon # not enough staves for its own class, close enough # Arcane-Edit: class: Polearm # not enough staves for its own class, close enough > class: MeleeWeapon # not enough staves for its own class, close enough
   - type: Nullrod
     damageOnUntrainedUse:
       types:
@@ -324,7 +324,7 @@
   description: An absolutely enormous two handed shield, very difficult to use if not planted in place.
   components:
   - type: WeaponClass
-    class: Bludgeon # kinda
+    class: MeleeWeapon # kinda # Arcane-Edit: class: Bludgeon # kinda > class: MeleeWeapon # kinda
   - type: Nullrod
     damageOnUntrainedUse:
       types: {}
@@ -395,7 +395,7 @@
   description: a-HEAD of you lies a path most hilarious.
   components:
   - type: WeaponClass
-    class: Bludgeon
+    class: MeleeWeapon # Arcane-Edit: class: Bludgeon > class: MeleeWeapon
   - type: Item
     size: Huge
     sprite: _ShitChap/Objects/Weapons/Nullrod/honkmother.rsi
@@ -520,7 +520,7 @@
   suffix: Unremoveable
   components:
   - type: WeaponClass
-    class: Tool
+    class: MeleeWeapon # Arcane-Edit: class: Tool > class: MeleeWeapon
   - type: Wieldable
     wieldSound: !type:SoundPathSpecifier
       path: /Audio/Weapons/chainsaw_pull.ogg
@@ -580,7 +580,7 @@
   description: The first of two huge pistols, capable of firing regenerating silver bullets. Incapable of firing without its sister gun.
   components:
   - type: WeaponClass
-    class: Pistol
+    class: Ranged # Arcane-Edit: class: Pistol > class: Ranged
   - type: Nullrod
     damageOnUntrainedUse:
       types:
@@ -683,7 +683,7 @@
   description: An ancient spear made of brass, I mean gold, I mean bronze. It looks highly mechanical.
   components:
   - type: WeaponClass
-    class: Polearm
+    class: MeleeWeapon # Arcane-Edit: class: Polearm > class: MeleeWeapon
   - type: Nullrod
     damageOnUntrainedUse:
       types:

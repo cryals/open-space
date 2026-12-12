@@ -24,6 +24,10 @@
   - Theatre
   - Hydroponics
   special:
+  - !type:RoleKnowledgeSpecial
+    skills:
+      MeleeWeaponKnowledge: 1
+    chipPenaltyImmunity: {}
   - !type:AddComponentSpecial
     components:
     - type: CommandStaff

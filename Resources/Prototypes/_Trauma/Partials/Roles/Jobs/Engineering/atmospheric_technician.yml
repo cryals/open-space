@@ -3,11 +3,16 @@
 - type: job
   id: AtmosphericTechnician
   special:
+  # Arcane-Start
+  - !type:RoleKnowledgeSpecial
+    skills:
+      EngineeringKnowledge: 2
+    chipPenaltyImmunity:
+      Engineering: 1.0
+  # Arcane-End
   - !type:OrganChipsSpecial
     chips:
-    - SkillChipEducation
-    - SkillChipDatabase
-    - SkillChipBludgeon
+    - SkillChipEngineeringT2 # Arcane-Edit
   - !type:AddComponentSpecial
     components:
     - type: EngineeringStaff

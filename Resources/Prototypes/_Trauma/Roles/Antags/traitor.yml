@@ -28,6 +28,6 @@
     back:
     - MagazineShotgun
     - WeaponShotgunHushpup
-    - SkillChipShotgun
+#     - SkillChipShotgun # Arcane-Edit: - SkillChipShotgun > #     - SkillChipShotgun
     - MagazinePistolCaselessRifle
     - BoxLethalshot

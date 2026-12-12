@@ -17,7 +17,7 @@
   components:
   - type: Knowledge
     color: "#f71818"
-    experienceCost: 15
+#     experienceCost: 15 # Arcane-Edit: experienceCost: 15 > #     experienceCost: 15
 
 - type: entity
   parent: BaseKnowledge
@@ -27,7 +27,7 @@
   - type: Knowledge
     category: Crafting
     color: "#0ba881"
-    experienceCost: 20
+#     experienceCost: 20 # Arcane-Edit: experienceCost: 20 > #     experienceCost: 20
     timeBetweenExperience: 1
 
 - type: entity
@@ -55,7 +55,7 @@
   - type: Knowledge
     category: Recipes
     color: "#f39b29"
-    experienceCost: 20
+#     experienceCost: 20 # Arcane-Edit: experienceCost: 20 > #     experienceCost: 20
     timeBetweenExperience: 1
 
 - type: entity
@@ -67,8 +67,9 @@
   components:
   - type: Knowledge
     category: Language
+    maxLevel: 2 # Arcane
     learnedLevel: 0
-    experienceCost: 16
+#     experienceCost: 16 # Arcane-Edit: experienceCost: 16 > #     experienceCost: 16
     color: "#ADD8E6"
     costs: null # its currently fucked, have to use traits still :(
   - type: LanguageKnowledge
@@ -91,7 +92,7 @@
     state: harm
   - type: Knowledge
     category: MartialArt
-    experienceCost: 10
+#     experienceCost: 10 # Arcane-Edit: experienceCost: 10 > #     experienceCost: 10
     timeBetweenExperience: 1 # Arcane
     color: "#c70000"
     costs: null # Being able to learn any of these roundstart is too much

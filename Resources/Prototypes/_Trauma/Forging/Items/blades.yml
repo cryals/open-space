@@ -5,18 +5,22 @@
   id: BaseKnife
   category: Blades
   construction: ForgedShortHandle
-  skills:
-    MetalworkingKnowledge: 1
-    WeaponsKnowledge: 1
+# Arcane-Edit-Start
+#   skills:
+#     MetalworkingKnowledge: 1
+#     WeaponsKnowledge: 1
+# Arcane-Edit-End
 
 - type: forgedItem
   abstract: true
   parent: BaseKnife
   id: BaseSword
-  skills:
-    MetalworkingKnowledge: 2
-    WeaponsKnowledge: 2
-
+# Arcane-Edit-Start
+#   skills:
+#     MetalworkingKnowledge: 2
+#     WeaponsKnowledge: 2
+#
+# Arcane-Edit-End
 # Knives
 
 - type: forgedItem

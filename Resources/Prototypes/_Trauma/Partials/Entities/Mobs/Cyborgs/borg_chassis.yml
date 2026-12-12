@@ -49,22 +49,18 @@
     maxModules: 7
   - type: ModifyKnowledgeGrant
     skills:
-      MeleeKnowledge: 60
-      ShootingKnowledge: 60
-      WeaponsKnowledge: 60
+      ShootingKnowledge: 3 # Arcane-Edit
 
-# Syndicate Medical borg
+# # Syndicate Medical borg # Arcane-Edit
 - type: entity
   id: BorgChassisSyndicateMedical
   components:
   - type: ModifyKnowledgeGrant
     skills:
-      SurgeryKnowledge: 80
-      FirstAidKnowledge: 60
-      ChemistryKnowledge: 60
-      MeleeKnowledge: 20
-      ShootingKnowledge: 20
-      WeaponsKnowledge: 20
+      # Arcane-Edit-Start
+      SurgeryKnowledge: 3
+      FirstAidKnowledge: 3
+      # Arcane-Edit-End
   - type: BorgChassis
     maxModules: 7
   - type: Sanitized
@@ -94,21 +90,7 @@
           False: { visible: false }
   - type: ModifyKnowledgeGrant
     skills:
-      FabricationKnowledge: 60
-      DoorsKnowledge: 60
-      AirlocksKnowledge: 60
-      FurnitureKnowledge: 60
-      InfrastructureKnowledge: 60
-      ElectronicsKnowledge: 60
-      WallsKnowledge: 60
-      WindowsKnowledge: 60
-      MetalworkingKnowledge: 60
-      GunsmithingKnowledge: 60
-      MechanicsKnowledge: 60
-      BotsKnowledge: 60
-      MeleeKnowledge: 20
-      ShootingKnowledge: 20
-      WeaponsKnowledge: 20
+      EngineeringKnowledge: 3 # Arcane-Edit
   - type: Sprite
     layers:
     - state: engineer_e
@@ -132,63 +114,43 @@
   components:
   - type: ModifyKnowledgeGrant
     skills:
-      FabricationKnowledge: 50 # not good at much else
-      BotsKnowledge: 50
-      InfrastructureKnowledge: 20
-      WallsKnowledge: 20 # containing anoms or whatever
-      WindowsKnowledge: 20
+      EngineeringKnowledge: 3 # Arcane-Edit
 
-# Derelict Engineering borg
+# # Derelict Engineering borg # Arcane-Edit
 - type: entity
   id: EngineeringBorgChassisDerelict
   components:
   - type: ModifyKnowledgeGrant
     skills:
-      # crafting
-      FabricationKnowledge: 60
-      MetalworkingKnowledge: 40
-      CarvingKnowledge: 40
-      MechanicsKnowledge: 40
-      # recipes
-      DoorsKnowledge: 50
-      AirlocksKnowledge: 50
-      BotsKnowledge: 30
-      InfrastructureKnowledge: 50
-      FurnitureKnowledge: 50
-      ElectronicsKnowledge: 50
-      WallsKnowledge: 50
-      WindowsKnowledge: 50
+      EngineeringKnowledge: 3 # Arcane-Edit
 
-# Derelict Salvage borg
+# # Derelict Salvage borg # Arcane-Edit
 - type: entity
   id: MiningBorgChassisDerelict
   components:
   - type: NoWieldNeeded
   - type: ModifyKnowledgeGrant
     skills:
-      KnowledgeWeaponsShortBlade: 30
-      KnowledgeWeaponsMining: 50
-      ShootingKnowledge: 20
+      ShootingKnowledge: 3 # Arcane-Edit
 
-# Derelict Janitor borg
+# # Derelict Janitor borg # Arcane-Edit
 - type: entity
   id: JanitorBorgChassisDerelict
   components:
   - type: ModifyKnowledgeGrant
     skills:
-      JanitorKnowledge: 100 # mankind is dead. trash is fuel. disposals is full.
-      FabricationKnowledge: 10
-      InfrastructureKnowledge: 10
-      WallsKnowledge: 10
+      ThrowingKnowledge: 3 # Arcane-Edit
 
-# Derelict Medical borg
+# # Derelict Medical borg # Arcane-Edit
 - type: entity
   id: MedicalBorgChassisDerelict
   components:
   - type: ModifyKnowledgeGrant
     skills:
-      FirstAidKnowledge: 50
-      SurgeryKnowledge: 80 # robots are unsurprisingly good at making cuts
+      # Arcane-Edit-Start
+      SurgeryKnowledge: 3
+      FirstAidKnowledge: 3
+      # Arcane-Edit-End
   - type: Sanitized
   - type: SurgeryIgnoreClothing
   - type: SurgerySpeedModifier

@@ -3,11 +3,12 @@
 - type: job
   id: Captain
   special:
-  - !type:OrganChipsSpecial
-    chips:
-    - SkillChipEchelonEducation
-    - SkillChipLaser
-    - SkillChipLongBlade
+  # Arcane-Edit-Start
+  - !type:RoleKnowledgeSpecial
+    skills:
+      MeleeWeaponKnowledge: 2
+    chipPenaltyImmunity: {}
+  # Arcane-Edit-End
   - !type:AddComponentSpecial
     components:
     - type: Condemned # Nanotrasen owns your soul pal.

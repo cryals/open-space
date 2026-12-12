@@ -11,12 +11,23 @@
   - Theatre
   - Maintenance
   special:
-  # <Trauma>
+  # Arcane-Edit-Start
+  - !type:RoleKnowledgeSpecial
+    skills:
+      ThrowingKnowledge: 2
+    chipPenaltyImmunity: {}
+  # Arcane-Edit-End
   - !type:OrganChipsSpecial
     chips:
-    - SkillChipEducation
-    - SkillChipNonLethal
+# Arcane-Edit-Start
+#     - SkillChipEducation
+#     - SkillChipNonLethal
+# Arcane-Edit-End
     - SkillChipClown
+    # Arcane-Start
+    - SkillChipThrowingT1
+  # <Trauma>
+    # Arcane-End
   - !type:ApplyStatusEffectSpecial
     statusEffects:
     - StatusEffectClumsyClown

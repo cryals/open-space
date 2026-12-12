@@ -5,8 +5,7 @@
   targetNode: erp
   category: construction-category-erp
   objectType: Item
-  theory:
-    FabricationKnowledge: 0
+  theory: {}
 
 - type: construction
   id: ClothingStraponAvian
@@ -15,8 +14,7 @@
   targetNode: erp
   category: construction-category-erp
   objectType: Item
-  theory:
-    FabricationKnowledge: 0
+  theory: {}
 
 - type: construction
   id: ClothingStraponDog
@@ -25,8 +23,7 @@
   targetNode: erp
   category: construction-category-erp
   objectType: Item
-  theory:
-    FabricationKnowledge: 0
+  theory: {}
 
 - type: construction
   id: ClothingStraponDragon
@@ -35,8 +32,7 @@
   targetNode: erp
   category: construction-category-erp
   objectType: Item
-  theory:
-    FabricationKnowledge: 0
+  theory: {}
 
 - type: construction
   id: ClothingStraponHorse
@@ -45,8 +41,7 @@
   targetNode: erp
   category: construction-category-erp
   objectType: Item
-  theory:
-    FabricationKnowledge: 0
+  theory: {}
 
 - type: construction
   id: ClothingStraponPlussize
@@ -55,8 +50,7 @@
   targetNode: erp
   category: construction-category-erp
   objectType: Item
-  theory:
-    FabricationKnowledge: 0
+  theory: {}
 
 - type: construction
   id: ClothingStraponSlime
@@ -65,8 +59,7 @@
   targetNode: erp
   category: construction-category-erp
   objectType: Item
-  theory:
-    FabricationKnowledge: 0
+  theory: {}
 
 - type: construction
   id: ClothingStraponXeno
@@ -75,5 +68,4 @@
   targetNode: erp
   category: construction-category-erp
   objectType: Item
-  theory:
-    FabricationKnowledge: 0
+  theory: {}

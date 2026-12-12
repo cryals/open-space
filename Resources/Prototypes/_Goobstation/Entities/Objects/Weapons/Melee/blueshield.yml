@@ -7,7 +7,7 @@
   description: Crush all those who oppose your leaders. Functions as a stun baton in its powered state.
   components:
   - type: WeaponClass
-    class: Bludgeon
+    class: MeleeWeapon # Arcane-Edit: class: Bludgeon > class: MeleeWeapon
   - type: Sprite
     sprite: _Goobstation/Objects/Weapons/Melee/blueshield_mace.rsi
     layers:

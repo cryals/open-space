@@ -7,6 +7,8 @@
     - to: frame
       steps:
       - material: Steel
+        skills:
+          EngineeringKnowledge: 1
         amount: 3
         doAfter: 2
 
@@ -16,6 +18,8 @@
     - to: terminal
       steps:
       - tag: NanoChemCircuitboard
+        skills:
+          EngineeringKnowledge: 1
         store: board
         name: construction-graph-tag-nanochem-board
         icon:
@@ -25,6 +29,8 @@
     - to: start
       steps:
       - tool: Screwing
+        skills:
+          EngineeringKnowledge: 1
         doAfter: 2
       completed:
       - !type:GivePrototype
@@ -40,6 +46,8 @@
       - !type:WirePanel
       steps:
       - tool: Prying
+        skills:
+          EngineeringKnowledge: 1
         doAfter: 3
       completed:
       - !type:EmptyContainer

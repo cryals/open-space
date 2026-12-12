@@ -7,10 +7,16 @@
   - Power
   - Networking
   special:
+  # Arcane-Start
+  - !type:RoleKnowledgeSpecial
+    skills:
+      EngineeringKnowledge: 1
+    chipPenaltyImmunity:
+      Engineering: 1.0
+  # Arcane-End
   - !type:OrganChipsSpecial
     chips:
-    - SkillChipEducation
-    - SkillChipDatabase
+    - SkillChipEngineeringT1 # Arcane-Edit
   - !type:AddComponentSpecial
     components:
     - type: EngineeringStaff

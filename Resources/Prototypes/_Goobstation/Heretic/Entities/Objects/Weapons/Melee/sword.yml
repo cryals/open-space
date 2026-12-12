@@ -7,7 +7,7 @@
   id: RaggedSword
   components:
   - type: WeaponClass
-    class: Sword
+    class: MeleeWeapon # Arcane-Edit: class: Sword > class: MeleeWeapon
   - type: UnholyItem
   - type: Sprite
     sprite: _Goobstation/Heretic/Entities/sword.rsi

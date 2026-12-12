@@ -7,6 +7,10 @@
         - to: assembly
           steps:
            - material: Steel
+             # Arcane-Start
+             skills:
+               EngineeringKnowledge: 1
+             # Arcane-End
              amount: 2
              doAfter: 1
     - node: assembly
@@ -23,12 +27,20 @@
             - !type:DeleteEntity {}
           steps:
             - tool: Screwing
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               doAfter: 2
         - to: sensor
           conditions:
             - !type:EntityAnchored {}
           steps:
             - tool: Welding
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               doAfter: 5
     - node: sensor
       entity: AirSensor
@@ -36,4 +48,8 @@
         - to: assembly
           steps:
             - tool: Welding
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               doAfter: 5

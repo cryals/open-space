@@ -7,13 +7,12 @@
   category: construction-category-tiles
   objectType: Item
   # <Trauma>
-  theory:
-    FabricationKnowledge: 0
-  useQuality: false # annoying for construction, masterwork tiles as weapons is sad but not worth the hassle
+  theory: {} # Arcane-Edit
   # </Trauma>
 # endregion Base
 
 # region Tiles
+
 - type: construction
   parent: BaseTile
   id: TileSteel

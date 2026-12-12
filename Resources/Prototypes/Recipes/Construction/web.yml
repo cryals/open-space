@@ -12,12 +12,17 @@
   # <Trauma>
   theory:
     SpiderCraftKnowledge: 0
-  practical:
-    TailoringKnowledge: 2
+# Arcane-Edit-Start
+#   practical:
+#     TailoringKnowledge: 2
+# Arcane-Edit-End
   # </Trauma>
 # endregion Base
 
 # region Web
+# Arcane-Start
+
+# Arcane-End
 - type: construction
   parent: BaseWebStructure
   id: WallWeb
@@ -26,7 +31,7 @@
   conditions:
   - !type:TileNotBlocked
   # <Trauma>
-  useQuality: false
+#   useQuality: false # Arcane-Edit: useQuality: false > #   useQuality: false
   # </Trauma>
 
 - type: construction
@@ -60,8 +65,10 @@
   # <Trauma>
   theory:
     SpiderCraftKnowledge: 0
-  practical:
-    TailoringKnowledge: 2
+# Arcane-Edit-Start
+#   practical:
+#     TailoringKnowledge: 2
+# Arcane-Edit-End
   # </Trauma>
 
 - type: construction

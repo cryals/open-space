@@ -6,14 +6,12 @@
   category: construction-category-utilities
   objectType: Item
   # <Trauma>
-  theory:
-    FabricationKnowledge: 0
-  practical:
-    ElectronicsKnowledge: 1
+  theory: {} # Arcane-Edit
   # </Trauma>
 # endregion Base
 
 # region Lights
+
 - type: construction
   parent: BaseLight
   id: CyanLight

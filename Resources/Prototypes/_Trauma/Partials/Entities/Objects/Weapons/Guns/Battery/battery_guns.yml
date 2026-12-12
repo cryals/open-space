@@ -23,7 +23,7 @@
   - type: BatteryDrinkerSource
     maxAmount: 180 # you probably don't want to drain your entire gun charging in battle
   - type: WeaponClass
-    class: Laser
+    class: Ranged # Arcane-Edit: class: Laser > class: Ranged
 
 - type: entity
   abstract: true

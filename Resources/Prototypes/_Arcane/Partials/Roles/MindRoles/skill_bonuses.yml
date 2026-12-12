@@ -1,0 +1,113 @@
+- type: entity
+  id: MindRoleTraitor
+  components:
+  - type: AntagSkillBonus
+    bonus: 1
+
+- type: entity
+  id: MindRoleThief
+  components:
+  - type: AntagSkillBonus
+    bonus: 1
+
+- type: entity
+  id: MindRoleHeadRevolutionary
+  components:
+  - type: AntagSkillBonus
+    bonus: 1
+
+- type: entity
+  id: MindRoleHeretic
+  components:
+  - type: AntagSkillBonus
+    bonus: 1
+
+- type: entity
+  id: MindRoleSpy
+  components:
+  - type: AntagSkillBonus
+    bonus: 1
+
+- type: entity
+  id: MindRoleChangeling
+  components:
+  - type: AntagSkillBonus
+    bonus: 1
+
+- type: entity
+  id: MindRoleParadoxClone
+  components:
+  - type: AntagSkillBonus
+    bonus: 1
+
+- type: entity
+  id: MindRoleShadowling
+  components:
+  - type: AntagSkillBonus
+    bonus: 2
+
+- type: entity
+  id: MindRoleInsurgent
+  components:
+  - type: AntagSkillBonus
+    bonus: 2
+
+- type: entity
+  id: MindRoleNinja
+  components:
+  - type: AntagSkillBonus
+    bonus: 2
+
+- type: entity
+  id: MindRoleNukeops
+  components:
+  - type: AntagSkillBonus
+    bonus: 2
+
+- type: entity
+  id: MindRoleContractor
+  components:
+  - type: AntagSkillBonus
+    bonus: 2
+
+- type: entity
+  id: MindRoleGhostRoleFugitive
+  components:
+  - type: AntagSkillBonus
+    bonus: 1
+
+- type: entity
+  id: DevilMindRole
+  components:
+  - type: AntagSkillBonus
+    bonus: 1
+
+- type: entity
+  id: MindRoleWizard
+  components:
+  - type: AntagSkillBonus
+    bonus: 2
+
+- type: entity
+  id: MindRolePirate
+  components:
+  - type: AntagSkillBonus
+    bonus: 2
+
+- type: entity
+  id: MindRoleAbductorScientist
+  components:
+  - type: AntagSkillBonus
+    bonus: 2
+
+- type: entity
+  id: MindRoleAbductorAgent
+  components:
+  - type: AntagSkillBonus
+    bonus: 2
+
+- type: entity
+  id: MindRoleLoneAbductor
+  components:
+  - type: AntagSkillBonus
+    bonus: 2

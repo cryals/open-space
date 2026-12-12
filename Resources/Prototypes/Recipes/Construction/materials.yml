@@ -5,13 +5,12 @@
   category: construction-category-materials
   objectType: Item
   # <Trauma>
-  theory:
-    FabricationKnowledge: 0
-  useQuality: false
+  theory: {} # Arcane-Edit
   # </Trauma>
 # endregion Base
 
 # region Materials
+
 - type: construction
   parent: BaseMaterial
   id: MetalRod
@@ -27,6 +26,7 @@
 # endregion Materials
 
 # region Glass
+
 - type: construction
   parent: BaseMaterial
   id: SheetRGlass

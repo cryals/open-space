@@ -5,9 +5,28 @@
   access:
   - NanotrasenRepresentative
   special:
+  # Arcane-Start
+  - !type:RoleKnowledgeSpecial
+    skills:
+      ShootingKnowledge: 2
+      ThrowingKnowledge: 2
+      MeleeKnowledge: 2
+      MeleeWeaponKnowledge: 2
+      ShieldKnowledge: 2
+      SurgeryKnowledge: 2
+      FirstAidKnowledge: 2
+      EngineeringKnowledge: 2
+    chipPenaltyImmunity:
+      Combat: 1.0
+  # Arcane-End
   - !type:OrganChipsSpecial
+    limit: 3 # Arcane
     chips:
-    - SkillChipERT
+    # Arcane-Edit-Start
+    - SkillChipShootingT2
+    - SkillChipMeleeWeaponT2
+    - SkillChipThrowingT2
+    # Arcane-Edit-End
 
 - type: startingGear
   id: ERTLeaderGear
@@ -29,17 +48,42 @@
     pocket2: !Remove # No disabler
 
 # Chaplain
+# Arcane-Start
+
+# Arcane-End
 - type: job
   id: ERTChaplain
   access:
   - NanotrasenRepresentative
   special:
+  # Arcane-Start
+  - !type:RoleKnowledgeSpecial
+    skills:
+      ShootingKnowledge: 2
+      ThrowingKnowledge: 2
+      MeleeKnowledge: 2
+      MeleeWeaponKnowledge: 2
+      ShieldKnowledge: 2
+      SurgeryKnowledge: 2
+      FirstAidKnowledge: 2
+      EngineeringKnowledge: 2
+    chipPenaltyImmunity:
+      Combat: 1.0
+  - !type:OrganChipsSpecial
+    limit: 3
+    chips:
+    - SkillChipShootingT2
+    - SkillChipMeleeWeaponT2
+    - SkillChipUnarmedT2
+  # Arcane-End
   - !type:AddComponentSpecial
     components:
     - type: CurseImmune
-  - !type:OrganChipsSpecial
-    chips:
-    - SkillChipERT
+# Arcane-Edit-Start
+#   - !type:OrganChipsSpecial
+#     chips:
+#     - SkillChipERT
+# Arcane-Edit-End
 
 - type: startingGear
   id: ERTChaplainGear
@@ -62,14 +106,36 @@
     - WeaponLaserSidearm
 
 # Engineer
+# Arcane-Start
+
+# Arcane-End
 - type: job
   id: ERTEngineer
   access:
   - NanotrasenRepresentative
   special:
+  # Arcane-Start
+  - !type:RoleKnowledgeSpecial
+    skills:
+      ShootingKnowledge: 2
+      ThrowingKnowledge: 2
+      MeleeKnowledge: 2
+      MeleeWeaponKnowledge: 2
+      ShieldKnowledge: 2
+      SurgeryKnowledge: 2
+      FirstAidKnowledge: 2
+      EngineeringKnowledge: 2
+    chipPenaltyImmunity:
+      Engineering: 1.0
+  # Arcane-End
   - !type:OrganChipsSpecial
+    limit: 3 # Arcane
     chips:
-    - SkillChipERT
+    # Arcane-Edit-Start
+    - SkillChipEngineeringT2
+    - SkillChipMeleeWeaponT2
+    - SkillChipThrowingT2
+    # Arcane-Edit-End
 
 - type: startingGear
   id: ERTEngineerGear
@@ -87,14 +153,36 @@
     - WeaponLaserSidearm
 
 # Security
+# Arcane-Start
+
+# Arcane-End
 - type: job
   id: ERTSecurity
   access:
   - NanotrasenRepresentative
   special:
+  # Arcane-Start
+  - !type:RoleKnowledgeSpecial
+    skills:
+      ShootingKnowledge: 2
+      ThrowingKnowledge: 2
+      MeleeKnowledge: 2
+      MeleeWeaponKnowledge: 2
+      ShieldKnowledge: 2
+      SurgeryKnowledge: 2
+      FirstAidKnowledge: 2
+      EngineeringKnowledge: 2
+    chipPenaltyImmunity:
+      Combat: 1.0
+  # Arcane-End
   - !type:OrganChipsSpecial
+    limit: 3 # Arcane
     chips:
-    - SkillChipERT
+    # Arcane-Edit-Start
+    - SkillChipShootingT2
+    - SkillChipMeleeWeaponT2
+    - SkillChipThrowingT2
+    # Arcane-Edit-End
 
 - type: startingGear
   id: ERTSecurityGear
@@ -151,14 +239,36 @@
     - WeaponLaserSidearm
 
 # Medical
+# Arcane-Start
+
+# Arcane-End
 - type: job
   id: ERTMedical
   access:
   - NanotrasenRepresentative
   special:
+  # Arcane-Start
+  - !type:RoleKnowledgeSpecial
+    skills:
+      ShootingKnowledge: 2
+      ThrowingKnowledge: 2
+      MeleeKnowledge: 2
+      MeleeWeaponKnowledge: 2
+      ShieldKnowledge: 2
+      SurgeryKnowledge: 2
+      FirstAidKnowledge: 2
+      EngineeringKnowledge: 2
+    chipPenaltyImmunity:
+      Medical: 1.0
+  # Arcane-End
   - !type:OrganChipsSpecial
+    limit: 3 # Arcane
     chips:
-    - SkillChipERT
+    # Arcane-Edit-Start
+    - SkillChipFirstAidT2
+    - SkillChipSurgeryT2
+    - SkillChipThrowingT2
+    # Arcane-Edit-End
 
 - type: startingGear
   id: ERTMedicalGear
@@ -195,14 +305,36 @@
     belt: !Remove
 
 # Janitor
+# Arcane-Start
+
+# Arcane-End
 - type: job
   id: ERTJanitor
   access:
   - NanotrasenRepresentative
   special:
+  # Arcane-Start
+  - !type:RoleKnowledgeSpecial
+    skills:
+      ShootingKnowledge: 2
+      ThrowingKnowledge: 2
+      MeleeKnowledge: 2
+      MeleeWeaponKnowledge: 2
+      ShieldKnowledge: 2
+      SurgeryKnowledge: 2
+      FirstAidKnowledge: 2
+      EngineeringKnowledge: 2
+    chipPenaltyImmunity:
+      Combat: 1.0
+  # Arcane-End
   - !type:OrganChipsSpecial
+    limit: 3 # Arcane
     chips:
-    - SkillChipERT
+    # Arcane-Edit-Start
+    - SkillChipShootingT2
+    - SkillChipMeleeWeaponT2
+    - SkillChipUnarmedT2
+    # Arcane-Edit-End
 
 - type: startingGear
   id: ERTJanitorGear

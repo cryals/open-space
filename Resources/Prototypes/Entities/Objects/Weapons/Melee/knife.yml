@@ -24,7 +24,7 @@
   - type: CosmicTransmutable
     transmuteTo: SwordCosmicCult
   - type: WeaponClass
-    class: Knife
+    class: MeleeWeapon # Arcane-Edit: class: Knife > class: MeleeWeapon
   - type: Sharp
   # </Trauma>
   - type: Tag

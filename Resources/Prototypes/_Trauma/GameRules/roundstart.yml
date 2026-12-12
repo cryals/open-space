@@ -183,8 +183,10 @@
     effects:
     - !type:NestedEffect
       proto: InstallHypoportNukie
-    - !type:InstallOrganChip
-      chip: SkillChipNukie
+    # Arcane-Edit-Start
+    - !type:AntagKnowledgeBonus
+      bonus: 2
+    # Arcane-Edit-End
 
 - type: entity
   parent: BaseGameRule

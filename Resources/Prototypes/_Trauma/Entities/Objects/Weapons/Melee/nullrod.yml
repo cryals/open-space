@@ -7,7 +7,7 @@
   description: A powerful crossbow for the crusader with style.
   components:
   - type: WeaponClass
-    class: Pistol
+    class: Ranged # Arcane-Edit: class: Pistol > class: Ranged
   - type: Nullrod
     damageOnUntrainedUse:
       types:
@@ -62,7 +62,7 @@
   description: "`Cause you gotta have Faith."
   components:
   - type: WeaponClass
-    class: Pistol
+    class: Ranged # Arcane-Edit: class: Pistol > class: Ranged
   - type: Nullrod
     damageOnUntrainedUse:
       types:

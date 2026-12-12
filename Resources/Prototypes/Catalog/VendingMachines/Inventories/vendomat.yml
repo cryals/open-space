@@ -10,6 +10,7 @@
     PowerCellSmallPrinted: 3
     MicroServoStockPart: 12 # Arcane-Edit: Servo
   contrabandInventory:
+    SkillChipEngineeringT2: 1 # Arcane
     # Arcane-Start
     PowerCellHigh: 1
     MegaCellHigh: 1

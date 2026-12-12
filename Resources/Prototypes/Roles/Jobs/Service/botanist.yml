@@ -15,13 +15,20 @@
   - Kitchen
   - Bar
   special:
+  # Arcane-Start
+  - !type:RoleKnowledgeSpecial
+    skills: {}
+    chipPenaltyImmunity: {}
+  # Arcane-End
   # <Trauma>
-  - !type:OrganChipsSpecial
-    chips:
-    - SkillChipEducation
-    - SkillChipTool
-    - SkillChipStoner
-  # </Trauma>
+# Arcane-Edit-Start
+#   - !type:OrganChipsSpecial
+#     chips:
+#     - SkillChipEducation
+#     - SkillChipTool
+#     - SkillChipStoner
+#   # </Trauma>
+# Arcane-Edit-End
   - !type:GiveItemOnHolidaySpecial
     holiday: FourTwenty
     prototype: CannabisSeeds

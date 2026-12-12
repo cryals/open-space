@@ -1,0 +1,14 @@
+- type: entity
+  parent: BoxSkillChipsBase
+  id: BoxSkillChipsSec
+  name: security skill chips box
+  description: Spare training chips for the security department.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: SkillChipShootingT2
+        - id: SkillChipMeleeWeaponT2
+        - id: SkillChipUnarmedT2
+        - id: SkillChipShieldT2

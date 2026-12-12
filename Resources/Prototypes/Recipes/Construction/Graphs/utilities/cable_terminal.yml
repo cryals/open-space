@@ -7,6 +7,10 @@
         - to: cable_terminal
           steps:
             - material: Cable
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               amount: 10
               doAfter: 2
 
@@ -21,4 +25,8 @@
             - !type:DeleteEntity
           steps:
             - tool: Cutting
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               doAfter: 3

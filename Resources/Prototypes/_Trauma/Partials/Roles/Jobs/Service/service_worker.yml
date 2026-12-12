@@ -3,6 +3,11 @@
 - type: job
   id: ServiceWorker
   special:
+  # Arcane-Start
+  - !type:RoleKnowledgeSpecial
+    skills: {}
+    chipPenaltyImmunity: {}
+  # Arcane-End
   - !type:OrganChipsSpecial
     chips:
-    - SkillChipEducation
+    - SkillChipEngineeringT1 # Arcane-Edit: - SkillChipEducation > - SkillChipEngineeringT1

@@ -6,7 +6,4 @@
   targetNode: makeshiftRod
   category: construction-category-misc
   objectType: Item
-  theory:
-    FabricationKnowledge: 1
-  practical:
-    CarvingKnowledge: 2
+  theory: {} # Arcane-Edit

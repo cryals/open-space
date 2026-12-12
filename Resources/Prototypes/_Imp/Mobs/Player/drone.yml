@@ -276,15 +276,4 @@
   - type: KnowledgeGrant
     skills:
       # same as engiborg
-      FabricationKnowledge: 60
-      DoorsKnowledge: 60
-      AirlocksKnowledge: 60
-      FurnitureKnowledge: 60
-      InfrastructureKnowledge: 60
-      ElectronicsKnowledge: 60
-      WallsKnowledge: 60
-      WindowsKnowledge: 60
-      MetalworkingKnowledge: 60
-      GunsmithingKnowledge: 60
-      MechanicsKnowledge: 60
-      BotsKnowledge: 60 # you will be upgraded
+      EngineeringKnowledge: 2 # Arcane-Edit

@@ -7,6 +7,10 @@
         - to: frame
           steps:
             - material: Steel
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               amount: 1
               doAfter: 1
     - node: frame
@@ -20,10 +24,18 @@
             - !type:DeleteEntity
           steps:
             - tool: Screwing
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               doAfter: 1
         - to: frame_cable
           steps:
             - material: Cable
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               amount: 2
               doAfter: 1
     - node: frame_cable
@@ -38,10 +50,18 @@
               amount: 2
           steps:
             - tool: Cutting
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               doAfter: 1
         - to: frame_electronics
           steps:
             - material: Plastic # No machine parts = sad julian
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               amount: 2
               doAfter: 1
     - node: frame_electronics
@@ -56,19 +76,35 @@
               amount: 2
           steps:
             - tool: Cutting
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               doAfter: 1
         - to: frame_unit
           steps:
             - tool: Screwing
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               doAfter: 0.25
         - to: frame_mailing
           steps:
             - tag: MailingUnitElectronics
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               name: construction-graph-tag-mailing-unit-electronics
               icon:
                 sprite: "Objects/Misc/module.rsi"
                 state: "net_wired"
             - tool: Screwing
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               doAfter: 0.25
     - node: frame_unit
       entity: DisposalMachineFrame
@@ -78,12 +114,20 @@
         - to: frame_inlet
           steps:
             - tool: Screwing
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               doAfter: 0.25
         - to: disposal_unit
           conditions:
             - !type:EntityAnchored
           steps:
             - material: Steel
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               amount: 1
               doAfter: 1
     - node: disposal_unit
@@ -99,6 +143,10 @@
             - !type:EntityAnchored
           steps:
             - tool: Prying
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               doAfter: 1
     - node: frame_mailing
       entity: DisposalMachineFrame
@@ -108,12 +156,20 @@
         - to: frame_electronics
           steps:
             - tool: Prying
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               doAfter: 0.25
         - to: mailing_unit
           conditions:
             - !type:EntityAnchored
           steps:
             - material: Steel
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               amount: 1
               doAfter: 1
     - node: mailing_unit
@@ -129,6 +185,10 @@
             - !type:EntityAnchored
           steps:
             - tool: Prying
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               doAfter: 1
     - node: frame_inlet
       entity: DisposalMachineFrame
@@ -138,6 +198,10 @@
         - to: frame_outlet
           steps:
             - tool: Screwing
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               doAfter: 0.25
     #   - to: disposal_inlet
     #     conditions:
@@ -168,6 +232,10 @@
         - to: frame_electronics
           steps:
             - tool: Screwing
+              # Arcane-Start
+              skills:
+                EngineeringKnowledge: 1
+              # Arcane-End
               doAfter: 0.25
     #   - to: disposal_outlet
     #     conditions:

@@ -8,7 +8,7 @@
   objectType: Item
   theory:
     RevolutionaryKnowledge: 3
-  useQuality: false
+#   useQuality: false # Arcane-Edit: useQuality: false > #   useQuality: false
 
 - type: construction
   parent: BaseRev
@@ -18,4 +18,4 @@
   objectType: Item
   theory:
     RevolutionaryKnowledge: 2
-  useQuality: false
+#   useQuality: false # Arcane-Edit: useQuality: false > #   useQuality: false

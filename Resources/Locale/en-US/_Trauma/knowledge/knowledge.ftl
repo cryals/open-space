@@ -1,4 +1,6 @@
-knowledge-level-up-popup = You gained {$mastery} mastery in {$knowledge}!
+# Arcane-Edit-Start
+knowledge-level-up-popup = You reached level { $mastery } in { $knowledge }!
+# Arcane-Edit-End
 knowledge-unit-learned-popup = You have learned {$knowledge}!
 knowledge-unit-forgotten-popup = You have forgotten the secrets of {$knowledge}!
 knowledge-could-not-learn = This has no more secrets for you to find.

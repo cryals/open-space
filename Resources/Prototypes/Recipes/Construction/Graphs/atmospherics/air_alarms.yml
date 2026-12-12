@@ -7,6 +7,10 @@
     - to: assembly
       steps:
       - material: Steel
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 2
         doAfter: 2.0
 
@@ -18,6 +22,10 @@
     - to: wired
       steps:
       - material: Cable
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 2
         doAfter: 1
     - to: start
@@ -28,6 +36,10 @@
       - !type:DeleteEntity {}
       steps:
       - tool: Welding
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 2
 
   - node: wired
@@ -36,6 +48,10 @@
     - to: electronics
       steps:
       - tag: AirAlarmElectronics
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         store: board
         name: construction-graph-tag-air-alarm-electronics
         icon:
@@ -49,6 +65,10 @@
         amount: 2
       steps:
       - tool: Cutting
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
 
   - node: electronics
@@ -58,6 +78,10 @@
     - to: air_alarm
       steps:
       - tool: Screwing
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 2
 
   - node: air_alarm
@@ -75,6 +99,10 @@
         emptyAtUser: true
       steps:
       - tool: Prying
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
 
 - type: constructionGraph
@@ -86,6 +114,10 @@
     - to: assembly
       steps:
       - material: Plastic
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 2
         doAfter: 2.0
 
@@ -97,6 +129,10 @@
     - to: wired
       steps:
       - material: Cable
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         amount: 2
         doAfter: 1
     - to: start
@@ -107,6 +143,10 @@
       - !type:DeleteEntity {}
       steps:
       - tool: Welding
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 2
 
   - node: wired
@@ -115,6 +155,10 @@
     - to: electronics
       steps:
       - tag: FireAlarmElectronics
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         store: board
         name: construction-graph-tag-fire-alarm-electronics
         icon:
@@ -128,6 +172,10 @@
         amount: 2
       steps:
       - tool: Cutting
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1
 
   - node: electronics
@@ -137,6 +185,10 @@
     - to: fire_alarm
       steps:
       - tool: Screwing
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 2
 
   - node: fire_alarm
@@ -154,4 +206,8 @@
         emptyAtUser: true
       steps:
       - tool: Prying
+        # Arcane-Start
+        skills:
+          EngineeringKnowledge: 1
+        # Arcane-End
         doAfter: 1

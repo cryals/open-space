@@ -18,9 +18,19 @@
   - Maintenance
   - Robotics
   special:
+  # Arcane-Start
+  - !type:RoleKnowledgeSpecial
+    skills:
+      EngineeringKnowledge: 2
+    chipPenaltyImmunity:
+      Engineering: 1.0
+  # Arcane-End
   - !type:OrganChipsSpecial
     chips:
-    - SkillChipEducation
+    # Arcane-Edit-Start
+    - SkillChipEngineeringT2
+    - SkillChipSurgeryT2
+    # Arcane-Edit-End
 
 - type: startingGear
   id: RoboticistGear

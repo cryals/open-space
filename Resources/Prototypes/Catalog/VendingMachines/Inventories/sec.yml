@@ -1,6 +1,13 @@
 - type: vendingMachineInventory
   id: SecTechInventory
   startingInventory:
+    # Arcane-Start
+    SkillChipShootingT2: 2
+    SkillChipMeleeWeaponT2: 2
+    SkillChipShieldT2: 2
+    SkillChipUnarmedT2: 1
+    SkillChipThrowingT2: 2
+    # Arcane-End
     SecurityPanicButton: 5 # Arcane-Edit: PanicButton > SecurityPanicButton
     SecurityWhistle: 5
     Handcuffs: 8
@@ -25,19 +32,21 @@
     # <Trauma>
     BolaEnergy: 5 # was SecurityBola: 6
     PepperSpray: 3
-    SkillChipShield: 2
-    SkillChipBludgeon: 2
-    SkillChipShortBlade: 2
-    SkillChipPolearm: 2
-    SkillChipNonLethal: 2
-    SkillChipPistol: 2
-    SkillChipRifle: 2
-    SkillChipShotgun: 2
-    SkillChipLaser: 2
-    SkillChipMarksmanship: 2
-    SkillChipLongBlade: 2
-    SkillChipUnarmed: 2
-    SkillChipThrowing: 2
+# Arcane-Edit-Start
+#     SkillChipShield: 2
+#     SkillChipBludgeon: 2
+#     SkillChipShortBlade: 2
+#     SkillChipPolearm: 2
+#     SkillChipNonLethal: 2
+#     SkillChipPistol: 2
+#     SkillChipRifle: 2
+#     SkillChipShotgun: 2
+#     SkillChipLaser: 2
+#     SkillChipMarksmanship: 2
+#     SkillChipLongBlade: 2
+#     SkillChipUnarmed: 2
+#     SkillChipThrowing: 2
+# Arcane-Edit-End
     SecHypo: 2
     CartridgeEpinephrine: 2
     CartridgeSaline: 2
@@ -56,6 +65,8 @@
   emaggedInventory:
     SarinGasGrenade: 2
     EmpGrenade: 2
-    SkillChipHeavy: 1
-    SkillChipSniper: 1
+# Arcane-Edit-Start
+#     SkillChipHeavy: 1
+#     SkillChipSniper: 1
+# Arcane-Edit-End
   # </Trauma>
