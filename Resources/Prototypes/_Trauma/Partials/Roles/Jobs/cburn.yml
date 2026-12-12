@@ -18,9 +18,10 @@
       EngineeringKnowledge: 2
     chipPenaltyImmunity:
       Combat: 1.0
+  - !type:NeurodockSpecial
+    prototype: OrganNeurodockShielded
   # Arcane-End
   - !type:OrganChipsSpecial
-    limit: 3 # Arcane
     chips:
     # Arcane-Edit-Start
     - SkillChipShootingT2

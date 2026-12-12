@@ -18,9 +18,10 @@
       EngineeringKnowledge: 2
     chipPenaltyImmunity:
       Combat: 1.0
+  - !type:NeurodockSpecial
+    prototype: OrganNeurodockShielded
   # Arcane-End
   - !type:OrganChipsSpecial
-    limit: 3 # Arcane
     chips:
     # Arcane-Edit-Start
     - SkillChipShootingT2
@@ -69,8 +70,9 @@
       EngineeringKnowledge: 2
     chipPenaltyImmunity:
       Combat: 1.0
+  - !type:NeurodockSpecial
+    prototype: OrganNeurodockShielded
   - !type:OrganChipsSpecial
-    limit: 3
     chips:
     - SkillChipShootingT2
     - SkillChipMeleeWeaponT2
@@ -127,9 +129,10 @@
       EngineeringKnowledge: 2
     chipPenaltyImmunity:
       Engineering: 1.0
+  - !type:NeurodockSpecial
+    prototype: OrganNeurodockShielded
   # Arcane-End
   - !type:OrganChipsSpecial
-    limit: 3 # Arcane
     chips:
     # Arcane-Edit-Start
     - SkillChipEngineeringT2
@@ -174,9 +177,10 @@
       EngineeringKnowledge: 2
     chipPenaltyImmunity:
       Combat: 1.0
+  - !type:NeurodockSpecial
+    prototype: OrganNeurodockShielded
   # Arcane-End
   - !type:OrganChipsSpecial
-    limit: 3 # Arcane
     chips:
     # Arcane-Edit-Start
     - SkillChipShootingT2
@@ -260,9 +264,10 @@
       EngineeringKnowledge: 2
     chipPenaltyImmunity:
       Medical: 1.0
+  - !type:NeurodockSpecial
+    prototype: OrganNeurodockShielded
   # Arcane-End
   - !type:OrganChipsSpecial
-    limit: 3 # Arcane
     chips:
     # Arcane-Edit-Start
     - SkillChipFirstAidT2
@@ -326,9 +331,10 @@
       EngineeringKnowledge: 2
     chipPenaltyImmunity:
       Combat: 1.0
+  - !type:NeurodockSpecial
+    prototype: OrganNeurodockShielded
   # Arcane-End
   - !type:OrganChipsSpecial
-    limit: 3 # Arcane
     chips:
     # Arcane-Edit-Start
     - SkillChipShootingT2

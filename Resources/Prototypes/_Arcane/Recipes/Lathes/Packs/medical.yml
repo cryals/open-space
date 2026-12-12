@@ -18,3 +18,13 @@
   id: BodyBagsSyndicateStatic
   recipes:
   - SyndicateBodyBag
+
+- type: latheRecipePack
+  id: NeurodocksStatic
+  recipes:
+  - OrganNeurodockStandard
+
+- type: latheRecipePack
+  id: NeurodocksDynamic
+  recipes:
+  - OrganNeurodockExperimental

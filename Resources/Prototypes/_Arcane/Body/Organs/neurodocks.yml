@@ -1,0 +1,82 @@
+- type: entity
+  abstract: true
+  parent: BaseItem
+  id: BaseNeurodock
+  components:
+  - type: Organ
+    category: Neurodock
+    internal: true
+  - type: ChildOrgan
+    parents: [Head, Torso]
+  - type: Neurodock
+  - type: SurgeryTool
+    startSound:
+      path: /Audio/_Shitmed/Medical/Surgery/organ1.ogg
+    endSound:
+      path: /Audio/_Shitmed/Medical/Surgery/organ2.ogg
+  - type: OrganChipContainer
+    limit: 2
+  - type: ContainerContainer
+    containers:
+      organ_chips: !type:Container
+  - type: Item
+    size: Tiny
+
+- type: entity
+  parent: BaseNeurodock
+  id: OrganNeurodockStandard
+  name: standard neural dock
+  description: A compact internal interface with two sockets for neural training chips.
+  components:
+  - type: Sprite
+    sprite: _Arcane/Objects/Specific/neurodocks.rsi
+    state: standard
+
+- type: entity
+  parent: BaseNeurodock
+  id: OrganNeurodockExperimental
+  name: experimental neural dock
+  description: A research interface with three chip sockets. Its exposed circuitry is vulnerable to electromagnetic pulses.
+  components:
+  - type: Neurodock
+    empSensitive: true
+  - type: OrganChipContainer
+    limit: 3
+  - type: Sprite
+    sprite: _Arcane/Objects/Specific/neurodocks.rsi
+    state: experimental
+
+- type: entity
+  parent: [BaseNeurodock, BaseMajorContraband]
+  id: OrganNeurodockShielded
+  name: shielded neural dock
+  description: An electromagnetic shield protects the three chip sockets inside this restricted neural interface.
+  components:
+  - type: OrganChipContainer
+    limit: 3
+  - type: Sprite
+    sprite: _Arcane/Objects/Specific/neurodocks.rsi
+    state: shielded
+
+- type: entity
+  parent: BaseNeurodock
+  id: OrganNeurodockAbductor
+  name: alien neural dock
+  description: An alien interface with three protected chip sockets. It explodes if implanted into an incompatible host.
+  components:
+  - type: OrganChipContainer
+    limit: 3
+  - type: Sprite
+    sprite: _Arcane/Objects/Specific/neurodocks.rsi
+    state: abductor
+  - type: ChipContainerAccessLock
+    allowExternalRemoval: false
+  - type: ImplantedContainerOnly
+    containerIds: [organ_chips]
+  - type: OrganImplantExplode
+    explosionPrototype: Default
+    totalIntensity: 120
+    slope: 5
+    maxTileIntensity: 30
+    whitelist:
+      tags: [Abductor]

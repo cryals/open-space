@@ -174,7 +174,7 @@ public sealed partial class AutoSurgeonSystem : EntitySystem
         }
 
         // Arcane-Start
-        if (!installed && GetSingleUseImplantEntry(ent.Comp) != null)
+        if (!installed && ent.Comp.Entries.All(entry => entry.NewOrganProto != null))
             return;
         // Arcane-End
 

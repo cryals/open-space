@@ -21,23 +21,24 @@ public sealed partial class PracticeExperienceTest
     private static readonly EntProtoId Translator = "KarshanTranslator";
     private static readonly EntProtoId Cell = "PowerCellHigh";
 
-    [TestCase(0, false, false)]
-    [TestCase(1, true, false)]
-    [TestCase(2, true, true)]
-    public async Task LanguageLevelsSeparateUnderstandingFromSpeech(int level, bool understands, bool speaks)
+    [Test]
+    public async Task LanguageLevelsSeparateUnderstandingFromSpeech()
     {
-        await Server.WaitPost(() =>
+        foreach (var (level, understands, speaks) in new[] { (0, false, false), (1, true, false), (2, true, true) })
         {
-            var user = SSpawn(Human);
-            var unit = _knowledge.EnsureKnowledge(_knowledge.GetContainer(user)!.Value, KarshanSkill, level)!.Value;
-            _knowledge.UpdateEntityLanguages((user, SComp<LanguageSpeakerComponent>(user)));
-            Assert.That(_languages.CanUnderstand(user, Karshan), Is.EqualTo(understands));
-            if (speaks)
-                Assert.That(SComp<LanguageSpeakerComponent>(user).Speaks, Does.Contain(Karshan));
-            else
-                Assert.That(SComp<LanguageSpeakerComponent>(user).Speaks, Does.Not.Contain(Karshan));
-            Assert.That(SComp<LanguageKnowledgeComponent>(unit).Level, Is.EqualTo(level));
-        });
+            await Server.WaitPost(() =>
+            {
+                var user = SSpawn(Human);
+                var unit = _knowledge.EnsureKnowledge(_knowledge.GetContainer(user)!.Value, KarshanSkill, level)!.Value;
+                _knowledge.UpdateEntityLanguages((user, SComp<LanguageSpeakerComponent>(user)));
+                Assert.That(_languages.CanUnderstand(user, Karshan), Is.EqualTo(understands));
+                if (speaks)
+                    Assert.That(SComp<LanguageSpeakerComponent>(user).Speaks, Does.Contain(Karshan));
+                else
+                    Assert.That(SComp<LanguageSpeakerComponent>(user).Speaks, Does.Not.Contain(Karshan));
+                Assert.That(SComp<LanguageKnowledgeComponent>(unit).Level, Is.EqualTo(level));
+            });
+        }
     }
 
     [Test]

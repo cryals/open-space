@@ -11,3 +11,12 @@
   - type: Lathe
     dynamicPacks:
     - SecurityWeaponsArcane
+
+- type: entity
+  id: MedicalTechFab
+  components:
+  - type: Lathe
+    staticPacks:
+    - NeurodocksStatic
+    dynamicPacks:
+    - NeurodocksDynamic

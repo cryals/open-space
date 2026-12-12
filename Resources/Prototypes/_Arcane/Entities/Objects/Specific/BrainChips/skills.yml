@@ -10,7 +10,7 @@
   parent: BaseArcaneSkillChip
   id: SkillChipShootingT1
   name: shooting skill chip T1
-  description: A neural training chip that improves shooting proficiency by 1 level.
+  description: 'While installed: Shooting +1, First aid -1. Only the strongest positive chip bonus to each skill applies. Resistance to combat chip penalties may reduce the negative effects.'
   components:
   - type: Sprite
     sprite: _Arcane/Objects/Specific/brain_chips.rsi
@@ -26,7 +26,7 @@
   parent: BaseArcaneSkillChip
   id: SkillChipShootingT2
   name: shooting skill chip T2
-  description: A neural training chip that improves shooting proficiency by 2 levels.
+  description: 'While installed: Shooting +2, First aid -1. Only the strongest positive chip bonus to each skill applies. Resistance to combat chip penalties may reduce the negative effects.'
   components:
   - type: Sprite
     layers:
@@ -45,7 +45,7 @@
   parent: [BaseArcaneSkillChip, BaseSyndicateContraband]
   id: SkillChipShootingT3
   name: shooting skill chip T3
-  description: A neural training chip that improves shooting proficiency by 3 levels.
+  description: 'While installed: Shooting +3, First aid -1. Only the strongest positive chip bonus to each skill applies. Resistance to combat chip penalties may reduce the negative effects.'
   components:
   - type: Sprite
     sprite: _Trauma/Objects/Syndicate/syndicate_brain_chip.rsi
@@ -61,7 +61,7 @@
   parent: BaseArcaneSkillChip
   id: SkillChipMeleeWeaponT1
   name: melee weapon skill chip T1
-  description: A neural training chip that improves melee weapon proficiency by 1 level.
+  description: 'While installed: Melee weapons +1. Only the strongest positive chip bonus to each skill applies.'
   components:
   - type: Sprite
     sprite: _Arcane/Objects/Specific/brain_chips.rsi
@@ -76,7 +76,7 @@
   parent: BaseArcaneSkillChip
   id: SkillChipMeleeWeaponT2
   name: melee weapon skill chip T2
-  description: A neural training chip that improves melee weapon proficiency by 2 levels.
+  description: 'While installed: Melee weapons +2. Only the strongest positive chip bonus to each skill applies.'
   components:
   - type: Sprite
     layers:
@@ -94,7 +94,7 @@
   parent: [BaseArcaneSkillChip, BaseSyndicateContraband]
   id: SkillChipMeleeWeaponT3
   name: melee weapon skill chip T3
-  description: A neural training chip that improves melee weapon proficiency by 3 levels.
+  description: 'While installed: Melee weapons +3. Only the strongest positive chip bonus to each skill applies.'
   components:
   - type: Sprite
     sprite: _Trauma/Objects/Syndicate/syndicate_brain_chip.rsi
@@ -109,7 +109,7 @@
   parent: BaseArcaneSkillChip
   id: SkillChipUnarmedT1
   name: unarmed skill chip T1
-  description: A neural training chip that improves unarmed proficiency by 1 level.
+  description: 'While installed: Unarmed combat +1. Only the strongest positive chip bonus to each skill applies.'
   components:
   - type: Sprite
     sprite: _Arcane/Objects/Specific/brain_chips.rsi
@@ -124,7 +124,7 @@
   parent: BaseArcaneSkillChip
   id: SkillChipUnarmedT2
   name: unarmed skill chip T2
-  description: A neural training chip that improves unarmed proficiency by 2 levels.
+  description: 'While installed: Unarmed combat +2. Only the strongest positive chip bonus to each skill applies.'
   components:
   - type: Sprite
     layers:
@@ -143,7 +143,7 @@
   parent: [BaseArcaneSkillChip, BaseSyndicateContraband]
   id: SkillChipUnarmedT3
   name: unarmed skill chip T3
-  description: A neural training chip that improves unarmed proficiency by 3 levels.
+  description: 'While installed: Unarmed combat +3. Only the strongest positive chip bonus to each skill applies.'
   components:
   - type: Sprite
     sprite: _Trauma/Objects/Syndicate/syndicate_brain_chip.rsi
@@ -158,7 +158,7 @@
   parent: BaseArcaneSkillChip
   id: SkillChipThrowingT1
   name: throwing skill chip T1
-  description: A neural training chip that improves throwing proficiency by 1 level.
+  description: 'While installed: Throwing +1. Only the strongest positive chip bonus to each skill applies.'
   components:
   - type: Sprite
     sprite: _Arcane/Objects/Specific/brain_chips.rsi
@@ -173,7 +173,7 @@
   parent: BaseArcaneSkillChip
   id: SkillChipThrowingT2
   name: throwing skill chip T2
-  description: A neural training chip that improves throwing proficiency by 2 levels.
+  description: 'While installed: Throwing +2. Only the strongest positive chip bonus to each skill applies.'
   components:
   - type: Sprite
     layers:
@@ -192,7 +192,7 @@
   parent: [BaseArcaneSkillChip, BaseSyndicateContraband]
   id: SkillChipThrowingT3
   name: throwing skill chip T3
-  description: A neural training chip that improves throwing proficiency by 3 levels.
+  description: 'While installed: Throwing +3. Only the strongest positive chip bonus to each skill applies.'
   components:
   - type: Sprite
     sprite: _Trauma/Objects/Syndicate/syndicate_brain_chip.rsi
@@ -207,7 +207,7 @@
   parent: BaseArcaneSkillChip
   id: SkillChipShieldT1
   name: shield skill chip T1
-  description: A neural training chip that improves shield proficiency by 1 level.
+  description: 'While installed: Shields +1. Only the strongest positive chip bonus to each skill applies.'
   components:
   - type: Sprite
     sprite: _Arcane/Objects/Specific/brain_chips.rsi
@@ -222,7 +222,7 @@
   parent: BaseArcaneSkillChip
   id: SkillChipShieldT2
   name: shield skill chip T2
-  description: A neural training chip that improves shield proficiency by 2 levels.
+  description: 'While installed: Shields +2. Only the strongest positive chip bonus to each skill applies.'
   components:
   - type: Sprite
     layers:
@@ -240,7 +240,7 @@
   parent: [BaseArcaneSkillChip, BaseSyndicateContraband]
   id: SkillChipShieldT3
   name: shield skill chip T3
-  description: A neural training chip that improves shield proficiency by 3 levels.
+  description: 'While installed: Shields +3. Only the strongest positive chip bonus to each skill applies.'
   components:
   - type: Sprite
     sprite: _Trauma/Objects/Syndicate/syndicate_brain_chip.rsi
@@ -255,7 +255,7 @@
   parent: BaseArcaneSkillChip
   id: SkillChipEngineeringT1
   name: engineering skill chip T1
-  description: A neural training chip that improves engineering proficiency by 1 level.
+  description: 'While installed: Engineering +1, Shooting -1. Only the strongest positive chip bonus to each skill applies. Resistance to engineering chip penalties may reduce the negative effects.'
   components:
   - type: Sprite
     sprite: _Arcane/Objects/Specific/brain_chips.rsi
@@ -271,7 +271,7 @@
   parent: BaseArcaneSkillChip
   id: SkillChipEngineeringT2
   name: engineering skill chip T2
-  description: A neural training chip that improves engineering proficiency by 2 levels.
+  description: 'While installed: Engineering +2, Shooting -1. Only the strongest positive chip bonus to each skill applies. Resistance to engineering chip penalties may reduce the negative effects.'
   components:
   - type: Sprite
     layers:
@@ -292,7 +292,7 @@
   parent: [BaseArcaneSkillChip, BaseSyndicateContraband]
   id: SkillChipEngineeringT3
   name: engineering skill chip T3
-  description: A neural training chip that improves engineering proficiency by 3 levels.
+  description: 'While installed: Engineering +3, Shooting -1. Only the strongest positive chip bonus to each skill applies. Resistance to engineering chip penalties may reduce the negative effects.'
   components:
   - type: Sprite
     sprite: _Trauma/Objects/Syndicate/syndicate_brain_chip.rsi
@@ -308,7 +308,7 @@
   parent: BaseArcaneSkillChip
   id: SkillChipFirstAidT1
   name: first aid skill chip T1
-  description: A neural training chip that improves first aid proficiency by 1 level.
+  description: 'While installed: First aid +1, Shooting -1, Unarmed combat -1, Melee weapons -1. Only the strongest positive chip bonus to each skill applies. Resistance to medical chip penalties may reduce the negative effects.'
   components:
   - type: Sprite
     sprite: _Arcane/Objects/Specific/brain_chips.rsi
@@ -326,7 +326,7 @@
   parent: BaseArcaneSkillChip
   id: SkillChipFirstAidT2
   name: first aid skill chip T2
-  description: A neural training chip that improves first aid proficiency by 2 levels.
+  description: 'While installed: First aid +2, Shooting -1, Unarmed combat -1, Melee weapons -1. Only the strongest positive chip bonus to each skill applies. Resistance to medical chip penalties may reduce the negative effects.'
   components:
   - type: Sprite
     layers:
@@ -347,7 +347,7 @@
   parent: [BaseArcaneSkillChip, BaseSyndicateContraband]
   id: SkillChipFirstAidT3
   name: first aid skill chip T3
-  description: A neural training chip that improves first aid proficiency by 3 levels.
+  description: 'While installed: First aid +3, Shooting -1, Unarmed combat -1, Melee weapons -1. Only the strongest positive chip bonus to each skill applies. Resistance to medical chip penalties may reduce the negative effects.'
   components:
   - type: Sprite
     sprite: _Trauma/Objects/Syndicate/syndicate_brain_chip.rsi
@@ -365,7 +365,7 @@
   parent: BaseArcaneSkillChip
   id: SkillChipSurgeryT1
   name: surgery skill chip T1
-  description: A neural training chip that improves surgery proficiency by 1 level.
+  description: 'While installed: Surgery +1, Shooting -1, Unarmed combat -1, Melee weapons -1. Only the strongest positive chip bonus to each skill applies. Resistance to medical chip penalties may reduce the negative effects.'
   components:
   - type: Sprite
     sprite: _Arcane/Objects/Specific/brain_chips.rsi
@@ -383,7 +383,7 @@
   parent: BaseArcaneSkillChip
   id: SkillChipSurgeryT2
   name: surgery skill chip T2
-  description: A neural training chip that improves surgery proficiency by 2 levels.
+  description: 'While installed: Surgery +2, Shooting -1, Unarmed combat -1, Melee weapons -1. Only the strongest positive chip bonus to each skill applies. Resistance to medical chip penalties may reduce the negative effects.'
   components:
   - type: Sprite
     layers:
@@ -404,7 +404,7 @@
   parent: [BaseArcaneSkillChip, BaseSyndicateContraband]
   id: SkillChipSurgeryT3
   name: surgery skill chip T3
-  description: A neural training chip that improves surgery proficiency by 3 levels.
+  description: 'While installed: Surgery +3, Shooting -1, Unarmed combat -1, Melee weapons -1. Only the strongest positive chip bonus to each skill applies. Resistance to medical chip penalties may reduce the negative effects.'
   components:
   - type: Sprite
     sprite: _Trauma/Objects/Syndicate/syndicate_brain_chip.rsi
@@ -536,6 +536,8 @@
       MeleeKnowledge: -5
       ThrowingKnowledge: -5
       ShieldKnowledge: -5
+  - type: OrganChip
+    canSelfRemove: false
 
 - type: entity
   parent: BaseArcaneSkillChip
@@ -550,3 +552,18 @@
       MeleeKnowledge: -5
       ThrowingKnowledge: -5
       ShieldKnowledge: -5
+
+- type: entity
+  parent: [BaseArcaneSkillChip, BaseSyndicateContraband]
+  id: SkillChipKravMaga
+  name: Krav Maga skill chip
+  description: Grants Krav Maga techniques and two levels of Unarmed combat while installed in a neural dock. Only the strongest positive chip bonus to each skill applies.
+  components:
+  - type: Sprite
+    sprite: _Trauma/Objects/Syndicate/syndicate_brain_chip.rsi
+    layers:
+    - state: icon
+  - type: SkillChipModifiers
+    skills:
+      MartialArtKravMaga: 1
+      MeleeKnowledge: 2

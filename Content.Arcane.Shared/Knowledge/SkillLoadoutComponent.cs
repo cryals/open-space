@@ -1,3 +1,4 @@
+using Content.Arcane.Shared.Body.Neurodocks;
 using Content.Trauma.Common.Knowledge.Components;
 using Content.Trauma.Shared.Body.Chips;
 
@@ -34,8 +35,8 @@ public sealed partial class SkillLoadoutComponent : Component
     public List<EntProtoId<OrganChipComponent>> Chips = new();
 
     /// <summary>
-    /// Temporary capacity override for profiles starting with three brain chips.
+    /// Starting neural dock, installed before physical chips.
     /// </summary>
     [DataField]
-    public int? Limit;
+    public EntProtoId<NeurodockComponent>? Neurodock;
 }

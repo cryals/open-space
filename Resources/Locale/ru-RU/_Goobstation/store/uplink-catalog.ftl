@@ -101,8 +101,10 @@ uplink-smoke-implant-name = Имплантер дыма
 uplink-smoke-implant-desc = Выпускает облако дыма при активации.
 uplink-nutriment-implant-name = Имплантер питательного насоса
 uplink-nutriment-implant-desc = Устраняет необходимость в приёме пищи и напитков.
-uplink-krav-maga-implant-name = Имплантер Крав Мага
-uplink-krav-maga-implant-desc = Позволяет выполнять различные приёмы Крав Мага.
+# Arcane-Edit-Start: UplinkKravMagaImplanter > UplinkSkillChipKravMaga
+# uplink-krav-maga-implant-name = Имплантер Крав Мага
+# uplink-krav-maga-implant-desc = Позволяет выполнять различные приёмы Крав Мага.
+# Arcane-Edit-End
 uplink-binary-implant-name = Имплантер бинарный декодер
 uplink-binary-implant-desc = Позволяет пользователю подключиться к бинарному каналу. Однако говорить в нём не рекомендуется, по крайней мере, пока ИИ не выйдет из-под контроля.
 uplink-autosurgeon-right-mantis-blade-name = Автооперация (правые клинки богомола)

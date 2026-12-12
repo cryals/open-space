@@ -193,7 +193,10 @@ public abstract partial class SharedKnowledgeSystem
         Dirty(martialArt, comboActions);
 
         // Provide feedback
-        _popup.PopupEntity($"You prepare to do a {Name(ent, ent.Comp).ToLower()}...", uid, uid);
+        // Arcane-Edit-Start
+        if (_net.IsClient)
+            _popup.PopupEntity(Loc.GetString("knowledge-combo-prepared", ("move", ent.Owner)), uid, uid);
+        // Arcane-Edit-End
 
         args.Handled = true; // This starts the cooldown in the UI
     }

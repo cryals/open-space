@@ -1,0 +1,22 @@
+- type: entity
+  id: OrganBaseBrain
+  components:
+  - !Remove type: OrganChipContainer
+  - type: ContainerContainer
+    containers:
+      organ_chips: !Remove
+
+- type: entity
+  id: PositronicBrain
+  components:
+  - !Remove type: OrganChipContainer
+  - type: ContainerContainer
+    containers:
+      organ_chips: !Remove
+
+- type: entity
+  id: BaseBrainChip
+  components:
+  - type: OrganChip
+    parents: !Clear [Neurodock]
+  - !Remove type: Cybernetics

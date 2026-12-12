@@ -149,7 +149,12 @@
   - SyndicateAgent
   special:
   - !type:AddImplantSpecial
-    implants: [ FreedomImplant, ScramImplant, NutrimentPumpImplant, StypticStimulatorImplant, UplinkImplant, MindShieldImplant, BluespaceLifelineImplant, KravMagaImplant ] # Arcane-Edit: KravMagaImplant
+    implants: [ FreedomImplant, ScramImplant, NutrimentPumpImplant, StypticStimulatorImplant, UplinkImplant, MindShieldImplant, BluespaceLifelineImplant ] # Arcane-Edit: KravMagaImplant > OrganChipsSpecial
+  # Arcane-Start
+  - !type:OrganChipsSpecial
+    chips:
+    - SkillChipKravMaga
+  # Arcane-End
   - !type:AddComponentSpecial
     components:
     - type: NpcFactionMember

@@ -29,7 +29,7 @@ public sealed partial class MedicalTimeKnowledgeSystem : EntitySystem
             || !ProtoMan.Index(skill).TryGetComponent<MedicalTimeKnowledgeComponent>(out var comp, Factory))
             return 1f;
 
-        // Removing a skill chip deletes the unit at level 0, which has to keep the unskilled penalty.
+        // Missing knowledge must still receive the level-zero timing penalty.
         var level = _knowledge.GetKnowledge(brain, skill)?.Comp.NetLevel ?? 0;
         return Interpolate(comp.Multipliers, level);
     }

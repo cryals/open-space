@@ -6,7 +6,7 @@ using Content.Trauma.Shared.Weapons.Classes;
 namespace Content.Arcane.Shared.Knowledge;
 
 /// <summary>
-/// Applies flat unarmed damage and regular weapon damage without modifying stamina damage.
+/// Applies flat unarmed damage and regular weapon damage without scaling explicit stamina damage.
 /// </summary>
 public sealed partial class MeleeSkillSystem : EntitySystem
 {

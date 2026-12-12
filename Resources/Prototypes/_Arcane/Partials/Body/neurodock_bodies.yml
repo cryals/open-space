@@ -1,0 +1,206 @@
+- type: entity
+  id: MobAbductor
+  components:
+  - type: NeurodockBody
+    parent: Head
+  - type: Tag
+    tags:
+    - Abductor
+
+- type: entity
+  id: MobArachnid
+  components:
+  - type: NeurodockBody
+    parent: Head
+
+- type: entity
+  id: MobBananaMen
+  components:
+  - type: NeurodockBody
+    parent: Head
+
+- type: entity
+  id: MobChitinid
+  components:
+  - type: NeurodockBody
+    parent: Head
+
+- type: entity
+  id: MobDecapoid
+  components:
+  - type: NeurodockBody
+    parent: Head
+
+- type: entity
+  id: MobDemon
+  components:
+  - type: NeurodockBody
+    parent: Head
+
+- type: entity
+  id: MobDiona
+  components:
+  - type: NeurodockBody
+    parent: Head
+
+- type: entity
+  id: MobDwarf
+  components:
+  - type: NeurodockBody
+    parent: Head
+
+- type: entity
+  id: MobFelinid
+  components:
+  - type: NeurodockBody
+    parent: Head
+
+- type: entity
+  id: MobFeroxi
+  components:
+  - type: NeurodockBody
+    parent: Head
+
+- type: entity
+  id: MobGingerbread
+  components:
+  - type: NeurodockBody
+    parent: Head
+
+- type: entity
+  id: MobHarpy
+  components:
+  - type: NeurodockBody
+    parent: Head
+
+- type: entity
+  id: MobHuman
+  components:
+  - type: NeurodockBody
+    parent: Head
+
+- type: entity
+  id: MobHumanoidXeno
+  components:
+  - type: NeurodockBody
+    parent: Head
+
+- type: entity
+  id: MobHydrakin
+  components:
+  - type: NeurodockBody
+    parent: Head
+
+- type: entity
+  id: MobIPC
+  components:
+  - type: NeurodockBody
+    parent: Torso
+
+- type: entity
+  id: MobMilira
+  components:
+  - type: NeurodockBody
+    parent: Head
+
+- type: entity
+  id: MobMoth
+  components:
+  - type: NeurodockBody
+    parent: Head
+
+- type: entity
+  id: MobOni
+  components:
+  - type: NeurodockBody
+    parent: Head
+
+- type: entity
+  id: MobPlasmaman
+  components:
+  - type: NeurodockBody
+    parent: Head
+
+- type: entity
+  id: MobReptilian
+  components:
+  - type: NeurodockBody
+    parent: Head
+
+- type: entity
+  id: MobResomi
+  components:
+  - type: NeurodockBody
+    parent: Head
+
+- type: entity
+  id: MobRodentia
+  components:
+  - type: NeurodockBody
+    parent: Head
+
+- type: entity
+  id: MobShadowkin
+  components:
+  - type: NeurodockBody
+    parent: Head
+
+- type: entity
+  id: MobSkeletonPerson
+  components:
+  - type: NeurodockBody
+    parent: Head
+
+- type: entity
+  id: MobSlimePerson
+  components:
+  - type: NeurodockBody
+    parent: Torso
+
+- type: entity
+  id: MobShadow
+  components:
+  - type: NeurodockBody
+    parent: Head
+
+- type: entity
+  id: MobShadowling
+  components:
+  - type: NeurodockBody
+    parent: Head
+
+- type: entity
+  id: MobShattered
+  components:
+  - type: NeurodockBody
+    parent: Head
+
+- type: entity
+  id: MobSynth
+  components:
+  - type: NeurodockBody
+    parent: Head
+
+- type: entity
+  id: MobTajaran
+  components:
+  - type: NeurodockBody
+    parent: Head
+
+- type: entity
+  id: MobVox
+  components:
+  - type: NeurodockBody
+    parent: Head
+
+- type: entity
+  id: MobVulpkanin
+  components:
+  - type: NeurodockBody
+    parent: Head
+
+- type: entity
+  id: MobYowie
+  components:
+  - type: NeurodockBody
+    parent: Head

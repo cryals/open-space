@@ -66,11 +66,13 @@ selectable-set-syndicate-hitman-description =
     combat medkit, a stylish look and a syndicate encryption key.
 
 selectable-set-syndicate-implants-name = Cyberpsychosis Bundle
+# Arcane-Edit-Start
 selectable-set-syndicate-implants-description =
     A few implants to give you some options for when you inevitably get arrested.
-    Contains: nutriment pump, scram, freedom, smoke,
-    krav maga and syndicate radio implanters, Sandevistan
-    and paired mantis blades autosurgeons, and a cool jacket.
+    Contains: nutriment pump, scram, freedom, smoke and syndicate radio implanters,
+    a Krav Maga skill chip, Sandevistan and paired mantis blades autosurgeons,
+    and a cool jacket.
+# Arcane-Edit-End
 
 selectable-set-syndicate-hacker-name = Hacker Bundle
 selectable-set-syndicate-hacker-description =

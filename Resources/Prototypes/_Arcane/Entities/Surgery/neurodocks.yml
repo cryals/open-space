@@ -1,0 +1,77 @@
+- type: entity
+  abstract: true
+  parent: BaseSurgeryRemoveOrgan
+  id: BaseSurgeryRemoveNeurodock
+  components:
+  - type: Surgery
+    steps: !Clear
+    - SurgeryStepSawBones
+    - SurgeryStepClampInternalBleeders
+    - SurgeryStepInciseOrgans
+    - SurgeryStepRemoveOrgan
+  - type: SurgeryOrganCondition
+    organ: Neurodock
+
+- type: entity
+  abstract: true
+  parent: BaseSurgeryInsertOrgan
+  id: BaseSurgeryInsertNeurodock
+  components:
+  - type: Surgery
+    steps: !Clear
+    - SurgeryStepSawBones
+    - SurgeryStepInsertNeurodock
+    - SurgeryStepSealOrganWound
+  - type: SurgeryOrganSlotCondition
+    organSlot: Neurodock
+  - type: SurgeryOrganCondition
+    organ: Neurodock
+
+- type: entity
+  parent: BaseSurgeryInsertNeurodock
+  id: SurgeryInsertNeurodockHead
+  name: Insert Neural Dock (head)
+  description: Install a neural interface through the existing brain or core access opening.
+  components:
+  - type: SurgeryPartCondition
+    parts: [Head]
+
+- type: entity
+  parent: BaseSurgeryRemoveNeurodock
+  id: SurgeryRemoveNeurodockHead
+  name: Remove Neural Dock (head)
+  description: Disconnect a neural interface while keeping its installed chips inside it.
+  components:
+  - type: SurgeryPartCondition
+    parts: [Head]
+
+- type: entity
+  parent: BaseSurgeryInsertNeurodock
+  id: SurgeryInsertNeurodockChest
+  name: Insert Neural Dock (chest)
+  description: Install a neural interface through the existing brain or core access opening.
+  components:
+  - type: SurgeryPartCondition
+    parts: [Torso]
+
+- type: entity
+  parent: BaseSurgeryRemoveNeurodock
+  id: SurgeryRemoveNeurodockChest
+  name: Remove Neural Dock (chest)
+  description: Disconnect a neural interface while keeping its installed chips inside it.
+  components:
+  - type: SurgeryPartCondition
+    parts: [Torso]
+
+- type: entity
+  parent: SurgeryStepInsertOrgan
+  id: SurgeryStepInsertNeurodock
+  name: Connect the neural dock
+  description: Connect the mechanical interface to the prepared cavity.
+  components:
+  - type: SurgeryStep
+    tool: !Clear
+    - type: Neurodock
+  - type: Sprite
+    sprite: _Arcane/Objects/Specific/neurodocks.rsi
+    state: standard

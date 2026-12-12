@@ -789,18 +789,18 @@
   categories:
   - UplinkImplants
 
-# Arcane-Start
-- type: listing
-  id: UplinkKravMagaImplanter
-  name: uplink-krav-maga-implant-name
-  description: uplink-krav-maga-implant-desc
-  icon: { sprite: /Textures/_Goobstation/Clothing/Hands/Gloves/kravgloves.rsi, state: icon }
-  productEntity: KravMagaImplanter
-  cost:
-    Telecrystal: 40
-  categories:
-    - UplinkImplants
-# Arcane-End
+# Arcane-Edit-Start: UplinkKravMagaImplanter > UplinkSkillChipKravMaga
+#- type: listing
+#  id: UplinkKravMagaImplanter
+#  name: uplink-krav-maga-implant-name
+#  description: uplink-krav-maga-implant-desc
+#  icon: { sprite: /Textures/_Goobstation/Clothing/Hands/Gloves/kravgloves.rsi, state: icon }
+#  productEntity: KravMagaImplanter
+#  cost:
+#    Telecrystal: 40
+#  categories:
+#    - UplinkImplants
+# Arcane-Edit-End
 
 - type: listing
   id: UplinkBinaryImplant

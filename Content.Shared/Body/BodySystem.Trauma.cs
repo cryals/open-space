@@ -138,7 +138,7 @@ public sealed partial class BodySystem
         => GetOrgans<OrganComponent>(body, logMissing);
 
     /// <summary>
-    /// Get all internal organs in a body.
+    /// Gets internal organs with physiological integrity. <!-- Arcane-Edit: All internal organs > physiological organs -->
     /// </summary>
     public List<Entity<InternalChildOrganComponent>> GetInternalOrgans(Entity<BodyComponent?> body, bool logMissing = false)
         => GetOrgans<InternalChildOrganComponent>(body, logMissing);
@@ -149,7 +149,7 @@ public sealed partial class BodySystem
     public List<Entity<OrganComponent>> GetExternalOrgans(Entity<BodyComponent?> body, bool logMissing = false)
     {
         var organs = GetOrgans(body, logMissing);
-        organs.RemoveAll(organ => _internalQuery.HasComp(organ));
+        organs.RemoveAll(organ => _internalQuery.HasComp(organ) || organ.Comp.Internal); // Arcane-Edit: _internalQuery.HasComp > _internalQuery.HasComp || Internal
         return organs;
     }
 
@@ -554,7 +554,7 @@ public sealed partial class BodySystem
     {
         foreach (var child in _relation.AllChildren(part))
         {
-            if (!_internalQuery.HasComp(child))
+            if (!_internalQuery.HasComp(child) && _organQuery.CompOrNull(child)?.Internal != true) // Arcane-Edit: Physiological internals > all internal organs
                 return false;
         }
 

@@ -235,7 +235,10 @@ public sealed partial class SurgerySystem : EntitySystem
         if (!wounded)
         {
             args.Cancelled = true;
-            args.Reason = args.User == args.Body ? "You aren't wounded" : "The patient isn't wounded";
+            // Arcane-Edit-Start
+            args.Reason = Loc.GetString(args.User == args.Body
+                ? "surgery-condition-no-treatable-wounds-self" : "surgery-condition-no-treatable-wounds-target");
+            // Arcane-Edit-End
         }
     }
 
@@ -298,7 +301,7 @@ public sealed partial class SurgerySystem : EntitySystem
         if (_body.GetBody(args.Part) == null)
         {
             args.Cancelled = true;
-            args.Reason = "The part must be attached to a body!";
+            args.Reason = Loc.GetString("surgery-condition-part-detached"); // Arcane-Edit: "The part must be attached to a body!" > surgery-condition-part-detached
         }
     }
 
@@ -364,7 +367,7 @@ public sealed partial class SurgerySystem : EntitySystem
             || !HasComp<BodyPartComponent>(args.Part))
         {
             args.Cancelled = true;
-            args.Reason = "You aren't operating on a part!";
+            args.Reason = Loc.GetString("surgery-condition-no-part"); // Arcane-Edit: "You aren't operating on a part!" > surgery-condition-no-part
         }
     }
 
@@ -378,10 +381,18 @@ public sealed partial class SurgerySystem : EntitySystem
         // inverted = cancel if trauma present
         if (_trauma.HasWoundableTrauma(args.Part, ent.Comp.TraumaType) == ent.Comp.Inverted)
         {
-            var verb = args.User == args.Body ? "You have" : "The patient has";
-            var name = ent.Comp.TraumaType.ToString().ToLower();
+            // Arcane-Edit-Start
+            var name = Loc.GetString("surgery-condition-trauma-kind", ("kind", ent.Comp.TraumaType.ToString()));
+            var message = (ent.Comp.Inverted, args.User == args.Body) switch
+            {
+                (true, true) => "surgery-condition-trauma-present-self",
+                (true, false) => "surgery-condition-trauma-present-target",
+                (false, true) => "surgery-condition-trauma-missing-self",
+                (false, false) => "surgery-condition-trauma-missing-target",
+            };
+            // Arcane-Edit-End
             args.Cancelled = true;
-            args.Reason = ent.Comp.Inverted ? $"{verb} a {name} trauma!" : $"{verb} no {name} traumas";
+            args.Reason = Loc.GetString(message, ("trauma", name)); // Arcane-Edit: ent.Comp.Inverted ? $"{verb} a {name} trauma!" : $"{verb} no {name} traumas" > Loc.GetString(message, ("trauma", name))
         }
     }
 
@@ -400,10 +411,12 @@ public sealed partial class SurgerySystem : EntitySystem
             args.Cancelled = true;
             args.Reason = (ent.Comp.Inverted, args.User == args.Body) switch
             {
-                (false, false) => "The subject isn't bleeding",
-                (false, true) => "You aren't bleeding",
-                (true, false) => "The subject is bleeding too heavily!",
-                (true, true) => "You're bleeding too heavily!"
+                // Arcane-Edit-Start
+                (false, false) => Loc.GetString("surgery-condition-no-bleeding-target"),
+                (false, true) => Loc.GetString("surgery-condition-no-bleeding-self"),
+                (true, false) => Loc.GetString("surgery-condition-stop-bleeding-target"),
+                (true, true) => Loc.GetString("surgery-condition-stop-bleeding-self"),
+                // Arcane-Edit-End
             };
         }
     }

@@ -7,7 +7,7 @@
   - type: Implanter
     deimplantWhitelist:
     - MindcontrolImplant
-    - KravMagaImplant # Arcane
+    #- KravMagaImplant # Arcane-Edit: KravMagaImplant > SkillChipKravMaga
     - NutrimentPumpImplant
     - SmokeImplant
     - BinaryImplant

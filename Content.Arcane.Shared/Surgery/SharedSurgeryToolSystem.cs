@@ -522,7 +522,7 @@ public abstract partial class SharedSurgeryToolSystem : EntitySystem
         if (HasComp<SurgeryAddOrganStepComponent>(step))
         {
             return TryComp(surgery, out SurgeryOrganConditionComponent? organ)
-                && HasComp<InternalChildOrganComponent>(tool)
+                && HasComp<OrganComponent>(tool)
                 && _body.GetCategory(tool) == organ.Organ;
         }
 

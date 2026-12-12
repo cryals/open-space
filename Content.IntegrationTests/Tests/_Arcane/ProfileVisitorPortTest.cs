@@ -1,5 +1,6 @@
 #nullable enable
 using System.Linq;
+using Content.Arcane.Shared.Body.Neurodocks;
 using Content.IntegrationTests.Fixtures;
 using Content.Medical.Shared.Surgery;
 using Content.Server.Ghost.Roles;
@@ -37,7 +38,7 @@ public sealed class ProfileVisitorPortTest : GameTest
         EntityUid placeholder = default, control = default;
         try
         {
-            // Chip assertions require a body with a brain; the fixture profile can pick any species.
+            // Compare the visitor and native job spawn using the same anatomy.
             await Server.WaitPost(() => saveProfile = preferences.SetProfile(session.UserId, slot,
                 HumanoidCharacterProfile.DefaultWithSpecies("Human")));
             await saveProfile;
@@ -63,8 +64,8 @@ public sealed class ProfileVisitorPortTest : GameTest
                 var actual = SComp<CPRTrainingComponent>(body.Value);
                 Assert.That((actual.ReviveChance, actual.InhaleChance),
                     Is.EqualTo((expected.ReviveChance, expected.InhaleChance)));
-                var expectedSkills = Skills(control);
-                var actualSkills = Skills(body.Value);
+                var expectedSkills = ChipPrototypes(control);
+                var actualSkills = ChipPrototypes(body.Value);
                 TestContext.Out.WriteLine($"Native skills=[{string.Join(",", expectedSkills)}]; visitor skills=[{string.Join(",", actualSkills)}]");
                 Assert.That(expectedSkills, Is.Not.Empty);
                 Assert.That(actualSkills, Is.EquivalentTo(expectedSkills));
@@ -83,11 +84,11 @@ public sealed class ProfileVisitorPortTest : GameTest
         }
     }
 
-    private string?[] Skills(EntityUid body)
+    private string?[] ChipPrototypes(EntityUid body)
     {
-        var brain = Server.System<BodySystem>().GetOrgan(body, "Brain");
-        Assert.That(brain, Is.Not.Null);
-        return SComp<OrganChipContainerComponent>(brain!.Value).Container.ContainedEntities
+        var dock = Server.System<BodySystem>().GetOrgan(body, NeurodockSystem.Category);
+        Assert.That(dock, Is.Not.Null);
+        return SComp<OrganChipContainerComponent>(dock!.Value).Container.ContainedEntities
             .Select(chip => SComp<MetaDataComponent>(chip).EntityPrototype?.ID).ToArray();
     }
 }

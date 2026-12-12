@@ -22,4 +22,12 @@ public sealed partial class OrganComponent : Component
     /// </summary>
     [DataField]
     public ProtoId<OrganCategoryPrototype>? Category;
+
+    // Arcane-Start
+    /// <summary>
+    /// Internal placement for mechanical organs without physiological integrity.
+    /// </summary>
+    [DataField]
+    public bool Internal;
+    // Arcane-End
 }

@@ -1,7 +1,5 @@
-surgery-tool-part-head = подняться
-
-surgery-tool-next-step = { $surgery }: далее { $step } ({ $tool }).
-surgery-tool-next-step-no-tool = { $surgery }: далее { $step }.
+surgery-tool-next-step = { $surgery }. Следующий этап: { $step }. Требуется: { $tool }.
+surgery-tool-next-step-no-tool = { $surgery }. Следующий этап: { $step }.
 surgery-tool-wrong-part = Неподходящая часть тела: { $part }.
 surgery-tool-nothing-to-do = Этим инструментом здесь сейчас нечего делать ({ $part }).
 surgery-tool-options-title = Операция: { $part }
@@ -11,6 +9,7 @@ surgery-tool-organ = орган
 surgery-tool-body-part = часть тела
 surgery-tool-part-chest = грудь
 surgery-tool-part-groin = пах
+surgery-tool-part-head = голова
 surgery-tool-part-left-arm = левая рука
 surgery-tool-part-right-arm = правая рука
 surgery-tool-part-left-hand = левая кисть
@@ -23,3 +22,5 @@ surgery-tool-augment-power-cell-slot = слот батареи
 surgery-tool-augment-power-cell-charger = зарядное устройство
 surgery-tool-augment-arm-augment = имплант руки
 surgery-tool-tissue-sample = образец ксено-ткани
+
+surgery-tool-neurodock = нейродок

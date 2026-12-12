@@ -5,6 +5,10 @@
   access:
   - NanotrasenRepresentative
   special:
+  # Arcane-Start
+  - !type:NeurodockSpecial
+    prototype: OrganNeurodockShielded
+  # Arcane-End
   # Arcane-Edit-Start
   - !type:RoleKnowledgeSpecial
     skills:

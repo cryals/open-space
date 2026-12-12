@@ -85,3 +85,14 @@
   discountCategory: null
   categories:
   - UplinkSkills
+
+- type: listing
+  id: UplinkSkillChipKravMaga
+  name: uplink-skill-chip-krav-maga-name
+  description: uplink-skill-chip-krav-maga-desc
+  icon: { sprite: /Textures/_Trauma/Objects/Syndicate/syndicate_brain_chip.rsi, state: icon }
+  productEntity: SkillChipKravMaga
+  cost:
+    Telecrystal: 25
+  categories:
+  - UplinkImplants

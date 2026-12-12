@@ -2,6 +2,7 @@
   id: SpaceNinja
   components:
   - type: SkillLoadout
+    neurodock: OrganNeurodockShielded
     roleBonuses:
       FirstAidKnowledge: 1
       ShootingKnowledge: -1
@@ -19,12 +20,11 @@
     - SkillChipMeleeWeaponT2
     - SkillChipThrowingT3
     - SkillChipEngineeringT2
-    limit: 3
-
 - type: antagSpecifier
   id: BaseNukeops
   components:
   - type: SkillLoadout
+    neurodock: OrganNeurodockShielded
     roleBonuses: {}
     antagBonuses:
       ShootingKnowledge: 2
@@ -40,6 +40,7 @@
   id: NukeopsMedic
   components:
   - type: SkillLoadout
+    neurodock: OrganNeurodockShielded
     roleBonuses: {}
     antagBonuses:
       ShootingKnowledge: 2
@@ -58,6 +59,7 @@
   id: BaseHonkops
   components:
   - type: SkillLoadout
+    neurodock: OrganNeurodockShielded
     roleBonuses: {}
     antagBonuses:
       ShootingKnowledge: 2
@@ -76,6 +78,7 @@
   id: HonkopsMedic
   components:
   - type: SkillLoadout
+    neurodock: OrganNeurodockShielded
     roleBonuses: {}
     antagBonuses:
       ShootingKnowledge: 2
@@ -95,6 +98,7 @@
   id: Wizard
   components:
   - type: SkillLoadout
+    neurodock: OrganNeurodockShielded
     roleBonuses: {}
     antagBonuses:
       ShootingKnowledge: 2
@@ -110,6 +114,7 @@
   id: Contractor
   components:
   - type: SkillLoadout
+    neurodock: OrganNeurodockShielded
     roleBonuses: {}
     antagBonuses:
       ShootingKnowledge: 2
@@ -140,6 +145,7 @@
   id: PirateCaptain
   components:
   - type: SkillLoadout
+    neurodock: OrganNeurodockShielded
     roleBonuses: {}
     antagBonuses:
       ShootingKnowledge: 2
@@ -155,12 +161,11 @@
     - SkillChipMeleeWeaponT2
     - SkillChipShootingT2
     - SkillChipThrowingT1
-    limit: 3
-
 - type: antagSpecifier
   id: BaseAbductor
   components:
   - type: SkillLoadout
+    neurodock: OrganNeurodockAbductor
     roleBonuses: {}
     antagBonuses:
       ShootingKnowledge: 2
@@ -176,6 +181,7 @@
   id: AbductorScientist
   components:
   - type: SkillLoadout
+    neurodock: OrganNeurodockAbductor
     roleBonuses: {}
     antagBonuses:
       ShootingKnowledge: 2
@@ -192,12 +198,11 @@
     - SkillChipFirstAidT2
     - SkillChipSurgeryT2
     - SkillChipUnarmedT2
-    limit: 3
-
 - type: antagSpecifier
   id: AbductorAgent
   components:
   - type: SkillLoadout
+    neurodock: OrganNeurodockAbductor
     roleBonuses: {}
     antagBonuses:
       ShootingKnowledge: 2
@@ -214,12 +219,11 @@
     - SkillChipMeleeWeaponT2
     - SkillChipUnarmedT2
     - SkillChipEngineeringT2
-    limit: 3
-
 - type: antagSpecifier
   id: LoneAbductor
   components:
   - type: SkillLoadout
+    neurodock: OrganNeurodockAbductor
     roleBonuses: {}
     antagBonuses:
       ShootingKnowledge: 2
@@ -236,4 +240,3 @@
     - SkillChipSurgeryT2
     - SkillChipMeleeWeaponT2
     - SkillChipUnarmedT2
-    limit: 3

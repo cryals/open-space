@@ -1,11 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Medical.Common.Surgery.Tools;
+using Robust.Shared.Localization; // Arcane
 
 namespace Content.Medical.Shared.Surgery.Tools;
 
 [RegisterComponent, NetworkedComponent]
 public sealed partial class DrillComponent : BaseSurgeryToolComponent
 {
-    public override string ToolName => "a drill";
+    public override string ToolName => Loc.GetString("surgery-tool-drill"); // Arcane-Edit: "a drill" > surgery-tool-drill
 }

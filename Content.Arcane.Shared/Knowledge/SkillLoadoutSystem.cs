@@ -1,3 +1,4 @@
+using Content.Arcane.Shared.Body.Neurodocks;
 using Content.Shared.Body;
 using Content.Trauma.Shared.Body.Chips;
 using Content.Trauma.Shared.Knowledge.Systems;
@@ -29,7 +30,9 @@ public sealed partial class SkillLoadoutSystem : EntitySystem
             _modifiers.SetRoleBonuses(ent, role, ent.Comp.ChipPenaltyImmunity);
         if (ent.Comp.AntagBonuses is { } antag)
             _modifiers.SetAntagBonuses(ent, antag);
+        if (ent.Comp.Neurodock is { } dock)
+            EntityManager.System<NeurodockSystem>().SetStartingDock(ent, dock);
         foreach (var chip in ent.Comp.Chips)
-            _chips.InstallChip(ent, chip, ent.Comp.Limit);
+            _chips.InstallChip(ent, chip);
     }
 }

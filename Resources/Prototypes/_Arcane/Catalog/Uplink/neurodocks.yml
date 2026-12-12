@@ -1,0 +1,10 @@
+- type: listing
+  id: UplinkNeurodockShieldedKit
+  name: uplink-neurodock-shielded-kit-name
+  description: uplink-neurodock-shielded-kit-desc
+  productEntity: AutosurgeonNeurodockShielded
+  cost:
+    Telecrystal: 10
+  discountCategory: null
+  categories:
+  - UplinkSkills

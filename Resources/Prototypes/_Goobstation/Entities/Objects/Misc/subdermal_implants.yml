@@ -55,18 +55,18 @@
     - type: EmitSoundOnTrigger
       sound: /Audio/Effects/smoke.ogg
 
-# Arcane-Start
-- type: entity
-  parent: BaseSubdermalImplant
-  id: KravMagaImplant
-  name: krav maga implant
-  description: This implant allows the user to perform various Krav Maga moves.
-  categories: [ HideSpawnMenu ]
-  components:
-  - type: ComponentsImplant
+# Arcane-Edit-Start: KravMagaImplant > SkillChipKravMaga
+#- type: entity
+#  parent: BaseSubdermalImplant
+#  id: KravMagaImplant
+#  name: krav maga implant
+#  description: This implant allows the user to perform various Krav Maga moves.
+#  categories: [ HideSpawnMenu ]
+#  components:
+#  - type: ComponentsImplant
 #    added:
 #    - type: KravMaga
-# Arcane-End
+# Arcane-Edit-End
 
 - type: entity
   parent: BaseSubdermalImplant

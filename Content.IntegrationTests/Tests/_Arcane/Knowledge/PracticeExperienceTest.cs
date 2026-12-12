@@ -18,6 +18,13 @@ namespace Content.IntegrationTests.Tests._Arcane.Knowledge;
 [TestOf(typeof(PracticeExperienceSystem))]
 public sealed partial class PracticeExperienceTest : GameTest
 {
+    public override async Task DoTeardown()
+    {
+        TestContext.Out.WriteLine(TestContext.CurrentContext.Result.Message);
+        TestContext.Out.WriteLine(TestContext.CurrentContext.Result.StackTrace);
+        await base.DoTeardown();
+    }
+
     private static readonly EntProtoId Human = "MobHuman";
     private static readonly EntProtoId BoxingGloves = "ClothingHandsGlovesBoxingRed";
     private static readonly EntProtoId Capoeira = "MartialArtCapoeira";

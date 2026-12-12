@@ -167,15 +167,15 @@
   - type: Implanter
     implant: StypticStimulatorImplant
 
-# Arcane-Start
-- type: entity
-  parent: BaseImplantOnlyImplanterSyndi
-  id: KravMagaImplanter
-  suffix: Krav Maga
-  components:
-  - type: Implanter
-    implant: KravMagaImplant
-# Arcane-End
+# Arcane-Edit-Start: KravMagaImplanter > SkillChipKravMaga
+#- type: entity
+#  parent: BaseImplantOnlyImplanterSyndi
+#  id: KravMagaImplanter
+#  suffix: Krav Maga
+#  components:
+#  - type: Implanter
+#    implant: KravMagaImplant
+# Arcane-Edit-End
 
 - type: entity
   id: BinaryImplanter

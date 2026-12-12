@@ -5,7 +5,9 @@ using Content.Trauma.Common.Throwing;
 using Content.Trauma.Shared.Containers;
 using Content.Trauma.Shared.Knowledge.Components;
 using Robust.Shared.Physics.Components;
-using Content.Trauma.Common.Knowledge.Systems; // Arcane
+// Arcane-Start
+using Content.Trauma.Common.Knowledge.Systems;
+// Arcane-End
 
 namespace Content.Trauma.Shared.Knowledge.Systems;
 
@@ -51,4 +53,5 @@ public sealed partial class ThrowingKnowledgeSystem : EntitySystem
 
         args.BaseThrowSpeed = baseThrowSpeed;
     }
+
 }

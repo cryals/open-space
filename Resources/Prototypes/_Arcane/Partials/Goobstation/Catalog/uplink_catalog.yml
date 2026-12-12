@@ -13,7 +13,7 @@
   cost:
     Telecrystal: 9
 
-- type: listing
-  id: UplinkKravMagaImplanter
-  cost:
-    Telecrystal: 35
+#- type: listing
+#  id: UplinkKravMagaImplanter
+#  cost:
+#    Telecrystal: 35

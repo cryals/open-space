@@ -142,7 +142,8 @@ public sealed partial class SkillModifierSystem : EntitySystem
         var penalties = new Dictionary<(EntProtoId Skill, SkillChipDebuffCategory Category), int>();
         foreach (var organ in organs)
         {
-            if (HasComp<EmpDisabledComponent>(organ) || !TryComp<OrganChipContainerComponent>(organ, out var dock) || dock.Container == null)
+            if (TryComp<EmpDisabledComponent>(organ, out var disabled) && disabled.LifeStage < ComponentLifeStage.Stopping ||
+                !TryComp<OrganChipContainerComponent>(organ, out var dock) || dock.Container == null)
                 continue;
 
             foreach (var chip in dock.Container.ContainedEntities)

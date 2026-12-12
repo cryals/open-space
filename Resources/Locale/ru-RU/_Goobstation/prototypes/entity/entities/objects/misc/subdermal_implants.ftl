@@ -7,8 +7,10 @@ ent-PacifismImplant = имплант пацифизма
 ent-SmokeImplant = имплант дыма
     .desc = Этот имплант выпускает облако дыма при активации.
 
-ent-KravMagaImplant = имплант крав-маг
-    .desc = Этот имплант позволяет использовать различные приёмы крав-мага.
+# Arcane-Edit-Start: KravMagaImplant > SkillChipKravMaga
+# ent-KravMagaImplant = имплант крав-маг
+#    .desc = Этот имплант позволяет использовать различные приёмы крав-мага.
+# Arcane-Edit-End
 
 ent-AutoinjectorImplant = имплант автоинъектора
     .desc = Этот имплант позволяет вводить себе химикаты по нажатию. По умолчанию — эфедрин.

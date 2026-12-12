@@ -16,6 +16,8 @@ MalignWindow: WindowCosmicCult
 PowerCellMicroreactor: PowerCellBluespaceReactor
 PowerCellMicroreactorPrinted: PowerCellBluespaceReactorPrinted
 PowerCellAntiqueProto: PowerCellInfinite
+KravMagaImplant: SkillChipKravMaga
+KravMagaImplanter: SkillChipKravMaga
 # Arcane-End
 
 # <Trauma> - too lazy to port debugoks multi migration thing
