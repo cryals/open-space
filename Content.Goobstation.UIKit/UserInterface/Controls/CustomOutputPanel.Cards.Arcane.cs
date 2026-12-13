@@ -21,7 +21,8 @@ public sealed partial class CustomOutputPanel
     private int CardInsetX => GetCardInsetX(UIScale);
     private static int GetCardInsetX(float scale) => (int) MathF.Ceiling(9 * scale);
     private int GetCardInsetY(bool urgent) => (int) MathF.Ceiling((urgent ? 8 : 6) * UIScale);
-    private int CardGap => (int) MathF.Ceiling(4 * UIScale);
+    private int CardVerticalMargin => GetCardVerticalMargin(UIScale);
+    private static int GetCardVerticalMargin(float scale) => (int) MathF.Ceiling(8 * scale);
     private float BadgeScale => UIScale * 0.8f;
 
     /// <summary>
@@ -117,7 +118,7 @@ public sealed partial class CustomOutputPanel
         entry.CardPortraitTop = entry.CardBandHeight + insetY + (bodyContentHeight - entry.CardMediaSize) / 2;
         entry.SetCardBodyGap(entry.CardBandHeight - entry.CardHeadingTop - headingBlock
             + insetY + (bodyContentHeight - bodyHeight) / 2);
-        entry.Height = entry.CardBandHeight + 2 * insetY + bodyContentHeight + CardGap;
+        entry.Height = entry.CardBandHeight + 2 * insetY + bodyContentHeight + 2 * CardVerticalMargin;
     }
 
     protected override void FrameUpdate(FrameEventArgs args)
@@ -164,7 +165,7 @@ public sealed partial class CustomOutputPanel
         var insetX = GetCardInsetX(scale);
         box.Left += insetX;
         box.Right = Math.Max(box.Left, box.Right - insetX);
-        return (box, offset + entry.CardHeadingTop + entry.CardBadgeRowHeight);
+        return (box, offset + GetCardVerticalMargin(scale) + entry.CardHeadingTop + entry.CardBadgeRowHeight);
     }
 
     private void DrawCard(DrawingHandleScreen handle, Font font, UIBox2 contentBox, float offset,
@@ -174,7 +175,9 @@ public sealed partial class CustomOutputPanel
         if (width <= 0)
             return;
 
-        var box = UIBox2.FromDimensions(contentBox.Left, contentBox.Top + offset, width, Math.Max(0, entry.Height - CardGap));
+        var margin = CardVerticalMargin;
+        var box = UIBox2.FromDimensions(contentBox.Left, contentBox.Top + offset + margin,
+            width, Math.Max(0, entry.Height - 2 * margin));
         var border = AnnouncementCardStyle.Border(accent, entry.CardUrgent);
         var bandHeight = Math.Min(box.Height, entry.CardBandHeight);
         var band = UIBox2.FromDimensions(box.Left, box.Top, box.Width, bandHeight);
