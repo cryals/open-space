@@ -1,39 +1,39 @@
 - type: marking
   id: ScarEyeRight
-  groupWhitelist: [ Demon, Felinid, Oni, Harpy, Yowie, Tajaran, Rodentia ]
+  groupWhitelist: [ Demon, Felinid, Oni, Harpy, Yowie, Tajaran, Rodentia, Milira ]
 
 - type: marking
   id: ScarEyeLeft
-  groupWhitelist: [ Demon, Felinid, Oni, Harpy, Yowie, Tajaran, Rodentia ]
+  groupWhitelist: [ Demon, Felinid, Oni, Harpy, Yowie, Tajaran, Rodentia, Milira ]
 
 - type: marking
   id: ScarFace1
-  groupWhitelist: [ Demon, Felinid ]
+  groupWhitelist: [ Demon, Felinid, Milira ]
 
 - type: marking
   id: ScarTopSurgeryShort
-  groupWhitelist: [ Demon, Felinid, Oni, Yowie ]
+  groupWhitelist: [ Demon, Felinid, Oni, Yowie, Milira ]
 
 - type: marking
   id: ScarNeck
-  groupWhitelist: [ Demon, Felinid ]
+  groupWhitelist: [ Demon, Felinid, Milira ]
 
 - type: marking
   id: ScarTopSurgeryLong
-  groupWhitelist: [ Demon, Felinid, Oni, Yowie ]
+  groupWhitelist: [ Demon, Felinid, Oni, Yowie, Milira ]
 
 - type: marking
   id: ScarChest
-  groupWhitelist: [ Demon, Felinid, Oni, Yowie ]
+  groupWhitelist: [ Demon, Felinid, Oni, Yowie, Milira ]
 
 - type: marking
   id: ScarChestBullets
-  groupWhitelist: [ Demon, Felinid ]
+  groupWhitelist: [ Demon, Felinid, Milira ]
 
 - type: marking
   id: ScarStomachBullets
-  groupWhitelist: [ Demon, Felinid ]
+  groupWhitelist: [ Demon, Felinid, Milira ]
 
 - type: marking
   id: ScarFace2
-  groupWhitelist: [ Demon, Felinid ]
+  groupWhitelist: [ Demon, Felinid, Milira ]
