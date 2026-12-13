@@ -47,6 +47,22 @@ namespace Content.Client.Clickable
             }
         }
 
+        // Arcane-Start
+        public bool TryGetFrameOffset(RSI.State state, RsiDirection direction, out Vector2i offset)
+        {
+            offset = default;
+            if (!_rsiMaps.TryGetValue(state.RSI, out var map) ||
+                !map.Offsets.TryGetValue(state.StateId, out var frames) ||
+                frames.Length <= (int) direction || frames[(int) direction].Length == 0)
+                return false;
+
+            offset = frames[(int) direction][0];
+            return true;
+        }
+
+        public void ForgetRuntimeRsi(RSI rsi) => _rsiMaps.Remove(rsi);
+        // Arcane-End
+
         private void OnRawTextureLoaded(TextureLoadedEventArgs obj)
         {
             if (obj.Image is Image<Rgba32> rgba)
@@ -209,6 +225,11 @@ namespace Content.Client.Clickable
 
     public interface IClickMapManager
     {
+        // Arcane-Start
+        bool TryGetFrameOffset(RSI.State state, RsiDirection direction, out Vector2i offset);
+        void ForgetRuntimeRsi(RSI rsi);
+        // Arcane-End
+
         public bool IsOccluding(Texture texture, Vector2i pos);
 
         public bool IsOccluding(RSI rsi, RSI.StateId state, RsiDirection dir, int frame, Vector2i pos);

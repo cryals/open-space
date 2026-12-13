@@ -11,7 +11,10 @@ uniform highp vec4 displacementUV;
 uniform lowp int applyDisplacement;
 uniform lowp int gradientEnabled;
 uniform lowp int paintEnabled;
-uniform sampler2D paintTexture;
+uniform highp vec4 paintSouth;
+uniform highp vec4 paintNorth;
+uniform highp vec4 paintEast;
+uniform highp vec4 paintWest;
 uniform highp vec4 baseTint;
 
 varying highp vec2 displacementUVOut;
@@ -64,22 +67,22 @@ void fragment() {
     highp vec4 paint = vec4(0.0);
     if (paintEnabled != 0) {
         highp vec4 frame = frameSouth;
-        highp float direction = 0.0;
+        highp vec4 mask = paintSouth;
         if (inFrame(frameNorth)) {
             frame = frameNorth;
-            direction = 1.0;
+            mask = paintNorth;
         } else if (inFrame(frameEast)) {
             frame = frameEast;
-            direction = 2.0;
+            mask = paintEast;
         } else if (inFrame(frameWest)) {
             frame = frameWest;
-            direction = 3.0;
+            mask = paintWest;
         }
         // Sample the matching pixel in the paint atlas after native head displacement.
         // Never paint outside the original visible silhouette.
         highp vec2 local = (sourceUv - frame.xy) / (frame.zw - frame.xy);
         if (local.x >= 0.0 && local.x < 1.0 && local.y >= 0.0 && local.y < 1.0) {
-            paint = zTextureSpec(paintTexture, vec2((direction + local.x) / 4.0, local.y));
+            paint = zTexture(mix(mask.xy, mask.zw, local));
         }
     }
 

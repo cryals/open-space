@@ -1,18 +1,25 @@
+using System.IO;
 using System.Linq;
 using System.Numerics;
 using Content.Arcane.Common.Preferences;
 using Content.Arcane.Common.Humanoid;
 using Content.Client.Body;
+using Content.Client.Clickable;
 using Content.Client.DisplacementMap;
 using Content.Client.Stylesheets.Colorspace;
 using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Markings;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
+using Robust.Client.ResourceManagement;
+using Robust.Client.Utility;
+using Robust.Shared.ContentPack;
 using Robust.Shared.Graphics.RSI;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
+using SixLabors.ImageSharp;
 using SixLabors.ImageSharp.PixelFormats;
+using Color = Robust.Shared.Maths.Color;
 
 namespace Content.Arcane.Client.Humanoid;
 
@@ -29,12 +36,18 @@ public sealed partial class HairGradientSystem : EntitySystem
 
     [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private SpriteSystem _sprite = default!;
+    [Dependency] private IResourceManager _resources = default!;
+    [Dependency] private IClickMapManager _clickMaps = default!;
+
+    private readonly MemoryContentRoot _files = new();
+    private readonly ResPath _prefix = ResPath.Root / $"HairPaint-{Guid.NewGuid():N}";
 
     private readonly Dictionary<EntityUid, Tracked> _tracked = new();
 
     public override void Initialize()
     {
         base.Initialize();
+        _resources.AddRoot(_prefix, _files);
         SubscribeLocalEvent<SpriteComponent, VisualBodyLayersChangedEvent>(OnLayersChanged);
         SubscribeLocalEvent<SpriteComponent, HairMarkingLayerAppliedEvent>(OnHairLayerApplied);
     }
@@ -69,7 +82,7 @@ public sealed partial class HairGradientSystem : EntitySystem
                 tracked.OriginalShaders[layerId] = (layer.Shader, layer.ShaderPrototype?.Id);
         }
         tracked.Layers[layerId] = (rsi, useGradient);
-        UpdatePaint(tracked, layerId, rsi, encodedPaint);
+        UpdatePaint(target, tracked, layerId, rsi, encodedPaint);
         Apply(target, tracked, layerId, rsi, useGradient);
     }
 
@@ -187,7 +200,17 @@ public sealed partial class HairGradientSystem : EntitySystem
         shader.SetParameter("applyDisplacement", displaced ? 1 : 0);
 
         // The shader cannot tell which direction is drawn, so it compares UV against each direction's atlas frame.
-        var state = _sprite.GetState(rsi);
+        var state = painted ? paint.Atlas["hair"] : _sprite.GetState(rsi);
+        if (painted)
+        {
+            if (_sprite.LayerGetEffectiveRsi((uid, sprite), index) != paint.Atlas)
+                _sprite.LayerSetRsi((uid, sprite), index, paint.Atlas, state.StateId);
+            var mask = paint.Atlas["paint"];
+            shader.SetParameter("paintSouth", GetFrameUv(mask, RsiDirection.South));
+            shader.SetParameter("paintNorth", GetFrameUv(mask, RsiDirection.North));
+            shader.SetParameter("paintEast", GetFrameUv(mask, RsiDirection.East));
+            shader.SetParameter("paintWest", GetFrameUv(mask, RsiDirection.West));
+        }
         shader.SetParameter("frameWidth", (float) state.Size.X);
         shader.SetParameter("frameSouth", GetFrameUv(state, RsiDirection.South));
         shader.SetParameter("frameNorth", GetFrameUv(state, RsiDirection.North));
@@ -195,7 +218,6 @@ public sealed partial class HairGradientSystem : EntitySystem
         shader.SetParameter("frameWest", GetFrameUv(state, RsiDirection.West));
         var color = tracked.Colors.GetValueOrDefault(layerId, Color.White);
         shader.SetParameter("paintEnabled", painted ? 1 : 0);
-        shader.SetParameter("paintTexture", (Texture?) paint.Texture ?? Texture.Transparent);
         shader.SetParameter("baseTint", color);
         _sprite.LayerSetColor((uid, sprite), index, Color.White.WithAlpha(color.A));
         sprite.LayerSetShader(index, shader);
@@ -235,23 +257,38 @@ public sealed partial class HairGradientSystem : EntitySystem
         }
 
         tracked.Shaders.Clear();
-        foreach (var paint in tracked.Paint.Values)
-            paint.Texture.Dispose();
+        foreach (var (layerId, paint) in tracked.Paint)
+            ReleasePaint(uid, layerId, paint);
         tracked.Paint.Clear();
     }
 
-    private void UpdatePaint(Tracked tracked, string layerId, SpriteSpecifier.Rsi rsi, string? encoded)
+    private void ReleasePaint(EntityUid uid, string layerId, PaintedLayer paint)
     {
-        if (tracked.Paint.TryGetValue(layerId, out var previous))
-        {
-            if (previous.Encoded == encoded && previous.Rsi == rsi)
-                return;
+        if (TryComp<SpriteComponent>(uid, out var sprite) &&
+            _sprite.LayerMapTryGet((uid, sprite), layerId, out var index, false) &&
+            _sprite.LayerGetEffectiveRsi((uid, sprite), index) == paint.Atlas)
+            _sprite.LayerSetRsi((uid, sprite), index, paint.Rsi.RsiPath, paint.Rsi.RsiState);
 
-            tracked.Paint.Remove(layerId);
-            previous.Texture.Dispose();
-        }
+        DisposeAtlas(paint);
+    }
 
-        if (encoded is null || !MarkingPixelPaint.TryDecode(encoded, out var pixels))
+    private void DisposeAtlas(PaintedLayer paint)
+    {
+        _clickMaps.ForgetRuntimeRsi(paint.Atlas);
+        paint.Texture.Dispose();
+    }
+
+    private void UpdatePaint(EntityUid uid, Tracked tracked, string layerId, SpriteSpecifier.Rsi rsi, string? encoded)
+    {
+        if (tracked.Paint.TryGetValue(layerId, out var previous) && previous.Rsi == rsi &&
+            previous.Encoded == encoded)
+            return;
+
+        var decoded = MarkingPixelPaint.TryDecode(encoded, out var pixels);
+        if ((encoded is null || !decoded || previous.Rsi != rsi) && tracked.Paint.Remove(layerId, out var obsolete))
+            ReleasePaint(uid, layerId, obsolete);
+
+        if (encoded is null || !decoded)
             return;
 
         var state = _sprite.GetState(rsi);
@@ -268,11 +305,86 @@ public sealed partial class HairGradientSystem : EntitySystem
                 image[(int) direction * width + x, y] = new Rgba32(color.RByte, color.GByte, color.BByte, 255);
         }
 
-        if (Texture.LoadFromImage(image, "Hair pixel paint") is OwnedTexture texture)
-            tracked.Paint[layerId] = new(rsi, encoded, texture);
+        try
+        {
+            if (tracked.Paint.ContainsKey(layerId))
+            {
+                // In the editor only the paint changes. Keep the four source frames and their click map.
+                var mask = previous.Atlas["paint"];
+                for (var dir = 0; dir < 4; dir++)
+                {
+                    var topLeft = (Vector2i) mask.Icons[dir][0].SubRegion.TopLeft;
+                    previous.Texture.SetSubImage(topLeft, image, UIBox2i.FromDimensions(dir * width, 0, width, height));
+                }
+
+                tracked.Paint[layerId] = previous with { Encoded = encoded };
+                return;
+            }
+
+            var atlas = CreateAtlas(state, image);
+            tracked.Paint[layerId] = new(rsi, encoded, atlas, (OwnedTexture) atlas["hair"].Icons[0][0].SourceTexture);
+        }
+        catch (Exception e)
+        {
+            if (tracked.Paint.Remove(layerId, out var invalid))
+                ReleasePaint(uid, layerId, invalid);
+            Log.Error($"Cannot build hair paint for {rsi}: {e.Message}");
+        }
     }
 
-    private static void RemoveLayer(Tracked tracked, string layerId)
+    // One privately loaded sheet keeps source and paint on the renderer's main texture even when
+    // other shaders bind displacement maps between draws. Never mutate the shared marking resource.
+    private RSI CreateAtlas(RSI.State source, Image<Rgba32> paint)
+    {
+        var (width, height) = source.Size;
+        var path = new ResPath("layer.rsi");
+        var resource = new RSIResource();
+        try
+        {
+            _files.AddOrUpdateFile(path / "meta.json", $$$"""
+                {"version":1,"size":{"x":{{{width}}},"y":{{{height}}}},"states":[
+                    {"name":"hair","directions":4},{"name":"paint","directions":4}]}
+                """);
+            _files.AddOrUpdateFile(path / "hair.png", ReadSource(source));
+            using var png = new MemoryStream();
+            paint.SaveAsPng(png);
+            _files.AddOrUpdateFile(path / "paint.png", png.ToArray());
+            resource.Load(IoCManager.Instance!, _prefix / path);
+            return resource.RSI;
+        }
+        finally
+        {
+            _files.Clear();
+        }
+    }
+
+    private byte[] ReadSource(RSI.State source)
+    {
+        using var buffer = new MemoryStream();
+        if (_resources.TryContentFileRead(source.RSI.Path / $"{source.StateId}.png", out var file))
+        {
+            using (file)
+                file.CopyTo(buffer);
+        }
+        else
+        {
+            // Packed builds have one PNG per RSI. Offsets in the resource are not GPU meta-atlas UVs.
+            using var packaged = _resources.ContentFileRead(source.RSI.Path.WithExtension("rsic"));
+            using var sheet = SixLabors.ImageSharp.Image.Load<Rgba32>(packaged);
+            using var frames = new Image<Rgba32>(source.Size.X * 4, source.Size.Y);
+            for (var dir = 0; dir < 4; dir++)
+            {
+                if (!_clickMaps.TryGetFrameOffset(source, (RsiDirection) dir, out var origin))
+                    throw new InvalidDataException($"Missing frame {dir} of {source.StateId}");
+                sheet.Blit(UIBox2i.FromDimensions(origin, source.Size), frames, (dir * source.Size.X, 0));
+            }
+            frames.SaveAsPng(buffer);
+        }
+
+        return buffer.ToArray();
+    }
+
+    private void RemoveLayer(Tracked tracked, string layerId)
     {
         tracked.Layers.Remove(layerId);
         tracked.Colors.Remove(layerId);
@@ -280,7 +392,7 @@ public sealed partial class HairGradientSystem : EntitySystem
         if (tracked.Shaders.Remove(layerId, out var shader))
             shader.Dispose();
         if (tracked.Paint.Remove(layerId, out var paint))
-            paint.Texture.Dispose();
+            DisposeAtlas(paint);
     }
 
     private static Vector3 ToOklab(Color color)
@@ -303,7 +415,7 @@ public sealed partial class HairGradientSystem : EntitySystem
             (height - region.Top) / height);
     }
 
-    private readonly record struct PaintedLayer(SpriteSpecifier.Rsi Rsi, string Encoded, OwnedTexture Texture);
+    private readonly record struct PaintedLayer(SpriteSpecifier.Rsi Rsi, string Encoded, RSI Atlas, OwnedTexture Texture);
 
     private sealed partial class Tracked
     {
