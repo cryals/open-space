@@ -232,6 +232,7 @@ public sealed partial class SurgerySystem : EntitySystem
         foreach (var group in ent.Comp.AdditionalGroups)
             wounded |= _wounds.GetWoundableSeverityPoint(args.Part, group, healable: true) > 0;
         // Arcane-Edit-End
+        args.HasHealableWounds = wounded; // Arcane
         if (!wounded)
         {
             args.Cancelled = true;

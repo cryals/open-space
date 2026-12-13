@@ -29,6 +29,7 @@
         <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True" Margin="12 8" SeparationOverride="4">
             <Label Name="ToolsHint" Text="{Loc 'arcane-surgery-chart-tools-hint'}" StyleClasses="LabelSubText" FontColorOverride="#96A7AF" ClipText="True" Margin="0 0 0 4" />
             <Label Name="Warning" Access="Public" StyleClasses="status-bad" Visible="False" />
+            <RichTextLabel Name="NoTreatableWounds" StyleClasses="LabelSubText" HorizontalExpand="True" Visible="False" />
             <Label Name="Empty" StyleClasses="LabelWeak" VerticalExpand="True" VerticalAlignment="Center"
                    HorizontalAlignment="Center" />
             <ScrollContainer Name="OperationsView" HScrollEnabled="False" VerticalExpand="True" Visible="False">

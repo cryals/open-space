@@ -17,6 +17,7 @@ using Content.Medical.Shared.Targeting;
 using Content.Medical.Shared.Wounds;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Body;
+using Content.Shared.Damage.Systems;
 using Content.Shared.DoAfter;
 using Robust.Client.Player;
 using Robust.Shared.Profiling;
@@ -44,8 +45,10 @@ public sealed partial class SurgeryChartWindow : FancyWindow
     [Dependency] private IPlayerManager _player = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private ProfManager _prof = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
 
     private readonly BodySystem _body;
+    private readonly DamageableSystem _damage;
     private readonly SurgerySystem _surgery;
     private readonly RoboticSurgerySystem _robotic;
     private readonly SpriteSystem _sprites;
@@ -80,6 +83,7 @@ public sealed partial class SurgeryChartWindow : FancyWindow
     private (ChartPart, PartStatus)? _shownPart;
     private CultureInfo? _shownPartCulture;
     private CultureInfo? _shownStaticCulture;
+    private bool? _shownDamageOnly;
 
     public event Action<EntityUid?, EntProtoId?, EntProtoId?>? OnPlanChanged;
     public event Action<ArcaneSurgeryClearPlanBuiMsg>? OnPlanClearRequested;
@@ -101,6 +105,7 @@ public sealed partial class SurgeryChartWindow : FancyWindow
         RobustXamlLoader.Load(this);
         IoCManager.InjectDependencies(this);
         _body = _entities.System<BodySystem>();
+        _damage = _entities.System<DamageableSystem>();
         _surgery = _entities.System<SurgerySystem>();
         _robotic = _entities.System<RoboticSurgerySystem>();
         _sprites = _entities.System<SpriteSystem>();
@@ -152,6 +157,7 @@ public sealed partial class SurgeryChartWindow : FancyWindow
         if (_entities.Deleted(_patient) ||
             _player.LocalEntity is not { } user || _entities.Deleted(user))
         {
+            NoTreatableWounds.Visible = false;
             UpdateWindowTitle(null);
             return;
         }
@@ -209,6 +215,7 @@ public sealed partial class SurgeryChartWindow : FancyWindow
         BleedingLabel.Text = Loc.GetString("arcane-surgery-chart-bleeding-label");
         PartStatesLabel.Text = Loc.GetString("arcane-surgery-chart-part-states");
         ToolsHint.Text = Loc.GetString("arcane-surgery-chart-tools-hint");
+        _shownDamageOnly = null;
     }
 
     private void FollowTarget(EntityUid user)
@@ -484,6 +491,50 @@ public sealed partial class SurgeryChartWindow : FancyWindow
         return null;
     }
 
+    private void UpdateWoundHint(EntityUid part, bool show)
+    {
+        if (!show || !_entities.TryGetComponent<WoundableComponent>(part, out var tissue))
+        {
+            NoTreatableWounds.Visible = false;
+            return;
+        }
+
+        NoTreatableWounds.Visible = true;
+        // An existing wound can be ineligible for treatment. Never describe it as absent.
+        var damageOnly = tissue.WoundableSeverity == WoundableSeverity.Healthy &&
+            tissue.Wounds is { Count: 0, PvsDetachedEntities.Count: 0 } && HasLocalDamage(part);
+        if (_shownDamageOnly == damageOnly)
+            return;
+
+        _shownDamageOnly = damageOnly;
+        NoTreatableWounds.SetMessage(Loc.GetString(damageOnly
+            ? "arcane-surgery-chart-damage-without-wounds"
+            : "arcane-surgery-chart-no-treatable-wounds"));
+    }
+
+    private bool HasLocalDamage(EntityUid part)
+    {
+        if (_damage.GetTotalDamage(part) <= 0)
+            return false;
+
+        var damage = _damage.GetAllDamage(part);
+        foreach (var (type, amount) in damage.DamageDict)
+        {
+            if (amount <= 0)
+                continue;
+
+            EntProtoId id = damage.GetWoundId(type);
+            if (_prototypes.TryIndex(id, out var prototype) &&
+                prototype.TryComp<WoundComponent>(out var wound, _entities.ComponentFactory) &&
+                (!wound.AffectsIntegrity || wound.IsScar))
+                continue;
+
+            return true;
+        }
+
+        return false;
+    }
+
     private void UpdateOperations(EntityUid user, string? warning)
     {
         _eligible.Clear();
@@ -494,6 +545,7 @@ public sealed partial class SurgeryChartWindow : FancyWindow
 
         if (_part is not { } selection)
         {
+            NoTreatableWounds.Visible = false;
             Empty.Text = Loc.GetString(_nativeTargetUnavailable
                 ? "arcane-surgery-chart-target-unavailable"
                 : "arcane-surgery-chart-select-part");
@@ -504,6 +556,7 @@ public sealed partial class SurgeryChartWindow : FancyWindow
         }
 
         var part = selection.Entity;
+        bool? hasHealableWounds = null;
         var predicates = 0;
         foreach (var id in _surgery.AllSurgeries)
         {
@@ -517,11 +570,14 @@ public sealed partial class SurgeryChartWindow : FancyWindow
 
             var ev = new SurgeryValidEvent(_patient, part, user);
             _entities.EventBus.RaiseLocalEvent(surgery, ref ev);
+            if (ev.HasHealableWounds is { } healable)
+                hasHealableWounds = hasHealableWounds == true || healable;
             predicates++;
             if (!ev.Cancelled)
                 _eligible.Add((id, surgery));
         }
 
+        UpdateWoundHint(part, selection.MissingSlot == null && hasHealableWounds == false);
         _prof.WriteValue("Surgery chart eligibility predicates", predicates);
 
         var ignoreOrder = new SurgeryIgnorePreviousStepsEvent();

@@ -282,7 +282,7 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
             // <Trauma>
             FetchBleedData(entity), // was bleeding bool
             unrevivable,
-            _wound.GetWoundableStatesOnBody(entity), // Arcane-Edit: The body map follows actual wounds.
+            GetDiagnosticBodyStates(entity), // Arcane-Edit: _wound.GetWoundableStatesOnBody(entity) > GetDiagnosticBodyStates(entity)
             _threshold.CheckVitalDamage(entity),
             GetNetEntity(part)
             // </Trauma>
