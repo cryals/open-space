@@ -19,6 +19,14 @@ public sealed partial class BasicStationEventSchedulerComponent : Component
     [DataField]
     public float MaximumSpanUntilFirstEvent = 120;
 
+    // Arcane-Start
+    /// <summary>
+    /// Use actual elapsed time for this scheduler instead of the global event speed multiplier.
+    /// </summary>
+    [DataField]
+    public bool IgnoreEventSpeedup;
+    // Arcane-End
+
     /// <summary>
     /// The minimum and maximum time between rule starts in seconds.
     /// </summary>

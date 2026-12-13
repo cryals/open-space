@@ -168,7 +168,7 @@
 - type: marking
   id: TattooEyeRightGlowy
   bodyPart: Eyes
-  groupWhitelist: [ Human, Slime, Reptilian, Rodentia, Tajaran, Shadowkin, Demon, Felinid, Oni, Harpy ]
+  groupWhitelist: [ Human, Slime, Reptilian, Rodentia, Tajaran, Shadowkin, Demon, Felinid, Oni, Harpy, Milira ]
   coloring:
     default:
       type:
@@ -183,7 +183,7 @@
 - type: marking
   id: TattooEyeLeftGlowy
   bodyPart: Eyes
-  groupWhitelist: [ Human, Slime, Reptilian, Rodentia, Tajaran, Shadowkin, Demon, Felinid, Oni, Harpy ]
+  groupWhitelist: [ Human, Slime, Reptilian, Rodentia, Tajaran, Shadowkin, Demon, Felinid, Oni, Harpy, Milira ]
   coloring:
     default:
       type:

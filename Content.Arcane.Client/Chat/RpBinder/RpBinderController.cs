@@ -5,6 +5,7 @@ using Content.Client.UserInterface.Systems.Chat;
 using Content.Client.UserInterface.Systems.Chat.Widgets;
 using Content.Shared.Chat;
 using Content.Shared.Chat.Prototypes;
+using Robust.Client;
 using Robust.Client.Console;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
@@ -27,6 +28,7 @@ namespace Content.Arcane.Client.Chat.RpBinder;
 /// </summary>
 public sealed partial class RpBinderController : UIController, IOnStateChanged<GameplayState>
 {
+    [Dependency] private IBaseClient _baseClient = default!;
     [Dependency] private IComponentFactory _componentFactory = default!;
     [Dependency] private IEntityManager _entities = default!;
     [Dependency] private IGameTiming _timing = default!;
@@ -431,7 +433,7 @@ public sealed partial class RpBinderController : UIController, IOnStateChanged<G
 
     public override void FrameUpdate(FrameEventArgs args)
     {
-        if (!_inGame)
+        if (!_inGame || !_baseClient.RunLevel.IsInGameLike())
             return;
 
         UpdateDepartment();

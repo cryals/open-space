@@ -274,12 +274,24 @@ namespace Content.Client.Hands.Systems
         }
 
         // Arcane-Start
+        public bool TryGetHeldLayerKeys(Entity<HandsComponent?> ent, HandLocation location,
+            [NotNullWhen(true)] out IReadOnlyCollection<string>? keys)
+        {
+            keys = null;
+            if (!Resolve(ent, ref ent.Comp, false) || !ent.Comp.ShowInHands ||
+                !ent.Comp.RevealedLayers.TryGetValue(location, out var revealed) || revealed.Count == 0)
+                return false;
+
+            keys = revealed;
+            return true;
+        }
+
         /// <summary>
         ///     Checks whether the hand contributes a visible sprite layer.
         /// </summary>
         public bool HasVisibleHeldLayers(Entity<HandsComponent, SpriteComponent> ent, HandLocation location)
         {
-            if (!ent.Comp1.ShowInHands || !ent.Comp1.RevealedLayers.TryGetValue(location, out var layers))
+            if (!TryGetHeldLayerKeys((ent.Owner, ent.Comp1), location, out var layers))
                 return false;
 
             foreach (var key in layers)

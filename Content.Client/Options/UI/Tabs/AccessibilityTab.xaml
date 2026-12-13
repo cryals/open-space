@@ -48,6 +48,7 @@
                 <!-- Arcane-Edit-End -->
                 <CheckBox Name="EnableColorNameCheckBox" Text="{Loc 'ui-options-enable-color-name'}" />
                 <CheckBox Name="ColorblindFriendlyCheckBox" Text="{Loc 'ui-options-colorblind-friendly'}" />
+                <CheckBox Name="CombatIndicatorCheckBox" Text="{Loc 'ui-options-show-character-combat-indicator'}" /> <!-- Arcane -->
                 <ui:OptionSlider Name="ScreenShakeIntensitySlider" Title="{Loc 'ui-options-screen-shake-intensity'}" />
                 <!-- Arcane-Start -->
                 <CheckBox Name="EnablePainFlashCheckBox" Text="{Loc 'ui-options-enable-pain-flash'}" />

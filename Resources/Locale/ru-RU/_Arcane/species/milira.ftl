@@ -35,3 +35,5 @@ marking-MiliraHalo = Золотой нимб милира
 marking-MiliraHalo-nimbus_base = Нимб
 marking-MiliraHaloColor = Цветной нимб милира
 marking-MiliraHaloColor-nimbus_color = Нимб
+
+ent-OrganMiliraEyes = глаза милира

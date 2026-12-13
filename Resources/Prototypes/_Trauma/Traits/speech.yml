@@ -13,6 +13,7 @@
   - !type:AddMutation
     mutation: MutationSwedish
     automatic: true
+    startingTrait: true # Arcane
 
 - type: trait
   id: Caveman

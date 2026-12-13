@@ -81,12 +81,11 @@ public sealed partial class ActionUIController : IOnSystemChanged<CommonActionSp
         List<EntityUid?> newActions = new();
         foreach (var savedAction in savedActions)
         {
-            if (_actions.FirstOrDefault(x => IdsEqual(x, savedAction)) is { } action)
-            {
-                newActions.Add(action);
-            }
+            // Arcane-Edit-Start: Preserve empty positions instead of shifting the following hotkeys.
+            newActions.Add(_actions.FirstOrDefault(x => IdsEqual(x, savedAction)));
+            // Arcane-Edit-End
         }
-        var addedActions = _actions.Except(newActions);
+        var addedActions = _actions.Except(newActions).Where(action => action != null); // Arcane-Edit: Append only actions, not spare empty slots
         _actions = newActions.Concat(addedActions).ToList();
         OnActionsUpdated();
         _savedActions.Remove(entity);

@@ -2,6 +2,7 @@
 
 using Content.Shared.EntityEffects;
 using Content.Trauma.Shared.Genetics.Mutations;
+using Content.Shared._Arcane.Genetics; // Arcane
 
 namespace Content.Trauma.Shared.EntityEffects;
 
@@ -27,6 +28,14 @@ public sealed partial class AddMutation : EntityEffectBase<AddMutation>
     /// </summary>
     [DataField]
     public float Difficulty = 1f;
+
+    // Arcane-Start
+    /// <summary>
+    /// This effect grants a starting character trait, not an acquired mutation.
+    /// </summary>
+    [DataField]
+    public bool StartingTrait;
+    // Arcane-End
 }
 
 public sealed partial class AddMutationEffectSystem : EntityEffectSystem<MutatableComponent, AddMutation>
@@ -36,7 +45,11 @@ public sealed partial class AddMutationEffectSystem : EntityEffectSystem<Mutatab
     protected override void Effect(Entity<MutatableComponent> ent, ref EntityEffectEvent<AddMutation> args)
     {
         var e = args.Effect;
-        _mutation.AddMutation(ent.AsNullable(), e.Mutation, user: args.User,
-            automatic: e.Automatic, predicted: args.Predicted, difficulty: e.Difficulty);
+        // Arcane-Edit-Start: Preserve the provenance of a successfully granted starting trait.
+        if (_mutation.AddMutation(ent.AsNullable(), e.Mutation, user: args.User,
+                automatic: e.Automatic, predicted: args.Predicted, difficulty: e.Difficulty) &&
+            e.StartingTrait && _mutation.GetMutation(ent, e.Mutation) is { } granted)
+            EnsureComp<StartingTraitMutationComponent>(granted);
+        // Arcane-Edit-End
     }
 }

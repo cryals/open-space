@@ -43,6 +43,7 @@ public sealed partial class AccessibilityTab : Control
         AccessibilityHeaderVisualsLabel.Text = Loc.GetString("ui-options-accessibility-header-visuals");
         EnableColorNameCheckBox.Text = Loc.GetString("ui-options-enable-color-name");
         ColorblindFriendlyCheckBox.Text = Loc.GetString("ui-options-colorblind-friendly");
+        CombatIndicatorCheckBox.Text = Loc.GetString("ui-options-show-character-combat-indicator"); // Arcane
         ScreenShakeIntensitySlider.Title = Loc.GetString("ui-options-screen-shake-intensity");
         EnablePainFlashCheckBox.Text = Loc.GetString("ui-options-enable-pain-flash");
         PainFlashIntensitySlider.Title = Loc.GetString("ui-options-pain-flash-intensity");
@@ -69,6 +70,7 @@ public sealed partial class AccessibilityTab : Control
 
         Control.AddOptionCheckBox(CCVars.ChatEnableColorName, EnableColorNameCheckBox);
         Control.AddOptionCheckBox(CCVars.AccessibilityColorblindFriendly, ColorblindFriendlyCheckBox);
+        Control.AddOptionCheckBox(ArcaneCVars.CombatIndicator, CombatIndicatorCheckBox); // Arcane
 
         Control.AddOptionCheckBox(CCVars.ReducedMotion, ReducedMotionCheckBox);
         Control.AddOptionCheckBox(CCVars.DisableAiStatic, DisableAiStaticCheckBox);

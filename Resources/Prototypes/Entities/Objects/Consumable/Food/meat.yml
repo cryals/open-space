@@ -61,6 +61,10 @@
   - type: Perishable
     # raw meat rots in 5 minutes, get it into the freezer fast
     rotAfter: 300
+    # Arcane-Start
+    decayRate: 0.5
+    perishUpdateRate: 10
+    # Arcane-End
     # don't want meat giving off ammonia only bodies
     molsPerSecondPerUnitMass: 0
   - type: RotInto
@@ -119,7 +123,7 @@
       - state: plain-inhand-right
 
 - type: entity
-  parent: FoodMeatBase
+  parent: [FoodMeatBase, ArcaneFoodSpoilage] # Arcane-Edit: FoodMeatBase > [FoodMeatBase, ArcaneFoodSpoilage]
   # MeatFish?...
   id: FoodMeatFish
   name: raw carp fillet
@@ -159,7 +163,7 @@
 
 - type: entity
   # bacon is cured so not raw = cant rot
-  parent: [SolutionTiny, FoodMeatBase]
+  parent: [SolutionTiny, FoodMeatBase, ArcaneFoodSpoilage] # Arcane-Edit: [SolutionTiny, FoodMeatBase] > [SolutionTiny, FoodMeatBase, ArcaneFoodSpoilage]
   id: FoodMeatBacon
   name: raw bacon
   description: A raw piece of bacon.
@@ -298,7 +302,7 @@
 - type: entity
   name: prime-cut corgi meat
   # can't rot since that would be very bad for syndies
-  parent: [FoodMeatBase, BaseGrandTheftContraband]
+  parent: [FoodMeatBase, BaseGrandTheftContraband, ArcaneFoodSpoilage] # Arcane-Edit: [FoodMeatBase, BaseGrandTheftContraband] > [FoodMeatBase, BaseGrandTheftContraband, ArcaneFoodSpoilage]
   id: FoodMeatCorgi
   description: The tainted gift of an evil crime. The meat may be delicious, but at what cost?
   components:
@@ -366,7 +370,7 @@
       - state: plain-inhand-right
 
 - type: entity
-  parent: [FoodMeatBase, BaseSlicingRefinableFood]
+  parent: [FoodMeatBase, BaseSlicingRefinableFood, ArcaneFoodSpoilage] # Arcane-Edit: [FoodMeatBase, BaseSlicingRefinableFood] > [FoodMeatBase, BaseSlicingRefinableFood, ArcaneFoodSpoilage]
   id: FoodMeatDragon
   name: dragon flesh
   description: The dense meat of the space-era apex predator is oozing with its mythical ichor. Ironically, best eaten raw.
@@ -464,7 +468,7 @@
 
 - type: entity
   name: raw plant meat
-  parent: FoodMeatBase
+  parent: [FoodMeatBase, ArcaneFoodSpoilage] # Arcane-Edit: FoodMeatBase > [FoodMeatBase, ArcaneFoodSpoilage]
   id: FoodMeatPlant
   description: All the joys of healthy eating with all the fun of cannibalism.
   components:
@@ -472,7 +476,7 @@
     state: plant
 
 - type: entity
-  parent: FoodMeatBase
+  parent: [FoodMeatBase, ArcaneFoodSpoilage] # Arcane-Edit: FoodMeatBase > [FoodMeatBase, ArcaneFoodSpoilage]
   id: FoodMeatRotten
   name: rotten meat
   description: Halfway to becoming fertilizer for your garden.
@@ -519,7 +523,7 @@
     heldPrefix: spider
 
 - type: entity
-  parent: FoodMeatBase
+  parent: [FoodMeatBase, ArcaneFoodSpoilage] # Arcane-Edit: FoodMeatBase > [FoodMeatBase, ArcaneFoodSpoilage]
   id: FoodMeatSpiderLeg
   name: raw spider leg
   description: A still twitching leg of a giant spider... you don't really want to eat this, do you?
@@ -539,7 +543,7 @@
         color: "#333333"
 
 - type: entity
-  parent: [SolutionTiny, FoodMeatBase]
+  parent: [SolutionTiny, FoodMeatBase, ArcaneFoodSpoilage] # Arcane-Edit: [SolutionTiny, FoodMeatBase] > [SolutionTiny, FoodMeatBase, ArcaneFoodSpoilage]
   id: FoodMeatWheat
   name: meatwheat clump
   description: This doesn't look like meat, but your standards aren't that high to begin with.
@@ -566,7 +570,7 @@
         color: "#934C64"
 
 - type: entity
-  parent: [SolutionTiny, FoodMeatBase]
+  parent: [SolutionTiny, FoodMeatBase, ArcaneFoodSpoilage] # Arcane-Edit: [SolutionTiny, FoodMeatBase] > [SolutionTiny, FoodMeatBase, ArcaneFoodSpoilage]
   id: FoodMeatSnake
   name: raw snake meat
   description: A long piece of snake meat, hopefully not poisonous.
@@ -596,7 +600,7 @@
 
 - type: entity
   # not raw since acid kills bacteria or something, same as xeno
-  parent: [FoodMeatBase, BaseSlicingRefinableFood]
+  parent: [FoodMeatBase, BaseSlicingRefinableFood, ArcaneFoodSpoilage] # Arcane-Edit: [FoodMeatBase, BaseSlicingRefinableFood] > [FoodMeatBase, BaseSlicingRefinableFood, ArcaneFoodSpoilage]
   id: FoodMeatXeno
   name: raw xeno meat
   description: A slab of xeno meat, dripping with acid.
@@ -633,7 +637,7 @@
 - type: entity
   name: raw rouny meat
   # not raw since rouny best
-  parent: FoodMeatBase
+  parent: [FoodMeatBase, ArcaneFoodSpoilage] # Arcane-Edit: FoodMeatBase > [FoodMeatBase, ArcaneFoodSpoilage]
   id: FoodMeatRouny
   description: A slab of meat from an innocent red friend.
   components:
@@ -665,7 +669,7 @@
       - state: plain-inhand-right
 
 - type: entity
-  parent: [FoodMeatBase, BaseSlicingRefinableFood]
+  parent: [FoodMeatBase, BaseSlicingRefinableFood, ArcaneFoodSpoilage] # Arcane-Edit: [FoodMeatBase, BaseSlicingRefinableFood] > [FoodMeatBase, BaseSlicingRefinableFood, ArcaneFoodSpoilage]
   id: FoodMeatTomato
   name: killer tomato meat
   description: A slice from a huge tomato.
@@ -716,7 +720,7 @@
         Blunt: 2
 
 - type: entity
-  parent: [FoodMeatBase, BaseSlicingRefinableFood]
+  parent: [FoodMeatBase, BaseSlicingRefinableFood, ArcaneFoodSpoilage] # Arcane-Edit: [FoodMeatBase, BaseSlicingRefinableFood] > [FoodMeatBase, BaseSlicingRefinableFood, ArcaneFoodSpoilage]
   id: FoodMeatClown
   name: meat clown
   description: A delicious, round piece of meat clown. How horrifying.
@@ -738,7 +742,7 @@
     - id: FoodMeatSalamiSlice
 
 - type: entity
-  parent: [SolutionTiny, FoodMeatBase]
+  parent: [SolutionTiny, FoodMeatBase, ArcaneFoodSpoilage] # Arcane-Edit: [SolutionTiny, FoodMeatBase] > [SolutionTiny, FoodMeatBase, ArcaneFoodSpoilage]
   id: FoodMeatMeatball
   name: meatball
   description: A raw ball of meat. Meat ball.
@@ -769,7 +773,7 @@
 # meat patty - grillin' time
 
 - type: entity
-  parent: [SolutionTiny, FoodMeatBase]
+  parent: [SolutionTiny, FoodMeatBase, ArcaneFoodSpoilage] # Arcane-Edit: [SolutionTiny, FoodMeatBase] > [SolutionTiny, FoodMeatBase, ArcaneFoodSpoilage]
   id: FoodMeatPatty
   name: meat patty
   description: A flat slab of ground meat. Ready for grillin'.
@@ -799,7 +803,7 @@
         Quantity: 2.5
 
 - type: entity
-  parent: FoodMeatBase
+  parent: [FoodMeatBase, ArcaneFoodSpoilage] # Arcane-Edit: FoodMeatBase > [FoodMeatBase, ArcaneFoodSpoilage]
   id: FoodMeatSlime
   name: slimeball
   description: A gelatinous shaping of slime jelly.
@@ -1468,7 +1472,7 @@
 - type: entity
   abstract: true
   parent: [SolutionVeryTiny, FoodMeatBase]
-  id: FoodMeatCutletBase
+  id: ArcaneMeatCutletBase # Arcane-Edit: FoodMeatCutletBase > ArcaneMeatCutletBase
   components:
   - type: Tag
     tags:
@@ -1492,6 +1496,13 @@
       - state: generic-pink-inhand-left
       right:
       - state: generic-pink-inhand-right
+
+# Arcane-Start
+- type: entity
+  abstract: true
+  parent: [ArcaneMeatCutletBase, ArcaneFoodSpoilage]
+  id: FoodMeatCutletBase
+# Arcane-End
 
 - type: entity
   parent: FoodMeatCutletBase
@@ -1680,7 +1691,7 @@
     price: 30
 
 - type: entity
-  parent: FoodMeatCutletBase
+  parent: ArcaneMeatCutletBase # Arcane-Edit: FoodMeatCutletBase > ArcaneMeatCutletBase
   id: FoodMeatSalamiSlice
   name: salami slice
   description: A slice of cured salami.
@@ -1725,7 +1736,7 @@
 
 - type: entity
   abstract: true
-  parent: FoodMeatCutletBase
+  parent: ArcaneMeatCutletBase # Arcane-Edit: FoodMeatCutletBase > ArcaneMeatCutletBase
   id: FoodMeatCutletCookedBase
   components:
   - type: Tag

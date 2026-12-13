@@ -344,7 +344,7 @@
 
 - type: entity
   abstract: true
-  parent: [SolutionVeryTiny, FoodBakingBase]
+  parent: [SolutionVeryTiny, FoodBakingBase, ArcaneFoodSpoilage] # Arcane-Edit: [SolutionVeryTiny, FoodBakingBase] > [SolutionVeryTiny, FoodBakingBase, ArcaneFoodSpoilage]
   id: FoodDoughSliceBase
   components:
   - type: Item
@@ -377,7 +377,8 @@
 
 - type: entity
   parent: [FoodDoughBase, BaseSlicingRefinableFood]
-  id: FoodDough
+  abstract: true # Arcane
+  id: ArcaneDoughBase # Arcane-Edit: FoodDough > ArcaneDoughBase
   name: dough
   description: A piece of dough.
   components:
@@ -390,6 +391,12 @@
   - type: Construction
     graph: Pizza
     node: start
+
+# Arcane-Start
+- type: entity
+  parent: [ArcaneDoughBase, ArcaneFoodSpoilage]
+  id: FoodDough
+# Arcane-End
 
 - type: entity
   parent: FoodDoughSliceBase
@@ -416,7 +423,7 @@
     node: rolled
 
 - type: entity
-  parent: [FoodDoughBase, BaseSlicingRefinableFood]
+  parent: [FoodDoughBase, BaseSlicingRefinableFood, ArcaneFoodSpoilage] # Arcane-Edit: [FoodDoughBase, BaseSlicingRefinableFood] > [FoodDoughBase, BaseSlicingRefinableFood, ArcaneFoodSpoilage]
   id: FoodDoughCornmeal
   name: cornmeal dough
   description: A piece of cornmeal dough.
@@ -438,7 +445,7 @@
     state: cornmealdough-slice
 
 - type: entity
-  parent: [FoodDoughBase, BaseSlicingRefinableFood]
+  parent: [FoodDoughBase, BaseSlicingRefinableFood, ArcaneFoodSpoilage] # Arcane-Edit: [FoodDoughBase, BaseSlicingRefinableFood] > [FoodDoughBase, BaseSlicingRefinableFood, ArcaneFoodSpoilage]
   id: FoodDoughTortilla
   name: tortilla dough
   description: A piece of tortilla dough.
@@ -463,7 +470,7 @@
     node: start
 
 - type: entity
-  parent: [SolutionVeryTiny, FoodDoughBase]
+  parent: [SolutionVeryTiny, FoodDoughBase, ArcaneFoodSpoilage] # Arcane-Edit: [SolutionVeryTiny, FoodDoughBase] > [SolutionVeryTiny, FoodDoughBase, ArcaneFoodSpoilage]
   id: FoodDoughTortillaFlat
   name: flattened tortilla dough
   description: A flattened slice of tortilla dough, cook this to get a taco shell.
@@ -480,7 +487,7 @@
         Quantity: 7.5
 
 - type: entity
-  parent: [FoodDoughBase, BaseSlicingRefinableFood]
+  parent: [FoodDoughBase, BaseSlicingRefinableFood, ArcaneFoodSpoilage] # Arcane-Edit: [FoodDoughBase, BaseSlicingRefinableFood] > [FoodDoughBase, BaseSlicingRefinableFood, ArcaneFoodSpoilage]
   id: FoodDoughCotton
   name: cotton dough
   description: A piece of fabric dough.
@@ -564,7 +571,7 @@
 
 - type: entity
   name: raw pastry base
-  parent: FoodBakingBase
+  parent: [FoodBakingBase, ArcaneFoodSpoilage] # Arcane-Edit: FoodBakingBase > [FoodBakingBase, ArcaneFoodSpoilage]
   id: FoodDoughPastryBaseRaw # Unused
   description: Must be cooked before use.
   components:
@@ -581,7 +588,7 @@
     state: dough-pastry-baked
 
 - type: entity
-  parent: FoodDoughBase
+  parent: [FoodDoughBase, ArcaneFoodSpoilage] # Arcane-Edit: FoodDoughBase > [FoodDoughBase, ArcaneFoodSpoilage]
   id: FoodDoughPie
   name: pie dough
   description: Cook it to get a pie.
@@ -628,7 +635,7 @@
       amount: 4
 
 - type: entity
-  parent: FoodDough
+  parent: ArcaneDoughBase # Arcane-Edit: FoodDough > ArcaneDoughBase
   id: FoodDoughPizzaBaked
   name: pizza bread
   description: Add ingredients to make a pizza.
@@ -644,7 +651,7 @@
     state: pizzabread
 
 - type: entity
-  parent: FoodDoughBase
+  parent: [FoodDoughBase, ArcaneFoodSpoilage] # Arcane-Edit: FoodDoughBase > [FoodDoughBase, ArcaneFoodSpoilage]
   id: FoodCakeBatter
   name: cake batter
   description: Cook it to get a cake.
@@ -955,7 +962,7 @@
         Quantity: 10
 
 - type: entity
-  parent: [SolutionSmall, FoodBakingBase]
+  parent: [SolutionSmall, FoodBakingBase, ArcaneFoodSpoilage] # Arcane-Edit: [SolutionSmall, FoodBakingBase] > [SolutionSmall, FoodBakingBase, ArcaneFoodSpoilage]
   id: FoodCroissantRaw
   name: raw croissant
   description: Buttery, flaky goodness waiting to happen.

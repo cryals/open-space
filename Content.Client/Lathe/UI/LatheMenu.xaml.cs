@@ -197,6 +197,17 @@ public sealed partial class LatheMenu : FancyWindow
     private string GenerateTooltipText(LatheRecipePrototype prototype)
     {
         StringBuilder sb = new();
+
+        // Arcane-Start
+        if (prototype.RequiredAlerts is { Count: > 0 } alerts)
+        {
+            var codes = alerts.Select(id => _prototypeManager.Index(id).LocalizedName)
+                .Distinct()
+                .OrderBy(name => name);
+            sb.AppendLine(Loc.GetString("lathe-menu-alert-codes", ("codes", string.Join(", ", codes))));
+        }
+        // Arcane-End
+
         var multiplier = _entityManager.GetComponent<LatheComponent>(Entity).FinalMaterialMultiplier; // Arcane-Edit: MaterialUseMultiplier > FinalMaterialMultiplier
 
         foreach (var (id, amount) in prototype.Materials)

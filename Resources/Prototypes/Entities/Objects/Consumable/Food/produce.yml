@@ -36,7 +36,7 @@
 # For produce that can be immediately eaten
 
 - type: entity
-  parent: [SolutionTiny, FoodInjectableBase]
+  parent: [SolutionTiny, FoodInjectableBase, ArcaneFoodSpoilage] # Arcane-Edit: [SolutionTiny, FoodInjectableBase] > [SolutionTiny, FoodInjectableBase, ArcaneFoodSpoilage]
   id: FoodProduceBase
   abstract: true
   components:
@@ -1327,7 +1327,7 @@
 # Slices
 
 - type: entity
-  parent: FoodInjectableBase
+  parent: [FoodInjectableBase, ArcaneFoodSpoilage] # Arcane-Edit: FoodInjectableBase > [FoodInjectableBase, ArcaneFoodSpoilage]
   id: ProduceSliceBase
   abstract: true
   components:

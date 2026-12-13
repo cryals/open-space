@@ -1,3 +1,4 @@
+using Content.Shared.Chemistry.Reagent;
 using Content.Shared.FixedPoint;
 using Content.Shared.Store;
 using Robust.Shared.Prototypes;
@@ -39,9 +40,13 @@ public sealed partial class UplinkRefundableComponent : Component
     [DataField]
     public Dictionary<EntityUid, int> OriginalAmmoCounts = new();
 
-    /// <summary>Combined reagent quantities across the product's solutions at purchase.</summary>
+    /// <summary>Reagents in each original solution, including solutions of contained items.</summary>
     [DataField]
-    public Dictionary<string, FixedPoint2>? OriginalSolutionReagents;
+    public Dictionary<EntityUid, List<ReagentQuantity>> OriginalSolutions = new();
+
+    /// <summary>Initial charge of each battery supplied with the purchase.</summary>
+    [DataField]
+    public Dictionary<EntityUid, float> OriginalCharge = new();
 }
 
 /// <summary>Connects purchased contents to the product whose refund they affect.</summary>

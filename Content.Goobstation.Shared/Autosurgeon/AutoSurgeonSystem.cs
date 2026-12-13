@@ -154,8 +154,13 @@ public sealed partial class AutoSurgeonSystem : EntitySystem
             // If we didn't replace it, then we try to upgrade it.
 
             // TODO: continue if all OrganComponents are present on the organ
-            if (entry.OrganComponents is {} organComps)
+            if (entry.OrganComponents is { Count: > 0 } organComps) // Arcane-Edit: {} > { Count: > 0 }
+            { // Arcane
                 EntityManager.AddComponents(organ, organComps);
+                // Arcane-Start
+                installed = true;
+            }
+            // Arcane-End
 
             if (entry.UserComponents is {} comps)
             {
@@ -170,11 +175,12 @@ public sealed partial class AutoSurgeonSystem : EntitySystem
                 }
                 Dirty(organ, components);
                 EntityManager.AddComponents(target, added);
+                installed |= added.Count > 0; // Arcane
             }
         }
 
         // Arcane-Start
-        if (!installed && ent.Comp.Entries.All(entry => entry.NewOrganProto != null))
+        if (!installed) // Do not spend the device on an operation that applied nothing.
             return;
         // Arcane-End
 

@@ -43,6 +43,14 @@ public sealed partial class PerishableComponent : Component
     [DataField]
     public float MolsPerSecondPerUnitMass = 0.0025f;
 
+    // Arcane-Start
+    /// <summary>
+    /// Multiplier for both spoilage accumulation and subsequent decay.
+    /// </summary>
+    [DataField]
+    public float DecayRate = 1f;
+    // Arcane-End
+
     [DataField, AutoNetworkedField]
     public int Stage;
 

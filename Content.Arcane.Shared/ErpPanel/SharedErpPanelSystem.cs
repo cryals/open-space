@@ -145,7 +145,7 @@ public sealed partial class SharedErpPanelSystem : EntitySystem
             Text = Loc.GetString("erp-panel-open-verb"),
             Icon = new SpriteSpecifier.Texture(
                 new("/Textures/_Arcane/Interface/heartIcon.png")),
-            Priority = 2
+            Priority = -1
         };
 
         args.Verbs.Add(verb);

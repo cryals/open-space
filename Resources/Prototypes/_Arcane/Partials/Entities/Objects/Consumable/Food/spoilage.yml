@@ -1,0 +1,58 @@
+- type: entity
+  id: FoodBreadBase
+  components:
+  - !Remove type: Perishable
+
+
+- type: entity
+  id: FoodBreadSliceBase
+  components:
+  - !Remove type: Perishable
+  - !Remove type: RotInto
+
+
+- type: entity
+  id: FoodPizzaBase
+  components:
+  - !Remove type: Perishable
+
+
+- type: entity
+  id: FoodPizzaSliceBase
+  components:
+  - !Remove type: Perishable
+  - !Remove type: RotInto
+
+
+- type: entity
+  id: FoodSpire
+  components:
+  - !Remove type: Perishable
+
+
+- type: entity
+  id: FoodBreadMoldySlice
+  components:
+  - type: Perishable
+    decayRate: 0.5
+    perishUpdateRate: 10
+    molsPerSecondPerUnitMass: 0
+  - type: RotInto
+    stage: 1
+
+
+- type: entity
+  id: FoodPizzaMoldySlice
+  components:
+  - type: Perishable
+    decayRate: 0.5
+    perishUpdateRate: 10
+    molsPerSecondPerUnitMass: 0
+  - type: RotInto
+    stage: 1
+
+
+- type: entity
+  id: FoodSpaceshroomCooked
+  components:
+  - !Remove type: Perishable

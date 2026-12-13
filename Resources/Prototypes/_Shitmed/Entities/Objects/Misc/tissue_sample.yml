@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: entity
-  parent: FoodMeatBase
+  parent: [FoodMeatBase, ArcaneFoodSpoilage] # Arcane-Edit: FoodMeatBase > [FoodMeatBase, ArcaneFoodSpoilage]
   id: XenoTissueSample
   name: tissue sample
   description: A chunk of alien flesh, leaking a caustic goop.

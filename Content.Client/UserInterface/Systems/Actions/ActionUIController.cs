@@ -281,6 +281,11 @@ public sealed partial class ActionUIController : UIController, IOnStateChanged<G
         if (_actions.Contains(action))
             return;
 
+        // Arcane-Start
+        if (TryRestoreRemovedAction(action))
+            return;
+        // Arcane-End
+
         _actions.Add(action);
     }
 
@@ -296,13 +301,34 @@ public sealed partial class ActionUIController : UIController, IOnStateChanged<G
         if (Customization?.KeepRemovedSlot(actionId) == true)
             return;
         // Arcane-End
-        _actions.RemoveAll(x => x == actionId);
+        // Arcane-Edit-Start: Keep subsequent hotkeys when an action disappears.
+        for (var i = 0; i < _actions.Count; i++)
+        {
+            if (_actions[i] != actionId)
+                continue;
+
+            _actions[i] = null;
+            _removedActionSlots[i] = actionId;
+        }
+        // Arcane-Edit-End
     }
 
     private void OnActionsUpdated()
     {
         // Arcane-Start
         Customization?.UpdateSlots(_actions);
+        foreach (var (slot, reserved) in _removedActionSlots)
+        {
+            if (!EntityManager.EntityExists(reserved) || (slot < _actions.Count && _actions[slot] != null))
+            {
+                _removedActionSlots.Remove(slot);
+                continue;
+            }
+
+            // Pin reconciliation trims empty cells at the end; reserved hotkeys must survive it.
+            while (_actions.Count <= slot)
+                _actions.Add(null);
+        }
         if (SelectingTargetFor is { } action && Customization?.IsUnavailable(action) == true)
             StopTargeting();
         // Arcane-End
@@ -470,7 +496,7 @@ public sealed partial class ActionUIController : UIController, IOnStateChanged<G
             if (_container?.TryGetButtonIndex(button, out position) ?? false)
             {
                 if (_actions.Count > position && position >= 0)
-                    _actions.RemoveAt(position);
+                    _actions[position] = null; // Arcane-Edit: RemoveAt(position) > clear the slot without shifting hotkeys
             }
         }
         else if (button.TryReplaceWith(actionId.Value, _actionsSystem) &&
@@ -770,6 +796,7 @@ public sealed partial class ActionUIController : UIController, IOnStateChanged<G
 
     private void ClearActions()
     {
+        _removedActionSlots.Clear(); // Arcane
         Customization?.ClearSlots(_actions); // Arcane
         _container?.ClearActionData();
     }
@@ -835,7 +862,10 @@ public sealed partial class ActionUIController : UIController, IOnStateChanged<G
 
     private void OnComponentUnlinked()
     {
-        Customization?.ClearSlots(_actions); // Arcane
+        // Arcane-Start
+        _removedActionSlots.Clear();
+        Customization?.ClearSlots(_actions);
+        // Arcane-End
         _container?.ClearActionData();
         QueueWindowUpdate();
         StopTargeting();
@@ -850,6 +880,7 @@ public sealed partial class ActionUIController : UIController, IOnStateChanged<G
         actions.Sort(ActionComparer);
 
         Customization?.ClearSlots(_actions); // Arcane
+        _removedActionSlots.Clear(); // Arcane
         _actions.Clear();
         foreach (var (action, _) in actions)
         {

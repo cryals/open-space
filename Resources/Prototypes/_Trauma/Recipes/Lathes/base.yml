@@ -12,6 +12,7 @@
   - DeltaSling
   - Omicron
   - Octarine
+  - Amber # Arcane
 
 - type: latheRecipe
   abstract: true
@@ -26,3 +27,4 @@
   - DeltaSling
   - Omicron
   - Octarine
+  - Amber # Arcane

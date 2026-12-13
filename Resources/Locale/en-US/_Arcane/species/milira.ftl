@@ -35,3 +35,5 @@ marking-MiliraHalo = Milira golden halo
 marking-MiliraHalo-nimbus_base = Halo
 marking-MiliraHaloColor = Milira colored halo
 marking-MiliraHaloColor-nimbus_color = Halo
+
+ent-OrganMiliraEyes = milira eyes

@@ -101,7 +101,7 @@
 # Egg
 
 - type: entity
-  parent: FoodEggBase
+  parent: [FoodEggBase, ArcaneFoodSpoilage] # Arcane-Edit: FoodEggBase > [FoodEggBase, ArcaneFoodSpoilage]
   id: FoodEgg
   name: egg
   components:

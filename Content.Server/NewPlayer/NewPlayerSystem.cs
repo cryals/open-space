@@ -34,7 +34,10 @@ public sealed partial class NewPlayerSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnNewPlayerGetStateAttempt(Entity<NewPlayerIconComponent> entity, ref ComponentGetStateAttemptEvent args)
     {
-        args.Cancelled = !(args.Player?.AttachedEntity is not { } uid || _showPlayerIconQuery.HasComp(uid));
+        // Arcane-Edit-Start: Send newcomer markers only to eligible ghosts
+        args.Cancelled = args.Player is { } player &&
+            (player.AttachedEntity is not { } uid || !HasComp<GhostComponent>(uid) || !_showPlayerIconQuery.HasComp(uid));
+        // Arcane-Edit-End
     }
 
     /// <summary>
@@ -55,9 +58,11 @@ public sealed partial class NewPlayerSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnPlayerSpawnComplete(PlayerSpawnCompleteEvent ev)
     {
+        /* // Arcane-Edit-Start: Only ghosts get newcomer marker access
         // Give to players who should see
         if (_whitelistManager.IsConnectedWhitelisted(ev.Player)) // TODO: This should use permissions from a Mentor group or similar, as this only checks manual whitelisting.
             EnsureComp<ShowNewPlayerIconComponent>(ev.Mob);
+        */ // Arcane-Edit-End
 
         // Give the players who should have it
         try

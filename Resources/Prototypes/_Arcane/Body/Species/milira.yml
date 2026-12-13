@@ -14,6 +14,9 @@
     enum.HumanoidVisualLayers.HeadSide:
       limit: 1
       required: false
+    enum.HumanoidVisualLayers.Eyes:
+      limit: 4
+      required: false
     enum.HumanoidVisualLayers.Chest:
       limit: 10
       required: false
@@ -77,7 +80,7 @@
       FootLeft: OrganMiliraFootLeft
       FootRight: OrganMiliraFootRight
       Brain: OrganHumanBrain
-      Eyes: OrganHumanEyes
+      Eyes: OrganMiliraEyes
       Tongue: OrganHumanTongue
       Appendix: OrganHumanAppendix
       Ears: OrganHumanEars
@@ -146,6 +149,15 @@
     - enum.HumanoidVisualLayers.Snout
     - enum.HumanoidVisualLayers.FacialHair
     - enum.HumanoidVisualLayers.HeadSide
+
+- type: entity
+  parent: OrganHumanEyes
+  id: OrganMiliraEyes
+  suffix: milira
+  components:
+  - type: VisualOrganMarkings
+    markingData:
+      group: Milira
 
 - type: entity
   parent: [ OrganBaseArmLeft, OrganMiliraExternal ]

@@ -324,6 +324,11 @@ public sealed partial class EventManagerSystem : EntitySystem
         if (currentTime != TimeSpan.Zero && currentTime.TotalMinutes < stationEvent.EarliestStart / EventSpeedup) // Trauma - check speedup
             return false;
 
+        // Arcane-Start
+        if (!MeetsStartRequirements(stationEvent, currentTime))
+            return false;
+        // Arcane-End
+
         // Slightly slower if we don't care about MaxOccurrences, but that's not a huge issue in the context of the event scheduler.
         var count = 0;
         var lastRun = TimeSpan.Zero;

@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Arcane.Common.SiliconStanding;
 using Content.Arcane.Shared.Silicons.Boris;
 using Content.Server.Ghost;
 using Content.Server.Mind;
@@ -179,23 +180,37 @@ public sealed partial class BorisSystem : EntitySystem
         controller.Ai = ai;
         controller.Core = core.Owner;
         controller.Mind = mindId;
-        if (TryComp<IntrinsicRadioTransmitterComponent>(ai, out var aiTransmitter) &&
-            TryComp<IntrinsicRadioTransmitterComponent>(borg, out var transmitter))
-        {
-            controller.TransmitChannels = [.. transmitter.Channels];
-            transmitter.Channels.UnionWith(aiTransmitter.Channels);
-        }
-        if (TryComp<ActiveRadioComponent>(ai, out var aiRadio) && TryComp<ActiveRadioComponent>(borg, out var radio))
-        {
-            controller.ReceiveChannels = [.. radio.Channels];
-            radio.Channels.UnionWith(aiRadio.Channels);
-        }
+        ApplyAiRadio((borg, controller), ai);
 
         _ui.CloseUi(ai, BorisUiKey.Devices, ai);
         _stationAi.SwitchRemoteEntityMode(core, false);
         _mind.TransferTo(mindId, borg, ghostCheckOverride: true, mind: mind);
         _actions.AddAction(borg, ref controller.ReturnAction, ReturnAction);
         return true;
+    }
+
+    [SubscribeLocalEvent]
+    private void OnSubtypeSelected(Entity<BorisControllerComponent> ent, ref BorgSubtypeSelectedEvent args)
+    {
+        // Selecting a type replaces the chassis channels, so keep its new channels for the return to core.
+        if (ent.Comp.Ai is { } ai)
+            ApplyAiRadio(ent, ai);
+    }
+
+    private void ApplyAiRadio(Entity<BorisControllerComponent> borg, EntityUid ai)
+    {
+        if (TryComp<IntrinsicRadioTransmitterComponent>(ai, out var aiTransmitter) &&
+            TryComp<IntrinsicRadioTransmitterComponent>(borg, out var transmitter))
+        {
+            borg.Comp.TransmitChannels = [.. transmitter.Channels];
+            transmitter.Channels.UnionWith(aiTransmitter.Channels);
+        }
+
+        if (TryComp<ActiveRadioComponent>(ai, out var aiRadio) && TryComp<ActiveRadioComponent>(borg, out var radio))
+        {
+            borg.Comp.ReceiveChannels = [.. radio.Channels];
+            radio.Channels.UnionWith(aiRadio.Channels);
+        }
     }
 
     private bool TryGetAi(EntityUid ai, out Entity<StationAiCoreComponent?> core)
@@ -219,7 +234,7 @@ public sealed partial class BorisSystem : EntitySystem
     {
         return !TerminatingOrDeleted(borg) && !TerminatingOrDeleted(borg.Comp.Board) &&
                TryComp<BorgChassisComponent>(borg, out var chassis) && chassis.BrainEntity == borg.Comp.Board &&
-               (!TryComp<BorgSwitchableTypeComponent>(borg, out var selection) || selection.SelectedBorgType != null) &&
+               // The AI must be able to enter a newly built chassis to select its type.
                IsStationBorg(borg) && !_mob.IsIncapacitated(borg) && _power.HasDrawCharge(borg.Owner);
     }
 

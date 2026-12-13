@@ -24,6 +24,7 @@ public sealed partial class ActionsSystem
         ActionsSaved?.Invoke(performer);
     }
 
+    /* // Arcane-Edit-Start: Equipping an item must not restore a snapshot over the current hotbar.
     public override void LoadActions(EntityUid performer)
     {
         if (_playerManager.LocalEntity != performer)
@@ -31,4 +32,5 @@ public sealed partial class ActionsSystem
 
         ActionsLoaded?.Invoke(performer);
     }
+    */ // Arcane-Edit-End
 }

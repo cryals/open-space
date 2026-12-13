@@ -3,7 +3,16 @@
 namespace Content.Trauma.Server.StationEvents.Components;
 
 /// <summary>
-/// Marker component for a radiation storm gamerule.
+/// Configuration for a radiation storm game rule. <!-- Arcane-Edit: Marker only > weather scheduler configuration -->
 /// </summary>
 [RegisterComponent]
-public sealed partial class RadiationStormRuleComponent : Component;
+// Arcane-Edit-Start
+public sealed partial class RadiationStormRuleComponent : Component
+{
+    /// <summary>
+    /// Map status effect that schedules the storm phases.
+    /// </summary>
+    [DataField(required: true)]
+    public EntProtoId WeatherScheduler;
+}
+// Arcane-Edit-End

@@ -28,11 +28,13 @@ public sealed partial class CombatModeSystem : SharedCombatModeSystem
         SubscribeLocalEvent<CombatModeComponent, AfterAutoHandleStateEvent>(OnHandleState);
 
         Subs.CVar(_cfg, CCVars.CombatModeIndicatorsPointShow, OnShowCombatIndicatorsChanged, true);
+        InitializeCharacterIndicator(); // Arcane
     }
 
     private void OnHandleState(EntityUid uid, CombatModeComponent component, ref AfterAutoHandleStateEvent args)
     {
         UpdateHud(uid);
+        UpdateIndicator(uid, component.IsInCombatMode); // Arcane
     }
 
     public override void Shutdown()
@@ -56,6 +58,7 @@ public sealed partial class CombatModeSystem : SharedCombatModeSystem
     {
         base.SetInCombatMode(entity, value, component);
         UpdateHud(entity);
+        UpdateIndicator(entity, IsInCombatMode(entity, component)); // Arcane
     }
 
     private void UpdateHud(EntityUid entity)

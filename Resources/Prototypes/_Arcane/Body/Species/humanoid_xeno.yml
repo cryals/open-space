@@ -234,6 +234,7 @@
     needsHands: false
   - type: NightVision
     overlayColor: "#44944A"
+    action: ActionToggleNightVision
   - type: Stamina
     baseCritThreshold: 110
   - type: FacehuggerImmune

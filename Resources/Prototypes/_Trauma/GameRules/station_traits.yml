@@ -127,9 +127,12 @@
   - type: BasicStationEventScheduler
     scheduledGameRules:
       id: RadiationStormRule
-    # 10-15 minutes in
-    minimumTimeUntilFirstEvent: 600
+    # Arcane-Edit-Start
+    # 30-35 minutes in
+    minimumTimeUntilFirstEvent: 1800
+    # Arcane-Edit-End
     maximumSpanUntilFirstEvent: 300
+    ignoreEventSpeedup: true # Arcane
     # every 40-60 minutes after that
     minMaxEventTiming:
       min: 2400

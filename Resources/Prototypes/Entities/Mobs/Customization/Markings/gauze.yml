@@ -2,7 +2,7 @@
 - type: marking
   id: GauzeLefteyePatch
   bodyPart: Eyes
-  groupWhitelist: [Human, Arachnid, Feroxi] # Arcane-Edit: [Human, Arachnid] > [Human, Arachnid, Feroxi]
+  groupWhitelist: [Human, Arachnid, Feroxi, Milira] # Arcane-Edit: [Human, Arachnid] > [Human, Arachnid, Feroxi, Milira]
   coloring:
     default:
       type:
@@ -15,7 +15,7 @@
 - type: marking
   id: GauzeLefteyePad
   bodyPart: Eyes
-  groupWhitelist: [Human, Reptilian, Arachnid, Vulpkanin, Feroxi] # Arcane-Edit: [Human, Reptilian, Arachnid, Vulpkanin] > [Human, Reptilian, Arachnid, Vulpkanin, Feroxi]
+  groupWhitelist: [Human, Reptilian, Arachnid, Vulpkanin, Feroxi, Milira] # Arcane-Edit: [Human, Reptilian, Arachnid, Vulpkanin] > [Human, Reptilian, Arachnid, Vulpkanin, Feroxi, Milira]
   coloring:
     default:
       type:
@@ -28,7 +28,7 @@
 - type: marking
   id: GauzeRighteyePatch
   bodyPart: Eyes
-  groupWhitelist: [Human, Arachnid, Feroxi] # Arcane-Edit: [Human, Arachnid] > [Human, Arachnid, Feroxi]
+  groupWhitelist: [Human, Arachnid, Feroxi, Milira] # Arcane-Edit: [Human, Arachnid] > [Human, Arachnid, Feroxi, Milira]
   coloring:
     default:
       type:
@@ -41,7 +41,7 @@
 - type: marking
   id: GauzeRighteyePad
   bodyPart: Eyes
-  groupWhitelist: [Human, Reptilian, Arachnid, Vulpkanin, Feroxi] # Arcane-Edit: [Human, Reptilian, Arachnid, Vulpkanin] > [Human, Reptilian, Arachnid, Vulpkanin, Feroxi]
+  groupWhitelist: [Human, Reptilian, Arachnid, Vulpkanin, Feroxi, Milira] # Arcane-Edit: [Human, Reptilian, Arachnid, Vulpkanin] > [Human, Reptilian, Arachnid, Vulpkanin, Feroxi, Milira]
   coloring:
     default:
       type:
@@ -54,7 +54,7 @@
 - type: marking
   id: GauzeBlindfold
   bodyPart: Eyes
-  groupWhitelist: [Human, Arachnid, Feroxi] # Arcane-Edit: [Human, Arachnid] > [Human, Arachnid, Feroxi]
+  groupWhitelist: [Human, Arachnid, Feroxi, Milira] # Arcane-Edit: [Human, Arachnid] > [Human, Arachnid, Feroxi, Milira]
   coloring:
     default:
       type:

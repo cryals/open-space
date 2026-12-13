@@ -134,7 +134,11 @@ public sealed partial class ActionBarUIController : UIController, IActionBarCust
             if (GetPrototype(action) is { } prototype && !_savedPins.IsPinned(prototype))
             {
                 if (_pins.Unpin(action))
-                    slots.Remove(action);
+                {
+                    var position = slots.IndexOf(action);
+                    if (position >= 0)
+                        slots[position] = null;
+                }
             }
         }
 
@@ -151,7 +155,9 @@ public sealed partial class ActionBarUIController : UIController, IActionBarCust
             if (_savedPins.IsPinned(prototype) && !represented.Contains(prototype))
                 continue;
 
-            slots.Remove(placeholder);
+            var position = slots.IndexOf(placeholder);
+            if (position >= 0)
+                slots[position] = null;
             DeletePlaceholder(prototype, placeholder);
         }
 

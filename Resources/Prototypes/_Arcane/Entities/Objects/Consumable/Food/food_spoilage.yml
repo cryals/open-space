@@ -1,0 +1,12 @@
+- type: entity
+  abstract: true
+  id: ArcaneFoodSpoilage
+  components:
+  - type: Perishable
+    rotAfter: 1200
+    decayRate: 0.5
+    perishUpdateRate: 10
+    molsPerSecondPerUnitMass: 0
+  - type: RotInto
+    entity: FoodRot
+    stage: 1

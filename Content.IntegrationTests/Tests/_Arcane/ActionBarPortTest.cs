@@ -7,6 +7,7 @@ using Content.Shared.Actions.Components;
 using Robust.Client.GameObjects;
 using Robust.Shared.Prototypes;
 using Robust.Shared.GameObjects;
+using Robust.Shared.Map;
 using System.Numerics;
 using Content.Client.UserInterface.Screens;
 using Content.Client.UserInterface.Systems.Actions.Widgets;
@@ -136,6 +137,85 @@ public sealed class ActionBarPortTest : InteractionTest
                 Client.CfgMan.SetCVar(Content.Shared.CCVar.CCVars.UILayout, oldLayout);
                 ui.ControlFocused = null;
                 ui.GetUIController<Content.Client.UserInterface.Systems.Actions.ActionUIController>().RefreshSlots();
+            }
+        });
+    }
+
+    [TestCase(false)]
+    [TestCase(true)]
+    public async Task NewActionDoesNotRepackExistingSlots(bool removePin)
+    {
+        await Client.WaitAssertion(() =>
+        {
+            var actions = CEntMan.System<Content.Client.Actions.ActionsSystem>();
+            var bar = Client.ResolveDependency<IUserInterfaceManager>().GetActiveUIWidgetOrNull<ActionsBar>()!;
+            var temporary = new List<EntityUid>();
+            EntityUid Grant()
+            {
+                var action = CEntMan.SpawnAttachedTo("ActionToggleLight", new EntityCoordinates(CPlayer, Vector2.Zero));
+                temporary.Add(action);
+                Assert.That(actions.AddActionDirect(CPlayer, action), Is.True);
+                return action;
+            }
+            EntityUid?[] Slots() => bar.ActionsContainer.GetButtons().Select(button => button.Action?.Owner).ToArray();
+
+            var pins = CEntMan.System<PinnedActionsSystem>();
+            EntProtoId unavailable = "ActionGravityJump";
+            try
+            {
+                if (removePin)
+                {
+                    var pinnedSlot = Array.FindLastIndex(Slots(), action => action != null) + 1;
+                    Assert.That(actions.GetClientActions().Any(action => CEntMan.GetComponent<MetaDataComponent>(action).EntityPrototype?.ID == unavailable.Id), Is.False);
+                    pins.SetPinned(unavailable, true, pinnedSlot);
+                    Assert.That(pins.GetPosition(unavailable), Is.EqualTo(pinnedSlot));
+                    var afterPin = Grant();
+                    var initial = Slots();
+                    var followingSlot = Array.IndexOf(initial, (EntityUid?) afterPin);
+                    Assert.That(followingSlot, Is.GreaterThan(pinnedSlot));
+
+                    pins.SetPinned(unavailable, false);
+                    Assert.That(Slots(), Is.EqualTo(initial),
+                        "Removing an unavailable pin must not move any other action.");
+                    return;
+                }
+
+                var removed = Grant();
+                var kept = Grant();
+                var oldSlots = Slots();
+                var removedSlot = Array.IndexOf(oldSlots, (EntityUid?) removed);
+                var keptSlot = Array.IndexOf(oldSlots, (EntityUid?) kept);
+                Assert.That(removedSlot, Is.GreaterThanOrEqualTo(0));
+                Assert.That(keptSlot, Is.GreaterThan(removedSlot));
+
+                actions.SaveActions(CPlayer);
+                actions.RemoveAction(removed);
+                var added = Grant();
+                actions.LoadActions(CPlayer);
+
+                oldSlots[removedSlot] = null;
+                oldSlots[Array.FindLastIndex(oldSlots, action => action != null) + 1] = added;
+                Assert.That(Slots().Take(oldSlots.Length), Is.EqualTo(oldSlots),
+                    "A different new action must append without moving the remaining actions or filling an unrelated slot.");
+
+                Assert.That(actions.AddActionDirect(CPlayer, removed), Is.True);
+                actions.SaveActions(CPlayer);
+                actions.RemoveAction(kept);
+                Assert.That(actions.AddActionDirect(CPlayer, kept), Is.True);
+                var currentSlots = Slots();
+                actions.LoadActions(CPlayer);
+                Assert.That(Slots(), Is.EqualTo(currentSlots),
+                    "Equipping must not replay a stale snapshot over the current hotbar.");
+            }
+            finally
+            {
+                if (removePin)
+                    pins.SetPinned(unavailable, false);
+                foreach (var action in temporary)
+                {
+                    actions.RemoveAction(action);
+                    CEntMan.DeleteEntity(action);
+                }
             }
         });
     }

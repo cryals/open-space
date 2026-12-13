@@ -165,7 +165,7 @@
     node: finish
 
 - type: entity
-  parent: FoodInjectableBase
+  parent: [FoodInjectableBase, ArcaneFoodSpoilage] # Arcane-Edit: FoodInjectableBase > [FoodInjectableBase, ArcaneFoodSpoilage]
   id: FoodEggRaw
   name: raw egg
   description: It's raw!

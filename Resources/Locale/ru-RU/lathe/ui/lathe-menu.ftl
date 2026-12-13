@@ -16,6 +16,8 @@ lathe-menu-reagent-slot-examine = Сбоку имеется отверстие �
 lathe-reagent-dispense-no-container = Жидкость выливается из { $name } на пол!
 lathe-menu-result-reagent-display = { $reagent } ({ $amount } ед.)
 lathe-menu-material-display = { $material } { $amount }
+# Arcane
+lathe-menu-alert-codes = Коды для штатной печати: { $codes }
 lathe-menu-material-amount =
     { $amount ->
         [1] { NATURALFIXED($amount, 2) } ({ $unit })

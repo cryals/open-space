@@ -48,8 +48,11 @@ public sealed partial class LatheMenu
 
     private void UpdateAlertLevel()
     {
-        if (_station.GetOwningStation(Entity) is { } station)
-            _alertLevel.TryGetLevel(station, out AlertLevel);
+        // Arcane-Edit-Start: Clear stale codes when the lathe no longer belongs to a station
+        AlertLevel = _station.GetOwningStation(Entity) is { } station && _alertLevel.TryGetLevel(station, out var level)
+            ? level
+            : null;
+        // Arcane-Edit-End
     }
 
     /// <summary>
@@ -76,6 +79,12 @@ public sealed partial class LatheMenu
 
         if (_entityManager.TryGetComponent<MiningPointsComponent>(Entity, out var points))
             UpdateMiningPoints(points.Points);
+
+        var previousAlert = AlertLevel; // Arcane
         UpdateAlertLevel();
+        // Arcane-Start
+        if (AlertLevel != previousAlert)
+            PopulateRecipes();
+        // Arcane-End
     }
 }

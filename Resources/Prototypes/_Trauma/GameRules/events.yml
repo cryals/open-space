@@ -60,12 +60,14 @@
     reoccurrenceDelay: 20
     maxOccurrences: 3
     duration: 1
+    # Arcane-Start
+    minimumRoundTime: 1800
+    requiredActiveJob: Geneticist
+    # Arcane-End
+  # Arcane-Edit-Start: Apply the scheduler only after checking the start requirements.
   - type: RadiationStormRule
-  - type: MapEffectsRule
-    effects:
-    - !type:ModifyStatusEffect
-      effectProto: WeatherSchedulerRadiationStorm
-      time: null # it removes itself when done
+    weatherScheduler: WeatherSchedulerRadiationStorm
+  # Arcane-Edit-End
 
 - type: entity
   parent: BaseStationEventShortDelay
