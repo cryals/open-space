@@ -138,7 +138,14 @@ namespace Content.Client.Paper.UI
             }
             else
             {
-                PaperBackground.PanelOverride = null;
+                // Arcane-Edit-Start
+                var paper = new StyleBoxTexture
+                {
+                    Texture = _resCache.GetResource<TextureResource>("/Textures/Interface/Paper/paper_background_default.svg.96dpi.png"),
+                };
+                paper.SetPatchMargin(StyleBox.Margin.All, 16);
+                PaperBackground.PanelOverride = paper;
+                // Arcane-Edit-End
             }
 
 
