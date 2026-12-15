@@ -3,6 +3,14 @@
   components:
   - type: BloodCrawl
     blood:
+    - Blood
+    - AmmoniaBlood
+    - InsectBlood
+    - CopperBlood
+    - ZombieBlood
+    - AlienBlood
+    - BlackBlood
+    - BloodChangeling
     - FluorosulfuricAcidHumanoidXeno
     - Slime
     - Sap

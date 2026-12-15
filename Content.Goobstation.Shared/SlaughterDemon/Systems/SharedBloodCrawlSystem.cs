@@ -7,6 +7,7 @@ using Content.Shared.Fluids.Components;
 using Content.Shared.Polymorph;
 using Content.Shared.Popups;
 using Robust.Shared.Audio.Systems;
+using Robust.Shared.Map.Components; // Arcane
 
 namespace Content.Goobstation.Shared.SlaughterDemon.Systems;
 
@@ -19,6 +20,7 @@ public abstract partial class SharedBloodCrawlSystem : EntitySystem
 {
     [Dependency] private SharedActionsSystem _actions = default!;
     [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private SharedMapSystem _map = default!; // Arcane
     [Dependency] private SharedSolutionContainerSystem _solution = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
@@ -78,9 +80,23 @@ public abstract partial class SharedBloodCrawlSystem : EntitySystem
     /// </summary>
     public bool IsStandingOnBlood(Entity<BloodCrawlComponent> ent)
     {
-        var coords = Transform(ent).Coordinates;
+        // Arcane-Edit-Start
+        var transform = Transform(ent);
+        var coords = transform.Coordinates;
+        // Arcane-Edit-End
         _puddles.Clear();
         _lookup.GetEntitiesInRange(coords, ent.Comp.SearchRange, _puddles);
+        // Arcane-Start
+        // The slip fixture does not cover the corners of the tile occupied by the puddle.
+        if (transform.GridUid is { } grid && TryComp<MapGridComponent>(grid, out var mapGrid))
+        {
+            foreach (var uid in _map.GetAnchoredEntities((grid, mapGrid), coords))
+            {
+                if (TryComp<PuddleComponent>(uid, out var component))
+                    _puddles.Add((uid, component));
+            }
+        }
+        // Arcane-End
         foreach (var puddle in _puddles)
         {
             if (!_solution.ResolveSolution(puddle.Owner, puddle.Comp.SolutionName, ref puddle.Comp.Solution, out var solution))
