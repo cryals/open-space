@@ -162,6 +162,11 @@ public abstract partial class SharedKnowledgeSystem : CommonKnowledgeSystem
 
         if (ent.Comp.Holder is { } previous && previous != target)
             UnlinkContainer(previous, ent);
+
+        // A returning brain replaces knowledge temporarily stored on its body.
+        if (ent.Owner != target && holder.KnowledgeEntity == target &&
+            _containerQuery.TryComp(target, out var temporary))
+            UnlinkContainer(target, (target, temporary));
         // Arcane-End
 
         DebugTools.Assert(ent.Comp.Holder == null,
@@ -690,6 +695,11 @@ public abstract partial class SharedKnowledgeSystem : CommonKnowledgeSystem
         if (TryComp<MMIComponent>(uid, out var mmi) && mmi.BrainSlot.ContainerSlot?.ContainedEntity is { } brain &&
             _containerQuery.TryComp(brain, out var brainKnowledge))
             return (brain, brainKnowledge);
+
+        // A body's temporary fallback must not mask its linked brain.
+        if (_holderQuery.CompOrNull(uid)?.KnowledgeEntity is { } linkedUid && linkedUid != uid &&
+            !TerminatingOrDeleted(linkedUid) && _containerQuery.TryComp(linkedUid, out var linkedKnowledge))
+            return (linkedUid, linkedKnowledge);
 
         // Arcane-End
         // if called with a brain, return itself
