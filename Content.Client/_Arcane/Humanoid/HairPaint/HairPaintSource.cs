@@ -1,4 +1,6 @@
+using System.Linq;
 using System.Numerics;
+using Content.Arcane.Common.Preferences;
 using Content.Shared.Humanoid.Markings;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
@@ -15,16 +17,18 @@ namespace Content.Client._Arcane.Humanoid.HairPaint;
 /// <summary>
 /// Read-only native marking frames. Alpha defines which source pixels can be painted.
 /// </summary>
-internal sealed class HairPaintSource(Vector2i size, Rgba32[][] frames)
+internal sealed class HairPaintSource(Vector2i size, Rgba32[][] frames, Color? gradientRoot = null)
 {
     public Vector2i Size { get; } = size;
+    public Color? GradientRoot { get; } = gradientRoot;
 
     public Rgba32 Pixel(RsiDirection direction, int x, int y) => frames[(int) direction][y * Size.X + x];
 
     public static bool IsSupported(MarkingPrototype prototype, SpriteSystem sprites)
         => GetSupportedState(prototype, sprites) != null;
 
-    public static void Read(MarkingPrototype prototype, SpriteSystem sprites, Control parent, Action<HairPaintSource?> complete)
+    public static void Read(MarkingPrototype prototype, SpriteSystem sprites, Control parent,
+        CharacterCustomization? gradient, Action<HairPaintSource?> complete)
     {
         if (GetSupportedState(prototype, sprites) is not { } state)
         {
@@ -32,7 +36,7 @@ internal sealed class HairPaintSource(Vector2i size, Rgba32[][] frames)
             return;
         }
 
-        parent.AddChild(new CaptureControl(state, complete));
+        parent.AddChild(new CaptureControl(state, gradient, complete));
     }
 
     private static RSI.State? GetSupportedState(MarkingPrototype prototype, SpriteSystem sprites)
@@ -56,12 +60,14 @@ internal sealed class HairPaintSource(Vector2i size, Rgba32[][] frames)
         private static readonly ProtoId<ShaderPrototype> CopyShader = "ArcaneHairPaintFrameCopy";
 
         private readonly RSI.State _state;
+        private readonly CharacterCustomization? _gradient;
         private readonly Action<HairPaintSource?> _complete;
         private bool _queued;
 
-        public CaptureControl(RSI.State state, Action<HairPaintSource?> complete)
+        public CaptureControl(RSI.State state, CharacterCustomization? gradient, Action<HairPaintSource?> complete)
         {
             _state = state;
+            _gradient = gradient;
             _complete = complete;
             MouseFilter = MouseFilterMode.Ignore;
         }
@@ -95,10 +101,19 @@ internal sealed class HairPaintSource(Vector2i size, Rgba32[][] frames)
             renderHandle.SetScissor(null);
             try
             {
+                var prototypes = IoCManager.Resolve<IPrototypeManager>();
+                using var gradient = _gradient == null ? null : prototypes.Index(HairGradientShader.Prototype).InstanceUnique();
+                if (gradient != null)
+                {
+                    HairGradientShader.Configure(gradient, _state, _gradient);
+                    gradient.SetParameter("applyDisplacement", 0);
+                    gradient.SetParameter("paintEnabled", 0);
+                }
+
                 renderHandle.RenderInRenderTarget(target, () =>
                 {
                     handle.SetTransform(Matrix3x2.Identity);
-                    handle.UseShader(IoCManager.Resolve<IPrototypeManager>().Index(CopyShader).Instance());
+                    handle.UseShader(gradient ?? prototypes.Index(CopyShader).Instance());
                     handle.Modulate = Color.White;
                     for (var dir = 0; dir < 4; dir++)
                     {
@@ -130,7 +145,7 @@ internal sealed class HairPaintSource(Vector2i size, Rgba32[][] frames)
                         }
 
                         if (any)
-                            result = new HairPaintSource(size, frames);
+                            result = new HairPaintSource(size, frames, _gradient?.HairGradientColors.FirstOrDefault(Color.Black));
                     }
                     finally
                     {

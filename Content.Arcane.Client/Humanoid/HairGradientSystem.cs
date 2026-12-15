@@ -1,12 +1,11 @@
 using System.IO;
 using System.Linq;
-using System.Numerics;
 using Content.Arcane.Common.Preferences;
 using Content.Arcane.Common.Humanoid;
 using Content.Client.Body;
 using Content.Client.Clickable;
 using Content.Client.DisplacementMap;
-using Content.Client.Stylesheets.Colorspace;
+using Content.Client._Arcane.Humanoid;
 using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Markings;
 using Robust.Client.GameObjects;
@@ -30,9 +29,7 @@ namespace Content.Arcane.Client.Humanoid;
 /// </summary>
 public sealed partial class HairGradientSystem : EntitySystem
 {
-    public static readonly ProtoId<ShaderPrototype> ShaderPrototype = "ArcaneHairGradient";
-
-    private static readonly Vector4 NoFrame = new(-1f);
+    public static readonly ProtoId<ShaderPrototype> ShaderPrototype = HairGradientShader.Prototype;
 
     [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private SpriteSystem _sprite = default!;
@@ -184,17 +181,6 @@ public sealed partial class HairGradientSystem : EntitySystem
             tracked.Shaders[layerId] = shader;
         }
 
-        shader.SetParameter("gradientEnabled", gradientEnabled ? 1 : 0);
-        if (gradientEnabled && customization != null)
-        {
-            var colors = customization.HairGradientColors;
-            var roots = colors.Count > 0 ? colors[0] : Color.Black;
-            var tips = colors.Count > 1 ? colors[1] : roots;
-            shader.SetParameter("rootsLab", ToOklab(roots));
-            shader.SetParameter("tipsLab", ToOklab(tips));
-            shader.SetParameter("gradientStyle", (int) customization.HairGradientStyle);
-            shader.SetParameter("gradientOffset", customization.HairGradientOffset);
-        }
         var displacementKey = DisplacementMapSystem.BuildDisplacementLayerKey(layerId);
         var displaced = displacementKey != null && _sprite.LayerMapTryGet((uid, sprite), displacementKey, out _, false);
         shader.SetParameter("applyDisplacement", displaced ? 1 : 0);
@@ -206,16 +192,12 @@ public sealed partial class HairGradientSystem : EntitySystem
             if (_sprite.LayerGetEffectiveRsi((uid, sprite), index) != paint.Atlas)
                 _sprite.LayerSetRsi((uid, sprite), index, paint.Atlas, state.StateId);
             var mask = paint.Atlas["paint"];
-            shader.SetParameter("paintSouth", GetFrameUv(mask, RsiDirection.South));
-            shader.SetParameter("paintNorth", GetFrameUv(mask, RsiDirection.North));
-            shader.SetParameter("paintEast", GetFrameUv(mask, RsiDirection.East));
-            shader.SetParameter("paintWest", GetFrameUv(mask, RsiDirection.West));
+            shader.SetParameter("paintSouth", HairGradientShader.GetFrameUv(mask, RsiDirection.South));
+            shader.SetParameter("paintNorth", HairGradientShader.GetFrameUv(mask, RsiDirection.North));
+            shader.SetParameter("paintEast", HairGradientShader.GetFrameUv(mask, RsiDirection.East));
+            shader.SetParameter("paintWest", HairGradientShader.GetFrameUv(mask, RsiDirection.West));
         }
-        shader.SetParameter("frameWidth", (float) state.Size.X);
-        shader.SetParameter("frameSouth", GetFrameUv(state, RsiDirection.South));
-        shader.SetParameter("frameNorth", GetFrameUv(state, RsiDirection.North));
-        shader.SetParameter("frameEast", GetFrameUv(state, RsiDirection.East));
-        shader.SetParameter("frameWest", GetFrameUv(state, RsiDirection.West));
+        HairGradientShader.Configure(shader, state, useGradient ? customization : null);
         var color = tracked.Colors.GetValueOrDefault(layerId, Color.White);
         shader.SetParameter("paintEnabled", painted ? 1 : 0);
         shader.SetParameter("baseTint", color);
@@ -393,26 +375,6 @@ public sealed partial class HairGradientSystem : EntitySystem
             shader.Dispose();
         if (tracked.Paint.Remove(layerId, out var paint))
             DisposeAtlas(paint);
-    }
-
-    private static Vector3 ToOklab(Color color)
-    {
-        var lab = color.LabFromSrgb();
-        return new Vector3(lab.X, lab.Y, lab.Z);
-    }
-
-    private static Vector4 GetFrameUv(RSI.State state, RsiDirection direction)
-    {
-        if (state.RsiDirections == RsiDirectionType.Dir1 || state.GetFrame(direction, 0) is not AtlasTexture frame)
-            return NoFrame;
-
-        var (width, height) = frame.SourceTexture.Size;
-        var region = frame.SubRegion;
-        return new Vector4(
-            region.Left / width,
-            (height - region.Bottom) / height,
-            region.Right / width,
-            (height - region.Top) / height);
     }
 
     private readonly record struct PaintedLayer(SpriteSpecifier.Rsi Rsi, string Encoded, RSI Atlas, OwnedTexture Texture);

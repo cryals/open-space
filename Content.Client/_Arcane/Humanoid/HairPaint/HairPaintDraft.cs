@@ -24,7 +24,7 @@ internal sealed class HairPaintDraft
     public HairPaintDraft(HairPaintSource source, Color baseColor, string? stored, int pixelBudget)
     {
         Source = source;
-        BaseColor = baseColor;
+        BaseColor = source.GradientRoot ?? baseColor;
         _pixelBudget = Math.Clamp(pixelBudget, 0, MarkingPixelPaint.MaxPixels);
         if (!MarkingPixelPaint.TryDecode(stored, out var saved))
             return;
@@ -44,7 +44,9 @@ internal sealed class HairPaintDraft
     public Color Pixel(RsiDirection direction, int x, int y)
     {
         var native = Source.Pixel(direction, x, y);
-        var baseColor = new Color(native.R, native.G, native.B, native.A) * BaseColor;
+        var baseColor = new Color(native.R, native.G, native.B, native.A);
+        if (Source.GradientRoot == null)
+            baseColor *= BaseColor;
         if (native.A == 0 || !MarkingPixelPaint.TryGetIndex(direction, x, y, out var index)
             || !_colors.TryGetValue(index, out var paint))
             return baseColor;

@@ -229,7 +229,9 @@ public sealed partial class LayerMarkingItem : BoxContainer, ISearchableControl
             return;
 
         PixelPaintButton.Disabled = true;
-        HairPaintSource.Read(_markingPrototype, _sprite, PixelPaintButton, source =>
+        var gradient = _layer == HumanoidVisualLayers.Hair && profile.Customization.HairGradientEnabled
+            ? profile.Customization : null;
+        HairPaintSource.Read(_markingPrototype, _sprite, PixelPaintButton, gradient, source =>
         {
             PixelPaintButton.Disabled = false;
             if (source != null && PixelPaintButton.Visible && IsInsideTree
