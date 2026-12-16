@@ -58,10 +58,10 @@ public sealed partial class ChipPatientLocalizationTest
                 var locale = Client.ResolveDependency<ILocalizationManager>();
                 var expected = locale.GetString("knowledge-combo-prepared", ("move", action));
                 var labels = CEntMan.System<PopupSystem>().WorldLabels;
-                Assert.That(labels.Count(label => label.Text == expected), Is.EqualTo(1),
+                Assert.That(labels.Where(label => MatchesPopup(label, expected, locale)).Sum(label => label.Repeats), Is.EqualTo(1),
                     $"Expected: {expected}; received: {string.Join(" | ", labels.Select(label => label.Text))}");
                 Assert.That(serverExpected, Is.Not.EqualTo(expected));
-                Assert.That(labels.Any(label => label.Text == serverExpected), Is.False, "Server-culture preparation must not be sent to the client");
+                Assert.That(labels.Any(label => MatchesPopup(label, serverExpected!, locale)), Is.False, "Server-culture preparation must not be sent to the client");
             });
         }
         finally

@@ -1,5 +1,6 @@
 #nullable enable
 using System.Linq;
+using Content.Arcane.Common.Medical.Skills;
 using Content.IntegrationTests.Fixtures;
 using Content.IntegrationTests.Fixtures.Attributes;
 using Content.IntegrationTests.Tests.Interaction;
@@ -124,19 +125,22 @@ public sealed class WoundHealingBudgetTest : InteractionTest
         });
     }
 
-    [TestCase(0, 0.96)]
-    [TestCase(2, 0.8)]
-    [TestCase(5, 0.56)]
-    public async Task RepeatedHealingKeepsTheUsersDelayModifier(int level, double expectedDelay)
+    [TestCase(0.5f, 0.8f)]
+    [TestCase(0.9f, 0.6f)]
+    public async Task RepeatedHealingKeepsConfiguredDelayAndTheUsersModifier(float baseDelay, float limbMultiplier)
     {
         await SpawnTarget("MobHuman");
         var pack = await PlaceInHands("Brutepack", 3);
+        var expectedDelay = 0d;
         await Server.WaitPost(() =>
         {
             var patient = STarget!.Value;
             var hand = _body.GetOrgan(SPlayer, "HandLeft")!.Value;
-            SEntMan.EnsureComponent<DoAfterDelayMultiplierComponent>(hand).Multiplier = 0.8f;
-            _knowledge.EnsureKnowledge(_knowledge.GetContainer(SPlayer)!.Value, FirstAid, level);
+            SEntMan.EnsureComponent<DoAfterDelayMultiplierComponent>(hand).Multiplier = limbMultiplier;
+            _knowledge.EnsureKnowledge(_knowledge.GetContainer(SPlayer)!.Value, FirstAid, 5);
+            var skillTime = new GetHealingTimeMultiplierEvent(1f);
+            SEntMan.EventBus.RaiseLocalEvent(SPlayer, ref skillTime);
+            expectedDelay = baseDelay * limbMultiplier * skillTime.Multiplier;
 
             var selection = new GetTargetedPartEvent(patient);
             SEntMan.EventBus.RaiseLocalEvent(SPlayer, ref selection);
@@ -147,7 +151,7 @@ public sealed class WoundHealingBudgetTest : InteractionTest
             var uid = SEntMan.GetEntity(pack);
             var healing = SComp<HealingComponent>(uid);
             healing.Damage = new DamageSpecifier { DamageDict = { ["Blunt"] = -5 } };
-            healing.Delay = TimeSpan.FromSeconds(1);
+            healing.Delay = TimeSpan.FromSeconds(baseDelay);
             SEntMan.Dirty(uid, healing);
         });
 

@@ -13,6 +13,7 @@ namespace Content.IntegrationTests.Tests._Arcane;
 public sealed class CounterattackCombatModeTest : InteractionTest
 {
     protected override string PlayerPrototype => "MobHuman";
+    [TestCase(false, false)]
     [TestCase(false, true)]
     public async Task CounterattackRestoresCombatModeAndRespectsPacifism(bool combatMode, bool pacified)
     {

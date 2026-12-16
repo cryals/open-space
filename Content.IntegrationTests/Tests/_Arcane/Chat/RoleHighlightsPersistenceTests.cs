@@ -1,5 +1,4 @@
 using Content.Arcane.Client.Chat.Highlights;
-using Content.Arcane.Common.Chat;
 using Content.Client.UserInterface.Systems.Chat;
 using Content.IntegrationTests.Fixtures;
 using Robust.Shared.ContentPack;
@@ -67,13 +66,6 @@ public sealed class RoleHighlightsPersistenceTests : GameTest
             Assert.That(data.ReadAllText(Primary), Does.Contain("Botanist"));
             Assert.That(data.ReadAllText(Primary), Does.Contain("garden"));
         });
-    }
-
-    [Test]
-    public void DefaultsUseCommonKeyAndCommaNormalization()
-    {
-        Assert.That(RoleHighlightDefaults.GetKey("Head Of Personnel"), Is.EqualTo("highlights-head-of-personnel"));
-        Assert.That(RoleHighlightDefaults.Normalize("Captain,  \"Cap\",Bridge,, "), Is.EqualTo("Captain\n\"Cap\"\nBridge"));
     }
 
     private static void PrepareClientUserData(

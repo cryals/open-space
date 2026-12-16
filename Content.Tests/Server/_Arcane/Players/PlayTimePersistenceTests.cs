@@ -1,4 +1,3 @@
-// Arcane-Start
 #nullable enable
 using System;
 using System.Collections.Generic;
@@ -18,7 +17,7 @@ using Robust.Shared.Log;
 using Robust.Shared.Network;
 using Robust.Shared.Serialization.Manager;
 
-namespace Content.Tests.Server.Players;
+namespace Content.Tests.Server._Arcane.Players;
 
 [TestFixture, NonParallelizable]
 public sealed class PlayTimePersistenceTests
@@ -104,6 +103,7 @@ public sealed class PlayTimePersistenceTests
         await AssertTotal(CreateDb(path), 130);
     }
 
+    [TestCase(false)]
     [TestCase(true)]
     public async Task FailedCommitOrLostAcknowledgementCanRetryTheSamePayload(bool afterCommit)
     {
@@ -165,4 +165,3 @@ public sealed class PlayTimePersistenceTests
         }
     }
 }
-// Arcane-End

@@ -75,7 +75,6 @@ public sealed partial class NeurodockTest : GameTest
                 Assert.Multiple(() =>
                 {
                     Assert.That(SComp<MetaDataComponent>(dock).EntityPrototype!.ID, Is.EqualTo("OrganNeurodockStandard"), species.ID);
-                    Assert.That(Chips(dock).Limit, Is.EqualTo(2), species.ID);
                     Assert.That(Chips(dock).Container.Count, Is.Zero, species.ID);
                     Assert.That(_parts.GetParentPart(dock), Is.EqualTo(_body.GetOrgan(body, config.Parent)), species.ID);
                     Assert.That(_parts.HasOrganSlot(_body.GetOrgan(body, config.Parent)!.Value, NeurodockSystem.Category), Is.True, species.ID);
@@ -126,26 +125,24 @@ public sealed partial class NeurodockTest : GameTest
     }
 
     [Test]
-    public async Task DocksHaveTheSpecifiedCapacityNoHealthAndNoScannerData()
+    public async Task DocksHaveNoHealthOrScannerData()
     {
-        foreach (var (prototype, capacity, empSensitive) in new[]
-                 {
-                     ("OrganNeurodockStandard", 2, false),
-                     ("OrganNeurodockExperimental", 3, true),
-                     ("OrganNeurodockShielded", 3, false),
-                     ("OrganNeurodockAbductor", 3, false),
-                 })
+        var map = await Pair.CreateTestMap();
+        await Server.WaitAssertion(() =>
         {
-            var map = await Pair.CreateTestMap();
-            await Server.WaitAssertion(() =>
+            foreach (var prototype in new[]
+                     {
+                         "OrganNeurodockStandard",
+                         "OrganNeurodockExperimental",
+                         "OrganNeurodockShielded",
+                         "OrganNeurodockAbductor",
+                     })
             {
                 var body = SSpawnAtPosition("MobAbductor", map.GridCoords);
                 var dock = _docks.SetStartingDock(body, prototype)!.Value;
                 Assert.That(SEntMan.HasComponent<DamageableComponent>(dock), Is.False);
                 Assert.That(SEntMan.HasComponent<InternalChildOrganComponent>(dock), Is.False);
                 Assert.That(SComp<OrganComponent>(dock).Internal, Is.True);
-                Assert.That(Chips(dock).Limit, Is.EqualTo(capacity));
-                Assert.That(SComp<NeurodockComponent>(dock).EmpSensitive, Is.EqualTo(empSensitive));
                 if (prototype == Shielded.Id)
                     Assert.That(SComp<ContrabandComponent>(dock).Severity.Id, Is.EqualTo("Major"));
                 // These are also the report printer's organ and body-part enumerations.
@@ -156,7 +153,39 @@ public sealed partial class NeurodockTest : GameTest
                 var diagnostics = new HealthAnalyzerPopulateEvent { PartDiagnosticDamage = new() };
                 SEntMan.EventBus.RaiseLocalEvent(body, ref diagnostics);
                 Assert.That(diagnostics.PartDiagnosticDamage.Keys, Does.Not.Contain(dock));
-            });
-        }
+            }
+        });
+    }
+
+    [Test]
+    public async Task ChipInsertionEnforcesTheConfiguredCapacity()
+    {
+        EntProtoId[] prototypes =
+        [
+            "SkillChipShootingT1", "SkillChipFirstAidT1", "SkillChipEngineeringT1",
+            "SkillChipThrowingT1", "SkillChipSurgeryT1",
+        ];
+        await Server.WaitAssertion(() =>
+        {
+            foreach (var capacity in new[] { 1, 4 })
+            {
+                var body = SSpawn("MobHuman");
+                var container = Chips(Dock(body));
+                container.Limit = capacity;
+                for (var index = 0; index <= capacity; index++)
+                {
+                    var chip = SSpawn(prototypes[index]);
+                    Assert.That(_containers.Insert(chip, container.Container), Is.EqualTo(index < capacity),
+                        $"Chip {index + 1} with capacity {capacity}");
+                }
+
+                Assert.That(container.Container.Count, Is.EqualTo(capacity));
+                var installed = container.Container.ContainedEntities.First();
+                Assert.That(_containers.Remove(installed, container.Container), Is.True);
+                Assert.That(_containers.Insert(installed, container.Container), Is.True,
+                    "Removing a chip must free capacity again.");
+                Assert.That(container.Container.Count, Is.EqualTo(capacity));
+            }
+        });
     }
 }

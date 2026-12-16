@@ -24,6 +24,8 @@ public sealed partial class ChipPatientLocalizationTest : InteractionTest
     public async Task PatientSeesChipOperationInTheirClientCulture(string serverCulture, string clientCulture, bool removing)
     {
         CultureInfo? previousServer = null, previousClient = null;
+        string? serverExpected = null;
+        var key = removing ? "organ-chip-remove-target" : "organ-chip-insert-target";
         try
         {
             await Server.WaitPost(() =>
@@ -45,6 +47,8 @@ public sealed partial class ChipPatientLocalizationTest : InteractionTest
             {
                 SEntMan.EnsureComponent<BypassInteractionChecksComponent>(surgeon);
                 networkSurgeon = SEntMan.GetNetEntity(surgeon);
+                serverExpected = Server.ResolveDependency<ILocalizationManager>().GetString(key,
+                    ("user", Identity.Name(surgeon, SEntMan)));
                 if (removing)
                     SEntMan.System<OrganChipSystem>().InstallChip(SPlayer, Chip);
             });
@@ -73,11 +77,13 @@ public sealed partial class ChipPatientLocalizationTest : InteractionTest
                 var user = CEntMan.GetEntity(networkSurgeon);
                 var locale = Client.ResolveDependency<ILocalizationManager>();
                 Assert.That(locale.DefaultCulture?.Name, Is.EqualTo(clientCulture));
-                var key = removing ? "organ-chip-remove-target" : "organ-chip-insert-target";
                 var expected = locale.GetString(key, ("user", Identity.Name(user, CEntMan)));
                 var labels = CEntMan.System<PopupSystem>().WorldLabels;
-                Assert.That(labels.Any(label => label.Text == expected), Is.True,
+                Assert.That(labels.Where(label => MatchesPopup(label, expected, locale)).Sum(label => label.Repeats), Is.EqualTo(1),
                     $"Expected: {expected}; received: {string.Join(" | ", labels.Select(label => label.Text))}");
+                Assert.That(serverExpected, Is.Not.EqualTo(expected));
+                Assert.That(labels.Any(label => MatchesPopup(label, serverExpected!, locale)), Is.False,
+                    "The patient must not receive a duplicate translated in the server's culture.");
             });
         }
         finally
@@ -87,5 +93,13 @@ public sealed partial class ChipPatientLocalizationTest : InteractionTest
             if (previousServer != null)
                 await Server.WaitPost(() => Server.ResolveDependency<ILocalizationManager>().SetCulture(previousServer));
         }
+    }
+
+    private static bool MatchesPopup(PopupSystem.PopupLabel label, string message, ILocalizationManager locale)
+    {
+        var text = label.Repeats == 1
+            ? message
+            : locale.GetString("popup-system-repeated-popup-stacking-wrap", ("popup-message", message), ("count", label.Repeats));
+        return label.Text == text;
     }
 }

@@ -15,6 +15,7 @@ namespace Content.IntegrationTests.Tests._Arcane;
 /// <summary>
 /// Verifies that UI controls release configuration, manager, and shader resources on tree exit so they can be collected.
 /// </summary>
+[NonParallelizable]
 public sealed class MemoryLeakCleanupTest : GameTest
 {
     [Test]
@@ -61,12 +62,10 @@ public sealed class MemoryLeakCleanupTest : GameTest
 
         await Pair.RunTicksSync(2);
 
-        for (var i = 0; i < 3; i++)
-        {
-            GC.Collect();
-            GC.WaitForPendingFinalizers();
-            GC.Collect();
-        }
+        // Finalization can release another object; collect it after the finalizers have run.
+        GC.Collect();
+        GC.WaitForPendingFinalizers();
+        GC.Collect();
 
         Assert.Multiple(() =>
         {
