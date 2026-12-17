@@ -46,6 +46,11 @@ public abstract partial class SharedDamageOtherOnHitSystem
 
     private void OnDoHit(EntityUid uid, DamageOtherOnHitComponent component, ThrowDoHitEvent args)
     {
+        // Arcane-Start
+        if (_net.IsClient)
+            return;
+        // Arcane-End
+
         if (TerminatingOrDeleted(args.Target))
             return;
 
@@ -72,7 +77,7 @@ public abstract partial class SharedDamageOtherOnHitSystem
         if (_mobQuery.HasComp(args.Target))
             _adminLogger.Add(LogType.ThrowHit, $"{ToPrettyString(args.Target):target} received {dmg.GetTotal():damage} damage from collision");
 
-        if (!dmg.Empty && _net.IsClient) // prevent double flash
+        if (!dmg.Empty) // Arcane-Edit: client contact flash > authoritative damage flash
         {
             _target.Clear();
             _target.Add(args.Target);

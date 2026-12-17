@@ -171,8 +171,10 @@ public sealed partial class GunSystem : SharedGunSystem
     {
         base.Update(frameTime);
 
+        /* // Arcane-Edit-Start: Burst state must also advance during prediction replay.
         if (!Timing.IsFirstTimePredicted)
             return;
+        */ // Arcane-Edit-End
 
         var entityNull = _player.LocalEntity;
 
@@ -195,12 +197,25 @@ public sealed partial class GunSystem : SharedGunSystem
 
         var useKey = gun.Comp.UseKey ? EngineKeyFunctions.Use : EngineKeyFunctions.UseSecondary;
 
-        if (_inputSystem.CmdStates.GetState(useKey) != BoundKeyState.Down && !gun.Comp.BurstActivated)
+        // Arcane-Start: Finish an accepted burst locally without sending additional trigger requests.
+        if (gun.Comp.BurstActivated)
+            AttemptShoot(entity, gun);
+
+        if (!Timing.IsFirstTimePredicted)
+            return;
+        // Arcane-End
+
+        if (_inputSystem.CmdStates.GetState(useKey) != BoundKeyState.Down) // Arcane-Edit: trigger or active burst > trigger only
         {
-            if (gun.Comp.ShotCounter != 0)
+            if (gun.Comp.ShotCounter != 0 && !gun.Comp.BurstActivated) // Arcane-Edit: ShotCounter only > wait for burst completion
                 RaisePredictiveEvent(new RequestStopShootEvent { Gun = GetNetEntity(gun) });
             return;
         }
+
+        // Arcane-Start
+        if (gun.Comp.BurstActivated)
+            return;
+        // Arcane-End
 
         if (gun.Comp.NextFire > Timing.CurTime)
             return;

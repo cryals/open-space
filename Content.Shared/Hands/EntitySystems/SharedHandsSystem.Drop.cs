@@ -92,7 +92,7 @@ public abstract partial class SharedHandsSystem
     /// <summary>
     ///     Attempts to drop the item in the currently active hand.
     /// </summary>
-    public bool TryDrop(Entity<HandsComponent?> ent, EntityCoordinates? targetDropLocation = null, bool checkActionBlocker = true, bool doDropInteraction = true)
+    public bool TryDrop(Entity<HandsComponent?> ent, EntityCoordinates? targetDropLocation = null, bool checkActionBlocker = true, bool doDropInteraction = true, bool playSound = true) // Arcane-Edit: Implicit audio > optional playSound
     {
         if (!Resolve(ent, ref ent.Comp, false))
             return false;
@@ -100,13 +100,13 @@ public abstract partial class SharedHandsSystem
         if (ent.Comp.ActiveHandId == null)
             return false;
 
-        return TryDrop(ent, ent.Comp.ActiveHandId, targetDropLocation, checkActionBlocker, doDropInteraction);
+        return TryDrop(ent, ent.Comp.ActiveHandId, targetDropLocation, checkActionBlocker, doDropInteraction, playSound); // Arcane-Edit: Implicit audio > forward playSound
     }
 
     /// <summary>
     ///     Drops an item at the target location.
     /// </summary>
-    public bool TryDrop(Entity<HandsComponent?> ent, EntityUid entity, EntityCoordinates? targetDropLocation = null, bool checkActionBlocker = true, bool doDropInteraction = true)
+    public bool TryDrop(Entity<HandsComponent?> ent, EntityUid entity, EntityCoordinates? targetDropLocation = null, bool checkActionBlocker = true, bool doDropInteraction = true, bool playSound = true) // Arcane-Edit: Implicit audio > optional playSound
     {
         if (!Resolve(ent, ref ent.Comp, false))
             return false;
@@ -114,13 +114,13 @@ public abstract partial class SharedHandsSystem
         if (!IsHolding(ent, entity, out var hand))
             return false;
 
-        return TryDrop(ent, hand, targetDropLocation, checkActionBlocker, doDropInteraction);
+        return TryDrop(ent, hand, targetDropLocation, checkActionBlocker, doDropInteraction, playSound); // Arcane-Edit: Implicit audio > forward playSound
     }
 
     /// <summary>
     ///     Drops a hands contents at the target location.
     /// </summary>
-    public bool TryDrop(Entity<HandsComponent?> ent, string handId, EntityCoordinates? targetDropLocation = null, bool checkActionBlocker = true, bool doDropInteraction = true)
+    public bool TryDrop(Entity<HandsComponent?> ent, string handId, EntityCoordinates? targetDropLocation = null, bool checkActionBlocker = true, bool doDropInteraction = true, bool playSound = true) // Arcane-Edit: Implicit audio > optional playSound
     {
         if (!Resolve(ent, ref ent.Comp, false))
             return false;
@@ -154,7 +154,7 @@ public abstract partial class SharedHandsSystem
 
         // drop the item with heavy calculations from their hands and place it at the calculated interaction range position
         // The DoDrop is handle if there's no drop target
-        DoDrop(ent, handId, doDropInteraction: doDropInteraction, targetDropLocation: targetDropLocation);
+        DoDrop(ent, handId, doDropInteraction: doDropInteraction, targetDropLocation: targetDropLocation, playSound: playSound); // Arcane-Edit: Implicit audio > forward playSound
         return true;
     }
 
@@ -233,7 +233,10 @@ public abstract partial class SharedHandsSystem
         string handId,
         bool doDropInteraction = true,
         bool log = true,
-        EntityCoordinates? targetDropLocation = null
+        // Arcane-Edit-Start
+        EntityCoordinates? targetDropLocation = null,
+        bool playSound = true
+        // Arcane-Edit-End
     )
     {
         if (!Resolve(ent, ref ent.Comp, false))
@@ -266,7 +269,7 @@ public abstract partial class SharedHandsSystem
         Dirty(ent);
 
         if (doDropInteraction)
-            _interactionSystem.DroppedInteraction(ent, entity.Value);
+            _interactionSystem.DroppedInteraction(ent, entity.Value, playSound); // Arcane-Edit: Implicit audio > forward playSound
 
         if (log)
             _adminLogger.Add(LogType.Drop, LogImpact.Low, $"{ToPrettyString(ent):user} dropped {ToPrettyString(entity):entity}");

@@ -18,6 +18,7 @@ namespace Content.Trauma.Shared.BloodCult.Runes.BloodBoil;
 
 public sealed partial class CultRuneBloodBoilSystem : EntitySystem
 {
+    [Dependency] private INetManager _net = default!; // Arcane
     [Dependency] private BloodCultSystem _cult = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private ExamineSystemShared _examine = default!;
@@ -44,12 +45,17 @@ public sealed partial class CultRuneBloodBoilSystem : EntitySystem
 
         var list = targets.ToList();
         var rand = SharedRandomExtensions.PredictedRandom(_timing, GetNetEntity(ent));
-        for (var i = 0; i < ent.Comp.ProjectileCount; i++)
+        // Arcane-Edit-Start: The invocation response stays shared; effects and projectiles are authoritative.
+        if (_net.IsServer)
         {
-            var target = rand.Pick(list);
-            _effects.ApplyEffects(target, ent.Comp.Effects, user: user);
-            Shoot(ent, target);
+            for (var i = 0; i < ent.Comp.ProjectileCount; i++)
+            {
+                var target = rand.Pick(list);
+                _effects.ApplyEffects(target, ent.Comp.Effects, user: user);
+                Shoot(ent, target);
+            }
         }
+        // Arcane-Edit-End
 
         _audio.PlayPredicted(ent.Comp.ActivationSound, ent, user, AudioParams.Default.WithMaxDistance(2f));
         args.Handled = true;
@@ -60,7 +66,7 @@ public sealed partial class CultRuneBloodBoilSystem : EntitySystem
         var runeMapPos = _transform.GetMapCoordinates(ent);
         var targetMapPos = _transform.GetMapCoordinates(target);
 
-        var proj = PredictedSpawnAtPosition(ent.Comp.ProjectilePrototype, Transform(ent).Coordinates);
+        var proj = Spawn(ent.Comp.ProjectilePrototype, Transform(ent).Coordinates); // Arcane-Edit: predicted copy > authoritative projectile
         var direction = targetMapPos.Position - runeMapPos.Position;
 
         var boil = EnsureComp<BloodBoilProjectileComponent>(proj);

@@ -316,10 +316,10 @@ public abstract partial class SharedMagicSystem : EntitySystem
 
         ev.Handled = true;
 
-        /* Trauma - fuck you predict it
-        if (!_net.IsServer)
-            return; // client returns handled for predicted audio
-        */
+        // Arcane-Edit-Start: Preserve the local action acknowledgement; spawn only on the server.
+        if (_net.IsClient)
+            return;
+        // Arcane-Edit-End
 
         var xform = Transform(ev.Performer);
         var fromCoords = xform.Coordinates;
@@ -328,7 +328,7 @@ public abstract partial class SharedMagicSystem : EntitySystem
 
         // If applicable, this ensures the projectile is parented to grid on spawn, instead of the map.
         var fromMap = _transform.ToMapCoordinates(fromCoords);
-        var ent = PredictedSpawnAtPosition(ev.Prototype, _transform.ToCoordinates(fromMap)); // Trauma - predict
+        var ent = Spawn(ev.Prototype, _transform.ToCoordinates(fromMap)); // Arcane-Edit: predicted copy > authoritative projectile
         var direction = _transform.ToMapCoordinates(toCoords).Position -
                          fromMap.Position;
         // <Trauma>

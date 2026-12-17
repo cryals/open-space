@@ -28,6 +28,7 @@ namespace Content.Trauma.Shared.Heretic.Systems.PathSpecific.Lock;
 
 public sealed partial class SerpentclaveSystem : EntitySystem
 {
+    [Dependency] private INetManager _net = default!; // Arcane
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private LockPortalSystem _portal = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
@@ -223,13 +224,18 @@ public sealed partial class SerpentclaveSystem : EntitySystem
 
     private void Grapple(Entity<LockTrappedDoorComponent> ent)
     {
+        // Arcane-Start
+        if (_net.IsClient)
+            return;
+        // Arcane-End
+
         if (ent.Comp.GrappleTarget is not { } target)
             return;
 
         ent.Comp.GrappleTarget = null;
         Dirty(ent);
 
-        var proj = PredictedSpawnAtPosition(ent.Comp.ProjectileProto, Transform(ent).Coordinates);
+        var proj = Spawn(ent.Comp.ProjectileProto, Transform(ent).Coordinates); // Arcane-Edit: predicted copy > authoritative projectile
         var projPos = _transform.GetWorldPosition(proj);
         var targetPos = _transform.GetWorldPosition(target);
 

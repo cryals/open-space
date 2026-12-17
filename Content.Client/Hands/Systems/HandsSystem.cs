@@ -110,10 +110,13 @@ namespace Content.Client.Hands.Systems
             string handId,
             bool doDropInteraction = true,
             bool log = true,
-            EntityCoordinates? targetDropLocation = null
+            // Arcane-Edit-Start
+            EntityCoordinates? targetDropLocation = null,
+            bool playSound = true
+            // Arcane-Edit-End
         )
         {
-            base.DoDrop(ent, handId, doDropInteraction, log, targetDropLocation);
+            base.DoDrop(ent, handId, doDropInteraction, log, targetDropLocation, playSound); // Arcane-Edit: Implicit audio > forward playSound
 
             if (TryGetHeldItem(ent, handId, out var held) && TryComp(held, out SpriteComponent? sprite))
                 sprite.RenderOrder = EntityManager.CurrentTick.Value;

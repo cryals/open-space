@@ -1,6 +1,5 @@
 // <Trauma>
 using Content.Trauma.Common.Wizard;
-using Content.Trauma.Common.Throwing;
 using Robust.Shared.Player;
 // </Trauma>
 using System.Linq;
@@ -100,6 +99,11 @@ namespace Content.Shared.Throwing
 
         public void StopThrow(EntityUid uid, ThrownItemComponent thrownItemComponent)
         {
+            // Arcane-Start
+            if (_netMan.IsClient)
+                return;
+            // Arcane-End
+
             if (_wizard.IsMovementBlocked(uid)) // Goobstation
                 return;
 
@@ -124,14 +128,19 @@ namespace Content.Shared.Throwing
             var ev = new StopThrowEvent(thrownItemComponent.Thrower);
             RaiseLocalEvent(uid, ref ev);
             RemComp<ThrownItemComponent>(uid);
-            // <Trauma> - tell clients to stop predicting physics once server finishes the throw
+            /* // Arcane-Edit-Start
             if (_netMan.IsServer)
                 RemComp<PredictedThrownItemComponent>(uid);
-            // </Trauma>
+            */ // Arcane-Edit-End
         }
 
         public void LandComponent(EntityUid uid, ThrownItemComponent thrownItem, PhysicsComponent physics, bool playSound)
         {
+            // Arcane-Start
+            if (_netMan.IsClient)
+                return;
+            // Arcane-End
+
             if (_wizard.IsMovementBlocked(uid)) // Goobstation
                 return;
 
@@ -154,6 +163,11 @@ namespace Content.Shared.Throwing
         /// </summary>
         public void ThrowCollideInteraction(ThrownItemComponent component, EntityUid thrown, EntityUid target)
         {
+            // Arcane-Start
+            if (_netMan.IsClient)
+                return;
+            // Arcane-End
+
             if (component.Thrower is not null)
                 _adminLogger.Add(LogType.ThrowHit, LogImpact.Low,
                     $"{ToPrettyString(thrown):thrown} thrown by {ToPrettyString(component.Thrower.Value):thrower} hit {ToPrettyString(target):target}.");
@@ -169,13 +183,14 @@ namespace Content.Shared.Throwing
         {
             base.Update(frameTime);
 
+            // Arcane-Start
+            if (_netMan.IsClient)
+                return;
+            // Arcane-End
+
             var query = EntityQueryEnumerator<ThrownItemComponent, PhysicsComponent>();
             while (query.MoveNext(out var uid, out var thrown, out var physics))
             {
-                // If you remove this check verify slipping for other entities is networked properly.
-                if (_netMan.IsClient && !physics.Predict)
-                    continue;
-
                 if (_wizard.IsMovementBlocked(uid)) // Goobstation
                     continue;
 

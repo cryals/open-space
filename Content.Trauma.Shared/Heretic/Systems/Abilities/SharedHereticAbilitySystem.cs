@@ -303,7 +303,7 @@ public abstract partial class SharedHereticAbilitySystem : EntitySystem
 
         var userVelocity = _physics.GetMapLinearVelocity(spawnCoords);
 
-        var projectile = PredictedSpawnAtPosition(toSpawn, spawnCoords);
+        var projectile = Spawn(toSpawn, spawnCoords); // Arcane-Edit: predicted copy > authoritative projectile
         var direction = _transform.ToMapCoordinates(coords).Position -
                         _transform.ToMapCoordinates(xform.Coordinates).Position;
         _gun.ShootProjectile(projectile, direction, userVelocity, performer, performer, speed);

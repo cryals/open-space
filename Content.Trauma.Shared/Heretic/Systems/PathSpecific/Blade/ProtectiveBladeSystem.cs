@@ -256,12 +256,17 @@ public sealed partial class ProtectiveBladeSystem : EntitySystem
         if (!RefreshBlades(origin))
             return false;
 
+        // Arcane-Start
+        if (_net.IsClient)
+            return true;
+        // Arcane-End
+
         var blade = origin.Comp.Blades[0];
 
         var pos = _xform.GetWorldPosition(origin);
         var direction = target - pos;
 
-        var proj = PredictedSpawnAtPosition(BladeProjecilePrototype, Transform(origin).Coordinates);
+        var proj = Spawn(BladeProjecilePrototype, Transform(origin).Coordinates); // Arcane-Edit: predicted copy > authoritative projectile
         _gun.ShootProjectile(proj, direction, Vector2.Zero, origin, origin, origin.Comp.ProjectileSpeed);
         if (targetEntity != EntityUid.Invalid)
             _gun.SetTarget(proj, targetEntity, out _);

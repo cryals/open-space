@@ -271,7 +271,7 @@ public abstract partial class SharedTetherGunSystem : EntitySystem
             component.TetherEntity = null;
         }
 
-        if (TryComp<PhysicsComponent>(component.Tethered, out var targetPhysics))
+        if (_netManager.IsServer && TryComp<PhysicsComponent>(component.Tethered, out var targetPhysics)) // Arcane-Edit: client throw cleanup > authoritative throw cleanup
         {
             if (land)
             {

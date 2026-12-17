@@ -32,10 +32,11 @@ public sealed partial class GunSystem
             else if (gun.BurstActivated)
             {
                 var parent = TransformSystem.GetParentUid(uid);
+                gun.ShootCoordinates ??= new EntityCoordinates(uid, gun.DefaultDirection); // Arcane
                 if (HasComp<DamageableComponent>(parent))
-                    AttemptShoot(parent, (uid, gun), gun.ShootCoordinates ?? new EntityCoordinates(uid, gun.DefaultDirection));
+                    AttemptShoot(parent, (uid, gun)); // Arcane-Edit: trigger helper resets ShotCounter > continue the same burst
                 else
-                    AttemptShoot((uid, gun));
+                    AttemptShoot(uid, (uid, gun)); // Arcane-Edit: trigger helper resets ShotCounter > continue the same burst
             }
         }
     }

@@ -13,8 +13,16 @@ public sealed class DroppedEvent : HandledEntityEventArgs
     /// </summary>
     public EntityUid User { get; }
 
-    public DroppedEvent(EntityUid user)
+    // Arcane-Start
+    /// <summary>
+    /// Whether releasing the item should play a drop sound; throws announce their landing separately.
+    /// </summary>
+    public bool PlaySound { get; }
+    // Arcane-End
+
+    public DroppedEvent(EntityUid user, bool playSound = true) // Arcane-Edit: Implicit audio > optional playSound
     {
         User = user;
+        PlaySound = playSound; // Arcane
     }
 }

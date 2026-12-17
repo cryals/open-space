@@ -97,7 +97,7 @@ public abstract partial class SharedEmitSoundSystem : EntitySystem
         if (xform.GridUid != xform.MapUid && _turf.IsSpace(tile))
             return;
 
-        TryEmitSound(uid, component, args.User, predict: true); // Trauma - this is predicted
+        TryEmitSound(uid, component, predict: false); // Arcane-Edit: predicted landing sound > authoritative landing sound
     }
 
     private void OnEmitSoundOnUseInHand(EntityUid uid, EmitSoundOnUseComponent component, UseInHandEvent args)
@@ -135,6 +135,11 @@ public abstract partial class SharedEmitSoundSystem : EntitySystem
 
     private void OnEmitSoundOnDrop(EntityUid uid, EmitSoundOnDropComponent component, DroppedEvent args)
     {
+        // Arcane-Start: Removing a thrown item from a hand is not its landing.
+        if (!args.PlaySound)
+            return;
+        // Arcane-End
+
         TryEmitSound(uid, component, args.User);
     }
 
@@ -171,6 +176,11 @@ public abstract partial class SharedEmitSoundSystem : EntitySystem
 
     private void OnEmitSoundOnCollide(EntityUid uid, EmitSoundOnCollideComponent component, ref StartCollideEvent args)
     {
+        // Arcane-Start: Speculative contacts must not announce an authoritative impact.
+        if (_netMan.IsClient)
+            return;
+        // Arcane-End
+
         if (!args.OurFixture.Hard ||
             !args.OtherFixture.Hard ||
             !TryComp<PhysicsComponent>(uid, out var physics) ||
@@ -190,11 +200,11 @@ public abstract partial class SharedEmitSoundSystem : EntitySystem
         component.NextSound = Timing.CurTime + EmitSoundOnCollideComponent.CollideCooldown;
         var sound = component.Sound;
 
-        if (_netMan.IsClient && sound != null && Timing.IsFirstTimePredicted) // Trauma - Client instead of Server, client predicts throwing etc. also check predicted
+        if (sound != null) // Arcane-Edit: predicted client contact > authoritative server contact
         {
             var audioParams = component.Sound?.Params ?? AudioParams.Default;
             audioParams = audioParams.AddVolume(volume);
-            _audioSystem.PlayLocal(sound, uid, null, audioParams); // Trauma - PlayLocal, dont resolve sound
+            _audioSystem.PlayPvs(sound, uid, audioParams); // Arcane-Edit: PlayLocal > authoritative PVS
         }
     }
 

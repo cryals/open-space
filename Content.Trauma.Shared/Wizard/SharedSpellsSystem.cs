@@ -1273,6 +1273,11 @@ public abstract partial class SharedSpellsSystem : EntitySystem
         bool checkMobState,
         MapCoordinates? toCoords = null)
     {
+        // Arcane-Start
+        if (_net.IsClient)
+            return;
+        // Arcane-End
+
         if (target == null && toCoords == null)
             return;
 
@@ -1282,7 +1287,7 @@ public abstract partial class SharedSpellsSystem : EntitySystem
         if (direction == Vector2.Zero)
             return;
 
-        var projectile = PredictedSpawnAtPosition(proto, coords);
+        var projectile = Spawn(proto, coords); // Arcane-Edit: predicted copy > authoritative projectile
 
         _gun.ShootProjectile(projectile, direction, velocity, user, user, speed);
 
@@ -1357,6 +1362,11 @@ public abstract partial class SharedSpellsSystem : EntitySystem
 
     private void ShootSpellCards(SpellCardsEvent ev, EntProtoId proto)
     {
+        // Arcane-Start
+        if (_net.IsClient)
+            return;
+        // Arcane-End
+
         var targetMap = TransformSystem.ToMapCoordinates(ev.Target);
 
         var (_, mapCoords, spawnCoords, velocity) = GetProjectileData(ev.Performer);
@@ -1376,7 +1386,7 @@ public abstract partial class SharedSpellsSystem : EntitySystem
 
         for (var i = 0; i < ev.ProjectilesAmount; i++)
         {
-            var newUid = PredictedSpawnAtPosition(proto, spawnCoords);
+            var newUid = Spawn(proto, spawnCoords); // Arcane-Edit: predicted copy > authoritative projectile
             _gun.ShootProjectile(newUid, angles[i].ToVec(), velocity, ev.Performer, ev.Performer, ev.ProjectileSpeed);
 
             if (!TryComp(newUid, out PhysicsComponent? physics))

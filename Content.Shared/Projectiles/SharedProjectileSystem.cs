@@ -123,10 +123,9 @@ public abstract partial class SharedProjectileSystem : EntitySystem
             _transform.SetLocalPosition(uid, xform.LocalPosition + rotation.RotateVec(component.Offset), xform);
         }
 
-        // <Trauma> - use PlayLocal for predicted embedding
-        if (_timing.IsFirstTimePredicted)
-            _audio.PlayLocal(component.Sound, uid, null);
-        // </Trauma>
+        // Arcane-Edit-Start: All physical impacts are authoritative; include the shooter in delivery.
+        _audio.PlayPvs(component.Sound, uid);
+        // Arcane-Edit-End
         component.EmbeddedIntoUid = target;
         var ev = new EmbedEvent(user, target);
         RaiseLocalEvent(uid, ref ev);

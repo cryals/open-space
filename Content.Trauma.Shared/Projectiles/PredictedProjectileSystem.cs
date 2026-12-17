@@ -28,8 +28,9 @@ using Content.Arcane.Common.Camera; // Arcane
 namespace Content.Trauma.Shared.Projectiles;
 
 /// <summary>
-/// Handles predicting projectile hits.
-/// This was previously only done serverside.
+/// <!-- Arcane-Edit-Start -->
+/// Processes authoritative projectile hits on the server.
+/// <!-- Arcane-Edit-End -->
 /// </summary>
 public sealed partial class PredictedProjectileSystem : EntitySystem
 {
@@ -111,6 +112,11 @@ public sealed partial class PredictedProjectileSystem : EntitySystem
     /// </summary>
     public void DoHit(Entity<ProjectileComponent, PhysicsComponent> ent, EntityUid target)
     {
+        // Arcane-Start: Contacts, damage and penetration belong to the server.
+        if (_net.IsClient)
+            return;
+        // Arcane-End
+
         var (uid, comp, ourBody) = ent;
         if (comp is { WasShot: false, Weapon: null, OnlyCollideWhenShot: true }) // Arcane-Edit: weapon reference > retain fired state after weapon deletion
             return;
@@ -246,7 +252,7 @@ public sealed partial class PredictedProjectileSystem : EntitySystem
 
             if (comp.ImpactEffect != null && TryComp(uid, out TransformComponent? xform) && _timing.IsFirstTimePredicted)
             {
-                RaiseLocalEvent(new ImpactEffectEvent(comp.ImpactEffect, GetNetCoordinates(xform.Coordinates)));
+                RaiseNetworkEvent(new ImpactEffectEvent(comp.ImpactEffect, GetNetCoordinates(xform.Coordinates)), Filter.Pvs(xform.Coordinates, entityMan: EntityManager)); // Arcane-Edit: local prediction > server PVS
             }
         }
     }

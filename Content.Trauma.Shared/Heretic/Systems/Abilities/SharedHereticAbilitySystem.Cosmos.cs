@@ -106,6 +106,11 @@ public abstract partial class SharedHereticAbilitySystem
 
         args.Handled = true;
 
+        // Arcane-Start
+        if (_net.IsClient)
+            return;
+        // Arcane-End
+
         ent.Comp.Projectile = ShootProjectileSpell(args.Performer,
             args.Target,
             args.Projectile,

@@ -14,7 +14,7 @@ public sealed partial class ProjectileSystem : SharedProjectileSystem
     public override void Initialize()
     {
         base.Initialize();
-        SubscribeLocalEvent<ImpactEffectEvent>(OnProjectileImpact); // Trauma - it's local now
+        SubscribeNetworkEvent<ImpactEffectEvent>(OnProjectileImpact); // Arcane-Edit: local prediction > authoritative impact
     }
 
     private void OnProjectileImpact(ImpactEffectEvent ev)

@@ -49,7 +49,7 @@ public abstract partial class SharedGunSystem
 
     /// <summary>
     /// Client-overriden function to do recoil for a shot.
-    /// Shooting is fully predicted so server doesn't need to do anything.
+    /// Local firing feedback owns gun camera recoil. <!-- Arcane-Edit: predicted shooting > local camera feedback -->
     /// </summary>
     protected virtual void Recoil(EntityUid? user, Vector2 recoil, float recoilScalar)
     {
@@ -70,7 +70,7 @@ public abstract partial class SharedGunSystem
         {
             RemoveShootable(uid);
             // TODO: Someone can probably yeet this a billion miles so need to pre-validate input somewhere up the call stack.
-            ThrowingSystem.TryThrow(uid, mapDirection, gun.Comp.ProjectileSpeedModified, user);
+            ThrowingSystem.TryThrow(uid, mapDirection, gun.Comp.ProjectileSpeedModified, user, recoil: false); // Arcane-Edit: throw camera recoil > gun feedback owns recoil
             return;
         }
 
@@ -113,7 +113,7 @@ public abstract partial class SharedGunSystem
         comp.LastFire = comp.NextFire;
 
         // Convert it so angle can go either side.
-        var random = Random(uid).NextFloat(-0.5f, 0.5f);
+        var random = _netManager.IsServer ? _spreadRandom.NextFloat(-0.5f, 0.5f) : 0f; // Arcane-Edit: shared predicted spread > authoritative spread
 
         var angleEv = new GetRecoilModifiersEvent(uid, user ?? uid);
         if (user != null)

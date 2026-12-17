@@ -5,6 +5,7 @@ using Robust.Shared.Map;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Weapons.Hitscan.Components;
 using Content.Shared.Weapons.Hitscan.Events;
+using Robust.Shared.Network; // Arcane
 
 namespace Content.Shared.Weapons.Hitscan.Systems;
 
@@ -15,6 +16,7 @@ public sealed partial class HitscanBasicDamageSystem : EntitySystem
     [Dependency] private SharedTransformSystem _transform = default!;
     // </Trauma>
     [Dependency] private DamageableSystem _damage = default!;
+    [Dependency] private INetManager _net = default!; // Arcane
 
     public override void Initialize()
     {
@@ -25,6 +27,11 @@ public sealed partial class HitscanBasicDamageSystem : EntitySystem
 
     private void OnHitscanHit(Entity<HitscanBasicDamageComponent> ent, ref HitscanRaycastFiredEvent args)
     {
+        // Arcane-Start
+        if (_net.IsClient)
+            return;
+        // Arcane-End
+
         // <Trauma> - put HitEntity into target
         if (args.Data.HitEntity is not {} target)
             return;

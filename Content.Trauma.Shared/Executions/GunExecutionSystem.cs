@@ -91,18 +91,23 @@ public sealed partial class GunExecutionSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnHitscanAmmoImpact(Entity<HitscanAmmoComponent> ent, ref AmmoImpactEvent args)
     {
-        var data = new HitscanRaycastFiredData()
+        // Arcane-Edit-Start: Execution hitscan damage follows the server's shot.
+        if (_net.IsServer)
         {
-            ShotDirection = GetDirection(args.Target, args.Shooter),
-            HitEntity = args.Target,
-            Gun = args.Weapon,
-            Shooter = args.Shooter
-        };
-        var ev = new HitscanRaycastFiredEvent
-        {
-            Data = data
-        };
-        RaiseLocalEvent(ent, ref ev);
+            var data = new HitscanRaycastFiredData()
+            {
+                ShotDirection = GetDirection(args.Target, args.Shooter),
+                HitEntity = args.Target,
+                Gun = args.Weapon,
+                Shooter = args.Shooter
+            };
+            var ev = new HitscanRaycastFiredEvent
+            {
+                Data = data
+            };
+            RaiseLocalEvent(ent, ref ev);
+        }
+        // Arcane-Edit-End
         QueueDel(ent);
         args.Handled = true; // hitscan entity does nothing with projectile hit events
     }
@@ -126,13 +131,16 @@ public sealed partial class GunExecutionSystem : EntitySystem
         Dirty(ent);
         _appearance.SetData(ent.Owner, AmmoVisuals.Spent, true);
 
-        var coords = Transform(args.Shooter).Coordinates;
-        var projectile = PredictedSpawnAtPosition(ent.Comp.Prototype, coords);
-        var firedEv = new CartridgeFiredEvent(projectile);
-        RaiseLocalEvent(ent, ref firedEv);
-        // now have the actual projectile impact the target
-        // for most bullets this just does hit, shotguns will do it for each pellet
-        DoImpact(args.Weapon, projectile, args.Shooter, args.Target);
+        // Arcane-Edit-Start: Preserve client ammo feedback without creating a second execution projectile.
+        if (_net.IsServer)
+        {
+            var coords = Transform(args.Shooter).Coordinates;
+            var projectile = Spawn(ent.Comp.Prototype, coords);
+            var firedEv = new CartridgeFiredEvent(projectile);
+            RaiseLocalEvent(ent, ref firedEv);
+            DoImpact(args.Weapon, projectile, args.Shooter, args.Target);
+        }
+        // Arcane-Edit-End
 
         // done with the cartridge, now for caseless ammo
         if (ent.Comp.DeleteOnSpawn)
@@ -153,6 +161,11 @@ public sealed partial class GunExecutionSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnSpreadAmmoImpact(Entity<ProjectileSpreadComponent> ent, ref AmmoImpactEvent args)
     {
+        // Arcane-Start
+        if (_net.IsClient)
+            return;
+        // Arcane-End
+
         var proj = _projectileQuery.Comp(ent);
         var wasSpent = proj.ProjectileSpent;
         for (var i = 1; i < ent.Comp.Count; i++)
@@ -336,15 +349,24 @@ public sealed partial class GunExecutionSystem : EntitySystem
 
         if (!ev.Handled)
         {
-            if (_projectileQuery.TryComp(ammo, out var projectile))
+            if (_net.IsServer && _projectileQuery.TryComp(ammo, out var projectile)) // Arcane-Edit: predicted impact > authoritative impact
             {
                 // In case OnlyCollideWhenShot is true, it dosn't do damage if Weapon is null
                 _projectiles.SetWeapon((ammo, projectile), gun); // Arcane-Edit: direct weapon assignment > track lifetime
+                // Arcane-Start
+                _projectiles.SetShooter(ammo, projectile, shooter);
+                _projectiles.SetOriginalShooter((ammo, projectile), shooter);
+                // Arcane-End
                 _projectile.DoHit(ammo, target); // bullets
             }
-            else
+            else if (_net.IsServer) // Arcane-Edit: predicted throw impact > authoritative impact
                 DoThrowHit(ammo, shooter, target); // knives (pneumatic cannon)
         }
+
+        // Arcane-Start: Client providers can still produce temporary ammo for feedback.
+        if (_net.IsClient && IsClientSide(ammo) && !_container.IsEntityInContainer(ammo))
+            QueueDel(ammo);
+        // Arcane-End
 
         return !ev.Failed;
     }
@@ -354,6 +376,11 @@ public sealed partial class GunExecutionSystem : EntitySystem
     /// </summary>
     public void DoThrowHit(EntityUid ammo, EntityUid shooter, EntityUid target)
     {
+        // Arcane-Start
+        if (_net.IsClient)
+            return;
+        // Arcane-End
+
         var thrown = EnsureComp<ThrownItemComponent>(ammo);
         thrown.Thrower = shooter;
         _thrownItem.ThrowCollideInteraction(thrown, ammo, target);

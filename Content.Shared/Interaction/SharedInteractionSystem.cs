@@ -1369,7 +1369,7 @@ namespace Content.Shared.Interaction
         }
         #endregion
 
-        public void DroppedInteraction(EntityUid user, EntityUid item)
+        public void DroppedInteraction(EntityUid user, EntityUid item, bool playSound = true) // Arcane-Edit: Implicit audio > optional playSound
         {
             if (IsDeleted(user) || IsDeleted(item))
                 return;
@@ -1384,7 +1384,7 @@ namespace Content.Shared.Interaction
 
             _transform.SetLocalRotationNoLerp(item, rotation);
 
-            var dropMsg = new DroppedEvent(user);
+            var dropMsg = new DroppedEvent(user, playSound); // Arcane-Edit: Implicit audio > forward playSound
             RaiseLocalEvent(item, dropMsg, true);
         }
         #endregion

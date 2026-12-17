@@ -11,11 +11,13 @@ using Robust.Shared.Physics;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Timing;
 using Robust.Shared.Spawners;
+using Robust.Shared.Network; // Arcane
 
 namespace Content.Goobstation.Shared.Wraith.Minions.Harbinger;
 
 public sealed partial class TentacleHookSystem : EntitySystem
 {
+    [Dependency] private INetManager _net = default!; // Arcane
     [Dependency] private SharedGunSystem _gun = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private IGameTiming _timing = default!;
@@ -39,7 +41,14 @@ public sealed partial class TentacleHookSystem : EntitySystem
 
     private void OnTentacleHook(Entity<TentacleHookComponent> ent, ref TentacleHookEvent args)
     {
-        var proj = PredictedSpawnAtPosition(ent.Comp.TentacleProto, Transform(ent.Owner).Coordinates);
+        args.Handled = true; // Arcane
+        _audio.PlayPredicted(ent.Comp.HookSound, ent.Owner, ent.Owner); // Arcane-Edit: Feedback after spawn > feedback before authority guard
+        // Arcane-Start
+        if (_net.IsClient)
+            return;
+        // Arcane-End
+
+        var proj = Spawn(ent.Comp.TentacleProto, Transform(ent.Owner).Coordinates); // Arcane-Edit: predicted copy > authoritative projectile
         var projPos = _transform.GetWorldPosition(proj);
         var targetPos = _transform.GetWorldPosition(args.Target);
 
@@ -53,7 +62,9 @@ public sealed partial class TentacleHookSystem : EntitySystem
         visuals.Target = ent.Owner;
         Dirty(proj, visuals);
 
+        /* // Arcane-Edit-Start: Cast feedback moved before the authority guard.
         _audio.PlayPredicted(ent.Comp.HookSound, ent.Owner, ent.Owner);
+        */ // Arcane-Edit-End
         _gun.ShootProjectile(proj,
             dir,
             Vector2.Zero,

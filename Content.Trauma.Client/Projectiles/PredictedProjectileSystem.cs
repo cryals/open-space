@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+/* // Arcane-Edit-Start: Server flight replaces Trauma prediction and projectile lag compensation.
 using Content.Shared.Projectiles;
 using Content.Trauma.Shared.Projectiles;
 using Robust.Client.Physics;
@@ -31,3 +32,4 @@ public sealed partial class PredictedProjectileSystem : EntitySystem
         // clientside components have no way to persist so this may need engine work
     }
 }
+*/ // Arcane-Edit-End

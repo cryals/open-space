@@ -100,6 +100,7 @@ public sealed partial class ThrowingSystem : EntitySystem
     /// <param name="doSpin">Whether spin will be applied to the thrown entity.</param>
     /// <param name="unanchor">If set to Unanchorable, if the entity has <see cref="AnchorableComponent"/> and is unanchorable, it will unanchor the thrown entity. If set to All, it will unanchor the entity regardless.</param>
     /// <param name="throwInAir">WWDP - Whether the thrown entity status will be set to InAir during flight.</param>
+    /// <param name="predicted">Retained for existing callers; physical throws are always server-authoritative.</param> <!-- Arcane -->
     public bool TryThrow(EntityUid uid,
         Vector2 direction,
         float baseThrowSpeed = 10.0f,
@@ -164,6 +165,11 @@ public sealed partial class ThrowingSystem : EntitySystem
     {
         if (baseThrowSpeed <= 0 || direction == Vector2Helpers.Infinity || direction == Vector2Helpers.NaN || direction == Vector2.Zero || friction < 0)
             return false;
+
+        // Arcane-Start: Launch, contacts and landing use only the authoritative simulation.
+        if (_net.IsClient)
+            return false;
+        // Arcane-End
 
         // Unanchor the entity if applicable
         if (unanchor == ThrowingUnanchorStrength.All ||
@@ -266,18 +272,18 @@ public sealed partial class ThrowingSystem : EntitySystem
             _physics.SetBodyStatus(uid, physics, BodyStatus.InAir);
         }
 
-        // <Trauma> - its really not that hard
+        /* // Arcane-Edit-Start
         if (predicted)
             EnsureComp<PredictedThrownItemComponent>(uid);
-        // </Trauma>
+        */ // Arcane-Edit-End
 
         if (user == null)
             return true;
 
-        // <Trauma>
+        /* // Arcane-Edit-Start
         recoil &= _gameTiming.IsFirstTimePredicted;
-        recoil &= _net.IsClient || !predicted; // don't make server send a second recoil if client predicted it first
-        // </Trauma>
+        recoil &= _net.IsClient || !predicted;
+        */ // Arcane-Edit-End
         if (recoil)
             _recoil.KickCamera(user.Value, -direction * 0.04f);
 

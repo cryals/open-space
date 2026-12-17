@@ -8,6 +8,7 @@ namespace Content.Trauma.Shared.ShadowDemon;
 
 public sealed partial class ShootGrappleSystem : EntitySystem
 {
+    [Dependency] private INetManager _net = default!; // Arcane
     [Dependency] private SharedGunSystem _gun = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
 
@@ -22,8 +23,13 @@ public sealed partial class ShootGrappleSystem : EntitySystem
     private void OnGrapple(ShootGrappleEvent args)
     {
         var user = args.Performer;
+        // Arcane-Start
+        args.Handled = true;
+        if (_net.IsClient)
+            return;
+        // Arcane-End
 
-        var proj = PredictedSpawnAtPosition(args.ProjectileProto, Transform(user).Coordinates);
+        var proj = Spawn(args.ProjectileProto, Transform(user).Coordinates); // Arcane-Edit: predicted copy > authoritative projectile
         var projPos = _transform.GetWorldPosition(proj);
         var targetPos = _transform.GetWorldPosition(args.Target);
 

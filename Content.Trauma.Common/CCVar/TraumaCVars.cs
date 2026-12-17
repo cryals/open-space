@@ -49,6 +49,7 @@ public sealed partial class TraumaCVars
 
     #endregion
 
+    /* // Arcane-Edit-Start: Projectile lag compensation is disabled.
     #region Gun prediction
 
     /// <summary>
@@ -58,6 +59,7 @@ public sealed partial class TraumaCVars
         CVarDef.Create("trauma.gun_lag_comp_range", 0.6f, CVar.SERVER);
 
     #endregion
+    */ // Arcane-Edit-End
 
     #region Softcrit
 

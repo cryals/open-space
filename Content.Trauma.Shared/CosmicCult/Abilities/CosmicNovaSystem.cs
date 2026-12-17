@@ -17,6 +17,7 @@ namespace Content.Trauma.Shared.CosmicCult.Abilities;
 
 public sealed partial class CosmicNovaSystem : EntitySystem
 {
+    [Dependency] private INetManager _net = default!; // Arcane
     [Dependency] private SharedCosmicCultSystem _cult = default!;
     [Dependency] private DamageableSystem _damageable = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
@@ -46,10 +47,16 @@ public sealed partial class CosmicNovaSystem : EntitySystem
             delta = new(.01f, 0);
 
         args.Handled = true;
-        var projectile = PredictedSpawnAtPosition(Projectile, Transform(ent).Coordinates);
-        _gun.ShootProjectile(projectile, delta, userVelocity, args.Performer, args.Performer, 7f);
+        // Arcane-Edit-Start: Play cast feedback before the authoritative launch.
         _audio.PlayPredicted(ent.Comp.NovaCastSFX, ent, ent, AudioParams.Default.WithVariation(0.1f));
         _cult.MalignEcho(ent);
+        // Arcane-Edit-End
+        // Arcane-Start
+        if (_net.IsClient)
+            return;
+        // Arcane-End
+        var projectile = Spawn(Projectile, Transform(ent).Coordinates); // Arcane-Edit: predicted copy > authoritative projectile
+        _gun.ShootProjectile(projectile, delta, userVelocity, args.Performer, args.Performer, 7f);
     }
 
     /// <summary>

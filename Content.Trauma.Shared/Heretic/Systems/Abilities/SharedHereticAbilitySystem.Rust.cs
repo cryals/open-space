@@ -126,6 +126,11 @@ public abstract partial class SharedHereticAbilitySystem
         if (!TryUseAbility(args))
             return;
 
+        // Arcane-Start
+        if (_net.IsClient)
+            return;
+        // Arcane-End
+
         var xform = Transform(uid);
 
         var pos = _transform.GetWorldPosition(xform);
