@@ -4,6 +4,9 @@ ent-MobObserverSponsorCat = наблюдатель
 ent-MobObserverSponsorJellyfish = наблюдатель
     .desc = Буу!
 
+ent-MobObserverSponsorLightningMcQueen = наблюдатель
+    .desc = Буу!
+
 ent-MobObserverSponsorPaiFox = наблюдатель
     .desc = Буу!
 

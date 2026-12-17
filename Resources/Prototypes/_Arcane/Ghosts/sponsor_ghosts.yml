@@ -80,6 +80,24 @@
 
 - type: customGhost
   parent: ArcaneSponsorGhost
+  id: sponsorLightningMcQueen
+  entity: MobObserverSponsorLightningMcQueen
+  name: custom-ghost-sponsor-lightning-mcqueen-name
+  description: custom-ghost-sponsor-lightning-mcqueen-desc
+
+- type: entity
+  parent: MobObserver
+  id: MobObserverSponsorLightningMcQueen
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _Arcane/Ghosts/sponsor/lightning_mcqueen.rsi
+    layers:
+    - state: lightning_mcqueen
+      shader: unshaded
+
+- type: customGhost
+  parent: ArcaneSponsorGhost
   id: sponsorJellyfish
   entity: MobObserverSponsorJellyfish
   name: custom-ghost-sponsor-jellyfish-name
