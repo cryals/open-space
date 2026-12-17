@@ -13,5 +13,13 @@ namespace Content.Shared.Damage.Components
         /// </summary>
         [DataField("speedModifierThresholds", required: true)]
         public Dictionary<FixedPoint2, float> SpeedModifierThresholds = default!;
+
+        // Arcane-Start
+        /// <summary>
+        /// Use the same vital damage as mob state thresholds instead of summing all limbs.
+        /// </summary>
+        [DataField]
+        public bool VitalDamageOnly;
+        // Arcane-End
     }
 }

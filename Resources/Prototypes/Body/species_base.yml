@@ -89,9 +89,12 @@
   - type: HumanoidProfile
   - type: TypingIndicator
   - type: SlowOnDamage
+    vitalDamageOnly: true # Arcane
     speedModifierThresholds:
-      60: 0.7
-      80: 0.5
+      # Arcane-Edit-Start: Halve the injury penalty (0.7 > 0.85, 0.5 > 0.75)
+      60: 0.85
+      80: 0.75
+      # Arcane-Edit-End
   - type: Fixtures
     fixtures: # TODO: This needs a second fixture just for mob collisions.
       fix1:
