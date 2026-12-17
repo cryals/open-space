@@ -177,12 +177,12 @@ public sealed partial class AudioMuffleSystem : SharedAudioMuffleSystem
         if (ev.OldPosition == ev.NewPosition)
             return;
 
-        if (ResolvePlayer((ev.Entity.Owner, ev.Entity.Comp1)) is not { } player) // Arcane-Edit: Unconditional listener search > Filter unrelated movement
-            return;
-
         var uid = ev.Entity.Owner;
 
         if (HasComp<MapGridComponent>(uid))
+            return;
+
+        if (ResolvePlayer((uid, ev.Entity.Comp1)) is not { } player) // Arcane-Edit: ResolvePlayer() > Filter movement after excluding grids
             return;
 
         // Arcane-Edit-Start: Convert coordinates only when this move affects the listener or a sound blocker.
