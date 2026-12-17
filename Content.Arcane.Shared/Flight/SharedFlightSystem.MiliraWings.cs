@@ -1,5 +1,6 @@
 using Content.Shared.ActionBlocker;
 using Content.Shared.Actions;
+using Content.Shared.CombatMode;
 using Content.Shared.Cuffs.Components;
 using Content.Shared.DoAfter;
 using Content.Shared.Gravity;
@@ -17,6 +18,14 @@ public enum MiliraWingPose : byte
     Flying,
 }
 
+[Serializable, NetSerializable]
+public enum MiliraLanding : byte
+{
+    None,
+    Voluntary,
+    Exhausted,
+}
+
 public sealed partial class ToggleMiliraWingsEvent : InstantActionEvent { }
 
 [Serializable, NetSerializable]
@@ -27,6 +36,13 @@ public abstract partial class SharedFlightSystem
     [Dependency] private ActionBlockerSystem _actionBlocker = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SharedContainerSystem _containers = default!;
+
+    [SubscribeLocalEvent]
+    private void OnMiliraShoved(Entity<FlightComponent> ent, ref DisarmedEvent args)
+    {
+        if (_net.IsServer && ent.Comp.MiliraWingOpening is { } opening)
+            _doAfter.Cancel(opening);
+    }
 
     [SubscribeLocalEvent]
     private void OnMiliraCuffed(Entity<FlightComponent> ent, ref CuffedStateChangeEvent args)
@@ -78,6 +94,7 @@ public abstract partial class SharedFlightSystem
         {
             if (component.HoldMiliraWingsOpen)
                 component.MiliraNextTakeoff = _timing.CurTime + TimeSpan.FromSeconds(0.75);
+            component.MiliraLanding = MiliraLanding.Voluntary;
             ToggleActive(uid, false, component);
             return true;
         }
@@ -135,8 +152,8 @@ public abstract partial class SharedFlightSystem
             new MiliraWingOpeningDoAfterEvent(),
             uid)
         {
-            BreakOnMove = true,
             BreakOnDamage = true,
+            DamageThreshold = 0,
         };
         // Instant do-afters raise completion before TryStartDoAfter returns.
         component.ActivationPending = true;

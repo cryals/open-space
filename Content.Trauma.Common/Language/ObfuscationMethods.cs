@@ -68,10 +68,19 @@ public sealed partial class SyllableObfuscation : ReplacementObfuscation
     [DataField]
     public int MaxSyllables = 4;
 
+    // Arcane-Start
+    /// <summary>
+    ///     Capitalize the first generated syllable at the start of each sentence.
+    /// </summary>
+    [DataField]
+    public bool CapitalizeSentences;
+    // Arcane-End
+
     public override void Obfuscate(StringBuilder builder, string message, CommonLanguageSystem context, float ratio = 1.0f)
     {
         const char eof = (char) 0; // Special character to mark the end of the message in the code below.
 
+        var capitalizeNext = CapitalizeSentences; // Arcane
         var wordBeginIndex = 0;
         var hashCode = 0;
 
@@ -94,6 +103,7 @@ public sealed partial class SyllableObfuscation : ReplacementObfuscation
                     var wordLength = i - wordBeginIndex;
                     if (wordLength > 0)
                     {
+                        var wordStart = builder.Length; // Arcane
                         var newWordLength = context.PseudoRandomNumber(hashCode, MinSyllables, MaxSyllables);
 
                         for (var j = 0; j < newWordLength; j++)
@@ -101,12 +111,21 @@ public sealed partial class SyllableObfuscation : ReplacementObfuscation
                             var index = context.PseudoRandomNumber(hashCode + j, 0, Replacement.Count - 1);
                             builder.Append(Replacement[index]);
                         }
+
+                        // Arcane-Start
+                        if (capitalizeNext && builder.Length > wordStart)
+                            builder[wordStart] = char.ToUpperInvariant(builder[wordStart]);
+                        // Arcane-End
                     }
                 }
                 else
                     builder.Append(message.Substring(wordBeginIndex, i - wordBeginIndex));
 
                 hashCode = 0;
+                // Arcane-Start
+                if (CapitalizeSentences && (i > wordBeginIndex || IsPunctuation(ch)))
+                    capitalizeNext = ch is '.' or '!' or '?';
+                // Arcane-End
                 wordBeginIndex = i + 1;
             }
 

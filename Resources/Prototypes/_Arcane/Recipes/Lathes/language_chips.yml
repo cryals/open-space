@@ -107,3 +107,14 @@
     Plastic: 100
     Gold: 50
     Silver: 50
+
+- type: latheRecipe
+  id: SkillChipLanguageMiliran
+  result: SkillChipLanguageMiliran
+  completetime: 2
+  materials:
+    Steel: 500
+    Glass: 500
+    Plastic: 100
+    Gold: 50
+    Silver: 50

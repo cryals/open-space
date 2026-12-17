@@ -10,6 +10,9 @@ ent-LanguageKarshan = Язык
 ent-LanguageMarish = Язык
     .desc = Умение говорить на языке и понимать его.
 
+ent-LanguageMiliran = Язык
+    .desc = Умение говорить на языке и понимать его.
+
 ent-LanguageNehina = Язык
     .desc = Умение говорить на языке и понимать его.
 

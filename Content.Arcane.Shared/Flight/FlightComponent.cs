@@ -52,6 +52,9 @@ public sealed partial class FlightComponent : Component
     [AutoNetworkedField]
     public MiliraWingPose MiliraWingPose;
 
+    [AutoNetworkedField]
+    public MiliraLanding MiliraLanding;
+
     [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField, AutoNetworkedField]
     public TimeSpan MiliraWingOpeningStarted;
 

@@ -53,3 +53,10 @@
   components:
   - type: LanguageKnowledge
     languageId: Karshan
+
+- type: entity
+  parent: [BaseLanguageKnowledge]
+  id: LanguageMiliran
+  components:
+  - type: LanguageKnowledge
+    languageId: Miliran

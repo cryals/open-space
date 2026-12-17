@@ -6,9 +6,14 @@
     speaks:
     - Dwarvish
     - Karshan
+    - Miliran
     understands:
     - Dwarvish
     - Karshan
+    - Miliran
+  - type: KnowledgeGrantOnWear
+    skills:
+      LanguageMiliran: 2
   - type: TTS
     voice: Glados
   - type: ActionGrant

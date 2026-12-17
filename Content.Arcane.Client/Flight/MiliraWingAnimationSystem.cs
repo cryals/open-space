@@ -4,7 +4,6 @@ using Content.Client.Body;
 using Content.Shared.Body;
 using Content.Shared.Clothing;
 using Content.Shared.Hands;
-using Robust.Client.Animations;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Client.ResourceManagement;
@@ -18,14 +17,18 @@ namespace Content.Arcane.Client.Flight;
 /// </summary>
 public sealed partial class MiliraWingAnimationSystem : EntitySystem
 {
-    private const string AnimationKey = "MiliraWingsTransition";
+    private const string Idle = "milira_wings_idle";
+    private const string Lift = "milira_wings_lift";
+    private const string Land = "milira_wings_land";
+    private const string Fall = "milira_wings_fall";
+    private const string Fold = "milira_wings_fold";
+    private const string Unfold = "milira_wings_unfold";
     private const string MainState = "milira_wings";
     private const string BehindState = "milira_wings_behind";
 
     private static readonly ResPath OpenRsi = new("/Textures/_Arcane/Mobs/Species/Milira/wings_open.rsi");
     private static readonly ResPath FoldedRsi = new("/Textures/_Arcane/Mobs/Species/Milira/wings.rsi");
 
-    [Dependency] private AnimationPlayerSystem _animations = default!;
     [Dependency] private IResourceCache _resources = default!;
     [Dependency] private SpriteSystem _sprite = default!;
     [Dependency] private IGameTiming _timing = default!;
@@ -37,7 +40,6 @@ public sealed partial class MiliraWingAnimationSystem : EntitySystem
         SubscribeLocalEvent<HeldVisualsUpdatedEvent>(OnHeldVisualsUpdated);
         SubscribeLocalEvent<EquipmentVisualsUpdatedEvent>(OnEquipmentVisualsUpdated);
         SubscribeLocalEvent<MiliraWingAnimationComponent, OrganRemovedFromEvent>(OnOrganRemoved);
-        SubscribeLocalEvent<MiliraWingAnimationComponent, AnimationCompletedEvent>(OnAnimationCompleted);
     }
 
     private void OnLayersChanged(Entity<FlightComponent> ent, ref VisualBodyLayersChangedEvent args) =>
@@ -53,56 +55,62 @@ public sealed partial class MiliraWingAnimationSystem : EntitySystem
         Entity<SpriteComponent?> target = (ent.Owner, sprite);
         var open = ent.Comp.MiliraWingPose != MiliraWingPose.Folded;
         if (!TryGetWingLayers(target, open, out var main, out var behind))
-        {
-            // The component and its visual organ may be applied in either order.
-            _animations.Stop((ent.Owner, null), AnimationKey);
-            return;
-        }
+            return; // The visual organ and flight state may arrive in either order.
 
         main = BringForegroundForward(target, MainLayer(open), main);
         _sprite.LayerMapTryGet(target, BehindLayer(open), out behind, false);
 
-        var hadPose = TryComp<MiliraWingAnimationComponent>(ent, out var pose);
-        var wasOpen = pose?.Open == true;
-        pose ??= EnsureComp<MiliraWingAnimationComponent>(ent);
-        pose.Open = open;
-
-        if (open)
+        var next = ent.Comp.MiliraWingPose;
+        if (!TryComp<MiliraWingAnimationComponent>(ent, out var pose))
         {
-            _animations.Stop((ent.Owner, null), AnimationKey);
-            if (ent.Comp.MiliraWingPose == MiliraWingPose.Flying)
-            {
-                var sheet = _resources.GetResource<RSIResource>(OpenRsi).RSI;
-                SetLayerState(target, main, sheet, MainState, autoAnimate: true);
-                SetLayerState(target, behind, sheet, BehindState, autoAnimate: true);
-            }
-            else
-            {
-                UpdateOpenPose(ent.Comp, target, main, behind);
-            }
-            return;
+            // Entering view mid-flight must not replay takeoff or an old landing.
+            pose = EnsureComp<MiliraWingAnimationComponent>(ent);
+            pose.Pose = next;
+        }
+        else if (pose.Pose != next)
+        {
+            BeginTransition(ent.Comp, pose);
         }
 
-        var changedPose = hadPose && wasOpen;
-        if (!changedPose && !_animations.HasRunningAnimation(ent.Owner, AnimationKey))
-            return;
+        ApplyPose(ent.Comp, pose, target, main, behind);
+    }
 
-        var foldSheet = _resources.GetResource<RSIResource>(OpenRsi).RSI;
-        RSI.StateId mainState = "milira_wings_fold";
-        RSI.StateId behindState = "milira_wings_fold_behind";
-        if (!foldSheet.TryGetState(mainState, out var transition) || !foldSheet.TryGetState(behindState, out _))
-            return;
+    private void BeginTransition(FlightComponent flight, MiliraWingAnimationComponent pose)
+    {
+        var previous = pose.Pose;
+        pose.Pose = flight.MiliraWingPose;
+        var openingTime = pose.Elapsed;
+        pose.Elapsed = 0f;
+        pose.Transition = (previous, pose.Pose) switch
+        {
+            (_, MiliraWingPose.Flying) => Lift,
+            (MiliraWingPose.Flying, _) when flight.MiliraLanding == MiliraLanding.Exhausted => Fall,
+            (MiliraWingPose.Flying, _) when flight.MiliraLanding == MiliraLanding.Voluntary => Land,
+            (MiliraWingPose.Opening, MiliraWingPose.Folded) => Unfold,
+            (_, MiliraWingPose.Folded) => Fold,
+            _ => null,
+        };
 
-        SetLayerState(target, main, foldSheet, mainState, autoAnimate: false);
-        SetLayerState(target, behind, foldSheet, behindState, autoAnimate: false);
+        if (pose.Transition == Unfold)
+        {
+            // Cancelled opening retraces only the frames that were actually shown.
+            pose.Elapsed = openingTime;
+        }
+        else if (pose.Transition is Land or Fall)
+        {
+            // The first eight frames follow the flight stroke towards the top (land)
+            // or bottom (fall). Enter at the current wing height, even on the return stroke.
+            var sheet = _resources.GetResource<RSIResource>(OpenRsi).RSI;
+            var cycle = sheet[MainState].DelayCount;
+            var depth = Math.Min(pose.FlightFrame, cycle - pose.FlightFrame);
+            var skip = pose.Transition == Land ? cycle / 2 - depth : depth;
+            var transition = sheet[pose.Transition];
+            for (var i = 0; i < skip; i++)
+                pose.Elapsed += transition.GetDelay(i);
+            pose.Elapsed += 0.001f;
+        }
 
-        if (!changedPose)
-            return;
-
-        var animation = new Animation { Length = TimeSpan.FromSeconds(transition.AnimationLength) };
-        animation.AnimationTracks.Add(CreateTrack(MainLayer(false), mainState));
-        animation.AnimationTracks.Add(CreateTrack(BehindLayer(false), behindState));
-        _animations.Play(ent.Owner, animation, AnimationKey);
+        pose.FlightFrame = 0;
     }
 
     public override void FrameUpdate(float frameTime)
@@ -110,36 +118,88 @@ public sealed partial class MiliraWingAnimationSystem : EntitySystem
         var query = EntityQueryEnumerator<MiliraWingAnimationComponent, FlightComponent, SpriteComponent>();
         while (query.MoveNext(out var uid, out var pose, out var flight, out var sprite))
         {
-            if (!pose.Open || flight.MiliraWingPose != MiliraWingPose.Opening)
+            if (pose.Pose != flight.MiliraWingPose)
                 continue;
 
             Entity<SpriteComponent?> target = (uid, sprite);
-            if (TryGetWingLayers(target, true, out var main, out var behind))
-                UpdateOpenPose(flight, target, main, behind);
+            if (pose.Transition == null && pose.Pose != MiliraWingPose.Opening)
+            {
+                if (pose.Pose == MiliraWingPose.Flying &&
+                    _sprite.LayerMapTryGet(target, MainLayer(true), out var index, false))
+                    pose.FlightFrame = sprite.LayerData[index].AnimationFrame;
+                continue;
+            }
+
+            if (!TryGetWingLayers(target, pose.Open, out var main, out var behind))
+                continue;
+
+            if (pose.Transition == Unfold)
+                pose.Elapsed -= frameTime;
+            else if (pose.Transition != null)
+                pose.Elapsed += frameTime;
+
+            ApplyPose(flight, pose, target, main, behind);
         }
     }
 
-    private void UpdateOpenPose(FlightComponent flight, Entity<SpriteComponent?> target, int main, int behind)
+    private void ApplyPose(FlightComponent flight, MiliraWingAnimationComponent pose,
+        Entity<SpriteComponent?> target, int main, int behind)
     {
         var sheet = _resources.GetResource<RSIResource>(OpenRsi).RSI;
-        var progress = flight.MiliraWingPose == MiliraWingPose.Opening && flight.ActivationDelay > 0f
-            ? (float) ((_timing.CurTime - flight.MiliraWingOpeningStarted).TotalSeconds / flight.ActivationDelay)
-            : 1f;
+        while (pose.Transition is { } transition)
+        {
+            var length = sheet[transition].AnimationLength;
+            if (pose.Elapsed >= 0f && pose.Elapsed < length)
+            {
+                SetPair(target, main, behind, sheet, transition, pose.Elapsed);
+                return;
+            }
 
-        // Freeze at the last unfolding frame while grounded. Stretch opening to
-        // the authoritative do-after so pre-opening never skips part of the animation.
-        SetUnfoldFrame(target, main, sheet, "milira_wings_unfold", progress);
-        SetUnfoldFrame(target, behind, sheet, "milira_wings_unfold_behind", progress);
+            pose.Elapsed = Math.Max(0f, pose.Elapsed - length);
+            pose.Transition = transition == Land && !pose.Open ? Fold : null;
+        }
+
+        switch (pose.Pose)
+        {
+            case MiliraWingPose.Opening:
+                var progress = flight.ActivationDelay > 0f
+                    ? (float) ((_timing.CurTime - flight.MiliraWingOpeningStarted).TotalSeconds / flight.ActivationDelay)
+                    : 1f;
+                var duration = sheet[Unfold].AnimationLength;
+                pose.Elapsed = Math.Clamp(progress * duration, 0f, duration - 0.001f);
+                SetPair(target, main, behind, sheet, Unfold, pose.Elapsed);
+                break;
+            case MiliraWingPose.Open:
+                SetPair(target, main, behind, sheet, Idle);
+                break;
+            case MiliraWingPose.Flying:
+                SetPair(target, main, behind, sheet, MainState);
+                break;
+            case MiliraWingPose.Folded:
+                SetPair(target, main, behind, _resources.GetResource<RSIResource>(FoldedRsi).RSI, MainState);
+                break;
+        }
     }
 
-    private void SetUnfoldFrame(Entity<SpriteComponent?> target, int index, RSI sheet, RSI.StateId state, float progress)
+    private void SetPair(Entity<SpriteComponent?> target, int main, int behind, RSI sheet, string state, float? time = null)
     {
-        if (!sheet.TryGetState(state, out var unfold))
+        SetLayerState(target, main, sheet, state, time == null);
+        var rearState = state switch
+        {
+            Unfold => Unfold + "_behind",
+            Lift => Lift + "_behind",
+            Land => Land + "_behind",
+            Fall => Fall + "_behind",
+            Fold => Fold + "_behind",
+            Idle => Idle + "_behind",
+            _ => BehindState,
+        };
+        SetLayerState(target, behind, sheet, rearState, time == null);
+        if (time is not { } elapsed)
             return;
 
-        SetLayerState(target, index, sheet, state, autoAnimate: false);
-        var length = unfold.AnimationLength;
-        _sprite.LayerSetAnimationTime(target, index, Math.Clamp(progress * length, 0f, Math.Max(0f, length - 0.001f)));
+        _sprite.LayerSetAnimationTime(target, main, elapsed);
+        _sprite.LayerSetAnimationTime(target, behind, elapsed);
     }
 
     private void SetLayerState(Entity<SpriteComponent?> target, int index, RSI sheet, RSI.StateId state, bool autoAnimate)
@@ -202,22 +262,7 @@ public sealed partial class MiliraWingAnimationSystem : EntitySystem
         if (args.Organ.Comp.Category?.Id != "Wings")
             return;
 
-        _animations.Stop((ent.Owner, null), AnimationKey);
         RemComp<MiliraWingAnimationComponent>(ent);
-    }
-
-    private void OnAnimationCompleted(Entity<MiliraWingAnimationComponent> ent, ref AnimationCompletedEvent args)
-    {
-        if (args.Key != AnimationKey || !args.Finished || !TryComp<SpriteComponent>(ent, out var sprite))
-            return;
-
-        Entity<SpriteComponent?> target = (ent.Owner, sprite);
-        if (ent.Comp.Open || !TryGetWingLayers(target, false, out var main, out var behind))
-            return;
-
-        var sheet = _resources.GetResource<RSIResource>(FoldedRsi).RSI;
-        SetLayerState(target, main, sheet, MainState, autoAnimate: true);
-        SetLayerState(target, behind, sheet, BehindState, autoAnimate: true);
     }
 
     // VisualBodySystem maps marking layers as "<marking ID>-<RSI state>".
@@ -231,12 +276,5 @@ public sealed partial class MiliraWingAnimationSystem : EntitySystem
         var hasMain = _sprite.LayerMapTryGet(target, MainLayer(open), out main, false);
         var hasBehind = _sprite.LayerMapTryGet(target, BehindLayer(open), out behind, false);
         return hasMain && hasBehind;
-    }
-
-    private static AnimationTrackSpriteFlick CreateTrack(string layer, RSI.StateId state)
-    {
-        var track = new AnimationTrackSpriteFlick { LayerKey = layer };
-        track.KeyFrames.Add(new AnimationTrackSpriteFlick.KeyFrame(state, 0));
-        return track;
     }
 }

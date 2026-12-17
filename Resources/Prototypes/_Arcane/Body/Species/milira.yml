@@ -97,6 +97,13 @@
   id: MobMilira
   name: Urist McMilira
   components:
+  - type: LanguageSpeaker
+    speaks:
+    - TauCetiBasic
+    - Miliran
+    understands:
+    - TauCetiBasic
+    - Miliran
   - type: MovementSpeedModifier
     baseWeightlessAcceleration: 2.5
     baseWeightlessModifier: 0.75

@@ -163,6 +163,12 @@ public abstract partial class SharedFlightSystem : EntitySystem
                     Dirty(uid, movement);
                 }
 
+                // Stamina crit can interrupt flight via knockdown before the next flight update.
+                if (active)
+                    component.MiliraLanding = MiliraLanding.None;
+                else if (!gracefulStop && TryComp<StaminaComponent>(uid, out var stamina) && stamina.Critical)
+                    component.MiliraLanding = MiliraLanding.Exhausted;
+
                 if (!active && !gracefulStop)
                     SetMiliraWingsHeldOpen(component, false);
 

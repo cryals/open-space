@@ -31,3 +31,20 @@
     requires:
     - TauCetiBasic
     - Dwarvish
+
+- type: entity
+  parent: [ TranslatorPoweredBase ]
+  id: MiliranTranslator
+  name: Aelris translator
+  description: Translates speech between Aelris and Tau-Ceti Basic.
+  components:
+  - type: HandheldTranslator
+    spoken:
+    - TauCetiBasic
+    - Miliran
+    understood:
+    - TauCetiBasic
+    - Miliran
+    requires:
+    - TauCetiBasic
+    - Miliran

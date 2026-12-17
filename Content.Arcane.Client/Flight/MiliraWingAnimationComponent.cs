@@ -1,3 +1,5 @@
+using Content.Arcane.Shared.Flight;
+
 namespace Content.Arcane.Client.Flight;
 
 /// <summary>
@@ -6,5 +8,9 @@ namespace Content.Arcane.Client.Flight;
 [RegisterComponent]
 public sealed partial class MiliraWingAnimationComponent : Component
 {
-    public bool Open;
+    public MiliraWingPose Pose;
+    public bool Open => Pose != MiliraWingPose.Folded;
+    public int FlightFrame;
+    public string? Transition;
+    public float Elapsed;
 }

@@ -97,3 +97,13 @@
   - type: SkillChipModifiers
     skills:
       LanguageDwarvish: 2
+
+- type: entity
+  parent: BaseArcaneSkillChip
+  id: SkillChipLanguageMiliran
+  name: Aelris language chip
+  description: A neural language chip that allows its wearer to understand and speak Aelris.
+  components:
+  - type: SkillChipModifiers
+    skills:
+      LanguageMiliran: 2

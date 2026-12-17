@@ -5,9 +5,11 @@
     speaks:
     - Dwarvish
     - Karshan
+    - Miliran
     understands:
     - Dwarvish
     - Karshan
+    - Miliran
   - type: TTS
     voice: Glados
 

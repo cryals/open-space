@@ -220,6 +220,7 @@
   - NewKinPidginTranslator
   - KarshanTranslator
   - DwarvishTranslator
+  - MiliranTranslator
   position: -1,8
 
 - type: technology
@@ -247,4 +248,5 @@
   - XenoTranslator
   - SkillChipLanguageKarshan
   - SkillChipLanguageDwarvish
+  - SkillChipLanguageMiliran
   position: -1,9

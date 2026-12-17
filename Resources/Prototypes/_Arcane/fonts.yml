@@ -15,3 +15,7 @@
 - type: font
   id: DwarvishPixel
   path: /Fonts/_Arcane/Languages/PxPlus_IBM_VGA_8x16.ttf
+
+- type: font
+  id: LoraMedium
+  path: /Fonts/_Arcane/Languages/Lora/Lora-Medium.ttf
