@@ -1,0 +1,13 @@
+- type: construction
+  parent: BaseFurniture
+  id: ArcanePortableWhiteboard
+  graph: ArcanePortableWhiteboard
+  targetNode: board
+  conditions:
+  - !type:WhiteboardBuildSpace
+
+- type: construction
+  parent: BaseTool
+  id: ArcaneWhiteboardMarker
+  graph: ArcaneWhiteboardMarker
+  targetNode: marker

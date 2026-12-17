@@ -258,11 +258,19 @@ public sealed partial class PaintSurfaceSystem : SharedPaintSurfaceSystem
     }
 
     public override bool SetImage(Entity<PaintSurfaceComponent> ent, PaintImage image)
+        => SetImage(ent, image, preserveCanvas: false);
+
+    /// <summary>
+    /// Preserve the input generation only for internal palette maintenance or initial restoration.
+    /// </summary>
+    internal bool SetImage(Entity<PaintSurfaceComponent> ent, PaintImage image, bool preserveCanvas)
     {
         if (!base.SetImage(ent, image))
             return false;
 
         ClearUndo(ent.Owner);
+        var ev = new PaintSurfaceImageReplacedEvent(image, ent.Comp.Background, preserveCanvas);
+        RaiseLocalEvent(ent.Owner, ref ev);
         return true;
     }
 
@@ -350,3 +358,6 @@ public sealed partial class PaintSurfaceSystem : SharedPaintSurfaceSystem
         public readonly Dictionary<int, (byte Old, byte New)> Changes = new();
     }
 }
+
+[ByRefEvent]
+public readonly record struct PaintSurfaceImageReplacedEvent(PaintImage Image, Color Background, bool PreserveCanvas);

@@ -1,6 +1,7 @@
 using Content.Arcane.Shared.Paint;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
+using Robust.Shared.Map;
 using SixLabors.ImageSharp.PixelFormats;
 
 namespace Content.Arcane.Client.Paint;
@@ -66,6 +67,11 @@ public sealed partial class PaintSurfaceSystem : SharedPaintSurfaceSystem
 
     private void UpdateTexture(Entity<PaintSurfaceComponent> ent, List<int>? chunks)
     {
+        // Construction ghosts copy their sprite from a short-lived client-only prototype in nullspace.
+        // Leave that sprite static so the copy cannot keep a texture owned by the deleted prototype.
+        if (IsClientSide(ent.Owner) && Transform(ent.Owner).MapID == MapId.Nullspace)
+            return;
+
         if (ent.Comp.Image is not { } image)
             return;
 

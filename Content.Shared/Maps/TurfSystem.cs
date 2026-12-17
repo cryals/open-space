@@ -119,12 +119,16 @@ public sealed partial class TurfSystem : EntitySystem
     /// <param name="grid">Grid component</param>
     /// <param name="gridXform">Grid's transform</param>
     /// <param name="minIntersectionArea">Minimum area that must be covered for a tile to be considered blocked</param>
+    /// <param name="ignored">Entity whose own fixtures should be excluded from this query.</param> <!-- Arcane -->
     public bool IsTileBlocked(EntityUid gridUid,
         Vector2i indices,
         CollisionGroup mask,
         MapGridComponent? grid = null,
         TransformComponent? gridXform = null,
-        float minIntersectionArea = 0.1f)
+        // Arcane-Edit-Start: Allow exclusion of the entity whose footprint is being placed
+        float minIntersectionArea = 0.1f,
+        EntityUid? ignored = null)
+        // Arcane-Edit-End
     {
         if (!Resolve(gridUid, ref grid, ref gridXform))
             return false;
@@ -143,6 +147,11 @@ public sealed partial class TurfSystem : EntitySystem
         var intersectionArea = 0f;
         foreach (var ent in _entityLookup.GetEntitiesIntersecting(gridUid, worldBox, LookupFlags.Dynamic | LookupFlags.Static))
         {
+            // Arcane-Start
+            if (ent == ignored)
+                continue;
+            // Arcane-End
+
             if (!_fixtureQuery.TryGetComponent(ent, out var fixtures))
                 continue;
 
@@ -173,6 +182,19 @@ public sealed partial class TurfSystem : EntitySystem
 
         return false;
     }
+
+    // Arcane-Start
+    /// <summary>
+    /// Checks flooring and hard fixtures overlapping the tile, including fixtures originating on a different tile.
+    /// Ignore the entity being anchored when checking for other obstructions.
+    /// </summary>
+    public bool IsSturdyFloorClear(EntityCoordinates coordinates, CollisionGroup mask, EntityUid? ignored = null)
+        => TryGetTileRef(coordinates, out var tile) && IsSturdyFloorClear(tile.Value, mask, ignored);
+
+    internal bool IsSturdyFloorClear(TileRef tile, CollisionGroup mask, EntityUid? ignored)
+        => !IsSpace(tile) && GetContentTileDefinition(tile).Sturdy &&
+           !IsTileBlocked(tile.GridUid, tile.GridIndices, mask, ignored: ignored);
+    // Arcane-End
 
     /// <summary>
     /// Returns whether a tile is considered to be space or directly exposed to space.

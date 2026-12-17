@@ -1,0 +1,35 @@
+- type: constructionGraph
+  id: ArcanePortableWhiteboard
+  start: start
+  graph:
+  - node: start
+    actions:
+    - !type:DestroyEntity {}
+    edges:
+    - to: board
+      completed:
+      - !type:SnapToGrid {}
+      steps:
+      - material: MetalRod
+        amount: 4
+        doAfter: 1
+      - material: Plastic
+        amount: 5
+        doAfter: 1
+  - node: board
+    entity: ArcanePortableWhiteboard
+    edges:
+    - to: start
+      conditions:
+      - !type:EntityAnchored
+        anchored: false
+      completed:
+      - !type:SpawnPrototype
+        prototype: PartRodMetal1
+        amount: 4
+      - !type:SpawnPrototype
+        prototype: SheetPlastic1
+        amount: 5
+      steps:
+      - tool: Screwing
+        doAfter: 2

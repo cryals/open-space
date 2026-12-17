@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "KingOfThePing; single world-board state extracted unchanged from icons/obj/whiteboard.dmi in Aurorastation/Aurora.3 PR 22133, merge 3043bf536d4a58912e637c4c8a7e8c8938f565c7. https://github.com/Aurorastation/Aurora.3/blob/3043bf536d4a58912e637c4c8a7e8c8938f565c7/icons/obj/whiteboard.dmi",
+  "size": { "x": 64, "y": 32 },
+  "states": [{ "name": "board" }]
+}

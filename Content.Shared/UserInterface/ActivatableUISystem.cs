@@ -208,7 +208,7 @@ public sealed partial class ActivatableUISystem : EntitySystem
         if (key == null || !_uiSystem.HasUi(uiEntity, key))
             return false;
 
-        if (_uiSystem.IsUiOpen(uiEntity, key, user))
+        if (!aui.ReopenOnInteraction && _uiSystem.IsUiOpen(uiEntity, key, user)) // Arcane-Edit: IsUiOpen > !ReopenOnInteraction && IsUiOpen
         {
             _uiSystem.CloseUi(uiEntity, key, user);
             return true;

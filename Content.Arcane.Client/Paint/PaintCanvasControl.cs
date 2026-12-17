@@ -10,11 +10,13 @@ public sealed class PaintCanvasControl : Control
 {
     private static readonly Color BackdropColor = Color.FromHex("#1b1b1e");
     private static readonly Color BorderColor = Color.FromHex("#5a5a66");
+    private static readonly Color GridColor = Color.FromHex("#27374330");
     private static readonly Color CursorColor = Color.FromHex("#ffffffaa");
 
     public Texture? Texture;
     public Vector2i ImageSize = new(64, 64);
     public bool Interactive = true;
+    public bool ShowGrid;
 
     public event Action<Vector2i>? StrokeStarted;
     public event Action<Vector2i>? StrokeMoved;
@@ -73,12 +75,27 @@ public sealed class PaintCanvasControl : Control
         if (Texture != null)
             handle.DrawTextureRect(Texture, rect);
 
+        var pixel = rect.Size / new Vector2(ImageSize.X, ImageSize.Y);
+        if (ShowGrid && pixel.X >= 3f && pixel.Y >= 3f)
+        {
+            for (var x = 1; x < ImageSize.X; x++)
+            {
+                var column = rect.Left + x * pixel.X;
+                handle.DrawLine(new Vector2(column, rect.Top), new Vector2(column, rect.Bottom), GridColor);
+            }
+
+            for (var y = 1; y < ImageSize.Y; y++)
+            {
+                var row = rect.Top + y * pixel.Y;
+                handle.DrawLine(new Vector2(rect.Left, row), new Vector2(rect.Right, row), GridColor);
+            }
+        }
+
         handle.DrawRect(rect, BorderColor, false);
 
         if (!Interactive || _hover is not { } hover)
             return;
 
-        var pixel = rect.Size / new Vector2(ImageSize.X, ImageSize.Y);
         var origin = rect.TopLeft + new Vector2(hover.X, hover.Y) * pixel;
         foreach (var (from, to) in _outline)
         {

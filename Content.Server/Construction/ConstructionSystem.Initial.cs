@@ -24,6 +24,7 @@ using Robust.Shared.Containers;
 using Robust.Shared.Map;
 using Robust.Shared.Player;
 using Robust.Shared.Timing;
+using Content.Shared.Construction.Conditions; // Arcane
 
 namespace Content.Server.Construction
 {
@@ -109,7 +110,10 @@ namespace Content.Server.Construction
             ConstructionGraphEdge edge,
             ConstructionGraphNode targetNode,
             EntityCoordinates coords,
-            Angle angle = default)
+            // Arcane-Edit-Start: Allow placement conditions to opt in to a final check.
+            Angle angle = default,
+            IReadOnlyList<IConstructionCondition>? placementConditions = null)
+            // Arcane-Edit-End
         {
             // We need a place to hold our construction items!
             var container = _container.EnsureContainer<Container>(user, materialContainer, out var existed);
@@ -304,6 +308,21 @@ namespace Content.Server.Construction
                 }
             // Arcane-End
             }
+
+            // Arcane-Start
+            if (placementConditions != null)
+            {
+                foreach (var condition in placementConditions)
+                {
+                    if (!condition.RecheckOnCompletion || condition.Condition(user, coords, angle.GetCardinalDir()))
+                        continue;
+
+                    _popup.PopupEntity(Loc.GetString("construction-system-cannot-start"), user, user);
+                    FailCleanup();
+                    return null;
+                }
+            }
+            // Arcane-End
 
             var newEntityProto = graph.Nodes[edge.Target].Entity.GetId(null, user, new(EntityManager));
             var newEntity = SpawnAttachedTo(newEntityProto, coords, rotation: angle);
@@ -539,9 +558,10 @@ namespace Content.Server.Construction
             if (senderSession != null && !TryComp(user, out hands))
                 return false;
 
+            var placementAngle = constructionPrototype.CanRotate ? angle : Angle.Zero; // Arcane
             foreach (var condition in constructionPrototype.Conditions)
             {
-                if (!condition.Condition(user, location, angle.GetCardinalDir()))
+                if (!condition.Condition(user, location, placementAngle.GetCardinalDir())) // Arcane-Edit: angle > placementAngle
                 {
                     Cleanup();
                     return false;
@@ -628,7 +648,7 @@ namespace Content.Server.Construction
                     edge,
                     targetNode,
                     location,
-                    constructionPrototype.CanRotate ? angle : Angle.Zero) is not {Valid: true} structure)
+                    placementAngle, constructionPrototype.Conditions) is not {Valid: true} structure) // Arcane-Edit: Pass final facing and placement conditions
             {
                 Cleanup();
                 return false;

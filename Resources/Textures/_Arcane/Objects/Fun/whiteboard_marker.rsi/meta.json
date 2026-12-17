@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Red recolor of the ordinary pen and its in-hand states from Arcane Resources/Textures/Objects/Misc/pens.rsi (source revision 7e76ae7197668d1c3d527731292f5b0a0c0c2730). Original pen sprites from tgstation, https://github.com/tgstation/tgstation/commit/e1142f20f5e4661cb6845cfcf2dd69f864d67432.",
+  "size": { "x": 32, "y": 32 },
+  "states": [
+    { "name": "marker" },
+    { "name": "marker-inhand-left", "directions": 4 },
+    { "name": "marker-inhand-right", "directions": 4 }
+  ]
+}

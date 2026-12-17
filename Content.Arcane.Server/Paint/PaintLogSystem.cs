@@ -53,6 +53,40 @@ public sealed partial class PaintLogSystem : EntitySystem
         Commit(ref handler, image, LogImpact.Low);
     }
 
+    /// <summary>
+    /// Logs changed pixels and the image before the first erase in the session.
+    /// </summary>
+    internal void LogWhiteboardPixelErase(EntityUid board, EntityUid user, int pixels, PaintImage image)
+    {
+        var handler = new LogStringHandler(40, 3, _adminLog, out var enabled);
+        if (!enabled)
+            return;
+
+        handler.AppendFormatted(ToPrettyString(user), "user");
+        handler.AppendLiteral(" erased ");
+        handler.AppendFormatted(pixels, "pixels");
+        handler.AppendLiteral(" whiteboard pixels on ");
+        handler.AppendFormatted(ToPrettyString(board), "surface");
+        handler.AppendLiteral("; previous drawing");
+        Commit(ref handler, image, LogImpact.Low);
+    }
+
+    /// <summary>
+    /// Logs a full wipe with the last image still visible before the rag was used.
+    /// </summary>
+    internal void LogWhiteboardErased(EntityUid board, EntityUid user, PaintImage beforeWipe)
+    {
+        var handler = new LogStringHandler(32, 2, _adminLog, out var enabled);
+        if (!enabled)
+            return;
+
+        handler.AppendFormatted(ToPrettyString(user), "user");
+        handler.AppendLiteral(" wiped whiteboard ");
+        handler.AppendFormatted(ToPrettyString(board), "surface");
+        handler.AppendLiteral("; previous drawing");
+        Commit(ref handler, beforeWipe, LogImpact.Low);
+    }
+
     public void LogFinished(EntityUid surface, EntityUid user, string title, PaintImage image)
     {
         var handler = new LogStringHandler(40, 2, _adminLog, out var enabled);

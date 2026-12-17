@@ -22,6 +22,14 @@ namespace Content.Shared.Construction.Components
         /// </summary>
         [DataField]
         public float Delay = 1f;
+
+        // Arcane-Start
+        /// <summary>
+        /// Additional tile, relative to the snapped origin and facing, that must have clear, sturdy flooring.
+        /// </summary>
+        [DataField]
+        public Vector2i? AdditionalAnchorTile { get; private set; }
+        // Arcane-End
     }
 
     [Flags]
