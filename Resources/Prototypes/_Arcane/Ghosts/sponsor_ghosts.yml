@@ -131,3 +131,75 @@
     layers:
     - state: cat_ghost
       shader: unshaded
+
+- type: customGhost
+  parent: ArcaneSponsorGhost
+  id: sponsorRaven
+  entity: MobObserverSponsorRaven
+  name: custom-ghost-sponsor-raven-name
+  description: custom-ghost-sponsor-raven-desc
+
+- type: entity
+  parent: MobObserver
+  id: MobObserverSponsorRaven
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _Arcane/Ghosts/sponsor/raven.rsi
+    layers:
+    - state: raven
+      shader: unshaded
+
+- type: customGhost
+  parent: ArcaneSponsorGhost
+  id: sponsorKitten
+  entity: MobObserverSponsorKitten
+  name: custom-ghost-sponsor-kitten-name
+  description: custom-ghost-sponsor-kitten-desc
+
+- type: entity
+  parent: MobObserver
+  id: MobObserverSponsorKitten
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _Arcane/Ghosts/sponsor/kitten.rsi
+    layers:
+    - state: kitten
+      shader: unshaded
+
+- type: customGhost
+  parent: ArcaneSponsorGhost
+  id: sponsorFox
+  entity: MobObserverSponsorFox
+  name: custom-ghost-sponsor-fox-name
+  description: custom-ghost-sponsor-fox-desc
+
+- type: entity
+  parent: MobObserver
+  id: MobObserverSponsorFox
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _Arcane/Ghosts/sponsor/fox.rsi
+    layers:
+    - state: fox
+      shader: unshaded
+
+- type: customGhost
+  parent: ArcaneSponsorGhost
+  id: sponsorBat
+  entity: MobObserverSponsorBat
+  name: custom-ghost-sponsor-bat-name
+  description: custom-ghost-sponsor-bat-desc
+
+- type: entity
+  parent: MobObserver
+  id: MobObserverSponsorBat
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _Arcane/Ghosts/sponsor/bat.rsi
+    layers:
+    - state: bat
+      shader: unshaded
