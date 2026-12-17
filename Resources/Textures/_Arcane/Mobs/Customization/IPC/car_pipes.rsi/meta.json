@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Made by NeGhostea (Discord)",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "car_pipes_hands",
+      "directions": 4
+    },
+    {
+      "name": "car_pipes_legs",
+      "directions": 4
+    },
+    {
+      "name": "car_pipes_hands_left",
+      "directions": 4
+    },
+    {
+      "name": "car_pipes_hands_right",
+      "directions": 4
+    },
+    {
+      "name": "car_pipes_legs_left",
+      "directions": 4
+    },
+    {
+      "name": "car_pipes_legs_right",
+      "directions": 4
+    }
+  ]
+}

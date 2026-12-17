@@ -222,3 +222,8 @@ marking-WingsRoboticRGB = Крылья с RGB-подсветкой
 marking-WingsMinimalistic = Минималистичные крылья
 marking-WingsMinimalistic-minimalistic_base = Каркас
 marking-WingsMinimalistic-minimalistic_light = Подсветка
+
+marking-IPCCarPipesHands = Машинные трубы — руки
+marking-IPCCarPipesHands-car_pipes_hands = Цвет труб
+marking-IPCCarPipesLegs = Машинные трубы — ноги
+marking-IPCCarPipesLegs-car_pipes_legs = Цвет труб

@@ -1780,3 +1780,29 @@
       state: r_eye
     - sprite: _Arcane/Mobs/Customization/IPC/android_default.rsi
       state: l_eye
+
+- type: marking
+  id: IPCCarPipesHands
+  bodyPart: Overlay
+  groupWhitelist: [ IPC ]
+  coloring:
+    default:
+      type:
+        !type:SimpleColoring
+        color: "#FFFFFF"
+  sprites:
+    - sprite: _Arcane/Mobs/Customization/IPC/car_pipes.rsi
+      state: car_pipes_hands
+
+- type: marking
+  id: IPCCarPipesLegs
+  bodyPart: Overlay
+  groupWhitelist: [ IPC ]
+  coloring:
+    default:
+      type:
+        !type:SimpleColoring
+        color: "#FFFFFF"
+  sprites:
+    - sprite: _Arcane/Mobs/Customization/IPC/car_pipes.rsi
+      state: car_pipes_legs
