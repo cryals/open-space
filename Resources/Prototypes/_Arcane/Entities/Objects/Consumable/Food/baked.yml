@@ -1,0 +1,20 @@
+- type: entity
+  parent: FoodBakedBase
+  id: FoodBakedWaffleHoney
+  name: honey waffle
+  description: A delicious waffle with honey. Mmm, tasty!
+  components:
+  - type: FlavorProfile
+    flavors:
+    - sweet
+    - honey
+  - type: Sprite
+    sprite: _Arcane/Objects/Consumable/Food/honey_waffle.rsi
+    state: waffle_honey
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 10
+      - ReagentId: Sugar
+        Quantity: 5

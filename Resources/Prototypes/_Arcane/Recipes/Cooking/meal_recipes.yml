@@ -110,3 +110,16 @@
   solids:
     FoodTofuSlice: 2
     FoodBowlBig: 1
+
+- type: microwaveMealRecipe
+  id: RecipeWaffleHoney
+  name: microwave-recipe-waffle-honey
+  result: FoodBakedWaffleHoney
+  time: 10
+  group: Breakfast
+  reagents:
+    Flour: 5
+    Milk: 5
+    Egg: 6
+    SodaWater: 5
+    Sugar: 5
