@@ -18,6 +18,8 @@ namespace Content.Client.IconSmoothing;
 [Access(typeof(IconSmoothSystem))]
 public sealed partial class IconSmoothComponent : Component
 {
+    internal bool SpriteUpdateQueued; // Arcane
+
     [DataField]
     public bool Enabled = true;
 

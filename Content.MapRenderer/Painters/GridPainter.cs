@@ -117,7 +117,7 @@ namespace Content.MapRenderer.Painters
                 {
                     foreach (var chunk in comp.ChunkCollection.ChunkCollection.Values)
                     {
-                        foreach (var decal in chunk.Decals)
+                        foreach (var decal in chunk) // Arcane-Edit: chunk.Decals > chunk
                         {
                             var (x, y) = TransformLocalPosition(decal.Coordinates, grid);
                             decals.GetOrNew(uid).Add(new DecalData(decal, x, y));

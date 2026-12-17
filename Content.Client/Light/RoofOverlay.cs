@@ -52,12 +52,14 @@ public sealed partial class RoofOverlay : Overlay
 
         var worldHandle = args.WorldHandle;
         var lightoverlay = _overlay.GetOverlay<BeforeLightTargetOverlay>();
-        var lightRes = lightoverlay.GetCachedForViewport(args.Viewport);
+        if (lightoverlay.GetReadyResources(args.Viewport) is not { } lightRes) // Arcane-Edit: Require cached resources > Skip when the light target is not ready
+            return; // Arcane
         var bounds = lightoverlay.EnlargedBounds;
         var target = lightRes.EnlargedLightTarget;
 
         _grids.Clear();
         _mapSystem.FindGridsIntersecting(args.MapId, bounds, ref _grids, approx: true, includeMap: true);
+        var singleGrid = _grids.Count == 1; // Arcane
         var lightScale = viewport.LightRenderTarget.Size / (Vector2) viewport.Size;
         var scale = viewport.RenderScale / (Vector2.One / lightScale);
 
@@ -78,8 +80,16 @@ public sealed partial class RoofOverlay : Overlay
 
                     worldHandle.SetTransform(matty);
 
-                    var tileEnumerator = _mapSystem.GetTilesIntersecting(grid.Owner, grid, bounds);
+                    var localBounds = _xformSystem.GetInvWorldMatrix(grid.Owner).TransformBox(bounds); // Arcane
+                    var tileEnumerator = _mapSystem.GetLocalTilesIntersecting(grid.Owner, grid, localBounds); // Arcane-Edit: World-space tile query > Reuse local query bounds
                     var color = roof.Color;
+                    // Arcane-Start: Verify full coverage using the same tile query.
+                    var opaqueBlack = color.R == 0f && color.G == 0f && color.B == 0f && color.A == 1f && worldHandle.Modulate.A == 1f;
+                    var tilesInBounds = singleGrid && opaqueBlack
+                        ? GetCoverageTileCount(matty, target.Size, grid.Comp.TileSize, localBounds)
+                        : -1;
+                    var tilesDrawn = 0;
+                    // Arcane-End
 
                     while (tileEnumerator.MoveNext(out var tileRef))
                     {
@@ -88,7 +98,13 @@ public sealed partial class RoofOverlay : Overlay
 
                         var local = _lookup.GetLocalBounds(tileRef, grid.Comp.TileSize);
                         worldHandle.DrawRect(local, color);
+                        tilesDrawn++; // Arcane
                     }
+
+                    // Arcane-Start: A fully covered target is uniform.
+                    if (tilesDrawn > 0)
+                        lightRes.RequiresLightBlur = tilesDrawn != tilesInBounds;
+                    // Arcane-End
 
                     // Don't need it for the next stage.
                     _grids.RemoveAt(i);
@@ -129,10 +145,43 @@ public sealed partial class RoofOverlay : Overlay
 
                         var local = _lookup.GetLocalBounds(tileRef, grid.Comp.TileSize);
                         worldHandle.DrawRect(local, color.Value);
+                        lightRes.RequiresLightBlur = true; // Arcane
                     }
                 }
             }, null);
 
         worldHandle.SetTransform(Matrix3x2.Identity);
     }
+
+    // Arcane-Start
+    private static long GetCoverageTileCount(Matrix3x2 gridToTarget, Vector2i size, ushort tileSize,
+        Box2 localBounds)
+    {
+        // Match the tile query's unit tile bounds. Unusual scales or rotations keep the blur.
+        if (tileSize != 1 || gridToTarget.M12 != 0f || gridToTarget.M21 != 0f ||
+            !Matrix3x2.Invert(gridToTarget, out var targetToGrid))
+            return -1;
+
+        var padding = Vector2.One;
+        var a = Vector2.Transform(-padding, targetToGrid);
+        var b = Vector2.Transform((Vector2) size + padding, targetToGrid);
+        if (!float.IsFinite(a.X) || !float.IsFinite(a.Y) || !float.IsFinite(b.X) || !float.IsFinite(b.Y))
+            return -1;
+
+        var left = MathF.Floor(localBounds.Left);
+        var bottom = MathF.Floor(localBounds.Bottom);
+        var right = MathF.Ceiling(localBounds.Right);
+        var top = MathF.Ceiling(localBounds.Top);
+        var low = Vector2.Min(a, b);
+        var high = Vector2.Max(a, b);
+        // Keep the entire padded target inside the tiles submitted by the existing query.
+        const int exactLimit = 1 << 22;
+        if (!float.IsFinite(left) || !float.IsFinite(bottom) || !float.IsFinite(right) || !float.IsFinite(top) ||
+            left < -exactLimit || bottom < -exactLimit || right > exactLimit || top > exactLimit ||
+            !(left <= low.X && bottom <= low.Y && right > high.X && top > high.Y))
+            return -1;
+
+        return ((long) right - (long) left) * ((long) top - (long) bottom);
+    }
+    // Arcane-End
 }

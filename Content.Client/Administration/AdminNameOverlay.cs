@@ -115,7 +115,7 @@ internal sealed class AdminNameOverlay : Overlay
         var colorDisconnected = Color.White;
         var uiScale = _userInterfaceManager.RootControl.UIScale;
         var lineoffset = new Vector2(0f, 14f) * uiScale;
-        var drawnOverlays = new List<(Vector2,Vector2)>() ; // A saved list of the overlays already drawn
+        var drawnOverlays = new List<(Vector2 ScreenCenter, Vector2 MapCenter, Vector2 Offset)>(); // Arcane-Edit: Screen center and offset > Also store map center
 
         // Get all player positions before drawing overlays, so they can be sorted before iteration
         var sortable = new List<(PlayerInfo, Box2, EntityUid, Vector2)>();
@@ -181,24 +181,29 @@ internal sealed class AdminNameOverlay : Overlay
 
             // If the new overlay text block is within merge distance of any previous ones
             // merge them into a stack so they don't hide each other
-            var stack = drawnOverlays.FindAll(x =>
-                Vector2.Distance(_eyeManager.ScreenToMap(x.Item1).Position, aabb.Center) <= _overlayMergeDistance);
-            if (stack.Count > 0)
+            // Arcane-Edit-Start: Preserve the first stack root and offset order without allocating a match list.
+            var stackCount = 0;
+            var mapCenter = Vector2.Zero;
+            foreach (var previous in drawnOverlays)
             {
-                screenCoordinates = stack.First().Item1 + centerOffset;
-                // Replacing this overlay's coordinates for the later save with the stack root's coordinates
-                // so that other overlays don't try to stack to these coordinates
-                screenCoordinatesCenter = stack.First().Item1;
+                if (!(Vector2.Distance(previous.MapCenter, aabb.Center) <= _overlayMergeDistance))
+                    continue;
 
-                var i = 1;
-                foreach (var s in stack)
+                if (stackCount == 0)
                 {
-                    // additional entries after maximum stack size is reached will be drawn over the last entry
-                    if (i <= _overlayStackMax - 1)
-                        currentOffset = lineoffset + s.Item2 ;
-                    i++;
+                    screenCoordinatesCenter = previous.ScreenCenter;
+                    screenCoordinates = screenCoordinatesCenter + centerOffset;
+                    mapCenter = previous.MapCenter;
                 }
+
+                stackCount++;
+                if (stackCount <= _overlayStackMax - 1)
+                    currentOffset = lineoffset + previous.Offset;
             }
+
+            if (stackCount == 0)
+                mapCenter = _eyeManager.ScreenToMap(screenCoordinatesCenter).Position;
+            // Arcane-Edit-End
 
             var color = Color.Aquamarine;
 
@@ -293,7 +298,7 @@ internal sealed class AdminNameOverlay : Overlay
             currentOffset += lineoffset;
 
             //Save the coordinates and size of the text block, for stack merge check
-            drawnOverlays.Add((screenCoordinatesCenter, currentOffset));
+            drawnOverlays.Add((screenCoordinatesCenter, mapCenter, currentOffset)); // Arcane-Edit: Screen center and offset > Also store map center
         }
     }
 

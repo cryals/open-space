@@ -130,11 +130,17 @@ public sealed partial class InstrumentBoundUserInterface : BoundUserInterface
         _inputSource.OpenInputRequest -= OnOpenInputRequest;
         _inputSource.CloseInputRequest -= OnCloseInputRequest;
 
-        if (!EntMan.TryGetComponent(Owner, out InstrumentComponent? instrument))
-            return;
+        // Arcane-Edit-Start: Stop callbacks into closed controls even if the owner was already removed.
+        _instruments.OnChannelsUpdated -= OnChannelsUpdated;
+        _channelsControl.ChannelsUpdateRequest -= OnChannelsUpdateRequest;
+        _channelsControl.SwitchFilteredChannel -= OnSwitchFilteredChannel;
+        _minVolumeControl.MinVolumeChanged -= OnMinVolumeChanged;
+        _fileSource.StopObservingCollection();
+        _midiCollectionUtilsControl.StopObservingCollection();
 
-        _fileSource.Instrument = (Owner, instrument);
-        instrument.OnMidiPlaybackEnded -= OnMidiPlaybackEnded;
+        if (_fileSource.Instrument.Comp is { } instrument)
+            instrument.OnMidiPlaybackEnded -= OnMidiPlaybackEnded;
+        // Arcane-Edit-End
     }
 
     private void OnSwitchFilteredChannel(int channelIndex, bool state)

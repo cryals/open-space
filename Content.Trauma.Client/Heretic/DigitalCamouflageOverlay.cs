@@ -56,6 +56,11 @@ public sealed partial class DigitalCamouflageOverlay : Overlay
             return;
         }
 
+        // Arcane-Start: The camera event is only cancelled by digital camouflage, including relayed clothing.
+        if (_entMan.Count<DigitalCamouflageComponent>() == 0)
+            return;
+        // Arcane-End
+
         var query = _entMan.EntityQueryEnumerator<SpriteComponent>();
         while (query.MoveNext(out var uid, out var sprite))
         {

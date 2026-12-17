@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+/* // Arcane-Edit-Start
 using System.Linq;
+*/ // Arcane-Edit-End
 using Content.Goobstation.Shared.Overlays;
 using Content.Shared.Body;
 using Content.Shared.Stealth.Components;
@@ -29,10 +31,12 @@ public sealed partial class ThermalVisionOverlay : Overlay
     private static readonly ProtoId<ShaderPrototype> ThermalShader = "ThermalVision";
 
     private readonly List<ThermalVisionRenderEntry> _entries = [];
+    private readonly HashSet<EntityUid> _queuedEntities = []; // Arcane
 
     private EntityUid? _lightEntity;
 
     private readonly ShaderInstance _thermalShader;
+    private readonly SpriteComponent.PostShaderEntry[] _thermalPostShaders; // Arcane
 
     public float LightRadius;
 
@@ -50,6 +54,7 @@ public sealed partial class ThermalVisionOverlay : Overlay
         ZIndex = -1;
 
         _thermalShader = _proto.Index(ThermalShader).InstanceUnique();
+        _thermalPostShaders = new[] { new SpriteComponent.PostShaderEntry(ThermalShader, _thermalShader) }; // Arcane
     }
 
     // Arcane-Start: Auxiliary viewports must not use the local player's thermal vision.
@@ -95,6 +100,7 @@ public sealed partial class ThermalVisionOverlay : Overlay
         var eyeRot = eye.Rotation;
 
         _entries.Clear();
+        _queuedEntities.Clear(); // Arcane
         var entities = _entity.EntityQueryEnumerator<BodyComponent, SpriteComponent, TransformComponent>();
         while (entities.MoveNext(out var uid, out var body, out var sprite, out var xform))
         {
@@ -115,7 +121,7 @@ public sealed partial class ThermalVisionOverlay : Overlay
                 }
             }
 
-            if (_entries.Any(e => e.Ent.Owner == entity))
+            if (!_queuedEntities.Add(entity)) // Arcane-Edit: Linear duplicate scan > per-pass set; keep the list in draw order
                 continue;
 
             _entries.Add(new ThermalVisionRenderEntry((entity, sprite, xform), mapId, eyeRot));
@@ -141,17 +147,14 @@ public sealed partial class ThermalVisionOverlay : Overlay
         if (xform.MapID != map || !CanSee(uid, sprite))
             return;
 
-        var position = _transform.GetWorldPosition(xform);
-        var rotation = _transform.GetWorldRotation(xform);
+        var (position, rotation) = _transform.GetWorldPositionRotation(xform); // Arcane-Edit: Separate transform walks > one walk
 
-        List<SpriteComponent.PostShaderEntry>? entries = null;
+        // Arcane-Edit-Start: All thermal sprites use the same post-shader entry.
         if (useShader)
-        {
             _thermalShader.SetParameter("color", color.WithAlpha(alpha));
-            entries = new() { new SpriteComponent.PostShaderEntry(ThermalShader, _thermalShader) };
-        }
 
-        _sprite.RenderSprite((uid, sprite), handle, eyeRot, rotation, position, entries);
+        _sprite.RenderSprite((uid, sprite), handle, eyeRot, rotation, position, useShader ? _thermalPostShaders : null);
+        // Arcane-Edit-End
     }
 
     private bool CanSee(EntityUid uid, SpriteComponent sprite)

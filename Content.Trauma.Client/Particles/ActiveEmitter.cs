@@ -135,15 +135,11 @@ public sealed class ActiveEmitter
     /// </summary>
     public readonly Queue<ParticleData> FreePool = new();
 
-    public bool HasLiveParticles()
-    {
-        foreach (var p in Particles)
-        {
-            if (p.Alive)
-                return true;
-        }
-        return false;
-    }
+    internal int LiveParticleCount => Particles.Count - FreePool.Count; // Arcane
+
+    // Arcane-Edit-Start: Dead slots are always in the free pool.
+    public bool HasLiveParticles() => LiveParticleCount > 0;
+    // Arcane-Edit-End
 
     #endregion
 }

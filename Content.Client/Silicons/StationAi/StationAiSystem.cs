@@ -63,6 +63,7 @@ public sealed partial class StationAiSystem : SharedStationAiSystem
             return;
 
         _overlayMgr.RemoveOverlay(_overlay);
+        _overlay.Dispose(); // Arcane
         _overlay = null;
     }
 
@@ -90,6 +91,6 @@ public sealed partial class StationAiSystem : SharedStationAiSystem
     public override void Shutdown()
     {
         base.Shutdown();
-        _overlayMgr.RemoveOverlay<StationAiOverlay>();
+        RemoveOverlay(); // Arcane-Edit: Unregister overlay by type > Unregister and dispose the owned instance
     }
 }

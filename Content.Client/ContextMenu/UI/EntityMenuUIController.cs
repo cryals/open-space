@@ -223,6 +223,17 @@ namespace Content.Client.ContextMenu.UI
 
             _entityManager.TryGetComponent(player, out ExaminerComponent? examiner);
 
+            // Arcane-Start: Keep the examiner filter's allocation out of the closed-menu path.
+            PruneVisibleEntities(player, visibility, examiner);
+        }
+
+        private void PruneVisibleEntities(EntityUid player, MenuVisibility visibility, ExaminerComponent? examiner)
+        {
+            var contextTarget = EntityUid.Invalid;
+            // CanExamine consumes the filter synchronously, so the target can be updated for each item.
+            Content.Shared.Interaction.SharedInteractionSystem.Ignored? ignoreContextTargets = null;
+            // Arcane-End
+
             foreach (var entity in Elements.Keys.ToList())
             {
                 if (!_xformQuery.TryGetComponent(entity, out var xform))
@@ -245,7 +256,11 @@ namespace Content.Client.ContextMenu.UI
 
                 var pos = new MapCoordinates(_xform.GetWorldPosition(xform, _xformQuery), xform.MapID);
 
-                if (!_examineSystem.CanExamine(player, pos, e => e == player || e == entity, entity, examiner))
+                // Arcane-Start: Reuse the synchronous examine filter while processing the open menu.
+                contextTarget = entity;
+                ignoreContextTargets ??= e => e == player || e == contextTarget;
+                // Arcane-End
+                if (!_examineSystem.CanExamine(player, pos, ignoreContextTargets, entity, examiner)) // Arcane-Edit: Per-item filter > Reused filter
                     RemoveEntity(entity);
             }
         }

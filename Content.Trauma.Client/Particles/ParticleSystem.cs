@@ -322,11 +322,9 @@ public sealed partial class ParticleSystem : EntitySystem
 
             if (inView)
             {
-                foreach (var p in emitter.Particles)
-                {
-                    if (p.Alive)
-                        remainingBudget--;
-                }
+                // Arcane-Edit-Start: Count the same pre-tick live particles without rescanning the pool.
+                remainingBudget -= emitter.LiveParticleCount;
+                // Arcane-Edit-End
                 TickEmitter(emitter, frameTime, eyeAngle, ref remainingBudget, ageCheck);
             }
 
@@ -522,7 +520,7 @@ public sealed partial class ParticleSystem : EntitySystem
                 continue;
 
             liveCount++;
-            p.Age += TimeSpan.FromSeconds(dt);
+            p.Age += ageCheck; // Arcane-Edit: Convert dt for each particle > reuse the frame delta
 
             if (p.Age >= p.Lifetime)
             {

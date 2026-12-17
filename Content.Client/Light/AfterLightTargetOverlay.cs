@@ -30,7 +30,8 @@ public sealed partial class AfterLightTargetOverlay : Overlay
             return;
 
         var lightOverlay = _overlay.GetOverlay<BeforeLightTargetOverlay>();
-        var lightRes = lightOverlay.GetCachedForViewport(args.Viewport);
+        if (lightOverlay.GetReadyResources(args.Viewport) is not { } lightRes) // Arcane-Edit: Require cached resources > Skip when the light target is not ready
+            return; // Arcane
         var bounds = args.WorldBounds;
 
         // at 1-1 render scale it's mostly fine but at 4x4 it's way too fkn big

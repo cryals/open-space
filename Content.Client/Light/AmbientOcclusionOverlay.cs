@@ -96,6 +96,8 @@ public sealed partial class AmbientOcclusionOverlay : Overlay
             res.AOBlurBuffer = _clyde.CreateRenderTarget(aoSize, new RenderTargetFormatParameters(RenderTargetColorFormat.Rgba8Srgb), new TextureSampleParameters { Filter = true }, name: "ambient-occlusion-blur-target"); // Arcane-Edit: no sample parameters > linear filtering
         }
 
+        var hasOccluderPolygons = false; // Arcane
+
         // Draw the texture data to the texture.
         args.WorldHandle.RenderInRenderTarget(res.AOTarget,
             () =>
@@ -111,10 +113,14 @@ public sealed partial class AmbientOcclusionOverlay : Overlay
                     return true;
                 }, mapId, expandedBounds);
 
+                hasOccluderPolygons = _aoVertices.Count != 0; // Arcane: An intermediate flush is always followed by another polygon.
                 FlushAmbientOcclusionPolygons(worldHandle);
             }, Color.Transparent);
 
-        _clyde.BlurRenderTarget(viewport, res.AOTarget, res.AOBlurBuffer, viewport.Eye!, BlurMultiplier);
+        // Arcane-Edit-Start: Blurring a uniformly cleared mask has no effect.
+        if (hasOccluderPolygons)
+            _clyde.BlurRenderTarget(viewport, res.AOTarget, res.AOBlurBuffer, viewport.Eye!, BlurMultiplier);
+        // Arcane-Edit-End
 
         // Draw the stencil texture to depth buffer.
         var stencil = _gridStencil.GetNonSpaceStencil(args);

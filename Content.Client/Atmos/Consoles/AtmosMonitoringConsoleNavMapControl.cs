@@ -26,6 +26,11 @@ public sealed partial class AtmosMonitoringConsoleNavMapControl : NavMapControl
     private readonly Color _unfocusedPipeNetColor = Color.DimGray;
 
     private List<AtmosMonitoringConsoleLine> _atmosPipeNetwork = new();
+    // Arcane-Start: Keep the last projected pipe geometry for draws with an unchanged map view.
+    private (Vector2 Offset, float Scale, Vector2 Midpoint, bool ThinLines)? _pipeView;
+    private readonly Dictionary<Color, ValueList<Vector2>> _pipeVertices = new();
+    // Arcane-End
+
     private Dictionary<Color, Color> _sRGBLookUp = new Dictionary<Color, Color>();
 
     // Look up tables for merging continuous lines. Indexed by line color
@@ -50,6 +55,7 @@ public sealed partial class AtmosMonitoringConsoleNavMapControl : NavMapControl
             return;
 
         _atmosPipeNetwork = GetDecodedAtmosPipeChunks(console.AtmosPipeChunks, grid);
+        _pipeView = null; // Arcane
     }
 
     private void DrawAllPipeNetworks(DrawingHandleScreen handle)
@@ -67,58 +73,70 @@ public sealed partial class AtmosMonitoringConsoleNavMapControl : NavMapControl
         var offset = GetOffset();
         offset = offset with { Y = -offset.Y };
 
-        if (WorldRange / WorldMaxRange > 0.5f)
+        // Arcane-Edit-Start: Reproject only when pipe data or the map view changes.
+        var view = (Offset: offset, Scale: MinimapScale, Midpoint: MidPointVector,
+            ThinLines: WorldRange / WorldMaxRange > 0.5f);
+        if (_pipeView != view)
         {
-            var pipeNetworks = new Dictionary<Color, ValueList<Vector2>>();
+            BuildPipeVertices(atmosPipeNetwork, view.Offset, view.Scale, view.Midpoint, view.ThinLines);
+            _pipeView = view;
+        }
+
+        var topology = view.ThinLines ? DrawPrimitiveTopology.LineList : DrawPrimitiveTopology.TriangleList;
+        foreach (var (color, vertices) in _pipeVertices)
+            handle.DrawPrimitives(topology, vertices.Span, color);
+    }
+
+    private void BuildPipeVertices(List<AtmosMonitoringConsoleLine> atmosPipeNetwork,
+        Vector2 offset, float scale, Vector2 midpoint, bool thinLines)
+    {
+        _pipeVertices.Clear();
+        if (thinLines)
+        {
+            // Arcane-Edit-End
 
             foreach (var chunkedLine in atmosPipeNetwork)
             {
-                var start = ScalePosition(chunkedLine.Origin - offset);
-                var end = ScalePosition(chunkedLine.Terminus - offset);
+                // Arcane-Edit-Start
+                var start = ScalePosition(chunkedLine.Origin - offset, scale, midpoint);
+                var end = ScalePosition(chunkedLine.Terminus - offset, scale, midpoint);
 
-                if (!pipeNetworks.TryGetValue(chunkedLine.Color, out var subNetwork))
+                if (!_pipeVertices.TryGetValue(chunkedLine.Color, out var subNetwork))
+                // Arcane-Edit-End
                     subNetwork = new ValueList<Vector2>();
 
                 subNetwork.Add(start);
                 subNetwork.Add(end);
 
-                pipeNetworks[chunkedLine.Color] = subNetwork;
-            }
-
-            foreach ((var color, var subNetwork) in pipeNetworks)
-            {
-                if (subNetwork.Count > 0)
-                    handle.DrawPrimitives(DrawPrimitiveTopology.LineList, subNetwork.Span, color);
+                _pipeVertices[chunkedLine.Color] = subNetwork; // Arcane-Edit: pipeNetworks > _pipeVertices
             }
         }
 
         else
         {
-            var pipeVertexUVs = new Dictionary<Color, ValueList<Vector2>>();
-
             foreach (var chunkedLine in atmosPipeNetwork)
             {
                 var leftTop = ScalePosition(new Vector2
                     (Math.Min(chunkedLine.Origin.X, chunkedLine.Terminus.X) - LineThickness,
                     Math.Min(chunkedLine.Origin.Y, chunkedLine.Terminus.Y) - LineThickness)
-                    - offset);
+                    - offset, scale, midpoint); // Arcane-Edit: Implicit projection > Cached view parameters
 
                 var rightTop = ScalePosition(new Vector2
                     (Math.Max(chunkedLine.Origin.X, chunkedLine.Terminus.X) + LineThickness,
                     Math.Min(chunkedLine.Origin.Y, chunkedLine.Terminus.Y) - LineThickness)
-                    - offset);
+                    - offset, scale, midpoint); // Arcane-Edit: Implicit projection > Cached view parameters
 
                 var leftBottom = ScalePosition(new Vector2
                     (Math.Min(chunkedLine.Origin.X, chunkedLine.Terminus.X) - LineThickness,
                     Math.Max(chunkedLine.Origin.Y, chunkedLine.Terminus.Y) + LineThickness)
-                    - offset);
+                    - offset, scale, midpoint); // Arcane-Edit: Implicit projection > Cached view parameters
 
                 var rightBottom = ScalePosition(new Vector2
                     (Math.Max(chunkedLine.Origin.X, chunkedLine.Terminus.X) + LineThickness,
                     Math.Max(chunkedLine.Origin.Y, chunkedLine.Terminus.Y) + LineThickness)
-                    - offset);
+                    - offset, scale, midpoint); // Arcane-Edit: Implicit projection > Cached view parameters
 
-                if (!pipeVertexUVs.TryGetValue(chunkedLine.Color, out var pipeVertexUV))
+                if (!_pipeVertices.TryGetValue(chunkedLine.Color, out var pipeVertexUV)) // Arcane-Edit: pipeVertexUVs > _pipeVertices
                     pipeVertexUV = new ValueList<Vector2>();
 
                 pipeVertexUV.Add(leftBottom);
@@ -128,13 +146,7 @@ public sealed partial class AtmosMonitoringConsoleNavMapControl : NavMapControl
                 pipeVertexUV.Add(rightBottom);
                 pipeVertexUV.Add(rightTop);
 
-                pipeVertexUVs[chunkedLine.Color] = pipeVertexUV;
-            }
-
-            foreach ((var color, var pipeVertexUV) in pipeVertexUVs)
-            {
-                if (pipeVertexUV.Count > 0)
-                    handle.DrawPrimitives(DrawPrimitiveTopology.TriangleList, pipeVertexUV.Span, color);
+                _pipeVertices[chunkedLine.Color] = pipeVertexUV; // Arcane-Edit: pipeVertexUVs > _pipeVertices
             }
         }
     }

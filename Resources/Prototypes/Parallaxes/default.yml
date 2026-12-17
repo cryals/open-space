@@ -53,7 +53,7 @@
       slowness: 0.25
     - texture:
         !type:GeneratedParallaxTextureSource
-        id: "hq_wizards_star_slower"
+        id: "hq_wizard_stars_faster" # Arcane-Edit: hq_wizards_star_slower > hq_wizard_stars_faster
         configPath: "/Prototypes/Parallaxes/parallax_config_stars-2.toml"
       slowness: 0.15
     - texture:

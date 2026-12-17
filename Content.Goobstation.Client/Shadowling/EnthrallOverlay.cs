@@ -18,6 +18,7 @@ public sealed partial class EnthrallOverlay : Overlay
     private readonly ShaderInstance _shader;
     private double _startTime = -1;
     private double _lastsFor = 1;
+    private float _percentComplete; // Arcane
 
     public static readonly ProtoId<ShaderPrototype> EnthrallEffect = "EnthrallEffect";
 
@@ -38,12 +39,14 @@ public sealed partial class EnthrallOverlay : Overlay
         if (ScreenTexture == null)
             return;
 
+        /* // Arcane-Edit-Start: Stop expired effects before the framebuffer copy.
         var percentComplete = (float) ((_timing.CurTime.TotalSeconds - _startTime) / _lastsFor);
         if (percentComplete >= 1.0f)
             return;
+        */ // Arcane-Edit-End
 
         var worldHandle = args.WorldHandle;
-        _shader.SetParameter("percentComplete", percentComplete);
+        _shader.SetParameter("percentComplete", _percentComplete); // Arcane-Edit: percentComplete > _percentComplete
         _shader.SetParameter("SCREEN_TEXTURE", ScreenTexture);
         worldHandle.UseShader(_shader);
         worldHandle.DrawRect(args.WorldBounds, Color.White);
@@ -58,6 +61,9 @@ public sealed partial class EnthrallOverlay : Overlay
         if (args.Viewport.Eye != eyeComp.Eye)
             return false;
 
-        return true;
+        // Arcane-Edit-Start
+        _percentComplete = (float) ((_timing.CurTime.TotalSeconds - _startTime) / _lastsFor);
+        return !(_percentComplete >= 1.0f);
+        // Arcane-Edit-End
     }
 }

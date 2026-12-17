@@ -32,7 +32,8 @@ public sealed partial class BaseSwitchableOverlay<TComp> : Overlay where TComp :
     // Arcane-Start
     protected override bool BeforeDraw(in OverlayDrawArgs args)
     {
-        return (!RestrictToPlayerViewport || args.Viewport.Eye == _eyes.CurrentEye) && base.BeforeDraw(in args);
+        return Comp is not null && IsActive &&
+               (!RestrictToPlayerViewport || args.Viewport.Eye == _eyes.CurrentEye) && base.BeforeDraw(in args);
     }
     // Arcane-End
 

@@ -56,6 +56,10 @@ public sealed partial class ViewconeConeOverlay : Overlay
                 continue;
 
             _coneAngle = viewcone.CurrentConeAngle;
+            // Arcane-Start: Omit the framebuffer copy for a cone that Draw would not render.
+            if (_coneAngle >= 360f)
+                return false;
+            // Arcane-End
             _coneFeather = viewcone.ConeFeather;
             _coneIgnoreRadius = (viewcone.ConeIgnoreRadius - viewcone.ConeIgnoreFeather) * 50f;
             _coneIgnoreFeather = Math.Max(viewcone.ConeIgnoreFeather * 200f, 8f);

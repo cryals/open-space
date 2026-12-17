@@ -18,7 +18,8 @@ namespace Content.Client.Eye.Blinding
         [Dependency] private IPrototypeManager _prototypeManager = default!;
         [Dependency] private IConfigurationManager _configManager = default!;
 
-        public override bool RequestScreenTexture => true;
+        private bool _useStaticBlur; // Arcane
+        public override bool RequestScreenTexture => !_useStaticBlur; // Arcane-Edit: Copy every frame > Copy only for the distortion shader
         public override OverlaySpace Space => OverlaySpace.WorldSpace;
         private readonly ShaderInstance _cataractsShader;
         private readonly ShaderInstance _circleMaskShader;
@@ -70,13 +71,16 @@ namespace Content.Client.Eye.Blinding
 
             _magnitude = blurComp.Magnitude;
             _correctionPower = blurComp.CorrectionPower;
+            _useStaticBlur = _configManager.GetCVar(CCVars.DisableBlurryVision); // Arcane
             return true;
         }
 
         protected override void Draw(in OverlayDrawArgs args)
         {
+            /* // Arcane-Edit-Start: The static mask does not require the screen texture.
             if (ScreenTexture == null)
                 return;
+            */ // Arcane-Edit-End
 
             var playerEntity = _playerManager.LocalSession?.AttachedEntity;
 
@@ -92,9 +96,11 @@ namespace Content.Client.Eye.Blinding
 
             // While the cataracts shader is designed to be tame enough to keep motion sickness at bay, the general waviness means that those who are particularly sensitive to motion sickness will probably hurl.
             // So the reasonable alternative here is to replace it with a static effect! Specifically, one that replicates the blindness effect seen across most SS13 servers.
-            if (_configManager.GetCVar(CCVars.DisableBlurryVision))
+            if (_useStaticBlur) // Arcane-Edit: Read the setting during Draw > Use the mode selected before copying
             {
+                /* // Arcane-Edit-Start: CircleMask does not sample the screen.
                 _circleMaskShader.SetParameter("SCREEN_TEXTURE", ScreenTexture);
+                */ // Arcane-Edit-End
                 _circleMaskShader.SetParameter("Zoom", zoom);
                 _circleMaskShader.SetParameter("CircleRadius", NoMotion_Radius / strength);
 
@@ -103,6 +109,11 @@ namespace Content.Client.Eye.Blinding
                 worldHandle.UseShader(null);
                 return;
             }
+
+            // Arcane-Start: Check the framebuffer copy only for the shader that consumes it.
+            if (ScreenTexture == null)
+                return;
+            // Arcane-End
 
             _cataractsShader.SetParameter("SCREEN_TEXTURE", ScreenTexture);
             _cataractsShader.SetParameter("LIGHT_TEXTURE", args.Viewport.LightRenderTarget.Texture); // this is a little hacky but we spent way longer than we'd like to admit trying to do this a cleaner way to no avail

@@ -25,7 +25,8 @@ public sealed partial class NightVisionOverlay : Overlay
     public bool DisableNoise = false;
 
     public override OverlaySpace Space => OverlaySpace.BeforeLighting | OverlaySpace.WorldSpace;
-    public override bool RequestScreenTexture => true;
+    private bool _drawWorldPass; // Arcane
+    public override bool RequestScreenTexture => _drawWorldPass; // Arcane-Edit: Copy for both passes > Copy only for the shader pass
 
     public NightVisionOverlay()
     {
@@ -47,16 +48,31 @@ public sealed partial class NightVisionOverlay : Overlay
         NoiseMultiplier = noiseMultiplier;
     }
 
+    // Arcane-Start: The lighting tint never samples the screen.
+    protected override bool BeforeDraw(in OverlayDrawArgs args)
+    {
+        _drawWorldPass = args.Space == OverlaySpace.WorldSpace;
+        return base.BeforeDraw(in args);
+    }
+    // Arcane-End
+
     protected override void Draw(in OverlayDrawArgs args)
     {
+        /* // Arcane-Edit-Start: The screen texture is required by the shader pass only.
         if (ScreenTexture == null)
             return;
+        */ // Arcane-Edit-End
 
         var handle = args.WorldHandle;
         var isSpace = args.Space == OverlaySpace.WorldSpace;
 
         if (isSpace)
         {
+            // Arcane-Start
+            if (ScreenTexture == null)
+                return;
+            // Arcane-End
+
             _nightVisionShader.SetParameter("SCREEN_TEXTURE", ScreenTexture);
             _nightVisionShader.SetParameter("noise_amount", !DisableNoise ? NoiseAmount : 0);
             _nightVisionShader.SetParameter("noise_multiplier", !DisableNoise ? NoiseMultiplier : 0);

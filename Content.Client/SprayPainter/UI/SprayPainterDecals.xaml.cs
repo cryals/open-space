@@ -30,6 +30,11 @@ public sealed partial class SprayPainterDecals : Control
     private SpriteSystem? _sprite;
     private string _selectedDecal = string.Empty;
     private List<SprayPainterDecalEntry> _decals = [];
+    // Arcane-Start
+    private string? _displayedDecal;
+    private SprayPainterDecalEntry[] _displayedEntries = [];
+    private Color _displayedTint = Color.White;
+    // Arcane-End
 
     public SprayPainterDecals()
     {
@@ -68,6 +73,7 @@ public sealed partial class SprayPainterDecals : Control
 
         _decals = decals;
         DecalsGrid.Children.Clear();
+        _displayedTint = UseCustomColorCheckBox.Pressed ? ColorSelector.Color : Color.White; // Arcane
 
         foreach (var decal in decals)
         {
@@ -80,10 +86,9 @@ public sealed partial class SprayPainterDecals : Control
             };
             button.OnPressed += DecalButtonOnPressed;
 
-            if (UseCustomColorCheckBox.Pressed)
-            {
-                button.Modulate = ColorSelector.Color;
-            }
+            // Arcane-Edit-Start: Newly populated buttons use the same tint as the existing grid.
+            button.Modulate = _displayedTint;
+            // Arcane-Edit-End
 
             if (_selectedDecal == decal.Name)
             {
@@ -102,6 +107,11 @@ public sealed partial class SprayPainterDecals : Control
                 DecalsGrid.AddChild(button);
             }
         }
+
+        // Arcane-Start: The catalog can be reloaded into the same list instance.
+        _displayedDecal = _selectedDecal;
+        _displayedEntries = decals.ToArray();
+        // Arcane-End
     }
 
     private void OnColorSelected(Color color)
@@ -117,6 +127,12 @@ public sealed partial class SprayPainterDecals : Control
     private void UpdateColorButtons(bool apply)
     {
         Color modulateColor = apply ? ColorSelector.Color : Color.White;
+        // Arcane-Start: Predicted UI updates can reapply the same tint.
+        if (modulateColor == _displayedTint)
+            return;
+
+        _displayedTint = modulateColor;
+        // Arcane-End
         foreach (var button in DecalsGrid.Children)
         {
             switch (button)
@@ -143,6 +159,11 @@ public sealed partial class SprayPainterDecals : Control
         _selectedDecal = name;
         OnDecalSelected?.Invoke(_selectedDecal);
 
+        // Arcane-Start: Prediction can already have refreshed the selection during the callback.
+        if (_displayedDecal == _selectedDecal && _decals.SequenceEqual(_displayedEntries))
+            return;
+        // Arcane-End
+
         if (_sprite is null)
             return;
 
@@ -153,6 +174,11 @@ public sealed partial class SprayPainterDecals : Control
     {
         _selectedDecal = name;
         SelectedDecalName.Text = name;
+
+        // Arcane-Start: Updates that only change color or angle do not need a new grid.
+        if (_displayedDecal == _selectedDecal && _decals.SequenceEqual(_displayedEntries))
+            return;
+        // Arcane-End
 
         if (_sprite is null)
             return;

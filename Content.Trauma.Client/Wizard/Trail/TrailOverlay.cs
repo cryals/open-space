@@ -51,7 +51,11 @@ public sealed class TrailOverlay : Overlay
 
             if (trail.Shader != null && _proto.TryIndex<ShaderPrototype>(trail.Shader, out var shaderProto))
             {
-                var shader = shaderProto.InstanceUnique();
+                // Arcane-Edit-Start: Share the immutable shader when there are no parameter overrides.
+                var shader = trail.ShaderData.Count == 0
+                    ? shaderProto.Instance()
+                    : shaderProto.InstanceUnique();
+                // Arcane-Edit-End
                 foreach (var (key, data) in trail.ShaderData)
                 {
                     switch (data)

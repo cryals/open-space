@@ -31,6 +31,10 @@ public partial class NavMapControl : MapGridControl
     [Dependency] private IResourceCache _cache = default!;
     private readonly SharedTransformSystem _transformSystem;
     private readonly SharedNavMapSystem _navMapSystem;
+    // Arcane-Start
+    private readonly Vector2[] _floorVertices = new Vector2[8];
+    private ValueList<Vector2> _wallVertices;
+    // Arcane-End
 
     public EntityUid? Owner;
     public EntityUid? MapUid;
@@ -288,7 +292,11 @@ public partial class NavMapControl : MapGridControl
         _recenter.Disabled = DrawRecenter();
 
         // Update zoom text
-        _zoom.Text = Loc.GetString("navmap-zoom", ("value", $"{(DefaultDisplayedRange / WorldRange):0.0}"));
+        // Arcane-Start: The label invalidates its layout whenever Text is assigned.
+        var zoomText = Loc.GetString("navmap-zoom", ("value", $"{(DefaultDisplayedRange / WorldRange):0.0}"));
+        if (_zoom.Text != zoomText)
+        // Arcane-End
+            _zoom.Text = zoomText; // Arcane-Edit: Direct localization > Reuse formatted text
 
         // Update offset with physics local center
         var offset = Offset;
@@ -308,7 +316,7 @@ public partial class NavMapControl : MapGridControl
         // Draw floor tiles
         if (TilePolygons.Any())
         {
-            Span<Vector2> verts = new Vector2[8];
+            Span<Vector2> verts = _floorVertices; // Arcane-Edit: new Vector2[8] > _floorVertices
 
             foreach (var (polygonVerts, polygonColor) in TilePolygons)
             {
@@ -341,7 +349,11 @@ public partial class NavMapControl : MapGridControl
         // Draw map lines
         if (TileLines.Any())
         {
-            var lines = new ValueList<Vector2>(TileLines.Count * 2);
+            ref var lines = ref _wallVertices; // Arcane-Edit: Temporary list > Reused scratch buffer
+            // Arcane-Start
+            lines.Clear();
+            lines.EnsureCapacity(TileLines.Count * 2);
+            // Arcane-End
 
             foreach (var (o, t) in TileLines)
             {
@@ -359,7 +371,11 @@ public partial class NavMapControl : MapGridControl
         // Draw map rects
         if (TileRects.Any())
         {
-            var rects = new ValueList<Vector2>(TileRects.Count * 8);
+            ref var rects = ref _wallVertices; // Arcane-Edit: Temporary list > Reused scratch buffer
+            // Arcane-Start: DrawingHandle copies the previous batch before the scratch buffer is reused.
+            rects.Clear();
+            rects.EnsureCapacity(TileRects.Count * 8);
+            // Arcane-End
 
             foreach (var (lt, rb) in TileRects)
             {

@@ -1,4 +1,6 @@
+/* // Arcane-Edit-Start: Compute the maximum and last value in one traversal.
 using System.Linq;
+*/ // Arcane-Edit-End
 using System.Numerics;
 using Content.Client.Computer;
 using Content.Client.Stylesheets;
@@ -88,7 +90,7 @@ public sealed partial class SensorMonitoringWindow : FancyWindow, IComputerWindo
             }
         }
 
-        Update();
+        Update(rebuildControls: true); // Arcane-Edit: Update() > Update(rebuildControls: true)
     }
 
     public void ReceiveMessage(BoundUserInterfaceMessage message)
@@ -96,9 +98,10 @@ public sealed partial class SensorMonitoringWindow : FancyWindow, IComputerWindo
         if (message is not IncrementalUIState incremental)
             return;
 
+        var rebuildControls = false; // Arcane
         foreach (var removed in incremental.RemovedSensors)
         {
-            _sensorData.Remove(removed);
+            rebuildControls |= _sensorData.Remove(removed); // Arcane-Edit: Always rebuild > Rebuild only for a known removal.
         }
 
         foreach (var netSensor in incremental.Sensors)
@@ -121,15 +124,40 @@ public sealed partial class SensorMonitoringWindow : FancyWindow, IComputerWindo
         }
 
         CullOldSamples();
-        Update();
+        Update(rebuildControls); // Arcane-Edit: Rebuild every update > Refresh the existing charts.
     }
 
-    private void Update()
+    // Arcane-Start
+    private void Update(bool rebuildControls)
     {
-        Asdf.RemoveAllChildren();
+        if (rebuildControls)
+            RebuildControls();
 
         var curTime = _gameTiming.CurTime;
         var startTime = curTime - _retentionTime;
+        foreach (var sensor in _sensorData.Values)
+        {
+            foreach (var stream in sensor.Streams.Values)
+            {
+                var max = float.NaN;
+                var latest = 0f;
+                foreach (var sample in stream.Samples)
+                {
+                    latest = sample.Value;
+                    if (float.IsNaN(max) || latest > max)
+                        max = latest;
+                }
+
+                stream.ValueLabel.Text = stream.Samples.Count == 0 ? string.Empty : FormatValue(stream.Unit, latest);
+                stream.Graph.SetRange(startTime, curTime, max * 1.1f);
+            }
+        }
+    }
+    // Arcane-End
+
+    private void RebuildControls() // Arcane-Edit: Update > RebuildControls
+    {
+        Asdf.RemoveAllChildren();
 
         foreach (var sensor in _sensorData.Values)
         {
@@ -153,10 +181,10 @@ public sealed partial class SensorMonitoringWindow : FancyWindow, IComputerWindo
 
             foreach (var stream in sensor.Streams.Values)
             {
-                var maxValue = stream.Samples.Max(x => x.Value);
-
-                // TODO: Better way to do this?
-                var lastSample = stream.Samples.Last();
+                // Arcane-Edit-Start: Keep controls for subsequent value-only messages.
+                stream.ValueLabel = new Label();
+                stream.Graph = new GraphView(stream.Samples, this) { MinHeight = 150 };
+                // Arcane-Edit-End
 
                 Asdf.AddChild(new BoxContainer
                 {
@@ -164,11 +192,11 @@ public sealed partial class SensorMonitoringWindow : FancyWindow, IComputerWindo
                     Children =
                     {
                         new Label { Text = stream.Name, StyleClasses = { "Monospace" }, HorizontalExpand = true },
-                        new Label { Text = FormatValue(stream.Unit, lastSample.Value) }
+                        stream.ValueLabel // Arcane-Edit: New label on each update > Reuse the stream label
                     }
                 });
 
-                Asdf.AddChild(new GraphView(stream.Samples, startTime, curTime, maxValue * 1.1f, this) { MinHeight = 150 });
+                Asdf.AddChild(stream.Graph); // Arcane-Edit: Recreate the graph > Attach the reusable graph
                 Asdf.AddChild(new Separator { StyleClasses = { StyleClass.LowDivider } });
             }
         }
@@ -212,35 +240,49 @@ public sealed partial class SensorMonitoringWindow : FancyWindow, IComputerWindo
         public string Name = "";
         public SensorUnit Unit;
         public readonly Queue<SensorSample> Samples = new();
+        // Arcane-Start: Initialized when the stream controls are built.
+        public Label ValueLabel = default!;
+        public GraphView Graph = default!;
+        // Arcane-End
     }
 
     private sealed class GraphView : Control
     {
         private readonly Queue<SensorSample> _samples;
-        private readonly TimeSpan _startTime;
-        private readonly TimeSpan _curTime;
-        private readonly float _maxY;
+        // Arcane-Edit-Start: Update the graph range in place.
+        private TimeSpan _startTime;
+        private TimeSpan _curTime;
+        private float _maxY;
+        // Arcane-Edit-End
         private readonly SensorMonitoringWindow _parentWindow;
 
-        public GraphView(Queue<SensorSample> samples,
-            TimeSpan startTime,
-            TimeSpan curTime,
-            float maxY,
-            SensorMonitoringWindow parentWindow)
+        // Arcane-Edit-Start: Set range on refresh instead of allocating a new graph.
+        public GraphView(Queue<SensorSample> samples, SensorMonitoringWindow parentWindow)
+        // Arcane-Edit-End
         {
             _samples = samples;
-            _startTime = startTime;
-            _curTime = curTime;
-            _maxY = maxY;
             RectClipContent = true;
             _parentWindow = parentWindow;
         }
+
+        // Arcane-Start
+        public void SetRange(TimeSpan startTime, TimeSpan curTime, float maxY)
+        {
+            _startTime = startTime;
+            _curTime = curTime;
+            _maxY = maxY;
+        }
+        // Arcane-End
 
         protected override void Draw(DrawingHandleScreen handle)
         {
             base.Draw(handle);
 
             var window = (float)(_curTime - _startTime).TotalSeconds;
+            // Arcane-Start: A graph without two points or valid axes has no drawable line.
+            if (_samples.Count < 2 || window <= 0f || !float.IsFinite(_maxY) || _maxY == 0f)
+                return;
+            // Arcane-End
             var countVtx = 0;
 
             var lastPoint = new Vector2(float.NaN, float.NaN);

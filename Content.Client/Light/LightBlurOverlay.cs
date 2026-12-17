@@ -30,13 +30,24 @@ public sealed partial class LightBlurOverlay : Overlay
             return;
 
         var beforeOverlay = _overlay.GetOverlay<BeforeLightTargetOverlay>();
-        var beforeLightRes = beforeOverlay.GetCachedForViewport(args.Viewport);
+        if (beforeOverlay.GetReadyResources(args.Viewport) is not { } beforeLightRes) // Arcane-Edit: Require cached resources > Skip when the light target is not ready
+            return; // Arcane
+
+        // Arcane-Start: A uniform target does not need blurring.
+        if (!beforeLightRes.RequiresLightBlur)
+            return;
+        // Arcane-End
         var res = _resources.GetForViewport(args.Viewport, static _ => new CachedResources());
 
         var size = beforeLightRes.EnlargedLightTarget.Size;
 
         if (res.BlurTarget?.Size != size)
         {
+            // Arcane-Start: Do not keep a disposed target when replacement fails.
+            var previous = res.BlurTarget;
+            res.BlurTarget = null;
+            previous?.Dispose();
+            // Arcane-End
             res.BlurTarget = _clyde
                 .CreateRenderTarget(size, new RenderTargetFormatParameters(RenderTargetColorFormat.Rgba8Srgb), name: "enlarged-light-blur");
         }

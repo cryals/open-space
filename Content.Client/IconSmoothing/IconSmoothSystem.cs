@@ -40,7 +40,9 @@ public sealed partial class IconSmoothSystem : EntitySystem
     private const ushort ChunkSize = MapGridComponent.DefaultChunkSize;
 
     private readonly Queue<Entity<IconSmoothComponent>> _dirtyEntities = new();
+    /* // Arcane-Edit-Start: Pending state now lives on the component.
     private readonly HashSet<Entity<IconSmoothComponent>> _queuedEntities = new();
+    */ // Arcane-Edit-End
 
     // Storage for similar key hashsets which exist. Entries form a free linked list when not occupied by a set of real values.
     [ViewVariables]
@@ -78,7 +80,13 @@ public sealed partial class IconSmoothSystem : EntitySystem
         // However, I'm pretty sure the caching behavior is more taxing, although that can't be made parallel without engine changes.
         while (_dirtyEntities.TryDequeue(out var entity))
         {
-            _queuedEntities.Remove(entity);
+            // Arcane-Edit-Start
+            // Clear before processing so reentrant invalidation can enqueue again.
+            entity.Comp.SpriteUpdateQueued = false;
+            if (entity.Comp.Deleted)
+                continue;
+            // Arcane-Edit-End
+
             CalculateNewSprite(entity);
         }
     }
@@ -260,8 +268,13 @@ public sealed partial class IconSmoothSystem : EntitySystem
 
     private void QueueSpriteUpdate(Entity<IconSmoothComponent> entity)
     {
-        if (_queuedEntities.Add(entity))
-            _dirtyEntities.Enqueue(entity);
+        // Arcane-Edit-Start
+        if (entity.Comp.Deleted || entity.Comp.SpriteUpdateQueued)
+            return;
+
+        entity.Comp.SpriteUpdateQueued = true;
+        _dirtyEntities.Enqueue(entity);
+        // Arcane-Edit-End
     }
 
     private void PopulateAdjacentKeys(Entity<IconSmoothGridComponent, MapGridComponent> grid, Angle localRot, Vector2i pos)
@@ -354,21 +367,30 @@ public sealed partial class IconSmoothSystem : EntitySystem
         var (chunk, relative) = (SharedMapSystem.GetChunkIndices(tile, ChunkSize), SharedMapSystem.GetChunkRelative(tile, ChunkSize));
         if (!EnsureComp<IconSmoothGridComponent>(grid, out var cacheComp))
         {
-            _workingKeyRing = new HashSet<string> {key};
+            // Arcane-Edit-Start
+            _workingKeyRing.Clear();
+            _workingKeyRing.Add(key);
+            // Arcane-Edit-End
             AddTileCache((grid,cacheComp), (chunk, relative));
             return;
         }
 
         if (!TryGetCache((grid, cacheComp), (chunk, relative), out var chunkData, out var cache))
         {
-            _workingKeyRing = new HashSet<string> {key};
+            // Arcane-Edit-Start
+            _workingKeyRing.Clear();
+            _workingKeyRing.Add(key);
+            // Arcane-Edit-End
             AddTileCache((grid,cacheComp), (chunk, relative), chunkData);
             return;
         }
 
         if (_keyCaches[(ushort)cache].Keys is not { } keys)
         {
-            _workingKeyRing = new HashSet<string> {key};
+            // Arcane-Edit-Start
+            _workingKeyRing.Clear();
+            _workingKeyRing.Add(key);
+            // Arcane-Edit-End
             SetTileCache((grid,cacheComp), (chunk, relative), chunkData, cache.Value);
             Log.Error($"Cache {cache} for grid {ToPrettyString(grid)}, at {tile} chunk: {chunk}, relative {relative} did not correlate to a cached value!");
             return;
@@ -377,7 +399,11 @@ public sealed partial class IconSmoothSystem : EntitySystem
         if (keys.Contains(key))
             return;
 
-        _workingKeyRing = new HashSet<string>(keys) { key };
+        // Arcane-Edit-Start
+        _workingKeyRing.Clear();
+        _workingKeyRing.UnionWith(keys);
+        _workingKeyRing.Add(key);
+        // Arcane-Edit-End
         SetTileCache((grid, cacheComp), (chunk, relative), chunkData);
         // Properly remove the old cache!
         DecrementRefCount(cache.Value);
@@ -417,7 +443,7 @@ public sealed partial class IconSmoothSystem : EntitySystem
         }
 
         var tileEnumerator = _map.GetAnchoredEntities(grid, grid.Comp, tile);
-        _workingKeyRing = new (4);
+        _workingKeyRing.Clear(); // Arcane-Edit: Allocate scratch set > Reuse scratch set
         while (tileEnumerator.MoveNext(out var uid))
         {
             if (uid == removed || !_iconSmoothQuery.TryComp(uid, out var iconSmooth) || !iconSmooth.Enabled)
@@ -501,6 +527,10 @@ public sealed partial class IconSmoothSystem : EntitySystem
         var index = _freeListHead;
         _freeListHead = _keyCaches[index].RefCount;
         _keyCaches[index] = new KeyCache(_workingKeyRing);
+        // Arcane-Start
+        // The cache now owns the set. Later tile updates must never clear it.
+        _workingKeyRing = new(4);
+        // Arcane-End
 
         return (ushort)index;
     }

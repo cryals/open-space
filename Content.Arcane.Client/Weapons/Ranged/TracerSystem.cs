@@ -68,7 +68,7 @@ public sealed partial class TracerSystem : EntitySystem
         }
     }
 
-    public void Draw(DrawingHandleWorld handle, MapId currentMap)
+    public void Draw(DrawingHandleWorld handle, MapId currentMap, Box2 bounds)
     {
         handle.SetTransform(Matrix3x2.Identity);
 
@@ -81,7 +81,16 @@ public sealed partial class TracerSystem : EntitySystem
             var positions = tracer.PositionHistory;
             for (var i = 1; i < positions.Count; i++)
             {
-                handle.DrawLine(positions[i - 1], positions[i], tracer.Color);
+                var start = positions[i - 1];
+                var end = positions[i];
+                // A line crossing the view may have both endpoints outside, on different sides.
+                if (start.X < bounds.Left && end.X < bounds.Left ||
+                    start.X > bounds.Right && end.X > bounds.Right ||
+                    start.Y < bounds.Bottom && end.Y < bounds.Bottom ||
+                    start.Y > bounds.Top && end.Y > bounds.Top)
+                    continue;
+
+                handle.DrawLine(start, end, tracer.Color);
             }
         }
     }

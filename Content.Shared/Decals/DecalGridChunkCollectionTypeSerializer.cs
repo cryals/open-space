@@ -50,7 +50,7 @@ public sealed partial class DecalGridChunkCollectionTypeSerializer : ITypeSerial
                     var chunkOrigin = SharedMapSystem.GetChunkIndices(coords, SharedDecalSystem.ChunkSize);
                     var chunk = dictionary.GetOrNew(chunkOrigin);
                     var decal = new Decal(coords, data.Id, data.Color, data.Angle, data.ZIndex, data.Cleanable);
-                    chunk.Decals.Add(decal);
+                    chunk.Add(decal); // Arcane-Edit: Decals.Add > Add
                 }
             }
         }
@@ -72,7 +72,7 @@ public sealed partial class DecalGridChunkCollectionTypeSerializer : ITypeSerial
                     var chunkOrigin = SharedMapSystem.GetChunkIndices(coords, SharedDecalSystem.ChunkSize);
                     var chunk = dictionary.GetOrNew(chunkOrigin);
                     var decal = new Decal(coords, data.Id, data.Color, data.Angle, data.ZIndex, data.Cleanable);
-                    chunk.Decals.Add(decal);
+                    chunk.Add(decal); // Arcane-Edit: Decals.Add > Add
                 }
             }
         }
@@ -98,7 +98,7 @@ public sealed partial class DecalGridChunkCollectionTypeSerializer : ITypeSerial
         // Build all of the decal data + positions first.
         foreach (var chunk in value.ChunkCollection.Values)
         {
-            foreach (var decal in chunk.Decals)
+            foreach (var decal in chunk) // Arcane-Edit: chunk.Decals > chunk
             {
                 var data = new DecalData(decal);
                 var existing = decals.GetOrNew(data);

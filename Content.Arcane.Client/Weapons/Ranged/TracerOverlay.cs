@@ -15,6 +15,14 @@ public sealed class TracerOverlay : Overlay
 
     protected override void Draw(in OverlayDrawArgs args)
     {
-        _tracer.Draw(args.WorldHandle, args.MapId);
+        var bounds = args.WorldAABB;
+        if (args.Viewport.Eye is { } eye)
+        {
+            // Keep a pixel of slack on each axis before rejecting a line near the raster boundary.
+            var worldPixel = eye.Zoom / args.Viewport.RenderScale / EyeManager.PixelsPerMeter;
+            bounds = bounds.Enlarged(worldPixel.X + worldPixel.Y);
+        }
+
+        _tracer.Draw(args.WorldHandle, args.MapId, bounds);
     }
 }

@@ -177,7 +177,7 @@ public sealed partial class AudioMuffleSystem : SharedAudioMuffleSystem
         if (ev.OldPosition == ev.NewPosition)
             return;
 
-        if (ResolvePlayer() is not { } player)
+        if (ResolvePlayer((ev.Entity.Owner, ev.Entity.Comp1)) is not { } player) // Arcane-Edit: Unconditional listener search > Filter unrelated movement
             return;
 
         var uid = ev.Entity.Owner;
@@ -185,33 +185,41 @@ public sealed partial class AudioMuffleSystem : SharedAudioMuffleSystem
         if (HasComp<MapGridComponent>(uid))
             return;
 
-        var oldMap = ev.OldPosition.IsValid(EntityManager)
-            ? _xform.ToMapCoordinates(ev.OldPosition)
-            : MapCoordinates.Nullspace;
-        var newMap = ev.NewPosition.IsValid(EntityManager)
-            ? _xform.ToMapCoordinates(ev.NewPosition)
-            : MapCoordinates.Nullspace;
-
-        if (oldMap == MapCoordinates.Nullspace && newMap == MapCoordinates.Nullspace)
-            return;
-
-        ProcessEntityMove(player, uid, oldMap, newMap);
+        // Arcane-Edit-Start: Convert coordinates only when this move affects the listener or a sound blocker.
+        (MapCoordinates Old, MapCoordinates New)? mapPositions = null;
+        ProcessEntityMove(player, uid, ev, ref mapPositions);
+        // Arcane-Edit-End
 
         var childEnumerator = ev.Entity.Comp1.ChildEnumerator;
         while (childEnumerator.MoveNext(out var child))
         {
-            ProcessEntityMove(player, child, oldMap, newMap);
+            ProcessEntityMove(player, child, ev, ref mapPositions); // Arcane-Edit: Precomputed positions > Resolve event positions on demand
         }
     }
 
     private void ProcessEntityMove(EntityUid player,
         EntityUid uid,
-        MapCoordinates oldPosition,
-        MapCoordinates newPosition)
+        // Arcane-Edit-Start
+        in MoveEvent ev,
+        ref (MapCoordinates Old, MapCoordinates New)? mapPositions)
+        // Arcane-Edit-End
     {
         // ResolvePlayer returns "fake" player (ai vision entity) if local entity is ai eye
-        if (_relayedQuery.TryComp(_player.LocalEntity, out var relay) &&
-            uid == relay.RelayEntity && player != relay.RelayEntity)
+        // Arcane-Edit-Start
+        var isRelayedEye = _relayedQuery.TryComp(_player.LocalEntity, out var relay) &&
+                           uid == relay.RelayEntity && player != relay.RelayEntity;
+        SoundBlockerComponent? blocker = null;
+        if (!isRelayedEye && uid != player && !_blockerQuery.TryComp(uid, out blocker))
+            return;
+
+        var (oldPosition, newPosition) = mapPositions ??= (
+            ev.OldPosition.IsValid(EntityManager) ? _xform.ToMapCoordinates(ev.OldPosition) : MapCoordinates.Nullspace,
+            ev.NewPosition.IsValid(EntityManager) ? _xform.ToMapCoordinates(ev.NewPosition) : MapCoordinates.Nullspace);
+        if (oldPosition == MapCoordinates.Nullspace && newPosition == MapCoordinates.Nullspace)
+            return;
+
+        if (isRelayedEye)
+        // Arcane-Edit-End
         {
             PlayerMoved(player, MapCoordinates.Nullspace, _xform.GetMapCoordinates(player));
             return;
@@ -223,7 +231,7 @@ public sealed partial class AudioMuffleSystem : SharedAudioMuffleSystem
             return;
         }
 
-        if (_blockerQuery.TryComp(uid, out var blocker))
+        if (blocker != null) // Arcane-Edit: _blockerQuery.TryComp(uid, out var blocker) > blocker != null
         {
             ResetBlockerMuffle(player, (uid, null, blocker), oldPosition, newPosition);
         }
@@ -235,13 +243,40 @@ public sealed partial class AudioMuffleSystem : SharedAudioMuffleSystem
         ReverseBlockerIndicesDict.Clear();
     }
 
-    public EntityUid? ResolvePlayer()
+    // Arcane-Start: Check the mover and its immediate children before resolving the AI listener.
+    public EntityUid? ResolvePlayer() => ResolvePlayer(null);
+
+    private bool CanAffectRelayedAudio(Entity<TransformComponent> moved, EntityUid relay)
+    {
+        if (IsRelevant(moved.Owner))
+            return true;
+
+        var children = moved.Comp.ChildEnumerator;
+        while (children.MoveNext(out var child))
+        {
+            if (IsRelevant(child))
+                return true;
+        }
+
+        return false;
+
+        bool IsRelevant(EntityUid source) => source == relay ||
+            _blockerQuery.HasComp(source) || HasComp<StationAiVisionComponent>(source);
+    }
+    // Arcane-End
+
+    private EntityUid? ResolvePlayer(Entity<TransformComponent>? moved) // Arcane-Edit: ResolvePlayer() > ResolvePlayer(moved)
     {
         if (_player.LocalEntity is not { } player)
             return null;
 
         if (_relayedQuery.TryComp(player, out var relay) && _aiEyeQuery.HasComp(relay.RelayEntity))
         {
+            // Arcane-Start: Avoid the spatial camera lookup for unrelated movement.
+            if (moved is { } mover && !CanAffectRelayedAudio(mover, relay.RelayEntity))
+                return null;
+            // Arcane-End
+
             if (FindNearestAiVisionEntity(relay.RelayEntity) is { } entity)
                 return entity;
 
@@ -466,23 +501,28 @@ public sealed partial class AudioMuffleSystem : SharedAudioMuffleSystem
             return 0f;
 
         var total = 0f;
-        var toRemove = new List<Entity<SoundBlockerComponent>>();
+        List<Entity<SoundBlockerComponent>>? toRemove = null; // Arcane-Edit: Allocate list eagerly > Allocate only on the first stale blocker
         foreach (var blocker in blockers)
         {
             if (!Exists(blocker))
             {
-                toRemove.Add(blocker);
+                (toRemove ??= new()).Add(blocker); // Arcane-Edit: Eager list > Allocate on first stale blocker
                 continue;
             }
 
             total += GetBlockerCost(blocker.Comp);
         }
 
-        foreach (var remove in toRemove)
+        // Arcane-Edit-Start: Preserve deferred removal without allocating on the normal path.
+        if (toRemove != null)
         {
-            remove.Comp.Indices = null;
-            blockers.Remove(remove);
+            foreach (var remove in toRemove)
+            {
+                remove.Comp.Indices = null;
+                blockers.Remove(remove);
+            }
         }
+        // Arcane-Edit-End
 
         if (blockers.Count == 0)
             ReverseBlockerIndicesDict.Remove(tile);

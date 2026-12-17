@@ -20,6 +20,7 @@ public sealed class DecalOverlay : GridOverlay
     private readonly Dictionary<string, (Texture Texture, bool SnapCardinals)?> _cachedTextures = new(64); // Arcane-Edit: non-nullable cache > nullable cache with missing-prototype sentinel
 
     private readonly List<Decal> _decals = new();
+    private readonly Dictionary<EntityUid, Dictionary<Vector2i, DecalRenderIndex>> _renderIndexes = new(); // Arcane
 
     public DecalOverlay(
         SpriteSystem sprites,
@@ -71,6 +72,27 @@ public sealed class DecalOverlay : GridOverlay
     }
     // Arcane-End
 
+    // Arcane-Start
+    internal void OnGridShutdown(EntityUid grid)
+    {
+        if (!_renderIndexes.Remove(grid, out var indexes))
+            return;
+
+        foreach (var index in indexes.Values)
+            index.Reset();
+    }
+
+    internal void ClearRenderIndexes()
+    {
+        foreach (var indexes in _renderIndexes.Values)
+        foreach (var index in indexes.Values)
+            index.Reset();
+
+        _renderIndexes.Clear();
+        _decals.Clear();
+    }
+    // Arcane-End
+
     protected override void Draw(in OverlayDrawArgs args)
     {
         if (args.MapId == MapId.Nullspace)
@@ -93,20 +115,23 @@ public sealed class DecalOverlay : GridOverlay
         var eyeAngle = args.Viewport.Eye?.Rotation ?? Angle.Zero;
 
         var bounds = args.WorldBounds.Enlarged(1f);
-        var gridAABB = xformSystem.GetInvWorldMatrix(xform).TransformBox(args.WorldBounds.Enlarged(1f));
+        var gridAABB = xformSystem.GetInvWorldMatrix(xform).TransformBox(bounds); // Arcane-Edit: args.WorldBounds.Enlarged(1f) > bounds
         var chunkEnumerator = new ChunkIndicesEnumerator(gridAABB, SharedDecalSystem.ChunkSize);
         _decals.Clear();
+        var hasIndexes = _renderIndexes.TryGetValue(owner, out var indexes); // Arcane
         while (chunkEnumerator.MoveNext(out var index))
         {
-            if (!decalGrid.ChunkCollection.ChunkCollection.TryGetValue(index.Value, out var chunk))
-                continue;
-
-            foreach (var decal in chunk.Decals)
-            {
-                if (gridAABB.Contains(decal.Coordinates))
-                    _decals.Add(decal);
-            }
+            // Arcane-Edit-Start: Preserve the chunk index with the grid and release it at grid shutdown.
+            var indices = index.Value;
+            decalGrid.ChunkCollection.ChunkCollection.TryGetValue(indices, out var chunk);
+            DecalRenderIndex.CollectChunk(ref indexes, indices, chunk, gridAABB, _decals);
+            // Arcane-Edit-End
         }
+
+        // Arcane-Start
+        if (!hasIndexes && indexes != null)
+            _renderIndexes.Add(owner, indexes);
+        // Arcane-End
 
         if (_decals.Count == 0)
             return;

@@ -89,14 +89,46 @@ public sealed partial class GridStencilSystem : EntitySystem
                     worldHandle.SetTransform(worldToTextureMatrix);
                     _rects.Clear();
 
-                    while (tiles.MoveNext(out var tileRef))
+                    // Arcane-Edit-Start: Merge opaque stencil tiles only when their raster edges are axis-aligned.
+                    if (worldToTextureMatrix.M12 == 0f && worldToTextureMatrix.M21 == 0f)
                     {
-                        if (!predicate(tileRef.Tile))
-                            continue;
+                        var first = default(Vector2i);
+                        var last = default(Vector2i);
+                        var hasSpan = false;
+                        while (tiles.MoveNext(out var tileRef))
+                        {
+                            if (!predicate(tileRef.Tile))
+                                continue;
 
-                        var bounds = _lookup.GetLocalBounds(tileRef, grid.Comp.TileSize);
-                        _rects.Add(new WorldRect(bounds, Color.White));
+                            var indices = tileRef.GridIndices;
+                            if (hasSpan && indices.X == last.X && indices.Y == last.Y + 1)
+                            {
+                                last = indices;
+                                continue;
+                            }
+
+                            if (hasSpan)
+                                AddStencilSpan(first, last, grid.Comp.TileSize);
+
+                            first = last = indices;
+                            hasSpan = true;
+                        }
+
+                        if (hasSpan)
+                            AddStencilSpan(first, last, grid.Comp.TileSize);
                     }
+                    else
+                    {
+                        while (tiles.MoveNext(out var tileRef))
+                        {
+                            if (!predicate(tileRef.Tile))
+                                continue;
+
+                            var bounds = _lookup.GetLocalBounds(tileRef, grid.Comp.TileSize);
+                            _rects.Add(new WorldRect(bounds, Color.White));
+                        }
+                    }
+                    // Arcane-Edit-End
 
                     worldHandle.DrawRectsUnmodulated(CollectionsMarshal.AsSpan(_rects));
                 }
@@ -105,6 +137,13 @@ public sealed partial class GridStencilSystem : EntitySystem
 
         return targetRes.Target!;
     }
+
+    // Arcane-Start
+    private void AddStencilSpan(Vector2i first, Vector2i last, ushort tileSize)
+    {
+        _rects.Add(new WorldRect(new Box2(first * tileSize, (last + 1) * tileSize), Color.White));
+    }
+    // Arcane-End
 
     /// <summary>
     /// Returns a viewport-sized texture where tiles accepted by <paramref name="predicate"/> are white and everything else is transparent.

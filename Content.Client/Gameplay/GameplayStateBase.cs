@@ -137,8 +137,10 @@ namespace Content.Client.Gameplay
             if (eye == null)
                 return null;
 
-            var first = GetClickableEntities(coordinates, eye).FirstOrDefault();
-            return first.IsValid() ? first : null;
+            // Arcane-Edit-Start: A click needs only the topmost hit, not a sorted list.
+            CollectClickableHits(coordinates, eye, excludeFaded: true, collectAll: false, out var best);
+            return best is { } winner && winner.Uid.IsValid() ? winner.Uid : null;
+            // Arcane-Edit-End
         }
 
         public IEnumerable<EntityUid> GetClickableEntities(EntityCoordinates coordinates, bool excludeFaded = true)
@@ -163,29 +165,50 @@ namespace Content.Client.Gameplay
             if (eye == null)
                 return Array.Empty<EntityUid>();
 
-            // Find all the entities intersecting our click
-            var spriteTree = _entityManager.EntitySysManager.GetEntitySystem<SpriteTreeSystem>();
-            var entities = spriteTree.QueryAabb(coordinates.MapId, Box2.CenteredAround(coordinates.Position, new Vector2(1, 1)));
-
-            // Check the entities against whether or not we can click them
-            var foundEntities = new List<(EntityUid, int, uint, float)>(entities.Count);
-            var clickables = _entityManager.System<ClickableSystem>();
-
-            foreach (var entity in entities)
-            {
-                if (clickables.CheckClick((entity.Uid, null, entity.Component, entity.Transform), coordinates.Position, eye, excludeFaded, out var drawDepthClicked, out var renderOrder, out var bottom))
-                {
-                    foundEntities.Add((entity.Uid, drawDepthClicked, renderOrder, bottom));
-                }
-            }
-
-            if (foundEntities.Count == 0)
+            // Arcane-Edit-Start: Share hit filtering with single-click selection.
+            var foundEntities = CollectClickableHits(coordinates, eye, excludeFaded, collectAll: true, out _);
+            if (foundEntities is not { Count: > 0 })
                 return Array.Empty<EntityUid>();
+            // Arcane-Edit-End
 
             // Do drawdepth & y-sorting. First index is the top-most sprite (opposite of normal render order).
             foundEntities.Sort(_comparer);
 
             return foundEntities.Select(a => a.Item1);
+        }
+
+        // Arcane-Start
+        private List<(EntityUid Uid, int Depth, uint RenderOrder, float Bottom)>? CollectClickableHits(
+            MapCoordinates coordinates, IEye eye, bool excludeFaded, bool collectAll,
+            out (EntityUid Uid, int Depth, uint RenderOrder, float Bottom)? best)
+        // Arcane-End
+        {
+            var spriteTree = _entityManager.EntitySysManager.GetEntitySystem<SpriteTreeSystem>();
+            var entities = spriteTree.QueryAabb(coordinates.MapId, Box2.CenteredAround(coordinates.Position, new Vector2(1, 1)));
+            var clickables = _entityManager.System<ClickableSystem>();
+            // Arcane-Edit-Start: Allocate the ordered hit list only for callers that need it.
+            var hits = collectAll
+                ? new List<(EntityUid, int, uint, float)>(entities.Count)
+                : null;
+            // Arcane-Edit-End
+            best = null; // Arcane
+
+            foreach (var entity in entities)
+            {
+                // Arcane-Edit-Start: Reject invalid hits before choosing the topmost one.
+                if (!clickables.CheckClick((entity.Uid, null, entity.Component, entity.Transform), coordinates.Position,
+                        eye, excludeFaded, out var depth, out var renderOrder, out var bottom))
+                    continue;
+
+                var hit = (entity.Uid, depth, renderOrder, bottom);
+                if (hits != null)
+                    hits.Add(hit);
+                else if (best is not { } current || _comparer.Compare(hit, current) < 0)
+                    best = hit;
+                // Arcane-Edit-End
+            }
+
+            return hits; // Arcane
         }
 
         private sealed class ClickableEntityComparer : IComparer<(EntityUid clicked, int depth, uint renderOrder, float bottom)>

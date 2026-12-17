@@ -46,9 +46,9 @@ public sealed class DecalMissingPrototypeTest : GameTest
 
             var decalGrid = SEntMan.AddComponent<DecalGridComponent>(gridEnt);
             var chunk = new DecalGridComponent.DecalChunk();
-            chunk.Decals.Add(new Decal(Vector2.Zero, "line", Color.White, Angle.Zero, 0, false));
-            chunk.Decals.Add(new Decal(new Vector2(0.1f, 0.1f), "MissingDecalPrototypeAlpha", Color.White, Angle.Zero, 0, false));
-            chunk.Decals.Add(new Decal(new Vector2(0.2f, 0.2f), "MissingDecalPrototypeBeta", Color.White, Angle.Zero, 0, false));
+            chunk.Add(new Decal(Vector2.Zero, "line", Color.White, Angle.Zero, 0, false));
+            chunk.Add(new Decal(new Vector2(0.1f, 0.1f), "MissingDecalPrototypeAlpha", Color.White, Angle.Zero, 0, false));
+            chunk.Add(new Decal(new Vector2(0.2f, 0.2f), "MissingDecalPrototypeBeta", Color.White, Angle.Zero, 0, false));
             decalGrid.ChunkCollection.ChunkCollection.Add(Vector2i.Zero, chunk);
 
             SEntMan.InitializeAndStartEntity(gridEnt, map.MapId);
@@ -56,8 +56,10 @@ public sealed class DecalMissingPrototypeTest : GameTest
             var decals = Server.System<DecalSystem>().GetDecalsIntersecting(gridEnt, new Box2(-1, -1, 2, 2));
             Assert.Multiple(() =>
             {
-                Assert.That(chunk.Decals, Has.Count.EqualTo(1));
-                Assert.That(chunk.Decals.Single().Id, Is.EqualTo("line"));
+                Assert.That(chunk.Count, Is.EqualTo(1));
+                var remaining = chunk.GetEnumerator();
+                Assert.That(remaining.MoveNext(), Is.True);
+                Assert.That(remaining.Current.Id, Is.EqualTo("line"));
                 Assert.That(decals, Has.Count.EqualTo(1));
                 Assert.That(decals.Single().Comp.Data.Id, Is.EqualTo("line"));
             });

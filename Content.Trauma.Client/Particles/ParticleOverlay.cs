@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+/* // Arcane-Edit-Start
 using System.Linq;
+*/ // Arcane-Edit-End
 using Robust.Shared.Enums;
 
 namespace Content.Trauma.Client.Particles;
@@ -15,6 +17,7 @@ public sealed partial class ParticleOverlay : Overlay
 
     private readonly ParticleSystem _system;
     private readonly Dictionary<string, ShaderInstance> _shaderCache = new();
+    private readonly List<(int Layer, int Index)> _visibleEmitters = []; // Arcane
 
     public override OverlaySpace Space => OverlaySpace.WorldSpaceBelowFOV;
 
@@ -32,16 +35,38 @@ public sealed partial class ParticleOverlay : Overlay
         var cosR = MathF.Cos(-eyeAngle);
         var sinR = MathF.Sin(-eyeAngle);
 
-        // Sort emitters by RenderLayer so lower layers draw first
-        var sorted = _system.GetEmitters().OrderBy(e => e.Overrides?.RenderLayer ?? e.Proto.RenderLayer);
+        // Arcane-Edit-Start: Sort only drawable emitters; preserve insertion order for equal layers.
+        var emitters = _system.GetEmitters();
+        _visibleEmitters.Clear();
+        for (var index = 0; index < emitters.Count; index++)
+        {
+            var emitter = emitters[index];
+            if (emitter.MapCoords.MapId != mapId ||
+                !args.WorldBounds.Contains(emitter.MapCoords.Position) ||
+                emitter.Frames.Length == 0)
+                continue;
+
+            _visibleEmitters.Add((emitter.Overrides?.RenderLayer ?? emitter.Proto.RenderLayer, index));
+        }
+
+        if (_visibleEmitters.Count > 1)
+        {
+            _visibleEmitters.Sort(static (left, right) =>
+            {
+                var byLayer = left.Layer.CompareTo(right.Layer);
+                return byLayer != 0 ? byLayer : left.Index.CompareTo(right.Index);
+            });
+        }
+
+        // Arcane-Edit-End
 
         string? activeShader = null; // track to avoid redundant calls
 
-        foreach (var emitter in sorted)
+        foreach (var (_, index) in _visibleEmitters) // Arcane-Edit: sorted > _visibleEmitters
         {
-            if (emitter.MapCoords.MapId != mapId) continue;
-            if (!args.WorldBounds.Contains(emitter.MapCoords.Position)) continue;
-            if (emitter.Frames.Length == 0) continue;
+            // Arcane-Edit-Start: Visibility has already been checked when building the sorted list.
+            var emitter = emitters[index];
+            // Arcane-Edit-End
 
             var proto = emitter.Proto;
             var ovr = emitter.Overrides;

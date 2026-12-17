@@ -49,9 +49,25 @@ public sealed partial class MiningOverlay : Overlay
         if (viewerComp.LastPingLocation == null)
             return;
 
+        // Arcane-Start: The scanner's fade is the same for every ore marker in this pass.
+        var animTime = (viewerComp.NextPingTime - _timing.CurTime).TotalSeconds;
+        var alpha = animTime < viewerComp.AnimationDuration
+            ? 0
+            : (float) Math.Clamp((animTime - viewerComp.AnimationDuration) / viewerComp.AnimationDuration, 0f, 1f);
+        // Arcane-End
+
         var scaleMatrix = Matrix3Helpers.CreateScale(Vector2.One);
 
         _viewableEnts.Clear();
+        // Arcane-Start
+        if (alpha == 0f)
+        {
+            handle.SetTransform(Matrix3x2.Identity);
+            return;
+        }
+
+        var color = Color.White.WithAlpha(alpha);
+        // Arcane-End
         _lookup.GetEntitiesInRange(viewerComp.LastPingLocation.Value, viewerComp.ViewRange, _viewableEnts);
         foreach (var ore in _viewableEnts)
         {
@@ -80,6 +96,7 @@ public sealed partial class MiningOverlay : Overlay
             var spriteSpec = new SpriteSpecifier.Rsi(layer.ActualRsi.Path, layer.RsiState.Name);
             var texture = _sprite.GetFrame(spriteSpec, TimeSpan.FromSeconds(layer.AnimationTime));
 
+            /* // Arcane-Edit-Start: Fade now calculated once before querying ore.
             var animTime = (viewerComp.NextPingTime - _timing.CurTime).TotalSeconds;
 
 
@@ -87,6 +104,7 @@ public sealed partial class MiningOverlay : Overlay
                 ? 0
                 : (float)Math.Clamp((animTime - viewerComp.AnimationDuration) / viewerComp.AnimationDuration, 0f, 1f);
             var color = Color.White.WithAlpha(alpha);
+            */ // Arcane-Edit-End
 
             handle.DrawTexture(texture, -(Vector2)texture.Size / 2f / EyeManager.PixelsPerMeter, layer.Rotation, modulate: color);
 

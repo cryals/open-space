@@ -55,14 +55,14 @@ public sealed partial class DecalSystem : SharedDecalSystem
 
             var bounds = new Box2(tilePos - _boundsMinExpansion, tilePos + _boundsMaxExpansion);
 
-            oldChunk.Decals.RemoveWhere(data =>
+            oldChunk.RemoveWhere(data => // Arcane-Edit: Decals.RemoveWhere > RemoveWhere
             {
                 if (!bounds.Contains(data.Coordinates))
                     return false;
 
                 var decal = data.Ent;
                 var newChunk = chunkCollection.GetOrNew(chunkIndices);
-                newChunk.Decals.Add(data);
+                newChunk.Add(data); // Arcane-Edit: Decals.Add > Add
                 if (decal.Comp.Chunk != chunkIndices)
                 {
                     decal.Comp.Chunk = chunkIndices;

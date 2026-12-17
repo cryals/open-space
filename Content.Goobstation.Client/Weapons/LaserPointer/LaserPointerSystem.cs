@@ -51,6 +51,39 @@ public sealed partial class LaserPointerSystem : SharedLaserPointerSystem
         var player = _player.LocalEntity.Value;
 
         EntityUid? hovered = null;
+        // Arcane-Edit-Start: Resolve pointer aim only when a held pointer needs it.
+        Vector2? dir = null;
+        var aimResolved = false;
+        // Arcane-Edit-End
+
+        foreach (var held in _hands.EnumerateHeld((player, hands)))
+        {
+            if (!HasComp<LaserPointerComponent>(held))
+                continue;
+
+            // Arcane-Start
+            if (!aimResolved)
+            {
+                aimResolved = true;
+                (hovered, dir) = ResolveAim(player, xform);
+            }
+            // Arcane-End
+
+            if (hovered == null || !TryComp(held, out WieldableComponent? wieldable) || !wieldable.Wielded)
+            {
+                RaisePredictiveEvent(new LaserPointerEntityHoveredEvent(null, dir, GetNetEntity(held)));
+                continue;
+            }
+
+            RaisePredictiveEvent(
+                new LaserPointerEntityHoveredEvent(GetNetEntity(hovered.Value), dir, GetNetEntity(held)));
+        }
+    }
+
+    // Arcane-Start
+    private (EntityUid? Hovered, Vector2? Direction) ResolveAim(EntityUid player, TransformComponent xform)
+    {
+        EntityUid? hovered = null;
         MapCoordinates? mousePos = null;
         if (_state.CurrentState is GameplayStateBase screen && TryComp(player, out CombatModeComponent? combat) &&
             combat.IsInCombatMode)
@@ -63,21 +96,7 @@ public sealed partial class LaserPointerSystem : SharedLaserPointerSystem
                 hovered = screen.GetDamageableClickedEntity(mousePos.Value);
         }
 
-        Vector2? dir = mousePos == null ? null : mousePos.Value.Position - _transform.GetWorldPosition(xform);
-
-        foreach (var held in _hands.EnumerateHeld((player, hands)))
-        {
-            if (!HasComp<LaserPointerComponent>(held))
-                continue;
-
-            if (hovered == null || !TryComp(held, out WieldableComponent? wieldable) || !wieldable.Wielded)
-            {
-                RaisePredictiveEvent(new LaserPointerEntityHoveredEvent(null, dir, GetNetEntity(held)));
-                continue;
-            }
-
-            RaisePredictiveEvent(
-                new LaserPointerEntityHoveredEvent(GetNetEntity(hovered.Value), dir, GetNetEntity(held)));
-        }
+        return (hovered, mousePos == null ? null : mousePos.Value.Position - _transform.GetWorldPosition(xform));
     }
+    // Arcane-End
 }

@@ -61,6 +61,7 @@ public sealed partial class StencilOverlay : Overlay
     protected override void Draw(in OverlayDrawArgs args)
     {
         var mapUid = _map.GetMapOrInvalid(args.MapId);
+        /* // Arcane-Edit-Start: Allocate the range stencil only when the map has a restricted range.
         var invMatrix = args.Viewport.GetWorldToLocalMatrix();
 
         var res = _resources.GetForViewport(args.Viewport, static _ => new CachedResources());
@@ -70,12 +71,26 @@ public sealed partial class StencilOverlay : Overlay
             res.Blep?.Dispose();
             res.Blep = _clyde.CreateRenderTarget(args.Viewport.Size, new RenderTargetFormatParameters(RenderTargetColorFormat.Rgba8Srgb), name: "weather-stencil");
         }
+        */ // Arcane-Edit-End
 
         if (_statusEffects.TryEffectsWithComp(mapUid, out _weatherSet))
             DrawWeather(args, _weatherSet);
 
         if (_entManager.TryGetComponent<RestrictedRangeComponent>(mapUid, out var restrictedRangeComponent))
+        // Arcane-Edit-Start: Weather uses a separate stencil.
+        {
+            var invMatrix = args.Viewport.GetWorldToLocalMatrix();
+            var res = _resources.GetForViewport(args.Viewport, static _ => new CachedResources());
+
+            if (res.Blep?.Texture.Size != args.Viewport.Size)
+            {
+                res.Blep?.Dispose();
+                res.Blep = _clyde.CreateRenderTarget(args.Viewport.Size, new RenderTargetFormatParameters(RenderTargetColorFormat.Rgba8Srgb), name: "weather-stencil");
+            }
+
             DrawRestrictedRange(args, res, restrictedRangeComponent, invMatrix);
+        }
+        // Arcane-Edit-End
 
         args.WorldHandle.UseShader(null);
         args.WorldHandle.SetTransform(Matrix3x2.Identity);
