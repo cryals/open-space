@@ -1,0 +1,34 @@
+# Standard crew hearts. OrganBaseHeart is also used by animals, pumps and alien organs.
+- type: !PartialOnly entity
+  id: !type:CreateVariants
+    values:
+    - OrganHumanHeart
+    - OrganArachnidHeart
+    - OrganChitinidHeart
+    - OrganFeroxiHeart
+    - OrganHydrakinHeart
+    - OrganMothHeart
+    - OrganPlasmamanHeart
+    - OrganReptilianHeart
+    - OrganResomiHeart
+    - OrganRodentiaHeart
+    - OrganShadowkinHeart
+    - OrganTajaranHeart
+    - OrganVoxHeart
+    - OrganVulpkaninHeart
+  components:
+  - type: Metabolizer
+    maxReagents: 3
+
+# Nonstandard OrganHumanHeart descendants keep the original limit.
+- type: !PartialOnly entity
+  id: !type:CreateVariants
+    values:
+    - LavalandCursedHeart
+    - OrganBananaMenHeart
+    - OrganHeartStatvekaSandevistan
+    - OrganInvisibilityHeart
+    - OrganSyndicateHeart
+  components:
+  - type: Metabolizer
+    maxReagents: 2

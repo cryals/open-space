@@ -63,7 +63,7 @@ public partial class TraumaSystem
             return;
 
         var woundable = Comp<WoundableComponent>(part);
-        var traumasToInduce = RandomTraumaChance((part, woundable), wound, delta);
+        var traumasToInduce = RandomTraumaChance((part, woundable), wound, delta, args.BoneDamageHandled); // Arcane-Edit: delta > delta, args.BoneDamageHandled
         if (traumasToInduce.Count <= 0)
             return;
 
@@ -231,7 +231,7 @@ public partial class TraumaSystem
     public List<TraumaType> RandomTraumaChance(
         Entity<WoundableComponent?> part,
         Entity<TraumaInflicterComponent> wound,
-        FixedPoint2 severity)
+        FixedPoint2 severity, bool boneDamageHandled = false) // Arcane-Edit: severity > severity, boneDamageHandled
     {
         var traumaList = new List<TraumaType>();
         if (!_woundableQuery.Resolve(part, ref part.Comp))
@@ -241,7 +241,7 @@ public partial class TraumaSystem
         var multiplier = MathF.Log(MathF.E + 0.1f * severity.Float());
 
         var target = (part, part.Comp);
-        if (wound.Comp.AllowedTraumas.Contains(TraumaType.BoneDamage) &&
+        if (!boneDamageHandled && wound.Comp.AllowedTraumas.Contains(TraumaType.BoneDamage) && // Arcane-Edit: AllowedTraumas > skip handled bone damage
             RandomBoneTraumaChance(target, wound, multiplier))
             traumaList.Add(TraumaType.BoneDamage);
 
@@ -291,14 +291,14 @@ public partial class TraumaSystem
         return deduction;
     }
 
-    public void ApplyMangledTraumas(Entity<WoundableComponent> part,
+    public bool ApplyMangledTraumas(Entity<WoundableComponent> part, // Arcane-Edit: void > bool (bone damage handled)
         Entity<TraumaInflicterComponent?> wound,
         FixedPoint2 severity, EntityUid? user = null)
     {
         if (!_query.Resolve(wound, ref wound.Comp) ||
             wound.Comp.MangledMultipliers == null ||
             !_boneQuery.HasComp(part)) // cant cause bone damage without bone
-            return;
+            return false; // Arcane-Edit: return > return false
 
         var traumasToInduce = new List<TraumaType>();
         foreach (var traumaType in wound.Comp.MangledMultipliers.Keys)
@@ -310,6 +310,7 @@ public partial class TraumaSystem
         }
 
         ApplyTraumas(part, (wound, wound.Comp), traumasToInduce, severity, user);
+        return traumasToInduce.Contains(TraumaType.BoneDamage); // Arcane
     }
 
     #endregion

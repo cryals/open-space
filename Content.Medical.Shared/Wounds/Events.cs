@@ -9,7 +9,14 @@ namespace Content.Medical.Shared.Wounds;
 public record struct WoundAddedEvent(WoundComponent Component, WoundableComponent Woundable);
 
 [ByRefEvent]
-public record struct WoundSeverityPointChangedEvent(WoundComponent Component, FixedPoint2 OldSeverity, FixedPoint2 NewSeverity, FixedPoint2? Overflow = null);
+// Arcane-Edit-Start: Keep the bone damage decision local to this severity change.
+public record struct WoundSeverityPointChangedEvent(
+    WoundComponent Component,
+    FixedPoint2 OldSeverity,
+    FixedPoint2 NewSeverity,
+    FixedPoint2? Overflow = null,
+    bool BoneDamageHandled = false);
+// Arcane-Edit-End
 
 [ByRefEvent]
 public record struct WoundSeverityChangedEvent(WoundSeverity OldSeverity, WoundSeverity NewSeverity);

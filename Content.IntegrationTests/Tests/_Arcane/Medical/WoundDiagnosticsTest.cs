@@ -5,6 +5,8 @@ using Content.Arcane.Shared.Medical.HealthAnalyzer;
 using Content.IntegrationTests.Fixtures;
 using Content.IntegrationTests.Fixtures.Attributes;
 using Content.Medical.Common.Body;
+using Content.Medical.Common.Traumas;
+using Content.Medical.Shared.Traumas;
 using Content.Medical.Shared.Wounds;
 using Content.Server.Atmos.Components;
 using Content.Shared.Body;
@@ -57,6 +59,27 @@ public sealed class WoundDiagnosticsTest : GameTest
             _damage.TryChangeDamage(torso, healing, ignoreResistances: true, ignoreBlockers: true);
             Assert.That(_wounds.GetWoundableWounds(part).Any(w => w.Comp.DamageType == type), Is.False, type);
         }
+    }
+
+    [TestCase(40)]
+    [TestCase(60)]
+    [RunOnSide(Side.Server)]
+    public void RepeatedBluntHitDamagesBoneOnlyOnce(int initialSeverity)
+    {
+        var arm = _body.GetOrgan(SSpawn("MobHuman"), "ArmLeft")!.Value;
+        var part = new Entity<WoundableComponent?>(arm, SComp<WoundableComponent>(arm));
+        Assert.That(_wounds.TryInduceWound(part, BluntWound, initialSeverity, out var wound), Is.True);
+
+        // Force the ordinary bone roll both below and at the severe wound threshold.
+        var inflicter = SComp<TraumaInflicterComponent>(wound!.Value.Owner);
+        inflicter.TraumasChances = new() { [TraumaType.BoneDamage] = 100, [TraumaType.Dismemberment] = -1 };
+        var bone = SComp<BoneComponent>(arm);
+        var before = bone.BoneIntegrity;
+        const int hit = 12;
+        _damage.TryChangeDamage(arm, new DamageSpecifier { DamageDict = { ["Blunt"] = hit } }, ignoreResistances: true);
+
+        Assert.That(wound.Value.Comp.WoundSeverityPoint, Is.EqualTo(FixedPoint2.New(initialSeverity + hit)));
+        Assert.That(bone.BoneIntegrity, Is.EqualTo(before - hit));
     }
 
     [Test]

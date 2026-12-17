@@ -351,14 +351,15 @@ public sealed partial class WoundSystem
             DirtyField(wound, wound.Comp, nameof(WoundComponent.WoundSeverityPoint));
         }
 
+        var boneDamageHandled = false; // Arcane
         if (severity > old &&
             wound.Comp.MangleSeverity != null &&
             HasWoundsExceedingMangleSeverity(part))
         {
-            _trauma.ApplyMangledTraumas((part, woundable), wound.Owner, severity, user);
+            boneDamageHandled = _trauma.ApplyMangledTraumas((part, woundable), wound.Owner, change, user); // Arcane-Edit: severity > change (record the guaranteed bone hit)
         }
 
-        WoundSeverityChanged(wound, old, overflow);
+        WoundSeverityChanged(wound, old, overflow, boneDamageHandled); // Arcane-Edit: overflow > overflow, boneDamageHandled
 
         CheckSeverityThresholds(wound, (part, woundable));
 
@@ -442,10 +443,15 @@ public sealed partial class WoundSystem
 
     #region Private API
 
-    private void WoundSeverityChanged(Entity<WoundComponent> wound, FixedPoint2 old, FixedPoint2? overflow = null)
+    // Arcane-Edit-Start: Forward the result for this hit only.
+    private void WoundSeverityChanged(Entity<WoundComponent> wound,
+        FixedPoint2 old,
+        FixedPoint2? overflow,
+        bool boneDamageHandled)
+    // Arcane-Edit-End
     {
         var total = wound.Comp.WoundSeverityPoint;
-        var ev = new WoundSeverityPointChangedEvent(wound.Comp, old, total, overflow);
+        var ev = new WoundSeverityPointChangedEvent(wound.Comp, old, total, overflow, boneDamageHandled); // Arcane-Edit: overflow > overflow, boneDamageHandled
         RaiseLocalEvent(wound, ref ev);
     }
 
