@@ -5,9 +5,7 @@
   <img alt="Open Space" width="600" src="./Resources/Textures/_OpenSpace/Branding/readme-logo.png">
 </picture>
 
-# Open-Space
-
-**Русскоязычный форк Space Station 14 на базе Arcane Station**
+**Русскоязычный форк Space Station 14 на базе Trauma Station**
 
 [![GitHub](https://img.shields.io/badge/GitHub-Open--Space-24292f?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Russian-Colonial-Marines/open-space)
 [![.NET SDK](https://img.shields.io/badge/.NET%20SDK-10-512bd4?style=for-the-badge&logo=dotnet&logoColor=white)](./global.json)
