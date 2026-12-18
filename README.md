@@ -1,5 +1,10 @@
 <div align="center">
 
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="./Resources/Textures/_OpenSpace/Branding/readme-logo-light.png">
+  <img alt="Open Space" width="600" src="./Resources/Textures/_OpenSpace/Branding/readme-logo.png">
+</picture>
+
 # Open-Space
 
 **Русскоязычный форк Space Station 14 на базе Arcane Station**
@@ -8,7 +13,7 @@
 [![.NET SDK](https://img.shields.io/badge/.NET%20SDK-10-512bd4?style=for-the-badge&logo=dotnet&logoColor=white)](./global.json)
 [![Steam](https://img.shields.io/badge/Steam-SS14-1b2838?style=for-the-badge&logo=steam&logoColor=white)](https://store.steampowered.com/app/1255460/Space_Station_14/)
 
-[О проекте](#о-проекте) · [Быстрый старт](#быстрый-старт) · [Участие](#участие) · [Лицензии](#лицензии) · [English](./README-EN.md)
+[О проекте](#о-проекте) · [Быстрый старт](#быстрый-старт) · [Участие](#участие) · [Лицензия](#лицензия) · [English](./README-EN.md)
 
 </div>
 
@@ -60,18 +65,13 @@ dotnet run --project Content.Trauma.Client/Content.Trauma.Client.csproj -c Tools
 
 [Скачать клиент SS14](https://spacestation14.com/about/download/) · [Документация SS14](https://docs.spacestation14.io/)
 
-## Лицензии
-
-<details>
-<summary>Код, ресурсы и соглашение контрибьютора</summary>
+## Лицензия
 
 Весь код проекта распространяется по лицензии [AGPL-3.0](LICENSE-AGPLv3.TXT) или любой более поздней версии. Для каждого файла вариант двойного лицензирования указан в заголовке по спецификации REUSE или в отдельном файле `.license`. Двойное лицензирование упрощает использование отдельных частей кода в проектах, которые не используют AGPL: они могут взять эти части на условиях альтернативной лицензии.
 
 Большинство медиафайлов распространяется по лицензии [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), если не указано иное. Лицензия и сведения об авторских правах указаны в файле метаданных ресурса. [Пример](https://github.com/space-wizards/space-station-14/blob/master/Resources/Textures/Objects/Tools/crowbar.rsi/meta.json).
 
-Перед отправкой вклада в Open-Space прочитайте [CLA, унаследованное от апстрима](./LICENSE-CLA.TXT). Действующий текст называет Arcane SS14 Organization. Это описание не меняет сторону соглашения или его условия.
+Отправляя pull request или делая коммит в Open Space, вы соглашаетесь с условиями нашего [лицензионного соглашения с участниками (CLA)](LICENSE-CLA.TXT). Оно даёт нам право распространять ваш вклад под любой выбранной нами лицензией, при этом авторские права остаются у вас.
 
 > [!NOTE]
 > Некоторые ресурсы распространяются по некоммерческой лицензии [CC-BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/) или аналогичным некоммерческим лицензиям. Если вы хотите использовать проект в коммерческих целях, эти ресурсы нужно удалить.
-
-</details>
