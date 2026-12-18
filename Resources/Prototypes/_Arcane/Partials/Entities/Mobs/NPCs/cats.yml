@@ -1,0 +1,45 @@
+- type: entity
+  id: MobCat
+  components:
+  - type: Inventory
+    speciesId: cat
+    templateId: cat
+  - type: Tag
+    tags:
+    - VimPilot
+    - Cat
+
+- type: entity
+  id: MobCatSpace
+  components:
+  - type: Tag
+    tags:
+    - DoorBumpOpener
+    - Cat
+
+- type: entity
+  id: MobCatRuntime
+  components:
+  - type: Tag
+    tags:
+    - CannotSuicide
+    - VimPilot
+    - Cat
+
+- type: entity
+  id: MobCatException
+  components:
+  - type: Tag
+    tags:
+    - CannotSuicide
+    - VimPilot
+    - Cat
+
+- type: entity
+  id: MobCatFloppa
+  components:
+  - type: Tag
+    tags:
+    - CannotSuicide
+    - VimPilot
+    - Cat

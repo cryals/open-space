@@ -16,6 +16,12 @@
     ClothingUniformBeshmet: 2
     ClothingOuterSuitBlackCherkassa: 2
     ClothingUniformJumpskirtMimeSexy: 2
+    ClothingUniformCatBanana: 2
+    ClothingUniformCatDuck: 2
+    ClothingUniformCatFrog: 2
+    ClothingHeadCatBlueberry: 2
+    ClothingHeadCatPelmen: 2
+    ClothingHeadCatStrawberry: 2
 
 - type: vendingMachineInventory
   id: ClothesMateInventory

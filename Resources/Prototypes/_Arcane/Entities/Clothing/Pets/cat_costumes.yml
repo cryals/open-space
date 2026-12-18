@@ -1,0 +1,148 @@
+- type: entity
+  abstract: true
+  parent: [SolutionFood, SolutionToolSmall, Clothing, BaseSlicingRefinable]
+  id: ClothingCatUniformBase
+  components:
+  - type: Sprite
+    state: icon
+  - type: Item
+    size: Small
+  - type: Clothing
+    slots:
+    - innerclothing
+    equipSound:
+      path: /Audio/Items/jumpsuit_equip.ogg
+  - type: CatClothingVisuals
+  - type: ClothingConditions
+    reason: entity-condition-popup-not-cat
+    conditions:
+    - !type:WhitelistCondition
+      whitelist:
+        tags:
+        - Cat
+  - type: ToolRefinable
+    refineResult:
+    - id: MaterialCloth1
+  - type: PhysicalComposition
+    materialComposition:
+      Cloth: 50
+  - type: Edible
+    requiresSpecialDigestion: true
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Fiber
+        Quantity: 15
+  - type: Tag
+    tags:
+    - ClothMade
+    - Recyclable
+    - CatWearable
+
+- type: entity
+  abstract: true
+  parent: [SolutionFood, SolutionToolSmall, Clothing, BaseSlicingRefinable]
+  id: ClothingCatHeadBase
+  components:
+  - type: Sprite
+    state: icon
+  - type: Item
+    size: Small
+    storedRotation: -90
+  - type: Clothing
+    slots:
+    - HEAD
+    equipSound:
+      collection: GenericEquip
+  - type: CatClothingVisuals
+  - type: ClothingConditions
+    reason: entity-condition-popup-not-cat
+    conditions:
+    - !type:WhitelistCondition
+      whitelist:
+        tags:
+        - Cat
+  - type: ToolRefinable
+    refineResult:
+    - id: MaterialCloth1
+  - type: PhysicalComposition
+    materialComposition:
+      Cloth: 50
+  - type: Edible
+    requiresSpecialDigestion: true
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Fiber
+        Quantity: 15
+  - type: Tag
+    tags:
+    - ClothMade
+    - Recyclable
+    - CatWearable
+
+- type: entity
+  parent: ClothingCatUniformBase
+  id: ClothingUniformCatBanana
+  name: banana cat costume
+  description: A bright yellow banana suit tailored for a cat.
+  components:
+  - type: Sprite
+    sprite: _Arcane/Clothing/Pets/Cat/banana.rsi
+  - type: Clothing
+    sprite: _Arcane/Clothing/Pets/Cat/banana.rsi
+
+- type: entity
+  parent: ClothingCatUniformBase
+  id: ClothingUniformCatDuck
+  name: duck cat costume
+  description: A cozy yellow duck suit tailored for a cat.
+  components:
+  - type: Sprite
+    sprite: _Arcane/Clothing/Pets/Cat/duck.rsi
+  - type: Clothing
+    sprite: _Arcane/Clothing/Pets/Cat/duck.rsi
+
+- type: entity
+  parent: ClothingCatUniformBase
+  id: ClothingUniformCatFrog
+  name: frog cat costume
+  description: A bright green frog suit tailored for a cat.
+  components:
+  - type: Sprite
+    sprite: _Arcane/Clothing/Pets/Cat/frog.rsi
+  - type: Clothing
+    sprite: _Arcane/Clothing/Pets/Cat/frog.rsi
+
+- type: entity
+  parent: ClothingCatHeadBase
+  id: ClothingHeadCatBlueberry
+  name: blueberry cat hat
+  description: A soft purple blueberry hood made to fit a cat's head.
+  components:
+  - type: Sprite
+    sprite: _Arcane/Clothing/Pets/Cat/blueberry.rsi
+  - type: Clothing
+    sprite: _Arcane/Clothing/Pets/Cat/blueberry.rsi
+
+- type: entity
+  parent: ClothingCatHeadBase
+  id: ClothingHeadCatPelmen
+  name: pelmen cat hat
+  description: A plump pelmen hood made to fit a cat's head.
+  components:
+  - type: Sprite
+    sprite: _Arcane/Clothing/Pets/Cat/pelmen.rsi
+  - type: Clothing
+    sprite: _Arcane/Clothing/Pets/Cat/pelmen.rsi
+
+- type: entity
+  parent: ClothingCatHeadBase
+  id: ClothingHeadCatStrawberry
+  name: strawberry cat hat
+  description: A bright red strawberry hood made to fit a cat's head.
+  components:
+  - type: Sprite
+    sprite: _Arcane/Clothing/Pets/Cat/strawberry.rsi
+  - type: Clothing
+    sprite: _Arcane/Clothing/Pets/Cat/strawberry.rsi

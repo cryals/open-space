@@ -78,6 +78,9 @@
   id: NoXeno
 
 - type: Tag
+  id: Cat
+
+- type: Tag
   id: FlowerCornflower
 
 - type: Tag
