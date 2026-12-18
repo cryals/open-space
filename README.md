@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="./Resources/Textures/_OpenSpace/Branding/readme-logo-light.png">
-  <img alt="Open Space" width="600" src="./Resources/Textures/_OpenSpace/Branding/readme-logo.png">
+  <source media="(prefers-color-scheme: light)" srcset="./.github/assets/readme-logo-light.png">
+  <img alt="Open-Space" width="600" src="./.github/assets/readme-logo.png">
 </picture>
 
 **Русскоязычный форк Space Station 14 на базе Trauma Station**
@@ -69,7 +69,7 @@ dotnet run --project Content.Trauma.Client/Content.Trauma.Client.csproj -c Tools
 
 Большинство медиафайлов распространяется по лицензии [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), если не указано иное. Лицензия и сведения об авторских правах указаны в файле метаданных ресурса. [Пример](https://github.com/space-wizards/space-station-14/blob/master/Resources/Textures/Objects/Tools/crowbar.rsi/meta.json).
 
-Отправляя pull request или делая коммит в Open Space, вы соглашаетесь с условиями нашего [лицензионного соглашения с участниками (CLA)](LICENSE-CLA.TXT). Оно даёт нам право распространять ваш вклад под любой выбранной нами лицензией, при этом авторские права остаются у вас.
+В унаследованном [лицензионном соглашении с участниками (CLA)](LICENSE-CLA.TXT) стороной соглашения указана Arcane SS14 Organization, а не Open-Space.
 
 > [!NOTE]
 > Некоторые ресурсы распространяются по некоммерческой лицензии [CC-BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/) или аналогичным некоммерческим лицензиям. Если вы хотите использовать проект в коммерческих целях, эти ресурсы нужно удалить.

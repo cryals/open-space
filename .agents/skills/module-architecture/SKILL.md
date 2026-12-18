@@ -38,7 +38,7 @@ Correct: choose Server for hidden authority and Client for presentation. Prohibi
 
 ## Выбор подхода
 
-Prefer an local Open-Space path for Open-Space-only behavior. For a sync-trajectory change, use the smallest inherited path and marker-correct block. Build/test only the existing owner project (`Content.Tests` or `Content.IntegrationTests` when it owns coverage), never assume a separate Open-Space integration project exists.
+Prefer a local Open-Space path for Open-Space-only behavior. For a sync-trajectory change, use the smallest inherited path and marker-correct block. Build/test only the existing owner project (`Content.Tests` or `Content.IntegrationTests` when it owns coverage), never assume a separate Open-Space integration project exists.
 
 ## Антипаттерны
 
