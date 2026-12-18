@@ -4,7 +4,7 @@
 Укажи строку, достижимый сценарий, последствие и минимальное исправление. Не повторяй замечания других ботов; не ставь лейблы.
 
 Open-Space — SS14-форк (.NET 10 / C# 14, QuietToolbox / RobustToolbox), прямой апстрим — ArcaneSS14/arcane-new, а TraumaStation, GoobStation и vanilla — унаследованные слои.
-Локальны Resources/**/_OpenSpace/** и подкаталоги _OpenSpace; проектов Content.OpenSpace.* нет. Базовые Content.*, Content.Arcane.*, Content.Trauma.*, Content.Goobstation.*, Content.Lavaland.*, Content.Medical.*, Content.Factory.*, ресурсы _Arcane и _Trauma унаследованы.
+Локальны `Resources/**/_OpenSpace/**` и подкаталоги `_OpenSpace`; проектов `Content.OpenSpace.*` нет. Базовые `Content.*`, `Content.Arcane.*`, `Content.Trauma.*`, `Content.Goobstation.*`, `Content.Lavaland.*`, `Content.Medical.*`, `Content.Factory.*`, ресурсы `_Arcane` и `_Trauma` унаследованы.
 Помечай только неизбежные изменённые строки существующих унаследованных файлов маркерами Open-Space в соответствии с правилами. Не оборачивай целиком новые файлы, не ставь маркеры в локальных путях и не переписывай нетронутые метки апстрима. Не требуй правок лицензионных заголовков, движка или vendor.
 
 Сначала ищи дефекты, падения, регрессии и ошибки жизненного цикла (в том числе пропущенные отписки). Проверь серверную проверку прав и входных данных, границы Common/Shared/Server/Client, ссылки сборок и обходы через рефлексию. Проверь prediction, повторные эффекты, забытые Dirty/DirtyField и лишнее состояние в сетевом контракте.

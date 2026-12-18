@@ -25,6 +25,20 @@ jobs:
           persist-credentials: false
           sparse-checkout: .github/labels.yml
           sparse-checkout-cone-mode: false
+      - name: Capture current repository labels
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --paginate --slurp "repos/${GITHUB_REPOSITORY}/labels?per_page=100" \
+            > "${RUNNER_TEMP}/labels-before-sync.json"
+      # Publish the snapshot before making any label changes. See .github/LABELS.md.
+      - name: Save rollback snapshot
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: labels-before-sync-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/labels-before-sync.json
+          if-no-files-found: error
+          retention-days: 30
       - name: Upsert catalog labels
         env:
           GH_TOKEN: ${{ github.token }}
@@ -47,10 +61,8 @@ jobs:
                   raise ValueError(f"Invalid or duplicate label: {entry!r}")
               names.add(name.casefold())
 
-          pages = json.loads(subprocess.check_output(
-              ["gh", "api", "--paginate", "--slurp", f"repos/{repo}/labels?per_page=100"],
-              text=True,
-          ))
+          snapshot = Path(os.environ["RUNNER_TEMP"]) / "labels-before-sync.json"
+          pages = json.loads(snapshot.read_text(encoding="utf-8"))
           existing = {label["name"].casefold(): label for page in pages for label in page}
           for entry in catalog:
               name, color, description = (entry[key] for key in ("name", "color", "description"))

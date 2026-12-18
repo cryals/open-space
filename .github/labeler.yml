@@ -17,10 +17,7 @@
   - any-glob-to-any-file:
     - 'Resources/Maps/**/*.yml'
     - 'Resources/Prototypes/Maps/**/*.yml'
-    # Open-Space-Start: карты и определения карт в слоях форков
-    - 'Resources/Prototypes/**/{_OpenSpace,_Arcane,_Trauma}/**/Maps/**/*.yml'
-    - 'Resources/{Maps,Prototypes}/**/Maps/**/{_OpenSpace,_Arcane,_Trauma}/**/*.yml'
-    # Open-Space-End
+    - 'Resources/Prototypes/**/Maps/**/*.yml' # Open-Space
 
 "Changes: UI":
 - changed-files:

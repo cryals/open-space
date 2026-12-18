@@ -225,6 +225,9 @@ reviews:
       enabled: true
     github-checks:
       enabled: true
+      # Open-Space-Edit-Start: The current CodeRabbit schema does not support a timeout here.
+      # timeout_ms: 180000
+      # Open-Space-Edit-End
     gitleaks:
       enabled: true
     # Open-Space-Edit-Start: avoid stylistic and unused tool feedback
