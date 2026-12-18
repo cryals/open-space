@@ -5,7 +5,7 @@
 
 language: "ru-RU"
 
-early_access: true
+early_access: false # Open-Space-Edit: true > false
 tone_instructions: "Пиши кратко, технически и по делу на русском (ru-RU). Приоритет: баги, регрессии, prediction, локализация, assembly placement и рискованные upstream-правки. Без поэм и пустых похвал."
 
 chat:
@@ -29,6 +29,15 @@ reviews:
   related_prs: true
   path_filters:
     - "!**/*.DotSettings"
+    # Open-Space-Start: generated and binary assets
+    - "!RobustToolbox/**"
+    - "!.agents/vendor/**"
+    - "!**/*.{png,jpg,jpeg,webp,gif,ico,ogg,wav,mp3,ttf,woff,woff2,zip,dll}"
+    - "!**/*.lock"
+    - "!**/packages.lock.json"
+    - "!**/package-lock.json"
+    - "!**/pnpm-lock.yaml"
+    # Open-Space-End
   path_instructions:
     - path: "**/*"
       instructions: |
@@ -36,6 +45,15 @@ reviews:
         an implementation workflow. Do not request commits, tool installation, restore, or delegation
         merely because a playbook describes them. Require broader verification only for a concrete
         coverage gap or applicable gate; distinguish missing evidence from a demonstrated defect.
+
+    # Open-Space-Start: provenance and ownership
+    - path: "**/*"
+      instructions: |
+        Open-Space is an SS14 fork (.NET 10 / C# 14, QuietToolbox / RobustToolbox), synced directly from ArcaneSS14/arcane-new.
+        Content.* and upstream resource folders are inherited unless inside a local _OpenSpace path.
+        Require Open-Space markers only for edited runs in existing inherited files; never wrap new files.
+        Preserve untouched markers and existing license identifiers; do not request unsolicited edits to them.
+    # Open-Space-End
 
     - path: "**/*.cs"
       instructions: |
@@ -83,15 +101,25 @@ reviews:
         THE(...) artifacts, and grammar only when Russian files are changed or an independent Russian defect
         is in scope.
 
+    # Open-Space-Edit-Start: Arcane is upstream
     - path: "Content.Arcane.*/**"
       instructions: |
-        Treat this as an Arcane runtime owner path. Check assembly placement, authority, prediction, and
-        owner APIs; flag Arcane-only behavior placed in inherited code without a proven extension-point reason.
+        Treat this as inherited Arcane code. Preserve untouched upstream markers. Keep local edits small and
+        mark only the changed runs with Open-Space markers, following the canonical marker rule.
 
     - path: "Resources/**/_Arcane/**"
       instructions: |
-        Treat this as an Arcane-owned resource path. Check the actual prototype/resource/locale consumer;
-        do not infer a runtime project from `Modules/Arcane`, which contains guidance.
+        Treat this as inherited Arcane resources. Keep required edits small and marked Open-Space;
+        verify the actual asset, prototype, or locale consumer.
+
+    # Open-Space-Edit-End
+
+    # Open-Space-Start: local resource ownership
+    - path: "Resources/**/_OpenSpace/**"
+      instructions: |
+        Treat this as Open-Space-owned content. Do not require edit markers here.
+        Check actual prototype and resource references without moving local behavior into upstream layers.
+    # Open-Space-End
 
     - path: ".agents/**/*.md"
       instructions: |
@@ -110,40 +138,64 @@ reviews:
 
   high_level_summary: true
   high_level_summary_in_walkthrough: true
+  # Open-Space-Edit-Start: concise and evidence-based summary
   high_level_summary_instructions: |
-    При составлении summary учитывай особенности этого SS14-форка.
-
-    Включай только применимые блоки:
-    - Главное изменение: что реально поменялось для кода, контента или воркфлоу.
-    - Prediction / networking: что ушло в Shared, что стало сетевым, где есть риск миспредикта.
-    - Resources / localization: какие прототипы, FTL, RSI meta или другие ресурсные данные были затронуты.
-    - Validation / risk: что проверено, чего не хватает, где есть риск регрессии.
-
-    Явно отмечай:
-    - breaking prototype IDs или переезды файлов;
-    - missing locale updates для player-facing изменений;
-    - engine-side или широкие upstream-правки;
-    - отсутствие тестов или runtime-проверки, если изменение выглядит рискованным.
-
-    Не пересказывай diff построчно и не засоряй summary общими словами.
+    Опиши фактический результат изменения в Open-Space в 1–3 предложениях.
+    Отдельно упомяни подтверждённые риски: сетевой контракт, несовместимость ID или FTL, непроверенный сценарий.
+    Не пересказывай diff и не требуй ru-RU автоматически.
+  # Open-Space-Edit-End
 
   labeling_instructions:
+    # Open-Space-Edit-Start: semantic labels only
     - label: "Feature"
-      instructions: "Применить лейбл, если название PR содержит [Feature], или чекбокс рядом с Feature, в описании PR имеет [x]. Не нужно удалять тэг, если он всё ещё актуален для этого PR."
+      instructions: "Применить, если diff добавляет новую возможность. Сверить префикс [Feature] и чекбокс [x] Feature с содержанием PR."
     - label: "Fix"
-      instructions: "Применить лейбл, если название PR содержит [Fix], или чекбокс рядом с Fix, в описании PR имеет [x]. Также добавляется, если в описании PR есть текст о том что это исправление с ссылкой на PR/коммит в котором была ошибка. Не нужно удалять тэг, если он всё ещё актуален для этого PR."
-    - label: "Port"
-      instructions: "Применить лейбл, если название PR содержит [Port], или чекбокс рядом с Port, в описании PR имеет [x]. Также добавляется, если в описании PR есть ссылка на оригинальный PR/коммит, с которого были взяты изменения. Не нужно удалять тэг, если он всё ещё актуален для этого PR."
+      instructions: "Применить, если diff исправляет воспроизводимый дефект. Сверить префикс [Fix] и чекбокс [x] Fix с содержанием PR."
     - label: "Tweak"
-      instructions: "Применить лейбл, если название PR содержит [Tweak], или чекбокс рядом с Tweak, в описании PR имеет [x]. Не нужно удалять тэг, если он всё ещё актуален для этого PR."
+      instructions: "Применить, если diff уточняет существующее поведение или настройку без изменения баланса. Сверить префикс [Tweak] и чекбокс [x] Tweak с содержанием PR."
     - label: "Balance"
-      instructions: "Применить лейбл, если название PR содержит [Balance], или чекбокс рядом с Balance, в описании PR имеет [x]. Также добавляется, если вносятся множественные изменения в существующие предметы, урон, значения, здоровье и так далее. Не нужно удалять тэг, если он всё ещё актуален для этого PR."
+      instructions: "Применить, если diff меняет игровую силу, риск или экономику. Сверить префикс [Balance] и чекбокс [x] Balance с содержанием PR."
     - label: "Refactor"
-      instructions: "Применить лейбл, если название PR содержит [Refactor], или чекбокс рядом с Refactor, в описании PR имеет [x]. Также добавляется, если происходит рефактор кода, а именно изменение больше чем 50% кода, при этом не изменяя его логики. Не нужно удалять тэг, если он всё ещё актуален для этого PR."
+      instructions: "Применить, если diff перестраивает реализацию без изменения наблюдаемого поведения. Сверить префикс [Refactor] и чекбокс [x] Refactor с содержанием PR."
+    - label: "Port"
+      instructions: "Применить, если diff переносит определённую работу из другого проекта по подтверждённому источнику. Сверить префикс [Port] и чекбокс [x] Port с содержанием PR."
     - label: "Translate"
-      instructions: "Применить лейбл, если название PR содержит [Translate], или чекбокс рядом с Translate, в описании PR имеет [x]. Также добавляется, если вносятся новые локализации. Не нужно удалять тэг, если он всё ещё актуален для этого PR."
+      instructions: "Применить, если diff преимущественно добавляет или исправляет локализацию. Сверить префикс [Translate] и чекбокс [x] Translate с содержанием PR."
     - label: "Resprite"
-      instructions: "Применить лейбл, если название PR содержит [Resprite], или чекбокс рядом с Resprite, в описании PR имеет [x]. Не нужно удалять тэг, если он всё ещё актуален для этого PR."
+      instructions: "Применить, если diff преимущественно заменяет или перерисовывает графические ресурсы. Сверить префикс [Resprite] и чекбокс [x] Resprite с содержанием PR."
+    # Open-Space-Edit-End
+    # Open-Space-Start: semantic areas and upstream fixes
+    - label: "A: Atmospherics"
+      instructions: "Применить только при явном изменении области: атмосферные системы и газовые симуляции."
+    - label: "A: Engineering"
+      instructions: "Применить только при явном изменении области: инженерные системы станции."
+    - label: "A: Medical"
+      instructions: "Применить только при явном изменении области: медицинские механики."
+    - label: "A: Science"
+      instructions: "Применить только при явном изменении области: исследования и научные системы."
+    - label: "A: Security"
+      instructions: "Применить только при явном изменении области: механики службы безопасности."
+    - label: "A: Cargo"
+      instructions: "Применить только при явном изменении области: карго, заказы или логистика."
+    - label: "A: Service"
+      instructions: "Применить только при явном изменении области: механики сервиса."
+    - label: "A: Combat"
+      instructions: "Применить только при явном изменении области: бой и боевые системы."
+    - label: "A: Antag"
+      instructions: "Применить только при явном изменении области: механики антагонистов."
+    - label: "A: Mapping"
+      instructions: "Применить только при явном изменении области: топология и игровые сценарии карт."
+    - label: "A: Networking"
+      instructions: "Применить только при явном изменении области: сетевые контракты, репликация или prediction."
+    - label: "A: Performance"
+      instructions: "Применить только при явном изменении области: измеримое или ясно обоснованное изменение производительности."
+    - label: "A: Admin"
+      instructions: "Применить только при явном изменении области: инструменты и полномочия администрации."
+    - label: "A: Core"
+      instructions: "Применить только при явном изменении области: общие механизмы ECS или инфраструктура игры."
+    - label: "Upstream Fix"
+      instructions: "Применить только если diff исправляет унаследованный дефект и его происхождение подтверждено кодом или ссылкой на апстрим."
+    # Open-Space-End
 
   auto_review:
     enabled: true
@@ -173,13 +225,14 @@ reviews:
       enabled: true
     github-checks:
       enabled: true
-      timeout_ms: 180000
     gitleaks:
       enabled: true
+    # Open-Space-Edit-Start: avoid stylistic and unused tool feedback
     markdownlint:
-      enabled: true
+      enabled: false
     psscriptanalyzer:
-      enabled: true
+      enabled: false
+    # Open-Space-Edit-End
     shellcheck:
       enabled: true
     yamllint:
@@ -194,6 +247,10 @@ knowledge_base:
         applyTo: "**/*"
       - files: ".agents/rules/architecture-and-ownership.md"
         applyTo: "Content.*/**/*.{cs,csproj}, MSBuild/**/*.{props,targets}, Modules/**/*.md"
+      # Open-Space-Start: fork sync guidance
+      - files: ".agents/rules/fork-trajectory-priority.md"
+        applyTo: "**/*"
+      # Open-Space-End
       - files: ".agents/rules/coding-and-api-design.md"
         applyTo: "Content.*/**/*.cs"
       - files: ".agents/rules/ecs-writing-conventions.md"

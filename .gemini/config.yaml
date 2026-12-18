@@ -1,0 +1,34 @@
+have_fun: false
+
+code_review:
+  disable: false
+  comment_severity_threshold: MEDIUM
+  max_review_comments: 8
+  pull_request_opened:
+    help: false
+    summary: false
+    code_review: true
+    include_drafts: false
+
+ignore_patterns:
+  - 'RobustToolbox/**'
+  - '.agents/vendor/**'
+  - '**/*.DotSettings'
+  - '**/*.png'
+  - '**/*.jpg'
+  - '**/*.jpeg'
+  - '**/*.webp'
+  - '**/*.gif'
+  - '**/*.ico'
+  - '**/*.ogg'
+  - '**/*.wav'
+  - '**/*.mp3'
+  - '**/*.ttf'
+  - '**/*.woff'
+  - '**/*.woff2'
+  - '**/*.zip'
+  - '**/*.dll'
+  - '**/*.lock'
+  - '**/packages.lock.json'
+  - '**/package-lock.json'
+  - '**/pnpm-lock.yaml'
