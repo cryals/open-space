@@ -9,7 +9,8 @@ using Robust.Client.UserInterface.Controls;
 namespace Content.Client.Storage;
 
 [UsedImplicitly]
-public sealed class StorageBoundUserInterface : BoundUserInterface
+[Virtual] // Arcane
+public class StorageBoundUserInterface : BoundUserInterface // Arcane-Edit: sealed > unsealed for specialized windows
 {
     private StorageWindow? _window;
 
@@ -22,7 +23,16 @@ public sealed class StorageBoundUserInterface : BoundUserInterface
     protected override void Open()
     {
         base.Open();
+        // Arcane-Start
+        OpenStorageWindow();
+    }
 
+    /// <summary>
+    /// Opens the native storage presentation; specialized storage interfaces can replace the window.
+    /// </summary>
+    protected virtual void OpenStorageWindow()
+    {
+        // Arcane-End
         _window = IoCManager.Resolve<IUserInterfaceManager>()
             .GetUIController<StorageUIController>()
             .CreateStorageWindow(this);

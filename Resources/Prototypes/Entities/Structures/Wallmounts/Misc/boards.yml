@@ -46,10 +46,11 @@
       - Folder
       - Document
       - Write
+  - type: NoticeBoard # Arcane
   - type: UserInterface
     interfaces:
       enum.StorageUiKey.Key:
-        type: StorageBoundUserInterface
+        type: NoticeBoardBoundUserInterface # Arcane-Edit: StorageBoundUserInterface > NoticeBoardBoundUserInterface
   - type: ContainerContainer
     containers:
       storagebase: !type:Container

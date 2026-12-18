@@ -1,0 +1,4 @@
+- type: guideEntry
+  id: ArcaneNoticeBoard
+  name: guide-entry-arcane-notice-board
+  text: /ServerInfo/_Arcane/Guidebook/Service/NoticeBoard.xml

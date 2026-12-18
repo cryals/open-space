@@ -190,7 +190,7 @@ namespace Content.Shared.Interaction
 
             var range = _ui.GetUiRange(ev.Target, ev.UiKey);
 
-            if (range > 0 && !UiRangeCheck(ev.Actor, ev.Target, range))
+            if (range > 0 && !UiRangeCheck(ev.Actor, ev.Target, ev.UiKey, range)) // Arcane-Edit: range check > range check with UI key
             {
                 ev.Cancel();
                 return;
@@ -219,7 +219,7 @@ namespace Content.Shared.Interaction
                 ev.Cancel();
         }
 
-        private bool UiRangeCheck(Entity<TransformComponent?> user, Entity<TransformComponent?> target, float range)
+        private bool UiRangeCheck(Entity<TransformComponent?> user, Entity<TransformComponent?> target, Enum uiKey, float range) // Arcane-Edit: range check > range check with UI key
         {
             // <Trauma>
             if (range <= 0)
@@ -235,6 +235,13 @@ namespace Content.Shared.Interaction
             // Fast check: if the user is the parent of the entity (e.g., holding it), we always assume that it is in range
             if (target.Comp.ParentUid == user.Owner)
                 return true;
+
+            // Arcane-Start: A UI may be reached through a holder without redirecting ordinary interaction or examine rays.
+            var reach = new BoundUiRangeTargetEvent(user.Owner, uiKey);
+            RaiseLocalEvent(target.Owner, ref reach);
+            if (reach.RangeTarget is { } rangeTarget)
+                target = rangeTarget;
+            // Arcane-End
 
             return InRangeAndAccessible(user, target, range) || _ignoreUiRangeQuery.HasComp(user);
         }
@@ -1559,7 +1566,7 @@ namespace Content.Shared.Interaction
             if (ev.Result == BoundUserInterfaceRangeResult.Fail)
                 return;
 
-            ev.Result = UiRangeCheck(ev.Actor!, ev.Target, ev.Data.InteractionRange)
+            ev.Result = UiRangeCheck(ev.Actor!, ev.Target, ev.UiKey, ev.Data.InteractionRange) // Arcane-Edit: range check > range check with UI key
                     ? BoundUserInterfaceRangeResult.Pass
                     : BoundUserInterfaceRangeResult.Fail;
         }

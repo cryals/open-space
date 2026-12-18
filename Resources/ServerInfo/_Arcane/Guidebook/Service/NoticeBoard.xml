@@ -1,0 +1,16 @@
+<Document>
+# Notice boards
+
+<GuideEntityEmbed Entity="NoticeBoard" Caption="Notice board"/>
+
+## Post a notice
+Hold a sheet of paper in your active hand and use it on the wall board. The actual sheet stays pinned to the board. To open the board itself, interact with it with an empty hand.
+
+## Read the original
+Select a pinned sheet to open it in the normal paper window. The board preview only shows a few lines. The full sheet keeps its formatting, signatures and stamps. Take it down before you write on it, sign it or add a stamp.
+
+## Take down and pin again
+Stand where you can reach the board, make room in your hands and select [bold]Take down[/bold] on the sheet you need. This takes the original, not a copy. To put it back, use the same sheet on the board again.
+
+For example, pin a signed kitchen schedule, let the crew read it and take it down at the end of the shift. The signature stays on the physical sheet.
+</Document>

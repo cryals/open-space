@@ -130,7 +130,7 @@ public sealed partial class PaperSystem : EntitySystem
         var editable = entity.Comp.StampedBy.Count == 0 || _tagSystem.HasTag(args.Used, WriteIgnoreStampsTag);
         if (_tagSystem.HasTag(args.Used, WriteTag))
         {
-            if (editable)
+            if (editable && CanMutatePaper(entity)) // Arcane-Edit: editable > editable and the holder permits mutations
             {
                 if (entity.Comp.EditingDisabled)
                 {
@@ -282,6 +282,11 @@ public sealed partial class PaperSystem : EntitySystem
     /// </summary>
     public bool TryStamp(Entity<PaperComponent> entity, StampDisplayInfo stampInfo, string spriteStampState, EntityUid? user = null) // Arcane-Edit: spriteStampState) > spriteStampState, EntityUid? user = null)
     {
+        // Arcane-Start: Preserve system-generated imprints, but allow a holder to block a player's stamp.
+        if (user != null && !CanMutatePaper(entity))
+            return false;
+        // Arcane-End
+
         if (!entity.Comp.StampedBy.Contains(stampInfo))
         {
             entity.Comp.StampedBy.Add(stampInfo);
@@ -334,7 +339,14 @@ public sealed partial class PaperSystem : EntitySystem
             (!paper.Comp.EditingDisabled || signing) &&
             (paper.Comp.StampedBy.Count == 0 || _tagSystem.HasTag(tool, WriteIgnoreStampsTag)) &&
             _blocker.CanInteract(user, paper.Owner) && _interaction.IsAccessible(user, paper.Owner) &&
-            _interaction.InRangeUnobstructed(user, paper.Owner);
+            _interaction.InRangeUnobstructed(user, paper.Owner) && CanMutatePaper(paper);
+    }
+
+    private bool CanMutatePaper(EntityUid paper)
+    {
+        var attempt = new PaperMutationAttemptEvent();
+        RaiseLocalEvent(paper, ref attempt);
+        return !attempt.Cancelled;
     }
     // Arcane-End
 
@@ -382,4 +394,11 @@ public record struct PaperWriteAttemptEvent(EntityUid Paper, string? FailReason 
 /// <summary>A new imprint was added through the paper system.</summary>
 [ByRefEvent]
 public readonly record struct PaperStampAppliedEvent(EntityUid? User = null);
+
+/// <summary>
+/// Lets a paper holder veto player edits, signatures and imprints for the current placement.
+/// Raised on the affected paper, separately from actor-side writing restrictions.
+/// </summary>
+[ByRefEvent]
+public record struct PaperMutationAttemptEvent(bool Cancelled = false);
 // Arcane-End

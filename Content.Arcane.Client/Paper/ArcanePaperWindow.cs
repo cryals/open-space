@@ -18,6 +18,7 @@ public sealed class ArcanePaperWindow : PaperWindow
     private PaperFieldDialog? _dialog;
     private readonly Dictionary<(PaperFieldKind Kind, int Index), string> _fieldDrafts = new();
     public event Action<PaperFieldKind, int, string, string>? OnFieldSubmitted;
+    internal bool ReadOnlyPreview { get; set; }
 
     public ArcanePaperWindow()
     {
@@ -29,7 +30,7 @@ public sealed class ArcanePaperWindow : PaperWindow
 
     protected override FormattedMessage FormatPaperText(PaperComponent.PaperBoundUserInterfaceState state)
         // Advanced pens can write after stamping; the server checks the current tool.
-        => PaperFields.ForDisplay(state.Text, false);
+        => PaperFields.ForDisplay(state.Text, ReadOnlyPreview);
 
     protected override StampWidget CreateStampWidget(StampDisplayInfo info) => new ArcaneStampWidget { StampInfo = info };
 
@@ -46,7 +47,7 @@ public sealed class ArcanePaperWindow : PaperWindow
 
     public void OpenField(PaperFieldKind kind, int index)
     {
-        if (_state is not { } state)
+        if (ReadOnlyPreview || _state is not { } state)
             return;
         CloseDialog();
         if (kind == PaperFieldKind.Signature)
