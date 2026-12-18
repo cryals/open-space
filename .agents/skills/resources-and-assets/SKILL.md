@@ -19,10 +19,10 @@ Check RSI dimensions, states and frame data; check audio collections, format and
 
 ### Source ledger
 
-Claim: Asset companions use the repository English-source localization policy, and inherited versus owner-local asset edits follow Arcane marker policy.
-Source: Root `AGENTS.md`, `.agents/rules/content-and-localization.md`, and `.agents/rules/arcane-edit-markers.md`.
-Source type: Arcane
-Checked against branch: `66cf1fb0a7`
+Claim: Asset companions use the repository English-source localization policy, and inherited versus owner-local asset edits follow Open-Space marker policy.
+Source: Root `AGENTS.md`, `.agents/rules/content-and-localization.md`, and `.agents/rules/open-space-edit-markers.md`.
+Source type: Open-Space
+Policy migrated against: `32d403e564`
 Volatility: branch-bound
 Recheck trigger: Changing localization, asset ownership, or edit-marker policy.
 

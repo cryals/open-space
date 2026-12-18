@@ -27,7 +27,7 @@ Classify the sound and identify its audience separately from its audible spatial
 
 Claim: `AudioFlags.NoOcclusion` bypasses default occlusion.
 Source: Current branch audio call sites and pinned RobustToolbox declaration.
-Source type: Arcane / RobustToolbox
+Source type: upstream Arcane evidence / RobustToolbox
 Checked against branch: `66cf1fb0a7`
 Volatility: version-bound
 Recheck trigger: Changing audio flags, engine revision, or spatial-audio behavior.

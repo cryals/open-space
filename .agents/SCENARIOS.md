@@ -10,15 +10,15 @@ Use this file to identify the workflow for a task. The root `AGENTS.md` defines 
 4. Select the relevant skills in `.agents/CATALOG.md`.
 5. Verify with the smallest check covering the changed files.
 
-Arcane projects live at the repository root as `Content.Arcane.Common`, `Content.Arcane.Shared`, `Content.Arcane.Server`, and `Content.Arcane.Client`. Arcane prototypes and textures use the existing `Resources/**/_Arcane` paths. Arcane English locale uses `Resources/Locale/en-US/_Arcane`; add or update `ru-RU/_Arcane` only when the user explicitly requests Russian localization. `Modules/Arcane` currently holds guidance, not runtime projects.
+Open-Space syncs directly from [Arcane Station](https://github.com/ArcaneSS14/arcane-new). Its four root `Content.Arcane.*` assemblies and `Resources/**/_Arcane/**` are inherited, not local destinations. Base `Content.*` and `Content.Trauma.*` are inherited too. No `Content.OpenSpace.*` project is registered in `SpaceStation14.slnx` yet. Use `Resources/**/_OpenSpace/**` for new local assets; for code, follow the [placement table](rules/architecture-and-ownership.md#owner-local-paths). The local English locale belongs under `Resources/Locale/en-US/_OpenSpace`; update Russian only when requested.
 
 ## Inherited or sync-sensitive change
 
-Use this workflow only when a changed path is inherited or lies on the TraumaStation sync surface. Read `architecture-and-ownership.md`, `fork-trajectory-priority.md`, and `arcane-edit-markers.md`; read `merge-conflict-resolution.md` only when resolving an actual conflict. Use `module-architecture`, `upstream-maintenance`, or `git-workflow` when the change also affects their concerns.
+Use this workflow only when a changed path is inherited or lies on the direct Arcane sync surface. Read `architecture-and-ownership.md`, `fork-trajectory-priority.md`, and `open-space-edit-markers.md`; read `merge-conflict-resolution.md` only when resolving an actual conflict. Use `module-architecture`, `upstream-maintenance`, or `git-workflow` when the change also affects their concerns.
 
-- Mark our own changes with Arcane markers only. Never write an upstream fork marker as authorship for our change.
+- Mark our own changes with Open-Space markers only. Never write an upstream fork marker as authorship for our change.
 - Match marker comment syntax to the file format. If comments are unsafe or unsupported, do not force a marker into the file; follow the focused marker rule and report the limitation.
-- Do not mark Arcane-owned projects or `_Arcane` resource directories.
+- Do not mark Open-Space-owned files, including `_OpenSpace` paths. Existing Arcane projects and `_Arcane` resources are inherited; mark local edits there.
 - Replace an upstream marker only on a line we actually change; preserve markers on untouched lines.
 - Keep inherited diffs small and avoid unrelated formatting or neighboring-line edits.
 

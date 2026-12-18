@@ -198,7 +198,7 @@ knowledge_base:
         applyTo: "Content.*/**/*.cs"
       - files: ".agents/rules/ecs-writing-conventions.md"
         applyTo: "Content.*/**/*.cs"
-      - files: ".agents/rules/arcane-edit-markers.md"
+      - files: ".agents/rules/open-space-edit-markers.md"
         applyTo: "Content.*/**/*.cs, Resources/**/*.{yml,yaml,ftl}"
       - files: ".agents/rules/content-and-localization.md"
         applyTo: "Content.*/**/*.cs, Resources/Prototypes/**/*.{yml,yaml}, Resources/Locale/**/*.ftl"

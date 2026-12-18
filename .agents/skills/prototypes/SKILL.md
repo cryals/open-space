@@ -22,7 +22,7 @@ Add English display text; change Russian only when explicitly requested.
 
 Claim: Prototype ownership is selected through the current `Modules/CATALOG.md`, owner guidance, and existing resource root; localization follows the repository's English-source policy.
 Source: `Modules/CATALOG.md`, root `AGENTS.md`, applicable owner guide, and the current resource tree.
-Source type: Arcane
+Source type: upstream Arcane evidence
 Checked against branch: `66cf1fb0a7`
 Volatility: branch-bound
 Recheck trigger: Changing catalog routing, owner guidance, resource roots, or localization policy.

@@ -88,7 +88,7 @@ Do not add `// --- Dependencies ---`, `// --- Helpers ---`, or `// Region X`. Me
 
 ### Marking ownership
 
-Do not add redundant ownership labels in owner-local files. Preserve source attribution and license text; inherited edits still require [Arcane markers](arcane-edit-markers.md). These markers do not replace explanations of non-obvious behavior.
+Do not add redundant ownership labels in owner-local files. Preserve source attribution and license text; inherited edits still require [Open-Space markers](open-space-edit-markers.md). These markers do not replace explanations of non-obvious behavior.
 
 ## Handling existing comments
 

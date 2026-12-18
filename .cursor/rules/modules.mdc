@@ -1,5 +1,5 @@
 ---
-description: Arcane module ownership guidance adapter
+description: Open-Space module ownership guidance adapter
 globs: "Modules/**/*,Content.*/*.csproj,Content.*.*/*.csproj"
 alwaysApply: false
 ---

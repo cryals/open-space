@@ -1,6 +1,6 @@
 # Trauma module guide
 
-Trauma is an inherited gameplay module in the TraumaStation sync trajectory. Keep Arcane-only features in `Content.Arcane.*`; changes to Trauma-owned paths follow the repository's Arcane edit-marker and fork-trajectory rules. Runtime projects remain at the repository root.
+Trauma is inherited through Arcane Station, the direct Open-Space upstream. Do not put new independent local behavior in Trauma or Arcane assemblies. Use the [placement table](../../.agents/rules/architecture-and-ownership.md#owner-local-paths) and mark necessary local edits to existing inherited files with Open-Space markers. Runtime projects remain at the repository root.
 
 ## Mechanics present
 

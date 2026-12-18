@@ -7,21 +7,11 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
 # Arcane module guidance
 
-This file is guidance for Arcane code and resources. In this checkout, runtime code is in the root-level `Content.Arcane.*` projects and resources are under existing `_Arcane` directories in root `Resources`. Root hard rules remain in force.
+This directory documents the inherited Arcane layer: four root `Content.Arcane.*` projects and `Resources/**/_Arcane/**`. Open-Space syncs them from `ArcaneSS14/arcane-new`; these are not destinations for new Open-Space-only features.
 
-## Owner-local paths and edit markers
+## Inherited ownership and edit markers
 
-Treat `Content.Arcane.*` projects and verified `_Arcane` resource paths as owner-local.
-
-Do not add `// Arcane`, `// Arcane-Edit`, `# Arcane`, `# Arcane-Edit`, or equivalent Arcane markers inside owner-local paths. These markers are only for Arcane changes to inherited files outside Arcane-owned paths.
-
-That includes `Content.Trauma.*`, `Resources/_Trauma/**`, and `*.Trauma.cs` partials. They are owner-local for us, but they are also upstream surface for everyone syncing TraumaStation, so an Arcane change in them is marked with an Arcane marker rather than left bare. Check the current files for established marker patterns.
-
-When a line we change carries an upstream marker such as `# Trauma - was 1800`, the resolved line becomes ours and carries `# Arcane-Edit: 1800 > 3000`. Leaving the upstream marker on our line would claim someone else's authorship and hide our divergence from the next sync. Upstream markers on lines we did not touch stay as they are.
-
-When an inherited file must change, mark the smallest changed block according to `.agents/rules/arcane-edit-markers.md`. Never put a bare `-Start` or `-End` on a line instead of a pair, and do not comment out active code merely to mark a large change.
-
-Before editing a vanilla root path or a Trauma-owned path, look for an owner-local home instead. Syncs arrive along the Trauma trajectory, so both are the conflict surface. See `.agents/rules/fork-trajectory-priority.md` and `.agents/rules/arcane-edit-markers.md`.
+For changes to an existing Arcane file, first look for a local extension. If an integration is necessary, mark only the actual local change with [Open-Space markers](../../.agents/rules/open-space-edit-markers.md); do not retag untouched Arcane, Trauma, or other upstream lines or pairs. New files are never wrapped whole-file. The same rules apply to other inherited paths. See the [placement table](../../.agents/rules/architecture-and-ownership.md#owner-local-paths) for local resources and same-assembly exceptions.
 
 ## Dependency direction
 
@@ -41,7 +31,7 @@ A matching namespace, extension method, or partial declaration does not make Arc
 
 ## Localization structure
 
-New Arcane player-visible text requires `en-US`. Add or update `ru-RU` only when the user explicitly requests Russian localization.
+New player-visible text requires `en-US`. Add or update `ru-RU` only when the user explicitly requests Russian localization.
 
 Keep `en-US` as the structural source of truth. Do not mirror English additions, removals, renames, moves, or reordering into Russian automatically.
 
@@ -49,19 +39,19 @@ When Russian localization is requested, place entries consistently with the exis
 
 Before selecting a file, inspect only the affected English owner file and search exact and competing keys. Inspect Russian files only when Russian localization is explicitly requested or the reported issue is Russian-specific.
 
-The established module-local locale namespace directory is `_arcane`. Do not create `arcane` or derive a new hierarchy from the module name.
+Inherited locale lives in `Resources/Locale/en-US/_Arcane/` and `Resources/Locale/ru-RU/_Arcane/`. For a new local resource, use the corresponding `_OpenSpace` leaf; preserve exact casing.
 
 Preserve exact paths, underscores, casing, attributes, variables, selectors, and ordering. When Russian is requested, use natural wording and do not use `THE(...)` wrappers.
 
 ## Existing infrastructure
 
-Prefer Arcane-local systems, components, prototypes, locale, UI, and assets. Use `Content.Tests` or `Content.IntegrationTests` when the existing test ownership covers the behavior.
+Use existing upstream APIs rather than duplicating systems. Keep new Open-Space features on the local side of the owner boundary. Use `Content.Tests` or `Content.IntegrationTests` when the existing test ownership covers the behavior.
 
 Do not create a separate Arcane integration-test project or duplicate test fixtures, PoolManager setup, or CI steps without a demonstrated need.
 
 ## Current source map
 
-The Arcane runtime projects are currently small: Shared contains Arcane CVars, Server contains map tile variant normalization, and Common/Client currently contain their entry points. Treat this as a snapshot of C# source, not proof that Arcane has no resource-driven content. See the linked project guides and [`CATALOG.md`](../CATALOG.md) for current file locations, build dependencies, and resource ownership.
+The linked project guides show representative source areas of the inherited runtime projects; [the catalog](../CATALOG.md) lists their dependencies. Check the current tree rather than inferring an assembly is empty from a short example list.
 
 ## Verification
 

@@ -6,9 +6,9 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
 # GoobStation module guidance
 
-This directory belongs to the GoobStation module inherited by Arcane.
+This directory belongs to the GoobStation module inherited by Open-Space through Arcane Station.
 
-Modify it for a Goob-owned feature, a reusable inherited fix, or an extension point that genuinely belongs here. Do not place Arcane-only logic here to avoid creating the corresponding Arcane implementation.
+Modify it for a Goob-owned feature, a reusable inherited fix, or an extension point that genuinely belongs here. Do not place Open-Space-only logic here to avoid creating the corresponding local implementation.
 
 Keep diffs narrow and easy to compare with upstream Goob Reforged.
 

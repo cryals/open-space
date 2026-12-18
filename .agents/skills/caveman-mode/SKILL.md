@@ -18,7 +18,7 @@ Identify whether the response includes a security warning, destructive or irreve
 - Lead with the result, then only the necessary reason and next action. Omit greetings, filler, empty recap, and decorative tables.
 - Preserve the user's language. Do not shorten code blocks, commands, paths, API names, numbers, errors, citations, negations, safety constraints, acceptance criteria, or verification results.
 - Use complete ordinary sentences whenever compression could create ambiguity.
-- Arcane system, developer, `AGENTS.md`, rule, skill, and user instructions outrank this output mode. The mode never authorizes skipping commentary, evidence, verification, warnings, or required delivery details.
+- Open-Space system, developer, `AGENTS.md`, rule, skill, and user instructions outrank this output mode. The mode never authorizes skipping commentary, evidence, verification, warnings, or required delivery details.
 - Stop compacting for security, irreversible work, clarification, complex ordering, documentation, commits, PR descriptions, issues, and all other persistent artifacts. State the necessary detail in full.
 
 ### Minimal examples

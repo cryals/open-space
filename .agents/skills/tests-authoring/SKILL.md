@@ -25,7 +25,7 @@ Establish the owner, assembly, runtime side, access boundary, production entry p
 
 Claim: Focused root tests use `Content.Tests`, root integration tests use `Content.IntegrationTests`, and owner selection comes from current project/catalog evidence.
 Source: `Modules/CATALOG.md`, current `.csproj` files, and neighboring owner tests.
-Source type: Arcane
+Source type: upstream Arcane evidence
 Checked against branch: `66cf1fb0a7`
 Volatility: branch-bound
 Recheck trigger: Changing test project layout, catalog ownership, or test infrastructure.

@@ -25,7 +25,7 @@ Find current command registration/shell pattern, server authority/permission own
 
 Claim: CVar definition/flag behavior must be verified in the current engine rather than inferred.
 Source: Current branch CVar consumers and pinned RobustToolbox declarations.
-Source type: Arcane / RobustToolbox
+Source type: upstream Arcane evidence / RobustToolbox
 Checked against branch: `66cf1fb0a7`
 Volatility: version-bound
 Recheck trigger: Changing CVar flags, engine revision, or replication behavior.

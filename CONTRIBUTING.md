@@ -1,6 +1,6 @@
-# Arcane contribution guidelines
+# Open-Space contribution guidelines
 
-This repository is an Arcane fork built on Space Station 14 and TraumaStation. These guidelines describe where Arcane work belongs and how to contribute safely. For project-specific instructions, read the root [AGENTS.md](AGENTS.md), the nearest scoped `AGENTS.md`, and the matching workflow in `.agents/SCENARIOS.md`. `.agents/CATALOG.md` routes task-specific skills; do not load every skill for a routine change.
+[Open-Space](https://github.com/Russian-Colonial-Marines/open-space) syncs from [Arcane Station](https://github.com/ArcaneSS14/arcane-new), which inherits from TraumaStation and SS14. Read [AGENTS.md](AGENTS.md), the relevant scoped guide and the matching workflow in `.agents/SCENARIOS.md`. `.agents/CATALOG.md` routes task-specific skills.
 
 ## Contribution basics
 
@@ -21,7 +21,7 @@ Revise the description when addressing feedback instead of appending a review di
 
 ## Where changes belong
 
-Arcane runtime code is organized into root-level projects:
+Inherited Arcane runtime code is organized into root-level projects:
 
 - `Content.Arcane.Common`: low-level types needed below gameplay Shared.
 - `Content.Arcane.Shared`: shared components, systems, network contracts, and prediction-compatible behavior.
@@ -30,17 +30,17 @@ Arcane runtime code is organized into root-level projects:
 
 Follow the existing project references and dependency direction. A project name or matching namespace does not grant access across assemblies. Verify the declaration, accessibility, and project reference before using a type. Do not add references merely to make a misplaced type compile.
 
-Arcane prototypes, textures, and locale files use the existing `_Arcane` directories under `Resources`. Preserve the established resource tree and exact path casing. Check for an existing owner file before creating another. Other resource types should follow the corresponding existing owner directory and nearby conventions.
+Existing Arcane prototypes, textures and locale live in `Resources/**/_Arcane/**`; they are upstream assets. Base `Content.*` and `Content.Trauma.*` projects are present as well. There are no `Content.OpenSpace.*` assemblies in this solution. For an independent runtime feature, agree on the appropriate local assembly rather than adding new features to an inherited project by default.
 
-Use `Content.Tests` or `Content.IntegrationTests` when their existing test ownership fits the behavior. Do not create a parallel Arcane test project or duplicate fixtures and CI setup without a demonstrated need.
+Use `Content.Tests` or `Content.IntegrationTests` when their existing test ownership fits the behavior. Do not create a parallel Open-Space test project or duplicate fixtures and CI setup without a demonstrated need.
 
 ## Choosing an owner and editing inherited code
 
-Put Arcane-only behavior in `Content.Arcane.*` and Arcane-owned resource directories. Do not put feature behavior into a different fork's module simply because it has a similar project name.
+Put new Open-Space prototypes, textures, locale, audio and maps under `_OpenSpace` in the relevant resource root. An `_OpenSpace` partial, test or migration inside an existing base/test project is appropriate only where the assembly or infrastructure requires it; see the [placement table](.agents/rules/architecture-and-ownership.md#owner-local-paths).
 
-Some changes may belong on the TraumaStation sync trajectory or in shared upstream code. Prefer an existing supported extension point and keep inherited-file changes small. Before changing an inherited path, check whether the behavior can live in an Arcane-owned project or resource directory. Follow `.agents/rules/fork-trajectory-priority.md` and `.agents/rules/arcane-edit-markers.md` for placement and markers; follow `.agents/rules/merge-conflict-resolution.md` only when resolving a real conflict.
+The immediate Arcane sync may touch Arcane, Trauma, other fork and vanilla files. Use an existing supported extension first. For unavoidable inherited changes, consult `.agents/rules/fork-trajectory-priority.md` and `.agents/rules/open-space-edit-markers.md`; use `.agents/rules/merge-conflict-resolution.md` for actual conflicts.
 
-Arcane-authored changes to inherited files use Arcane markers in the file's supported comment syntax. Do not put markers inside Arcane-owned projects or `_Arcane` resource directories. Preserve upstream markers on untouched lines; replace one only when changing that line. If the file format cannot safely contain the required marker, do not break the file to force one in; report the limitation and follow the focused marker guidance.
+In existing inherited files mark only the local change, using Open-Space syntax. Do not add wrappers in Open-Space-owned paths or rewrite untouched upstream markers, including Arcane. Report formats that cannot represent a valid marker rather than inserting an invalid comment.
 
 ## C# and gameplay behavior
 
@@ -102,7 +102,7 @@ Instead of copy pasting something in the same file 20 times, use anchors using `
 
 ## Markers and upstream sync
 
-The marker rules are intentionally maintained in `.agents/rules/arcane-edit-markers.md`; consult that file instead of copying marker syntax into this guide. In short, Arcane markers record our edits to inherited files, while the owner path identifies Arcane-owned code and resources. Never author a change under another fork's marker.
+The marker rules are intentionally maintained in `.agents/rules/open-space-edit-markers.md`; consult that file instead of copying marker syntax into this guide. In short, Open-Space markers record our edits to inherited files, while the owner path identifies Open-Space-owned code and resources. Never author a change under another fork's marker.
 
 For changes to inherited prototypes, prefer supported partial prototypes when they express the change cleanly. Verify the current resource path and schema before using or creating a partial. Do not reorder unrelated upstream entries or reformat neighboring content.
 

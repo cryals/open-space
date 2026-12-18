@@ -1,5 +1,5 @@
 ---
-description: Arcane YAML consumer guidance adapter
+description: Open-Space YAML consumer guidance adapter
 globs: "**/*.yml,**/*.yaml"
 alwaysApply: false
 ---

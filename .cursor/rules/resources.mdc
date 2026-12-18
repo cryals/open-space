@@ -1,5 +1,5 @@
 ---
-description: Arcane resource-owner guidance adapter
+description: Open-Space resource-owner guidance adapter
 globs: "Resources/**/*"
 alwaysApply: false
 ---

@@ -7,6 +7,6 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
 # Gemini repository guidance
 
-Read `AGENTS.md` before acting. It is the canonical Arcane contract and routes to any scoped `AGENTS.md`, `.agents/rules`, and task-specific skills.
+Read `AGENTS.md` before acting. It is the canonical Open-Space contract and routes to any scoped `AGENTS.md`, `.agents/rules`, and task-specific skills.
 
 This file is only a Gemini bootstrap. Do not treat it as a second policy source or duplicate its rules here.

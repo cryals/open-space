@@ -1,5 +1,5 @@
 ---
-description: Arcane canonical-guidance entry point
+description: Open-Space canonical-guidance entry point
 globs: "**/*"
 alwaysApply: true
 ---

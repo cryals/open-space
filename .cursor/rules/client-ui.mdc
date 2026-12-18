@@ -1,5 +1,5 @@
 ---
-description: Arcane client presentation and XAML guidance adapter
+description: Open-Space client presentation and XAML guidance adapter
 globs: "Content.Client/**/*.cs,Content.*.Client/**/*.cs,**/*.xaml"
 alwaysApply: false
 ---

@@ -24,7 +24,7 @@ Find the database owner, current provider conventions/package versions, model co
 
 Claim: Provider/version behavior must be read from current central package management and both SQLite/PostgreSQL migration conventions, not inferred from an older EF Core major.
 Source: `Directory.Packages.props`, current database projects, and generated migration conventions.
-Source type: Arcane
+Source type: upstream Arcane evidence
 Checked against branch: `66cf1fb0a7`
 Volatility: version-bound
 Recheck trigger: Changing EF Core/provider package versions, target framework, or migration tooling.

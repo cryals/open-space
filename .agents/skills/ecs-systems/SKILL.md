@@ -21,8 +21,8 @@ Resolve dependencies through the established dependency mechanism. For a fixed h
 ### Source ledger
 
 Claim: The current pinned engine supports generated local-event subscriptions and lazy `EntityQuery<T>` dependency injection; dependency analyzer rules require partial containing types and non-readonly injected fields.
-Source: `Robust.Shared/Analyzers/EntitySystemSubscriptionsGeneratorAttributes.cs`, `Robust.Shared/GameObjects/EntitySystemManager.cs`, `Robust.Analyzers/HasDependenciesAnalyzer.cs`, and current Arcane system usages.
-Source type: RobustToolbox / Arcane
+Source: `Robust.Shared/Analyzers/EntitySystemSubscriptionsGeneratorAttributes.cs`, `Robust.Shared/GameObjects/EntitySystemManager.cs`, `Robust.Analyzers/HasDependenciesAnalyzer.cs`, and inherited Arcane system usages at the revision below.
+Source type: RobustToolbox / upstream Arcane evidence
 Checked against branch: `AI-skills` at `8cfe7ef937`
 Volatility: version-bound
 Recheck trigger: Changing the RobustToolbox pin, analyzer package, or ECS subscription generator.

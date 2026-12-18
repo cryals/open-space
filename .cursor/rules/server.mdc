@@ -1,5 +1,5 @@
 ---
-description: Arcane server authority guidance adapter
+description: Open-Space server authority guidance adapter
 globs: "Content.Server/**/*.cs,Content.*.Server/**/*.cs"
 alwaysApply: false
 ---
