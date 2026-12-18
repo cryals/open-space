@@ -1,0 +1,16 @@
+- type: entity
+  parent: BasePDACartridge
+  id: ArcaneRingsCartridge
+  name: Rings cartridge
+  description: Subscribe this PDA to desk bells and customize their alerts.
+  components:
+  - type: Sprite
+    state: cart-y
+  - type: UIFragment
+    ui: !type:RingsUi
+  - type: Cartridge
+    programName: rings-program
+    icon:
+      sprite: Objects/Misc/desk_bell.rsi
+      state: icon-bell
+  - type: RingsCartridge

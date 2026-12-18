@@ -148,7 +148,7 @@
   - type: CartridgeLoader
     uiKey: enum.PdaUiKey.Key
     notificationsEnabled: false
-    diskSpace: 10
+    diskSpace: 11 # Arcane-Edit: 10 > 11
   - type: EntityTableContainerFill
     containers:
       preinstalled-program-container: !type:AllSelector
@@ -164,6 +164,7 @@
         # - id: NanoChatCartridge
         - id: PdaMessengerCartridge
         # Arcane-Edit-End
+        - id: ArcaneRingsCartridge # Arcane
 
 - type: entity
   parent: NavyCaptainPDA
@@ -236,6 +237,7 @@
         # - id: NanoChatCartridge
         - id: PdaMessengerCartridge
         # Arcane-Edit-End
+        - id: ArcaneRingsCartridge # Arcane
 
 - type: entity
   parent: BaseMedicalPDA

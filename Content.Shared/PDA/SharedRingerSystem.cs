@@ -65,13 +65,13 @@ public abstract partial class SharedRingerSystem : EntitySystem
             // and play it separately with PlayLocal, so that it's actually predicted
             if (_net.IsServer)
             {
-                _audio.PlayEntity(
+                ringer.LastRingtoneNote = _audio.PlayEntity( // Arcane-Edit: _audio.PlayEntity( > ringer.LastRingtoneNote = _audio.PlayEntity(
                     GetSound(ringer.Ringtone[ringer.NoteCount]),
                     Filter.Empty().AddInRange(_xform.GetMapCoordinates(uid, xform), ringer.Range),
                     uid,
                     true,
                     AudioParams.Default.WithMaxDistance(ringer.Range).WithVolume(ringer.Volume)
-                );
+                )?.Entity; // Arcane-Edit: ); > )?.Entity;
             }
 
             // Schedule next note
@@ -109,10 +109,29 @@ public abstract partial class SharedRingerSystem : EntitySystem
     /// <summary>
     /// Plays the ringtone on the device with the given RingerComponent.
     /// </summary>
-    public void RingerPlayRingtone(Entity<RingerComponent?> ent)
+    public void RingerPlayRingtone(Entity<RingerComponent?> ent, SoundSpecifier? soundOverride = null) // Arcane-Edit: (ent) > (ent, soundOverride)
     {
         if (!Resolve(ent, ref ent.Comp))
             return;
+
+        // Arcane-Start
+        if (soundOverride != null)
+        {
+            if (_net.IsServer && !ent.Comp.Active
+                && !_audio.IsPlaying(ent.Comp.LastRingtoneNote)
+                && !_audio.IsPlaying(ent.Comp.OverrideAudio))
+            {
+                ent.Comp.OverrideAudio = _audio.PlayEntity(soundOverride,
+                    Filter.Empty().AddInRange(_xform.GetMapCoordinates(ent.Owner), ent.Comp.Range),
+                    ent.Owner,
+                    true,
+                    AudioParams.Default.WithMaxDistance(ent.Comp.Range).WithVolume(ent.Comp.Volume))?.Entity;
+                Vibrate(ent.Owner);
+            }
+
+            return;
+        }
+        // Arcane-End
 
         StartRingtone((ent, ent.Comp));
     }
@@ -198,6 +217,17 @@ public abstract partial class SharedRingerSystem : EntitySystem
 
     // Helper methods
 
+    // Arcane-Start
+    private void Vibrate(EntityUid ent)
+    {
+        _popup.PopupEntity(Loc.GetString("comp-ringer-vibration-popup"),
+            ent,
+            Filter.Pvs(ent, 0.05f),
+            false,
+            PopupType.Medium);
+    }
+    // Arcane-End
+
     /// <summary>
     /// Starts playing the ringtone on the device.
     /// </summary>
@@ -207,17 +237,20 @@ public abstract partial class SharedRingerSystem : EntitySystem
         if (ent.Comp.Active)
             return;
 
+        // Arcane-Start: A regular ringtone takes precedence over a short incoming alert.
+        if (_net.IsServer)
+            ent.Comp.OverrideAudio = _audio.Stop(ent.Comp.OverrideAudio);
+        // Arcane-End
+
         ent.Comp.Active = true;
         ent.Comp.NoteCount = 0;
         ent.Comp.NextNoteTime = _timing.CurTime;
 
         UpdateRingerUi(ent);
 
-        _popup.PopupEntity(Loc.GetString("comp-ringer-vibration-popup"),
-            ent,
-            Filter.Pvs(ent, 0.05f),
-            false,
-            PopupType.Medium);
+        // Arcane-Edit-Start
+        Vibrate(ent.Owner);
+        // Arcane-Edit-End
 
         DirtyFields(ent.AsNullable(),
             null,

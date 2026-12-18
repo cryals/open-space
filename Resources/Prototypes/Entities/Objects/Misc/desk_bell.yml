@@ -78,6 +78,7 @@
             max: 1
       - !type:ChangeConstructionNodeBehavior
         node: start
+  - type: RingsBell # Arcane
   - type: InteractionPopup
     interactSuccessString: desk-bell-ding # Trauma - no empty popup
     successChance: 1

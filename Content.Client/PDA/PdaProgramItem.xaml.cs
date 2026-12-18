@@ -151,6 +151,17 @@ public sealed partial class PdaProgramItem : ContainerButton
             BackgroundColor = bgColor;
     }
 
+    // Arcane-Start
+    internal void RefreshProgramTitle(string programName)
+    {
+        if (_cartridge.Comp.ProgramName != programName)
+            return;
+
+        ProgramName.Text = Loc.GetString(programName);
+        ToolTip = ProgramName.Text;
+    }
+    // Arcane-End
+
     public void SetCartridge(Entity<CartridgeComponent> program)
     {
         if (program.Comp.Icon is { } icon)

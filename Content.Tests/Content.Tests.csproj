@@ -28,5 +28,12 @@
     <ProjectReference Include="..\Content.Arcane.Client\Content.Arcane.Client.csproj" /> <!-- Arcane -->
   </ItemGroup>
 
+  <!-- Arcane-Start: Embed the real desk bell prototype family for fast tests -->
+  <ItemGroup>
+    <EmbeddedResource Include="../Resources/Prototypes/Entities/Objects/base_item.yml" LogicalName="RingsPrototypes.BaseItem.yml" />
+    <EmbeddedResource Include="../Resources/Prototypes/Entities/Objects/Misc/desk_bell.yml" LogicalName="RingsPrototypes.DeskBell.yml" />
+  </ItemGroup>
+  <!-- Arcane-End -->
+
   <Import Project="..\RobustToolbox\MSBuild\Robust.Properties.targets" />
 </Project>

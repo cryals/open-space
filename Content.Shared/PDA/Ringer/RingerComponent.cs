@@ -54,4 +54,9 @@ public sealed partial class RingerComponent : Component
     /// </summary>
     [DataField, AutoNetworkedField]
     public bool Active;
+
+    // Arcane-Start: Server-owned audio handles; Active is only for the scheduled ringtone.
+    public EntityUid? OverrideAudio;
+    public EntityUid? LastRingtoneNote;
+    // Arcane-End
 }

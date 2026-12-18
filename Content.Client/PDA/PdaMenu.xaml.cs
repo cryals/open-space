@@ -11,6 +11,7 @@ using Robust.Client.UserInterface.XAML;
 using Robust.Client.UserInterface.Controls;
 using Robust.Shared.Timing;
 // Arcane-Start
+using Content.Client.Localizations;
 using Content.Client.UserInterface.Motion;
 using Content.Client._Arcane.PDA;
 using Content.Shared.MedicalScanner;
@@ -54,6 +55,7 @@ namespace Content.Client.PDA
         private PdaInteriorPalette? _interiorPalette;
         private PdaInteriorThemeBoxes? _themeBoxes;
         private int _lastDisplayedSecond = -1;
+        private readonly DynamicLocalizationManager _localization = IoCManager.Resolve<DynamicLocalizationManager>();
         private readonly HashSet<Control> _observedProgramControls = new();
         private readonly HashSet<Control> _pendingThemeControls = new();
         private readonly List<Control> _themeFlushBuffer = new();
@@ -629,15 +631,36 @@ namespace Content.Client.PDA
                 OnLeftMedTekView?.Invoke();
         }
 
+        internal void RefreshRingsLocalization()
+        {
+            RingsNotifications.Text = Loc.GetString("rings-notifications");
+            RingsNotifications.ToolTip = RingsNotifications.Disabled
+                ? Loc.GetString("rings-notifications-unavailable")
+                : null;
+            foreach (var child in ProgramList.Children)
+            {
+                if (child is PdaProgramItem program)
+                    program.RefreshProgramTitle("rings-program");
+            }
+        }
+
+        private void OnRingsCultureChanged(System.Globalization.CultureInfo before, System.Globalization.CultureInfo after)
+        {
+            RefreshRingsLocalization();
+        }
+
         protected override void EnteredTree()
         {
             base.EnteredTree();
+            _localization.CultureChanged += OnRingsCultureChanged;
+            RefreshRingsLocalization();
             if (_observedProgramControls.Count == 0)
                 ObserveProgramSubtree(ProgramView);
         }
 
         protected override void ExitedTree()
         {
+            _localization.CultureChanged -= OnRingsCultureChanged;
             ClearProgramSubtreeObservers();
             base.ExitedTree();
         }

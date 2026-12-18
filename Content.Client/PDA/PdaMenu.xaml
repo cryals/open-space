@@ -162,6 +162,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                                        Visible="False"
                                        Text="{Loc 'pda-bound-user-interface-lock-uplink-title'}"
                                        Description="{Loc 'pda-bound-user-interface-lock-uplink-description'}"/>
+                <CheckBox Name="RingsNotifications" Access="Public" Visible="False" Text="{Loc 'rings-notifications'}" /> <!-- Arcane -->
             </GridContainer> <!-- Arcane-Edit: </BoxContainer> > </GridContainer> -->
         </ScrollContainer>
         <BoxContainer Orientation="Vertical"

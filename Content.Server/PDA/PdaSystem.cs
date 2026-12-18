@@ -175,10 +175,14 @@ namespace Content.Server.PDA
 
         private void OnNotification(Entity<PdaComponent> ent, ref CartridgeLoaderNotificationSentEvent args)
         {
-            _ringer.RingerPlayRingtone(ent.Owner);
+            _ringer.RingerPlayRingtone(ent.Owner, args.SoundOverride); // Arcane-Edit: (ent.Owner) > (ent.Owner, args.SoundOverride)
 
-            if (!_containerSystem.TryGetContainingContainer((ent, null, null), out var container)
-                || !TryComp<ActorComponent>(container.Owner, out var actor))
+            // Arcane-Edit-Start
+            var holder = args.IncludeNested
+                ? _containerSystem.GetContainingContainers(ent.Owner).FirstOrDefault(c => HasComp<ActorComponent>(c.Owner))
+                : _containerSystem.TryGetContainingContainer((ent, null, null), out var container) ? container : null;
+            if (holder == null || !TryComp<ActorComponent>(holder.Owner, out var actor))
+            // Arcane-Edit-End
                 return;
 
             var message = FormattedMessage.EscapeText(args.Message);
