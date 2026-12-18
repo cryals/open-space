@@ -25,7 +25,7 @@ Keep English text sourced from YAML in YAML. Put its Russian override in a same-
 
 Claim: Keep existing English Fluent contracts. Do not duplicate literal English entity text from YAML when adding a Russian translation.
 Source: Root `AGENTS.md` and `.agents/rules/content-and-localization.md`.
-Source type: Arcane
+Source type: upstream Arcane evidence
 Checked against branch: `66cf1fb0a7`
 Volatility: branch-bound
 Recheck trigger: Changing localization policy, FTL ownership, or prototype-resource layout.

@@ -26,7 +26,7 @@ Determine owner, dependency direction, target framework, generated-code/XAML nee
 
 Claim: Release warning treatment comes from `MSBuild/Content.props`; the YAML-linter's `/p:WarningsAsErrors=` is specific to its own Release build.
 Source: `MSBuild/Content.props`, `build-test-debug.yml`, and `yaml-linter.yml`.
-Source type: Arcane
+Source type: upstream Arcane evidence
 Checked against branch: `83d6c121f978aee06a4fbd70cf21ce968d0f8bc8`
 Volatility: branch-bound
 Recheck trigger: Changing warning properties, workflow build commands, or integration-test invocation.

@@ -1,22 +1,21 @@
 ---
-name: Bug report
-about: Create a report to help us improve
+name: Ошибка
+about: Сообщить о воспроизводимой ошибке в Open-Space
 title: ''
 labels: 'S: Untriaged'
 type: 'Bug'
 assignees: ''
 ---
 
-## 📋 Description
+## Что произошло
+<!-- Укажите, что ожидалось и что произошло на самом деле. -->
 
-## 🔁 Steps to Reproduce
+## Как повторить
+1.
+2.
 
-## 📸 Screenshots / Videos
+## Версия и условия
+<!-- Укажите версию клиента/сервера или коммит. При необходимости добавьте карту, роль и режим. -->
 
-## Error logs
-<!--
-If this issue is about a game crash, error, debug assertion, etc, include the stack trace from your logs below.
-If your game crashed, look at client.stdout.log or client.old.log in the launcher's Open Logs Directory button.
-The stack trace will be multiple.lines starting with "at" eith lots of file paths.
-Post the relevant error if you know, or just post the log file directly if unsure.
--->
+## Материалы
+<!-- При необходимости приложите скриншот, видео или фрагмент лога. При падении клиента лог доступен из лаунчера. Уберите токены и персональные данные перед публикацией. -->

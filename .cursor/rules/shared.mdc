@@ -1,5 +1,5 @@
 ---
-description: Arcane shared networking guidance adapter
+description: Open-Space shared networking guidance adapter
 globs: "Content.Shared/**/*.cs,Content.*.Shared/**/*.cs"
 alwaysApply: false
 ---

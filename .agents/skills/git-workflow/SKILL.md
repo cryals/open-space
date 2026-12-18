@@ -20,14 +20,14 @@ Before switching branches or creating a worktree, follow [Git safety](../../rule
 - Stage only task-related paths and inspect the full staged diff before committing. Do not include generated files, logs, test results, IDE files, or unrelated cleanup unless requested.
 - Follow the [root SPDX boundary](../../../AGENTS.md#ownership-and-edit-markers): no unsolicited metadata changes or automatic REUSE repair. Only the exact SPDX change specified by the user's current request is an exception; preserve other notices.
 - Do not force-push, `reset --hard`, clean untracked files, rewrite published history, or choose merge/rebase without approval.
-- Resolve a conflict from base, incoming, and current versions, never mechanically with blanket `ours`/`theirs`. Follow `.agents/rules/merge-conflict-resolution.md`: choose the result that preserves confirmed behavior and intent; an incoming complete implementation may supersede an older Arcane divergence, while partial or unclear equivalence requires escalation.
+- Resolve a conflict from base, incoming, and current versions, never mechanically with blanket `ours`/`theirs`. Follow `.agents/rules/merge-conflict-resolution.md`: choose the result that preserves confirmed behavior and intent; an incoming complete implementation may supersede an older Open-Space divergence, while partial or unclear equivalence requires escalation.
 - Commit only when requested; honor an exact count or message when specified. A local task record, local commit, and remote push are distinct states.
 
 ### Source ledger
 
-Claim: Arcane conflict resolution is semantic: compare base, current, incoming, confirmed behavior, and intent; markers record provenance rather than an automatic winner.
+Claim: Open-Space conflict resolution is semantic: compare base, current, incoming, confirmed behavior, and intent; markers record provenance rather than an automatic winner.
 Source: Root `AGENTS.md` and `.agents/rules/merge-conflict-resolution.md`.
-Source type: Arcane
+Source type: Open-Space
 Checked against branch: `83d6c121f978aee06a4fbd70cf21ce968d0f8bc8`
 Volatility: branch-bound
 Recheck trigger: Changing repository conflict-resolution or edit-marker policy.

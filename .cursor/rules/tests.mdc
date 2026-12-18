@@ -1,5 +1,5 @@
 ---
-description: Arcane test-surface guidance adapter
+description: Open-Space test-surface guidance adapter
 globs: "Content.Tests/**/*.cs,Content.IntegrationTests/**/*.cs"
 alwaysApply: false
 ---

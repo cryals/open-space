@@ -35,7 +35,7 @@ Select skills from the actual requested change, not from hypothetical side effec
 
 For work in any root `Content.*` project, use `Modules/CATALOG.md` to find its owner and project guide, then read that linked guide when its source area is relevant. Those guides are stored under `Modules/` for organization and are not discovered automatically as the nearest `AGENTS.md` for root project files. Runtime projects remain at the repository root; use their project references and existing owner guidance rather than expecting a `module.yml` under `Modules/`.
 
-This repository is based on TraumaStation and receives changes along its sync trajectory. `CONTRIBUTING.md` describes Arcane's project layout and contributor conventions. For changes intended for a Trauma-owned path, apply `.agents/rules/fork-trajectory-priority.md` and `.agents/rules/arcane-edit-markers.md`; do not use another fork's marker for our changes.
+This is [Open-Space](https://github.com/Russian-Colonial-Marines/open-space). The working fork is `cryals/open-space`; our immediate sync source is `ArcaneSS14/arcane-new`. TraumaStation, QuietToolbox, Goobstation and vanilla SS14 are upstream of that layer. Verify the actual remotes before a sync. See `CONTRIBUTING.md` and `.agents/rules/fork-trajectory-priority.md`.
 
 ## Targeted discovery
 
@@ -46,10 +46,10 @@ Search commands must use the narrowest practical directory or pathspec.
 Preferred examples:
 
 ```sh
-git grep -n "ExactSymbol" -- Content.Arcane.Server
+git grep -n "TileVariantNormalizationSystem" -- Content.Arcane.Server/Maps
 git grep -n "exact-locale-key" -- Resources/Locale
 git grep -n "PrototypeId" -- Resources/Prototypes
-find Content.Arcane.Server/Feature -maxdepth 1 -type f
+find Content.Arcane.Server/Maps -maxdepth 1 -type f
 dotnet build Content.Arcane.Server/Content.Arcane.Server.csproj --no-restore
 ```
 
@@ -76,7 +76,7 @@ Stop expanding once enough evidence exists to implement the requested change.
 
 Do not perform a full repository identity audit for every task.
 
-Arcane runtime projects are the root-level `Content.Arcane.Common`, `Content.Arcane.Shared`, `Content.Arcane.Server`, and `Content.Arcane.Client` projects. Arcane resources use the existing root `Resources` tree and `_Arcane` owner directories. Treat these as Arcane-owned unless current project metadata contradicts it. `Modules/Arcane` contains guidance files; it is not the runtime project root.
+Open-Space syncs directly from [Arcane Station](https://github.com/ArcaneSS14/arcane-new). Its four root `Content.Arcane.*` assemblies and `Resources/**/_Arcane/**` are inherited, not local destinations. Base `Content.*` and `Content.Trauma.*` are inherited too. No `Content.OpenSpace.*` project is registered in `SpaceStation14.slnx` yet. Use `Resources/**/_OpenSpace/**` for new local assets; for code, follow the [placement table](.agents/rules/architecture-and-ownership.md#owner-local-paths).
 
 Run repository, remote, upstream, owner-tag, and edit-marker discovery only when the task changes:
 
@@ -120,43 +120,43 @@ Reading the engine to verify a signature is allowed and is not an engine change.
 
 ## Ownership and edit markers
 
-This section is always in context for Codex and OpenCode. The canonical text is `.agents/rules/arcane-edit-markers.md`, `.agents/rules/fork-trajectory-priority.md`, and `.agents/rules/merge-conflict-resolution.md`.
+This section is always in context for Codex and OpenCode. The canonical text is `.agents/rules/open-space-edit-markers.md`, `.agents/rules/fork-trajectory-priority.md`, and `.agents/rules/merge-conflict-resolution.md`.
 
-Arcane is a fork of TraumaStation and TraumaStation is the sync source, so inherited and Trauma-owned files are the conflict surface.
+The direct upstream is Arcane Station. A local change to an existing Arcane, Trauma, other fork or vanilla file is an inherited edit.
 
-Our own changes carry Arcane markers only:
+Our changes to existing inherited files carry Open-Space markers only:
 
-* one added line: trailing `// Arcane` or `# Arcane`, no `-Start` / `-End`
-* two or more added lines: `// Arcane-Start` / `// Arcane-End`, `# Arcane-Start` / `# Arcane-End`
-* one changed line: trailing `// Arcane-Edit: <old> > <new>` or `# Arcane-Edit: <old> > <new>`; see the [sound-path and C# `///` XML-doc rules](.agents/rules/arcane-edit-markers.md#marker-syntax-as-it-exists)
-* two or more changed lines: `// Arcane-Edit-Start` / `// Arcane-Edit-End`, `# Arcane-Edit-Start` / `# Arcane-Edit-End`
-* inherited C# `///` XML-doc lines: never append `// Arcane...` or split `///` with `//`; use XML comments under [Marker syntax](.agents/rules/arcane-edit-markers.md#marker-syntax-as-it-exists)
-* over 5 changed lines: keep the active change inside an `Arcane-Edit` block; handle removals under [the marker rule](.agents/rules/arcane-edit-markers.md#more-than-five-modified-lines)
-* removed inherited C# blocks: follow [deletion handling](.agents/rules/arcane-edit-markers.md#deleted-c-blocks)
-* merge only contiguous Arcane blocks of the same kind into one pair; never bridge unchanged or unrelated content, or merge an `Arcane-Start` block into an `Arcane-Edit-Start` block
-* in inherited files, Arcane imports form one sorted final group under [Added usings](.agents/rules/arcane-edit-markers.md#added-usings); preserve inherited groups
+* one added line: trailing `// Open-Space` or `# Open-Space`, no `-Start` / `-End`
+* two or more added lines: `// Open-Space-Start` / `// Open-Space-End`, `# Open-Space-Start` / `# Open-Space-End`
+* one changed line: trailing `// Open-Space-Edit: <old> > <new>` or `# Open-Space-Edit: <old> > <new>`; see the [sound-path and C# `///` XML-doc rules](.agents/rules/open-space-edit-markers.md#marker-syntax-as-it-exists)
+* two or more changed lines: `// Open-Space-Edit-Start` / `// Open-Space-Edit-End`, `# Open-Space-Edit-Start` / `# Open-Space-Edit-End`
+* inherited C# `///` XML-doc lines: never append `// Open-Space...` or split `///` with `//`; use XML comments under [Marker syntax](.agents/rules/open-space-edit-markers.md#marker-syntax-as-it-exists)
+* over 5 changed lines: keep the active change inside an `Open-Space-Edit` block; handle removals under [the marker rule](.agents/rules/open-space-edit-markers.md#more-than-five-modified-lines)
+* removed inherited C# blocks: follow [deletion handling](.agents/rules/open-space-edit-markers.md#deleted-c-blocks)
+* merge only contiguous Open-Space blocks of the same kind into one pair; never bridge unchanged or unrelated content, or merge an `Open-Space-Start` block into an `Open-Space-Edit-Start` block
+* in inherited files, Open-Space imports form one sorted final group under [Added usings](.agents/rules/open-space-edit-markers.md#added-usings); preserve inherited groups
 * never put a bare `-Start` or `-End` on a line instead of a pair
 
-Never write `Trauma - `, `<Trauma>`, `Goobstation-`, `/* Trauma`, or any other fork's marker on our own change, whatever the surrounding file uses.
+Never write `Arcane`, `Trauma - `, `<Trauma>`, `Goobstation-`, `/* Trauma`, or any other fork's marker on our own change, whatever the surrounding file uses.
 
-Choose ownership before markers using the [placement table](.agents/rules/architecture-and-ownership.md#owner-local-paths). Owner-local paths (including `_Arcane` code, test, migration, and resource directories) take no markers; never wrap any new file whole-file in `Arcane-Start` / `Arcane-End` or copy legacy whole-file wrappers.
+Choose ownership before markers using the [placement table](.agents/rules/architecture-and-ownership.md#owner-local-paths). Owner-local paths (including `_OpenSpace` code, test, migration, and resource directories) take no markers; never wrap any new file whole-file in `Open-Space-Start` / `Open-Space-End` or copy legacy whole-file wrappers.
 
-Arcane edits to existing inherited files inside `Content.Trauma.*`, `Resources/_Trauma/**`, `*.Trauma.cs`, `Content.Medical.*`, `Resources/_Shitmed/**`, and vanilla root paths (outside `_Arcane`) require an Arcane marker when the file format supports comments. If a valid marker cannot be represented, stop before editing and report the limitation rather than corrupting the file or silently leaving an unmarked change.
+Open-Space edits to existing inherited files inside `Content.Arcane.*`, `Resources/**/_Arcane/**`, `Content.Trauma.*`, `Resources/**/_Trauma/**`, `*.Trauma.cs`, `Content.Medical.*`, `Resources/**/_Shitmed/**`, and vanilla root paths (outside `_OpenSpace`) require an Open-Space marker when the file format supports comments. If a valid marker cannot be represented, stop before editing and report the limitation rather than corrupting the file or silently leaving an unmarked change.
 
-Editing a Trauma file is allowed and often correct. Keep it cheap to reconcile:
+Editing an inherited file is allowed and often correct. Keep it cheap to reconcile:
 
 1. append to the end of a list rather than inserting into sorted position
 2. gather contiguous additions in one file into a single block where practical; never bridge unchanged or unrelated content to do so
 3. prefer additive over destructive; achieve removals through a partial or `!Remove`
 4. do not reformat, reorder, re-alphabetize, or tidy neighbouring lines
 5. keep the hunk contiguous
-6. record changed values using the [marker syntax](.agents/rules/arcane-edit-markers.md#marker-syntax-as-it-exists)
+6. record changed values using the [marker syntax](.agents/rules/open-space-edit-markers.md#marker-syntax-as-it-exists)
 
-Changing a line that carries an upstream marker makes that line ours, so the marker becomes `Arcane-Edit`. Leave upstream markers on lines we did not touch alone, and never convert them in bulk.
+Changing a line that carries an upstream marker makes that line ours, so the marker becomes `Open-Space-Edit`. Leave upstream markers on lines we did not touch alone, and never convert them in bulk.
 
-Prefer `Content.Arcane.*` and Arcane resource directories for Arcane-only behavior. Changes intended for the TraumaStation sync trajectory may belong in Trauma-owned or vanilla paths; keep those changes minimal, marked, and consistent with the inherited contribution rules.
+For independent local behavior, select an Open-Space-owned destination under the placement table. Do not treat upstream Arcane assemblies or resource roots as a shortcut. Keep unavoidable integrations minimal, marked, and consistent with inherited contracts.
 
-When a sync conflict must be resolved, compare base, current, incoming, and both sides' confirmed intent before merging semantically. An Arcane marker records provenance, not an automatic winner: place it only on a line Arcane wrote in the resolution, and preserve an unchanged incoming line's own marker. Escalate an ambiguous map, sprite, or other owner-sensitive conflict. Never blanket-resolve with `git checkout --ours/--theirs`, `-X ours`, or `-X theirs`, and never `git add -u` a path you did not read.
+When a sync conflict must be resolved, compare base, current, incoming, and both sides' confirmed intent before merging semantically. An Open-Space marker records provenance, not an automatic winner: place it only on a line Open-Space wrote in the resolution, and preserve an unchanged incoming line's own marker. Escalate an ambiguous map, sprite, or other owner-sensitive conflict. Never blanket-resolve with `git checkout --ours/--theirs`, `-X ours`, or `-X theirs`, and never `git add -u` a path you did not read.
 
 Never add, edit, remove, reorder, normalize, copy, or generate a line containing `SPDX-` in game code, resources, or configuration unless the user's current request provides the exact SPDX change. Agent instruction files under `.agents/`, `.claude/`, `.cursor/`, and `.codex/` carry no SPDX headers.
 

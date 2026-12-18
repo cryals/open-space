@@ -1,5 +1,5 @@
 ---
-description: Arcane C# ownership guidance adapter
+description: Open-Space C# ownership guidance adapter
 globs: "**/*.cs,**/*.csproj"
 alwaysApply: false
 ---

@@ -25,7 +25,7 @@ Determine the owner, failure mode, layer, and smallest observable contract. Sele
 
 Claim: CI test entry points differ by workflow: build-and-test uses produced binaries, and HeisenDetector uses `Content.IntegrationTests.csproj`; both integration invocations set `DOTNET_gcServer=1`.
 Source: `build-test-debug.yml` and `heisendetector.yml`.
-Source type: Arcane
+Source type: upstream Arcane evidence
 Checked against branch: `83d6c121f978aee06a4fbd70cf21ce968d0f8bc8`
 Volatility: branch-bound
 Recheck trigger: Changing CI workflow, test runner, or build configuration.

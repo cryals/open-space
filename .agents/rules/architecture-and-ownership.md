@@ -22,15 +22,17 @@ Choose ownership before marker syntax:
 
 | Material | Destination |
 | --- | --- |
-| Independent Arcane runtime feature | Existing root `Content.Arcane.*` project for its layer |
-| Arcane resources | Existing `Resources/**/_Arcane/**` owner paths |
-| Tightly coupled partial or contract that cannot reasonably move across assembly/private boundaries | `_Arcane` inside the existing owning vanilla/base `Content.*` project, preserving namespace and typed APIs |
-| Arcane test or database migration | `_Arcane` within the existing test or database-migration infrastructure; preserve migration IDs/provider |
-| Necessary integration with inherited code, including shared `Resources/migration.yml` | Minimal marked change in the inherited file |
+| Independent Open-Space runtime feature | Use a registered local assembly for its Common/Shared/Server/Client layer. No `Content.OpenSpace.*` projects exist yet; agree on the new project boundary before implementing an independent feature. Do not silently use an Arcane assembly instead. |
+| Open-Space resource | Use a leaf named `_OpenSpace` in the established resource tree (for example prototypes, textures, audio, maps, or under the locale's culture). Create that leaf when first needed. |
+| Partial or contract constrained by assembly/private access | `_OpenSpace` in the existing owning base project, preserving the namespace and typed API. Show why the code cannot cross the boundary. |
+| Local test or database migration | `_OpenSpace` in existing test or migration infrastructure; preserve migration IDs/provider. |
+| Necessary integration with existing code/data | Make a minimal marked change in the inherited file, including shared `Resources/migration.yml`. |
 
-Owner-local files receive no ownership wrappers or per-line edit markers. `_Arcane` inside a base project is an exception for a demonstrated dependency constraint, not a default home for independent systems. It does not authorize Arcane-only logic or new Arcane-only files in foreign-fork assemblies: keep that logic Arcane-owned and use a minimal marked integration hook in the inherited owner when necessary (and if an assembly boundary forces a minimal new hook file outside `Content.Arcane.*`, leave it unwrapped). A generator-required `partial` alone does not justify the exception. `Modules/Arcane` holds guidance, not runtime code. Preserve licenses and source attribution; our edits do not make a whole inherited file ours.
+Local files need no ownership markers; do not wrap an entirely new file, even when an assembly boundary requires a small integration hook. A generated partial alone is not evidence that an independent feature belongs in a base or foreign assembly.
 
-Existing files inherited from an upstream repository and located outside owner-local paths receive the current repository marker around the smallest changed block under `.agents/rules/arcane-edit-markers.md` when the format supports safe comments. Otherwise, stop before editing and report the format limitation; do not corrupt the file or silently leave an unmarked change. An intention to upstream a change does not exempt it from the current destination's marker policy.
+The four `Content.Arcane.*` projects and `Resources/**/_Arcane/**` are inherited from the direct upstream, Arcane Station. `Modules/Arcane/` is documentation for that layer, not a runtime destination. Keep upstream attribution and unchanged markers intact. Treat Trauma, Goobstation, Lavaland, Medical, Factory and vanilla paths as inherited as well.
+
+Existing files inherited from an upstream repository and located outside owner-local paths receive the current repository marker around the smallest changed block under `.agents/rules/open-space-edit-markers.md` when the format supports safe comments. Otherwise, stop before editing and report the format limitation; do not corrupt the file or silently leave an unmarked change. An intention to upstream a change does not exempt it from the current destination's marker policy.
 
 ## Dependency rules
 

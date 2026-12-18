@@ -21,7 +21,7 @@ Resolve localization only at the presentation boundary. Do not store resolved te
 
 Claim: English FTL structure is the repository contract, while Russian FTL changes are opt-in and preserve the English key/variable contract.
 Source: Root `AGENTS.md` and `.agents/rules/content-and-localization.md`.
-Source type: Arcane
+Source type: upstream Arcane evidence
 Checked against branch: `66cf1fb0a7`
 Volatility: branch-bound
 Recheck trigger: Changing localization policy, locale roots, or FTL ownership rules.

@@ -6,6 +6,8 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
 # Arcane Server guidance
 
+This project is inherited from Arcane Station. For a necessary Open-Space change to an existing file, keep the diff minimal and follow the [Open-Space marker rules](../../../.agents/rules/open-space-edit-markers.md). Preserve upstream markers on untouched lines.
+
 Server owns authoritative Arcane outcomes, validation, persistence coordination, hidden information, anti-abuse checks, and server-only simulation.
 
 Validate all client messages. Re-resolve network entities and re-check state at execution time. Do not trust UI validation, displayed prices, access cached on the client, or client-selected results.
@@ -14,7 +16,7 @@ Keep presentation and XAML out of this project. Send limited BUI state or events
 
 ## Project and build impact
 
-Runtime project: `Content.Arcane.Server/Content.Arcane.Server.csproj`. It references root `Content.Server` and `Content.Arcane.Shared`, is explicitly included in `SpaceStation14.slnx`, and writes its output to `bin/Content.Server/` beside the server runtime assemblies.
+Runtime project: `Content.Arcane.Server/Content.Arcane.Server.csproj` (in `SpaceStation14.slnx`). Its direct content project references are `Content.Arcane.Shared`, `Content.Server`, `Content.Goobstation.Server`, `Content.Lavaland.Shared`.
 
 Build this project for server changes:
 
@@ -26,12 +28,13 @@ This compiles the server-side dependencies but does not build Arcane Client. Cha
 
 ## Source area map
 
-This map is based on the existing C# files in `Content.Arcane.Server` (3 files). It lists the most represented source directories; smaller areas and non-C# resources may not appear. Folder names identify code ownership areas, not necessarily complete feature boundaries.
+In this revision, `Content.Arcane.Server` contains 359 tracked C# files. Largest first-level source areas (including their subdirectories):
 
-| Source area | Files | Example |
+| Source area | C# files | Example |
 | --- | ---: | --- |
-| [`(root)`](../../../Content.Arcane.Server) | 1 | [`GlobalUsings.cs`](../../../Content.Arcane.Server/GlobalUsings.cs) |
-| [`Entry`](../../../Content.Arcane.Server/Entry) | 1 | [`EntryPoint.cs`](../../../Content.Arcane.Server/Entry/EntryPoint.cs) |
-| [`Maps`](../../../Content.Arcane.Server/Maps) | 1 | [`TileVariantNormalizationSystem.cs`](../../../Content.Arcane.Server/Maps/TileVariantNormalizationSystem.cs) |
+| [Achievements](../../../Content.Arcane.Server/Achievements) | 48 | [AchievementConditionSystem.cs](../../../Content.Arcane.Server/Achievements/AchievementConditionSystem.cs) |
+| [Medical](../../../Content.Arcane.Server/Medical) | 18 | [ConcussionSystem.cs](../../../Content.Arcane.Server/Medical/Concussion/ConcussionSystem.cs) |
+| [Research](../../../Content.Arcane.Server/Research) | 13 | [ResearchDataDiskComponent.cs](../../../Content.Arcane.Server/Research/Components/ResearchDataDiskComponent.cs) |
+| [Bitrunning](../../../Content.Arcane.Server/Bitrunning) | 11 | [BitrunningAvatarAbilityHolderComponent.cs](../../../Content.Arcane.Server/Bitrunning/Components/BitrunningAvatarAbilityHolderComponent.cs) |
 
 Configured output path: `../bin/Content.Server/`.

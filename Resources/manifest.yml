@@ -7,10 +7,10 @@
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-defaultWindowTitle: Space Station 14
-# Arcane-Edit-Start: Replace /Textures/Logo/icon and /Textures/Logo/logo.png
-windowIconSet: /Textures/_Arcane/Logo/icon-arcane
-splashLogo: /Textures/_Arcane/Logo/logo-arcane.png
-# Arcane-Edit-End
+# Open-Space-Edit-Start: Set Open Space window and startup branding
+defaultWindowTitle: Open Space
+windowIconSet: /Textures/_OpenSpace/Branding/icon
+splashLogo: /Textures/_OpenSpace/Branding/client-logo.png
+# Open-Space-Edit-End
 
 # PJB PLEASE

@@ -6,14 +6,16 @@ This catalog covers every root-level `Content.*` project file in the repository,
 
 A direct `dotnet build <project>.csproj --no-restore` builds that project and its declared project references, not reverse dependents. Build affected consumers too when changing a shared API. `SpaceStation14.slnx` includes the runtime, test, tooling, and utility projects shown here; solution membership is separate from whether a direct project build compiles it.
 
+Arcane is our direct upstream. Its four projects below are inherited, not local to Open-Space. No `Content.OpenSpace.*` project is registered yet. See the [placement table](../.agents/rules/architecture-and-ownership.md#owner-local-paths) before choosing a home for new work.
+
 ## Projects
 
 | Root project | Owner / purpose | Direct project references | Project guide |
 | --- | --- | --- | --- |
-| `Content.Arcane.Client` | Arcane: Client-side presentation, visuals, UI, XAML, input, and feedback for this owner | `Content.Client`, `Content.Arcane.Shared` | [Guide](Arcane/Content.Arcane.Client/AGENTS.md) |
-| `Content.Arcane.Common` | Arcane: Low-level shared types and contracts for this owner | `Content.Common` | [Guide](Arcane/Content.Arcane.Common/AGENTS.md) |
-| `Content.Arcane.Server` | Arcane: Server-side authoritative behavior for this owner | `Content.Arcane.Shared`, `Content.Server` | [Guide](Arcane/Content.Arcane.Server/AGENTS.md) |
-| `Content.Arcane.Shared` | Arcane: Shared gameplay contracts, components, systems, and behavior for this owner | `Content.Shared`, `Content.Arcane.Common` | [Guide](Arcane/Content.Arcane.Shared/AGENTS.md) |
+| `Content.Arcane.Client` | Arcane upstream: Client-side presentation, visuals, UI, XAML, input, and feedback for this owner | `Content.Client`, `Content.Goobstation.Client`, `Content.Arcane.Shared` | [Guide](Arcane/Content.Arcane.Client/AGENTS.md) |
+| `Content.Arcane.Common` | Arcane upstream: Low-level shared types and contracts for this owner | `Content.Common` | [Guide](Arcane/Content.Arcane.Common/AGENTS.md) |
+| `Content.Arcane.Server` | Arcane upstream: Server-side authoritative behavior for this owner | `Content.Arcane.Shared`, `Content.Server`, `Content.Goobstation.Server`, `Content.Lavaland.Shared` | [Guide](Arcane/Content.Arcane.Server/AGENTS.md) |
+| `Content.Arcane.Shared` | Arcane upstream: Shared gameplay contracts, components, systems, and behavior for this owner | `Content.Shared`, `Content.Arcane.Common`, `Content.Medical.Shared`, `Content.Trauma.Shared` | [Guide](Arcane/Content.Arcane.Shared/AGENTS.md) |
 | `Content.Benchmarks` | Core: Performance benchmark harnesses and benchmark cases | `Content.Client`, `Content.Server`, `Content.Shared`, `Content.Tests`, `Content.IntegrationTests` | [Guide](Core/Content.Benchmarks/AGENTS.md) |
 | `Content.Client` | Core: Client-side presentation, visuals, UI, XAML, input, and feedback for this owner | `Content.Goobstation.Shared`, `Content.Goobstation.UIKit`, `Content.Shared` | [Guide](Core/Content.Client/AGENTS.md) |
 | `Content.Common` | Core: Low-level shared types and contracts for this owner | — | [Guide](Core/Content.Common/AGENTS.md) |
@@ -43,7 +45,7 @@ A direct `dotnet build <project>.csproj --no-restore` builds that project and it
 | `Content.Server.Database` | Core: Server persistence models and database integration. | `Content.Shared.Database` | [Guide](Core/Content.Server.Database/AGENTS.md) |
 | `Content.Shared` | Core: Shared gameplay contracts, components, systems, and behavior for this owner | `Content.Trauma.Common`, `Content.Goobstation.Common`, `Content.Lavaland.Common`, `Content.Medical.Common`, `Content.Factory.Common`, `Content.Common`, `Content.Shared.Database` | [Guide](Core/Content.Shared/AGENTS.md) |
 | `Content.Shared.Database` | Core: Database contracts shared between server-side persistence consumers. | — | [Guide](Core/Content.Shared.Database/AGENTS.md) |
-| `Content.Tests` | Core: Unit tests for content assemblies | `Content.Arcane.Client`, `Content.Common`, `Content.Trauma.Client`, `Content.Trauma.Server`, `Content.Client`, `Content.Server`, `Content.Shared` | [Guide](Core/Content.Tests/AGENTS.md) |
+| `Content.Tests` | Core: Unit tests for content assemblies | `Content.Common`, `Content.Trauma.Client`, `Content.Trauma.Server`, `Content.Client`, `Content.Server`, `Content.Shared`, `Content.Arcane.Client` | [Guide](Core/Content.Tests/AGENTS.md) |
 | `Content.Tools` | Core: Repository developer tooling | — | [Guide](Core/Content.Tools/AGENTS.md) |
 | `Content.Trauma.Client` | Trauma: Client-side presentation, visuals, UI, XAML, input, and feedback for this owner | `Content.Goobstation.Client`, `Content.Trauma.Shared`, `Content.Client` | [Guide](Trauma/Content.Trauma.Client/AGENTS.md) |
 | `Content.Trauma.Common` | Trauma: Low-level shared types and contracts for this owner | `Content.Common` | [Guide](Trauma/Content.Trauma.Common/AGENTS.md) |
@@ -56,7 +58,7 @@ A direct `dotnet build <project>.csproj --no-restore` builds that project and it
 Use the owner guides for a quick subsystem overview, then the linked project guides for source-directory maps and representative files:
 
 - [Core](Core/AGENTS.md): shared foundation, server/client runtime, persistence, tests, and developer utilities.
-- [Arcane](Arcane/AGENTS.md): Arcane-only projects and resources.
+- [Arcane](Arcane/AGENTS.md): projects and resources inherited from the Arcane upstream.
 - [Trauma](Trauma/AGENTS.md): inherited TraumaStation mechanics and sync ownership.
 - [GoobStation](GoobStation/AGENTS.md): inherited GoobStation mechanics and UI toolkit.
 - [Lavaland](Lavaland/AGENTS.md): megafauna, procedural maps, tendrils, and related mechanics.

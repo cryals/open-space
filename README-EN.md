@@ -1,135 +1,75 @@
-<p align="center">
-  <img alt="Arcane Station" width="500" height="145" src="https://github.com/user-attachments/assets/082b7cc8-5930-40ff-8bfa-9c2d36f6d1fb" />
-</p>
-
-<p align="center">
-  Your guide to a space simulator of madness!<br>
-  Inspired by <a href="https://github.com/tgstation/tgstation">/tg/station</a> and <a href="https://github.com/shiptest-ss13/Shiptest">Shiptest</a> from Space Station 13.
-</p>
-
 <div align="center">
 
-[![Steam](https://img.shields.io/badge/Steam-Store-blue?style=for-the-badge)](https://store.steampowered.com/app/1255460/Space_Station_14/)
-[![Download the client](https://img.shields.io/badge/Client-Download-purple?style=for-the-badge)](https://spacestation14.com/about/download/)
-[![RU: Читать по-русски](https://img.shields.io/badge/%D0%AF%D0%97%D0%AB%D0%9A-RU-1a7f37?style=for-the-badge&labelColor=555555)](./README.md)
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="./.github/assets/readme-logo-light.png">
+  <img alt="Open-Space" width="600" src="./.github/assets/readme-logo.png">
+</picture>
 
-[Discord](https://discord.gg/T7QnvQ5W7z) · [Repository](https://github.com/ArcaneSS14/arcane-new) · [License](./LICENSE-AGPLv3.TXT)
+**A Russian-language Space Station 14 fork based on Trauma Station**
+
+[![GitHub](https://img.shields.io/badge/GitHub-Open--Space-24292f?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Russian-Colonial-Marines/open-space)
+[![.NET SDK](https://img.shields.io/badge/.NET%20SDK-10-512bd4?style=for-the-badge&logo=dotnet&logoColor=white)](./global.json)
+[![Steam](https://img.shields.io/badge/Steam-SS14-1b2838?style=for-the-badge&logo=steam&logoColor=white)](https://store.steampowered.com/app/1255460/Space_Station_14/)
+
+[About](#about) · [Quick start](#quick-start) · [Contributing](#contributing) · [License](#license) · [Русский](./README.md)
 
 </div>
+
+---
 
 ## About
 
-**Arcane Station** is based on [Trauma Station](https://github.com/Trauma-Station/Trauma-Station) and runs on [QuietToolbox](https://github.com/Trauma-Station/QuietToolbox). It builds on [Space Station 14](https://github.com/space-wizards/space-station-14) and [Goob Station](https://github.com/Goob-Station/Goob-Station). Arcane grew out of the Russian-language [Orion Station 14](https://github.com/AtaraxiaSpaceFoundation/Orion-Station-14) and takes inspiration from [/tg/station](https://github.com/tgstation/tgstation) and [Shiptest](https://github.com/shiptest-ss13/Shiptest).
+**Open-Space** forks [Arcane Station](https://github.com/ArcaneSS14/arcane-new). Arcane is itself a fork of [Trauma Station](https://github.com/Trauma-Station/Trauma-Station) and runs on [QuietToolbox](https://github.com/Trauma-Station/QuietToolbox).
 
-<div align="center">
+The project builds on [Space Station 14](https://github.com/space-wizards/space-station-14) and [Goob Station](https://github.com/Goob-Station/Goob-Station). Through Arcane it draws on the Russian-language [Orion Station 14](https://github.com/AtaraxiaSpaceFoundation/Orion-Station-14) and ideas from [/tg/station](https://github.com/tgstation/tgstation) and [Shiptest](https://github.com/shiptest-ss13/Shiptest).
 
-## Build and run
+## Quick start
 
-</div>
+Install [Git](https://git-scm.com/downloads) and [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) **10.0.100 or later in the 10.0 series**. See [`global.json`](./global.json) for the SDK requirement.
 
-### Requirements
+**Windows:** use PowerShell. **Linux:** [install the SDK](https://learn.microsoft.com/en-us/dotnet/core/install/linux) and run the client in a graphical desktop session. **macOS:** [install the SDK](https://learn.microsoft.com/en-us/dotnet/core/install/macos), Arm64 for Apple Silicon or x64 for Intel.
 
-- [Git](https://git-scm.com/downloads).
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) version 10.0.100 or later in the 10.0 series, as specified in [`global.json`](https://github.com/ArcaneSS14/arcane-new/blob/master/global.json).
+### 1. Clone and build
 
-After installation, check that Git and the SDK are available in your terminal: `git --version` and `dotnet --list-sdks`.
+```sh
+git clone https://github.com/Russian-Colonial-Marines/open-space.git
+cd open-space
+git submodule update --init --recursive
+dotnet build SpaceStation14.slnx -c Tools
+```
+
+### 2. Start the server
+
+```sh
+dotnet run --project Content.Trauma.Server/Content.Trauma.Server.csproj -c Tools
+```
+
+### 3. Start the client
+
+After the server starts, open a second terminal in the `open-space` directory.
+
+```sh
+dotnet run --project Content.Trauma.Client/Content.Trauma.Client.csproj -c Tools -- --connect --connect-address localhost:1212
+```
+
+If the client does not connect automatically, wait for the server to start and connect to `localhost:1212` manually.
 
 > [!TIP]
-> Use the `Tools` configuration for local development, as shown below. `Debug` is useful for debugging, and `Release` enables optimizations. If you switch configurations, use the same one for the build and for both run commands.
-
-### Windows
-
-Open PowerShell. If you just installed Git or the SDK, open a new window so it picks up the updated `PATH`.
-
-> **1. Clone Arcane Station.** Run this from the directory where you want to keep the source.
-
-```powershell
-git clone https://github.com/ArcaneSS14/arcane-new.git
-```
-
-> **2. Download the engine.** Enter the project directory and initialize its submodules, including QuietToolbox.
-
-```powershell
-cd arcane-new
-git submodule update --init --recursive
-```
-
-> **3. Build the project.** The first build also downloads the NuGet dependencies.
-
-```powershell
-dotnet build SpaceStation14.slnx -c Tools
-```
-
-> **4. Start the server.** Leave this terminal open and wait for the server to finish starting.
-
-```powershell
-dotnet run --project Content.Trauma.Server/Content.Trauma.Server.csproj -c Tools
-```
-
-> **5. Start the client.** Open a second terminal in the `arcane-new` directory. This starts the client and connects it to the local server.
-
-```powershell
-dotnet run --project Content.Trauma.Client/Content.Trauma.Client.csproj -c Tools -- --connect --connect-address localhost:1212
-```
-
-### Linux / macOS
-
-**Linux:** install the SDK using the [instructions for your distribution](https://learn.microsoft.com/en-us/dotnet/core/install/linux). To run the client, open a terminal in a graphical desktop session.
-
-**macOS:** install the [macOS SDK](https://learn.microsoft.com/en-us/dotnet/core/install/macos): Arm64 for Apple Silicon or x64 for Intel. If running `git` prompts you to install Apple’s Command Line Tools, install them and reopen Terminal.
-
-> **1. Clone Arcane Station.** Run this from the directory where you want to keep the source.
-
-```bash
-git clone https://github.com/ArcaneSS14/arcane-new.git
-```
-
-> **2. Download the engine.** Enter the project directory and initialize its submodules, including QuietToolbox.
-
-```bash
-cd arcane-new
-git submodule update --init --recursive
-```
-
-> **3. Build the project.** The first build also downloads the NuGet dependencies.
-
-```bash
-dotnet build SpaceStation14.slnx -c Tools
-```
-
-> **4. Start the server.** Leave this terminal open and wait for the server to finish starting.
-
-```bash
-dotnet run --project Content.Trauma.Server/Content.Trauma.Server.csproj -c Tools
-```
-
-> **5. Start the client.** Open a second terminal in the `arcane-new` directory. This starts the client and connects it to the local server.
-
-```bash
-dotnet run --project Content.Trauma.Client/Content.Trauma.Client.csproj -c Tools -- --connect --connect-address localhost:1212
-```
-
-If the client opens but doesn’t connect, wait for the server and connect manually to `localhost:1212`. If you already have the source, skip cloning and start at step 2.
+> Use the `Tools` configuration for local development. If you choose `Debug` or `Release`, use the same configuration for the build and both run commands.
 
 ## Contributing
 
-Discuss ideas on [Discord](https://discord.gg/T7QnvQ5W7z). Find open issues on [GitHub](https://github.com/ArcaneSS14/arcane-new/issues). Before opening a PR, read [CONTRIBUTING.md](https://github.com/ArcaneSS14/arcane-new/blob/master/CONTRIBUTING.md) and [the PR template](https://github.com/ArcaneSS14/arcane-new/blob/master/.github/PULL_REQUEST_TEMPLATE.md).
+Found a bug or have an idea? [Open an issue](https://github.com/Russian-Colonial-Marines/open-space/issues/new/choose). Before your first PR, read the [contribution guide](./CONTRIBUTING.md) and [PR template](./.github/PULL_REQUEST_TEMPLATE.md).
 
-## Repository activity
-
-![Pull request activity](https://repobeats.axiom.co/api/embed/ed58486270846aa62ad2b577f1e6624a64d464b5.svg "Repobeats")
-
-<div align="center">
+[Download the SS14 client](https://spacestation14.com/about/download/) · [SS14 documentation](https://docs.spacestation14.io/)
 
 ## License
-
-</div>
 
 All code in this codebase is released under the [AGPL-3.0](LICENSE-AGPLv3.TXT)-or-later license. Each file includes REUSE Specification headers or separate .license files that specify a dual license option. This dual licensing is provided to simplify the process for projects that are not using AGPL, allowing them to adopt the relevant portions of the code under an alternative license.
 
 Most media assets are licensed under [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) unless stated otherwise. Assets have their license and the copyright in the metadata file. [Example](https://github.com/space-wizards/space-station-14/blob/master/Resources/Textures/Objects/Tools/crowbar.rsi/meta.json).
 
-By submitting a pull request or making a commit to the Arcane Station, you agree to the terms of our [Contributor License Agreement](LICENSE-CLA.TXT). This agreement grants us the right to distribute your contributions under any license we choose, while you retain your copyright ownership.
+The inherited [Contributor License Agreement (CLA)](LICENSE-CLA.TXT) names Arcane SS14 Organization as the party to the agreement, not Open-Space.
 
 > [!NOTE]
 > Some assets are licensed under the non-commercial [CC-BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/) or similar non-commercial licenses and will need to be removed if you wish to use this project commercially.

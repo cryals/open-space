@@ -19,7 +19,7 @@ Confirm the owner path so a new file cannot shadow an existing locale file. For 
 
 Claim: `en-US` is the structural localization source and `ru-RU` changes require explicit request.
 Source: Root `AGENTS.md` and `.agents/rules/content-and-localization.md`.
-Source type: Arcane
+Source type: upstream Arcane evidence
 Checked against branch: `66cf1fb0a7`
 Volatility: branch-bound
 Recheck trigger: Changing repository localization policy or locale-root ownership.

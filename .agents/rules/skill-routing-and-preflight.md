@@ -11,13 +11,13 @@ Before editing:
 
 When a skill needs a technical claim, use sources in this order:
 
-1. Current Arcane `AGENTS.md` files, `.agents/rules`, `.agents/CATALOG.md`, owner guides, CI, and declarations.
+1. Current Open-Space `AGENTS.md` files, `.agents/rules`, `.agents/CATALOG.md`, owner guides, CI, and declarations.
 2. The pinned `RobustToolbox` and current-branch source for engine APIs and behavior.
 3. Space Wizards documentation for general SS14 and RobustToolbox concepts.
 4. Microsoft documentation for C#, .NET, async, exceptions, BCL, and EF Core.
 5. Repository history and other forks only as context, never as the source of current APIs.
 
-Arcane-local rules win when sources conflict. External documentation never replaces checking declarations in the current repository. Recheck branch-bound and version-bound claims against the current branch. New or substantially rewritten skills must link each applicable `references/` document from their `SKILL.md` with a specific trigger for when to read it; audit and routing of existing references is separate work.
+Open-Space-local rules win when sources conflict. External documentation never replaces checking declarations in the current repository. Recheck branch-bound and version-bound claims against the current branch. New or substantially rewritten skills must link each applicable `references/` document from their `SKILL.md` with a specific trigger for when to read it; audit and routing of existing references is separate work.
 
 Do not load every skill by default. Excess context can hide the instructions that actually matter. Load one routing skill such as `gameplay-feature`, then the narrow technical skills for the affected layers.
 

@@ -15,7 +15,7 @@ reverted_commits: []
 restoration_commits: []
 history_notes: "Summarize verified final behavior and unresolved source-history gaps."
 dependencies: []
-target_module: Arcane
+target_module: Open-Space  # logical owner; verify actual project before implementation
 status: planned
 ```
 

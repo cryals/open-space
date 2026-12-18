@@ -28,36 +28,37 @@ Stages are `1` base, `2` ours, `3` theirs, during a merge.
 
 ## Decision process
 
-When the three versions disagree, establish the behavior and intent each version represents before choosing a result. An Arcane marker is provenance evidence, not a mechanical winner: it identifies a deliberate divergence that must be understood and either preserved, superseded by a fully equivalent incoming implementation, or escalated.
+When the three versions disagree, establish the behavior and intent each version represents before choosing a result. An Open-Space marker is provenance evidence, not a mechanical winner: it identifies a deliberate divergence that must be understood and either preserved, superseded by a fully equivalent incoming implementation, or escalated.
 
-Choose [owner-local paths](architecture-and-ownership.md#owner-local-paths) before marking the resolution. For inherited files use the [canonical marker forms and contiguous-run boundaries](arcane-edit-markers.md#which-form-to-use); do not enlarge a block merely because the conflict hunk is larger.
+Choose [owner-local paths](architecture-and-ownership.md#owner-local-paths) before marking the resolution. For inherited files use the [canonical marker forms and contiguous-run boundaries](open-space-edit-markers.md#which-form-to-use); do not enlarge a block merely because the conflict hunk is larger.
 
-When an Arcane change conflicts with an incoming change to the same line, compare their confirmed behavior. If incoming completely implements the Arcane intent, it may replace the older Arcane implementation; preserve or adapt the marker only when the resolved line remains Arcane-authored. If both sides are only partly equivalent, are behaviorally incompatible, or their intent cannot be proven, stop and ask for a decision.
+When an Open-Space change conflicts with an incoming change to the same line, compare their confirmed behavior. If incoming completely implements the Open-Space intent, it may replace the older Open-Space implementation; preserve or adapt the marker only when the resolved line remains Open-Space-authored. If both sides are only partly equivalent, are behaviorally incompatible, or their intent cannot be proven, stop and ask for a decision.
 
 The `old > new` marker records provenance; it does not settle a later behavioral change by itself. An incoming reintroduction of `old` is evidence to investigate, not permission to restore `new` without reading the current contract.
 
-Foreign markers are not Arcane markers. `Trauma - ` and `Goobstation-` blocks in the tree record upstream authorship, not ours. They carry the same standing relative to upstream, but they are not this repository's vocabulary.
+Arcane markers, including `Arcane-Edit`, are upstream evidence, not Open-Space markers. `Trauma - ` and `Goobstation-` blocks in the tree record upstream authorship, not ours. They carry the same standing relative to upstream, but they are not this repository's vocabulary.
 
 In inherited files, the marker must match who authored the resolved line. When the winning side is an upstream line we did not author, keep its upstream marker intact. Mark our changed lines using the canonical forms above; conflict resolution alone does not make unchanged upstream code ours.
 
-An incoming Trauma change does not arrive as an Arcane change because it lands in our tree. Do not resolve a conflict by adopting upstream's line and re-marking it as ours, and do not resolve it by keeping a `Trauma - ` marker on a line we authored.
+An incoming Arcane or Trauma change does not arrive as an Open-Space change because it lands in our tree. Do not resolve a conflict by adopting upstream's line and re-marking it as ours, and do not resolve it by keeping a `Trauma - ` marker on a line we authored.
 
-Do not add Arcane markers in owner-local paths, including the justified same-assembly and infrastructure exceptions in the placement table. A foreign underscore directory is not Arcane-owned: preserve upstream markers on unchanged lines, but mark our changes in inherited `_Trauma`, `_Shitmed` and other foreign paths.
+Do not add Open-Space markers in owner-local paths, including the justified same-assembly and infrastructure exceptions in the placement table. A foreign underscore directory is not Open-Space-owned: preserve upstream markers on unchanged lines, but mark our changes in inherited `_Arcane`, `_Trauma`, `_Shitmed` and other foreign paths.
 
 ### Trajectory
 
-Syncs arrive along the Trauma trajectory. Before resolving, classify the file, because the same conflict carries a different cost in each class.
+Syncs arrive from Arcane Station; Trauma changes reach us through Arcane. Before resolving, classify the file, because the same conflict carries a different cost in each class.
 
 | File class | Cost of keeping our side |
 |---|---|
-| Arcane owner-local under the placement table | none; resolve normally |
-| Trauma-owned, `Content.Trauma.*`, `Resources/**/_Trauma/**`, or `*.Trauma.cs` | sync-sensitive; preserve confirmed intent and mark Arcane-authored resolution |
+| Open-Space owner-local under the placement table | none; resolve normally |
+| Arcane direct upstream, `Content.Arcane.*` or `Resources/**/_Arcane/**` | sync-sensitive; retain upstream markers except on genuinely changed lines |
+| Trauma-owned, `Content.Trauma.*`, `Resources/**/_Trauma/**`, or `*.Trauma.cs` | sync-sensitive; preserve confirmed intent and mark Open-Space-authored resolution |
 | vanilla space-station-14, unmarked | high; this is the conflict surface |
-| foreign fork path, `Content.Goobstation.*`, `_Goobstation`, `_DV`, `_EinsteinEngines` | low; not part of this trajectory |
+| foreign fork path, `Content.Goobstation.*`, `_Goobstation`, `_DV`, `_EinsteinEngines` | inspect the source revision; these paths can also change in an Arcane sync |
 
-For a vanilla root-path conflict, consider whether the local behavior can move to an Arcane-owned extension. Relocate it only when the move preserves behavior and dependency boundaries. Otherwise merge both sides semantically and explain the resolution.
+For a vanilla root-path conflict, consider whether the local behavior can move to an Open-Space-owned extension. Relocate it only when the move preserves behavior and dependency boundaries. Otherwise merge both sides semantically and explain the resolution.
 
-For a foreign-fork-path conflict, resolve on its own terms. Do not import the Trauma minimization pressure onto a file that the trajectory never touches.
+For a foreign-fork-path conflict, resolve on its own terms. Do not assume the path is isolated from an Arcane sync; verify the incoming changes.
 
 Classification details: `.agents/rules/fork-trajectory-priority.md`.
 
@@ -65,7 +66,7 @@ Classification details: `.agents/rules/fork-trajectory-priority.md`.
 
 When both sides changed the same thing for a reason, produce the third version that keeps both intents. Do not concatenate hunks and do not average conflicting values.
 
-- full equivalence: keep the implementation that is current, supported, and preserves the confirmed intent; remove superseded Arcane code when it adds no behavior
+- full equivalence: keep the implementation that is current, supported, and preserves the confirmed intent; remove superseded Open-Space code when it adds no behavior
 - additive changes on both sides: keep both in the order the file establishes
 - different hunks, same intent: keep one simplest verified form
 - same key, different value: choose by confirmed behavior and record why

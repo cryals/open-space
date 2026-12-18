@@ -21,7 +21,7 @@ Maps are serialized compatibility artifacts. Use supported editor/serializer pat
 
 Claim: Player-visible map text follows the repository English-source localization policy; Russian map text is opt-in.
 Source: Root `AGENTS.md` and `.agents/rules/content-and-localization.md`.
-Source type: Arcane
+Source type: upstream Arcane evidence
 Checked against branch: `66cf1fb0a7`
 Volatility: branch-bound
 Recheck trigger: Changing localization policy or map/resource ownership conventions.

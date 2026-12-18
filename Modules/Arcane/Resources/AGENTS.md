@@ -6,7 +6,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
 # Arcane resource guidance
 
-This directory currently holds guidance rather than Arcane runtime resources. Arcane-owned resources live in the existing `_Arcane` directories under the repository's root `Resources` tree; verify the exact owner path before adding a resource.
+This directory documents resources inherited from Arcane Station. Its `Resources/**/_Arcane/**` roots are not local to Open-Space. Add local assets in the corresponding `_OpenSpace` leaf; keep necessary edits to existing inherited files minimal and use [Open-Space markers](../../../.agents/rules/open-space-edit-markers.md) where supported.
 
 Keep paths consistent with the existing resource tree. Update every prototype, locale, sprite-state, and audio reference when moving a resource. Validate YAML and RSI metadata. Preserve source attribution and asset-specific licensing.
 
