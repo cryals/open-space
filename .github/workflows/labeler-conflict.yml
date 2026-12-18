@@ -11,10 +11,15 @@ on:
 jobs:
   Label:
     if: ( github.event.pull_request.draft == false )
+    # Open-Space-Start
+    permissions:
+      contents: read
+      pull-requests: write
+    # Open-Space-End
     runs-on: ubuntu-latest
     steps:
       - name: Check for Merge Conflicts
-        uses: eps1lon/actions-label-merge-conflict@v3.1.0
+        uses: eps1lon/actions-label-merge-conflict@0273be72a0bbd58fcd71d0d6c02c209b50d1e5e1 # Open-Space-Edit: v3.1.0 > 0273be72a0bbd58fcd71d0d6c02c209b50d1e5e1
         with:
           dirtyLabel: "S: Merge Conflict"
           repoToken: "${{ secrets.GITHUB_TOKEN }}"

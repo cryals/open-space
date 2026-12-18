@@ -3,19 +3,40 @@ on: pull_request_target
 
 jobs:
   size-label:
+    # Open-Space-Start
+    permissions:
+      pull-requests: write
+    concurrency:
+      group: size-label-${{ github.event.pull_request.number }}
+      cancel-in-progress: false
+    # Open-Space-End
     runs-on: ubuntu-latest
     steps:
+      # Open-Space-Edit-Start: use complete PR totals rather than the first page of files
       - name: size-label
-        uses: "pascalgn/size-label-action@v0.5.5"
-        env:
-          GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
         with:
-          # Custom size configuration
-          sizes: >
-            {
-              "0": "XS",
-              "10": "S",
-              "100": "M",
-              "1000": "L",
-              "5000": "XL"
+          script: |
+            const thresholds = [
+              [5000, 'size/XL'],
+              [1000, 'size/L'],
+              [100, 'size/M'],
+              [10, 'size/S'],
+              [0, 'size/XS'],
+            ];
+            const repo = context.repo;
+            const number = context.payload.pull_request.number;
+            const { data: pr } = await github.rest.pulls.get({ ...repo, pull_number: number });
+            const lines = pr.additions + pr.deletions;
+            const wanted = thresholds.find(([floor]) => lines >= floor)[1];
+            const current = new Set(pr.labels.map(({name}) => name));
+            const issue = { ...repo, issue_number: number };
+
+            if (!current.has(wanted)) {
+              await github.rest.issues.addLabels({ ...issue, labels: [wanted] });
             }
+            for (const [, name] of thresholds) {
+              if (name === wanted || !current.has(name)) continue;
+              await github.rest.issues.removeLabel({ ...issue, name });
+            }
+      # Open-Space-Edit-End

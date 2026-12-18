@@ -17,6 +17,7 @@
   - any-glob-to-any-file:
     - 'Resources/Maps/**/*.yml'
     - 'Resources/Prototypes/Maps/**/*.yml'
+    - 'Resources/Prototypes/**/Maps/**/*.yml' # Open-Space
 
 "Changes: UI":
 - changed-files:
@@ -34,3 +35,39 @@
 - changed-files:
   # Equiv to any-glob-to-all as long as this has one matcher. If ALL changed files are not C# files, then apply label.
   - all-globs-to-all-files: "!**/*.cs"
+
+# Open-Space-Start
+"Changes: Locale":
+- changed-files:
+  - any-glob-to-any-file:
+    - 'Resources/Locale/**/*.ftl'
+
+"Changes: Prototypes":
+- changed-files:
+  - any-glob-to-any-file:
+    - 'Resources/Prototypes/**/*.yml'
+
+"Changes: Database":
+- changed-files:
+  - any-glob-to-any-file:
+    - 'Content.Server.Database/**'
+    - 'Content.Shared.Database/**'
+
+"Changes: Docs":
+- changed-files:
+  - any-glob-to-any-file:
+    - '**/*.md'
+    - '.agents/**'
+    - '.cursor/**'
+    - '.github/instructions/**'
+
+"Changes: CI":
+- changed-files:
+  - any-glob-to-any-file:
+    - '.github/workflows/**'
+    - '.github/labeler.yml'
+    - '.github/labels.yml'
+    - '.coderabbit.yaml'
+    - 'cubic.yaml'
+    - '.gemini/**'
+# Open-Space-End
