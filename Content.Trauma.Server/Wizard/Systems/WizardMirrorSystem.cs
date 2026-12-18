@@ -88,7 +88,7 @@ public sealed partial class WizardMirrorSystem : SharedWizardMirrorSystem
 
         _meta.SetEntityName(target, profile.Name);
         Humanoid.ApplyProfileTo((target, humanoid), profile);
-        _visualBody.ApplyProfileTo(target, profile);
+        _visualBody.ApplyMirrorProfileTo(target, profile); // Arcane-Edit: ApplyProfileTo > ApplyMirrorProfileTo
 
         if (_mind.TryGetMind(target, out var mind, out _) && TryComp(mind, out SoulBoundComponent? soulBound))
         {

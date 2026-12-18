@@ -141,6 +141,11 @@ public abstract partial class SharedKnowledgeSystem
 
     public void ChangeMartialArts(Entity<KnowledgeContainerComponent> ent, EntityUid user, EntityUid? knowledgeUid)
     {
+        // Arcane-Start
+        if (knowledgeUid is { } candidate && _query.TryComp(candidate, out var skill) && IsDormantMartialArt((candidate, skill)))
+            return;
+        // Arcane-End
+
         if (ent.Comp.ActiveMartialArt == knowledgeUid)
             return; // no change
 
@@ -167,6 +172,36 @@ public abstract partial class SharedKnowledgeSystem
         }
         _speed.RefreshMovementSpeedModifiers(user);
     }
+
+    // Arcane-Start
+    /// <summary>
+    /// An art kept solely for its progress cannot be selected until it is learned or granted again.
+    /// </summary>
+    public bool IsDormantMartialArt(Entity<KnowledgeComponent> unit)
+        => unit.Comp.Experience > 0 && unit.Comp.LearnedLevel == 0 && unit.Comp.EquipmentLevel <= 0 &&
+           unit.Comp.TemporaryLevel <= 0 && unit.Comp.RoleBonus <= 0 && unit.Comp.AntagBonus <= 0 && _artQuery.HasComp(unit);
+
+    public void RefreshRetainedMartialArt(Entity<KnowledgeContainerComponent> brain, Entity<KnowledgeComponent> unit, bool wasDormant = false)
+    {
+        if (IsDormantMartialArt(unit))
+        {
+            if (brain.Comp.ActiveMartialArt != unit.Owner)
+                return;
+
+            if (brain.Comp.Holder is { } currentHolder)
+                ChangeMartialArts(brain, currentHolder, null);
+            else
+            {
+                brain.Comp.ActiveMartialArt = null;
+                DirtyField(brain, brain.Comp, nameof(KnowledgeContainerComponent.ActiveMartialArt));
+            }
+        }
+        else if (wasDormant && brain.Comp.ActiveMartialArt == null && brain.Comp.Holder is { } newHolder)
+        {
+            ChangeMartialArts(brain, newHolder, unit.Owner);
+        }
+    }
+    // Arcane-End
 
     public EntityUid? GetActiveMartialArt(EntityUid target)
         => GetContainer(target)?.Comp.ActiveMartialArt;

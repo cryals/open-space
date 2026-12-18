@@ -12,12 +12,14 @@ using Content.Shared.Hands;
 using Content.Shared.Item;
 using Content.Shared.Rounding;
 using Robust.Client.GameObjects;
+using Robust.Shared.Containers; // Arcane
 
 namespace Content.Client.Chemistry.Visualizers;
 
 public sealed partial class SolutionContainerVisualsSystem : VisualizerSystem<SolutionContainerVisualsComponent>
 {
     [Dependency] private ItemSystem _itemSystem = default!;
+    [Dependency] private ItemSlotsSystem _itemSlots = default!; // Arcane
     [Dependency] private SharedSolutionContainerSystem _solutionContainers = default!; // Goobstation
 
     public override void Initialize()
@@ -26,7 +28,29 @@ public sealed partial class SolutionContainerVisualsSystem : VisualizerSystem<So
         SubscribeLocalEvent<SolutionContainerVisualsComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<SolutionContainerVisualsComponent, GetInhandVisualsEvent>(OnGetHeldVisuals);
         SubscribeLocalEvent<SolutionContainerVisualsComponent, GetEquipmentVisualsEvent>(OnGetClothingVisuals);
+        // Arcane-Start
+        SubscribeLocalEvent<SolutionContainerVisualsComponent, EntInsertedIntoContainerMessage>(OnSlotItemInserted);
+        SubscribeLocalEvent<SolutionContainerVisualsComponent, EntRemovedFromContainerMessage>(OnSlotItemRemoved);
+        // Arcane-End
     }
+
+    // Arcane-Start
+    private void OnSlotItemInserted(Entity<SolutionContainerVisualsComponent> ent, ref EntInsertedIntoContainerMessage args)
+    {
+        QueueSlotVisualUpdate(ent, args.Container.ID);
+    }
+
+    private void OnSlotItemRemoved(Entity<SolutionContainerVisualsComponent> ent, ref EntRemovedFromContainerMessage args)
+    {
+        QueueSlotVisualUpdate(ent, args.Container.ID);
+    }
+
+    private void QueueSlotVisualUpdate(Entity<SolutionContainerVisualsComponent> ent, string slotId)
+    {
+        if (ent.Comp.InsertedItemSlotID == slotId && TryComp(ent, out AppearanceComponent? appearance))
+            AppearanceSystem.QueueUpdate(ent, appearance);
+    }
+    // Arcane-End
 
     private void OnMapInit(EntityUid uid, SolutionContainerVisualsComponent component, MapInitEvent args)
     {
@@ -39,7 +63,7 @@ public sealed partial class SolutionContainerVisualsSystem : VisualizerSystem<So
             return;
 
         // Check if the solution that was updated is the one set as represented
-        if (!string.IsNullOrEmpty(component.SolutionName)
+        if (component.InsertedItemSlotID == null && !string.IsNullOrEmpty(component.SolutionName) // Arcane-Edit: All layers > host-backed layers only.
             && AppearanceSystem.TryGetData(uid, SolutionContainerVisuals.SolutionName, out string name, args.Component)
             && name != component.SolutionName)
             return;
@@ -49,7 +73,7 @@ public sealed partial class SolutionContainerVisualsSystem : VisualizerSystem<So
         SolutionComponent? solutionComponent = null;
         if (component.InsertedItemSlotID != null)
         {
-            GetSolutionFromEntity(uid, component.InsertedItemSlotID, out solutionComponent);
+            GetSolutionFromEntity(uid, component.InsertedItemSlotID, component.SolutionName, out solutionComponent); // Arcane-Edit: Slot lookup > slot and solution lookup.
             if (solutionComponent != null)
                 fraction = solutionComponent.Solution.FillFraction;
         }
@@ -143,21 +167,25 @@ public sealed partial class SolutionContainerVisualsSystem : VisualizerSystem<So
     }
 
     /// <summary>
-    /// Goob - used by cartridge injector
+    /// Reads the solution of the item in the visualized slot. <!-- Arcane-Edit: Cartridge-specific > slot-backed solution. -->
     /// </summary>
-    private bool GetSolutionFromEntity(EntityUid containerUid, string insertedItemSlotID, out SolutionComponent? solutionComponent)
+    private bool GetSolutionFromEntity(EntityUid containerUid, string insertedItemSlotID, string? solutionName, out SolutionComponent? solutionComponent) // Arcane-Edit: Slot only > slot and solution name.
     {
         solutionComponent = null;
-        var itemSlotsComponent = CompOrNull<ItemSlotsComponent>(containerUid);
+        // Arcane-Edit-Start: A cartridge has a named solution but is not a dispenser container.
+        if (_itemSlots.GetItemOrNull(containerUid, insertedItemSlotID) is not { } insertedUid)
+            return false;
+        // Arcane-Edit-End
 
-        if (itemSlotsComponent == null) return false;
+        // Arcane-Start
+        if (solutionName != null && _solutionContainers.TryGetSolution(insertedUid, solutionName, out var named))
+        {
+            solutionComponent = named;
+            return true;
+        }
+        // Arcane-End
 
-        var slot = itemSlotsComponent.Slots[insertedItemSlotID];
-        var insertedUid = slot.Item;  //Uid of item (beaker for example) inserted into machine
-
-        if (insertedUid == null ||
-            !_solutionContainers.TryGetFitsInDispenser(insertedUid.Value, out var solution, out _) ||
-            solution == null)
+        if (!_solutionContainers.TryGetFitsInDispenser(insertedUid, out var solution, out _)) // Arcane-Edit: Dispenser lookup with separate null checks > Dispenser lookup for the resolved slot item
             return false;
 
         solutionComponent = solution;

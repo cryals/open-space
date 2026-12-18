@@ -7,6 +7,7 @@ public abstract partial class SharedVisualBodySystem
     private void InitializeInitial()
     {
         SubscribeLocalEvent<VisualBodyComponent, MapInitEvent>(OnVisualMapInit, after: [typeof(InitialBodySystem)]);
+        InitializeOptionalHumanTail(); // Arcane
     }
 
     private void OnVisualMapInit(Entity<VisualBodyComponent> ent, ref MapInitEvent args)

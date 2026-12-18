@@ -1,5 +1,7 @@
+using Content.Arcane.Shared.Body.Neurodocks;
 using Content.Goobstation.Common.Cloning;
 using Content.Shared.Body;
+using Content.Shared.Cloning.Events;
 using Content.Shared.Emp;
 using Content.Shared.Polymorph;
 using Content.Trauma.Common.Knowledge.Components;
@@ -8,7 +10,6 @@ using Content.Trauma.Common.Silicons.Borgs;
 using Content.Trauma.Common.Wizard;
 using Content.Trauma.Shared.Body.Chips;
 using Content.Trauma.Shared.Knowledge.Systems;
-using Content.Trauma.Shared.MartialArts.Components;
 using Content.Trauma.Shared.Wizard;
 using Robust.Shared.Timing;
 
@@ -49,7 +50,9 @@ public sealed partial class SkillModifierSystem : EntitySystem
             after: [typeof(SharedKnowledgeSystem)]);
         SubscribeLocalEvent<SkillModifiersComponent, BorgBrainRemovedEvent>(OnBorgBrainRemoved,
             after: [typeof(SharedKnowledgeSystem)]);
-        SubscribeLocalEvent<SkillModifiersComponent, TransferredToCloneEvent>(OnCloned);
+        SubscribeLocalEvent<SkillModifiersComponent, CloningEvent>(OnCloned, after: [typeof(SharedKnowledgeSystem)]);
+        SubscribeLocalEvent<SkillModifiersComponent, TransferredToCloneEvent>(OnCloneAccepted,
+            after: [typeof(NeurodockSystem)]);
         SubscribeLocalEvent<SkillModifiersComponent, PolymorphedEvent>(OnPolymorphed,
             after: [typeof(SharedKnowledgeSystem)]);
         SubscribeLocalEvent<AfterMindSwappedEvent>(OnMindSwapped, after: [typeof(SharedWizardSystem)]);
@@ -183,14 +186,16 @@ public sealed partial class SkillModifierSystem : EntitySystem
             if (_knowledge.EnsureKnowledge(brain, id, popup: false) is not { } unit)
                 continue;
 
+            var wasDormant = _knowledge.IsDormantMartialArt(unit);
             unit.Comp.TemporaryLevel = result.GetValueOrDefault(id);
             unit.Comp.RoleBonus = brain.Comp.RoleBonuses.GetValueOrDefault(id);
             unit.Comp.AntagBonus = brain.Comp.AntagBonuses.GetValueOrDefault(id);
             Dirty(unit);
+            _knowledge.RefreshRetainedMartialArt(brain, unit, wasDormant);
 
             if (Array.IndexOf(MainSkills, id) < 0 && unit.Comp.LearnedLevel == 0 && unit.Comp.TemporaryLevel == 0 &&
                 unit.Comp.EquipmentLevel == 0 && unit.Comp.RoleBonus == 0 && unit.Comp.AntagBonus == 0 &&
-                (unit.Comp.Experience == 0 || HasComp<MartialArtsKnowledgeComponent>(unit)))
+                unit.Comp.Experience == 0)
                 _knowledge.RemoveKnowledge(brain, id);
         }
         Dirty(brain);
@@ -199,15 +204,29 @@ public sealed partial class SkillModifierSystem : EntitySystem
             _knowledge.UpdateEntityLanguages((holder, speaker));
     }
 
-    private void OnCloned(Entity<SkillModifiersComponent> ent, ref TransferredToCloneEvent args)
+    private void OnCloned(Entity<SkillModifiersComponent> ent, ref CloningEvent args)
     {
-        if (!_net.IsServer || _knowledge.GetContainer(ent) is not { } source)
+        if (args.Settings.ID != "CloningPod")
             return;
 
-        var target = _knowledge.EnsureKnowledgeContainer(args.Cloned);
+        // The original body may be destroyed before the player accepts the clone.
+        CopyCloneKnowledge(ent.Owner, args.CloneUid);
+    }
+
+    private void OnCloneAccepted(Entity<SkillModifiersComponent> ent, ref TransferredToCloneEvent args)
+        => CopyCloneKnowledge(ent.Owner, args.Cloned);
+
+    private void CopyCloneKnowledge(EntityUid original, EntityUid clone)
+    {
+        if (!_net.IsServer || TerminatingOrDeleted(original) || TerminatingOrDeleted(clone) ||
+            _knowledge.GetContainer(original) is not { } source || TerminatingOrDeleted(source) ||
+            source.Comp.Container == null)
+            return;
+
+        var target = _knowledge.EnsureKnowledgeContainer(clone);
         CopySlots(source, target);
         ApplyLearned(target, SnapshotLearned(source));
-        RecomputeChipModifiers(args.Cloned);
+        RecomputeChipModifiers(clone);
     }
 
     private void OnPolymorphed(Entity<SkillModifiersComponent> ent, ref PolymorphedEvent args)

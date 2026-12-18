@@ -33,6 +33,11 @@
       Tail: OrganHumanTail
 
 - type: entity
+  id: MobHuman
+  components:
+  - type: OptionalHumanTail
+
+- type: entity
   id: OrganHumanTorso
   components:
   - type: BodyPart

@@ -27,6 +27,7 @@ namespace Content.Client.HealthAnalyzer.UI
             // </Trauma>
             _window.OnPrintRequested += () => SendMessage(new HealthAnalyzerPrintReportMessage()); // Arcane
             _window.Title = EntMan.GetComponent<MetaDataComponent>(Owner).EntityName;
+            SendMessage(new HealthAnalyzerSnapshotRequestMessage()); // Arcane
         }
 
         protected override void ReceiveMessage(BoundUserInterfaceMessage message)

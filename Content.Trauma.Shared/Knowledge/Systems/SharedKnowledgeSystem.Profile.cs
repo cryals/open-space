@@ -22,7 +22,7 @@ public abstract partial class SharedKnowledgeSystem
             selections[id.Id] = level;
         // Arcane-Edit-End
 
-        profile = KnowledgeProfile.Verify(selections, ProtoMan); // Arcane-Edit
+        profile = KnowledgeProfile.Verify(selections, ProtoMan, Factory); // Arcane-Edit: Verify(selections, ProtoMan) > Verify(selections, ProtoMan, Factory)
     }
 
     public override void ApplyProfile(EntityUid target, [ForbidLiteral] ProtoId<KnowledgeProfilePrototype> parentId, KnowledgeProfile profile)

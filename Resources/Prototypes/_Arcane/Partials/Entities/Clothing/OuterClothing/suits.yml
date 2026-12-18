@@ -1,0 +1,15 @@
+- type: entity
+  id: ClothingOuterSuitSpaceNinja
+  components:
+  - type: ComponentToggler
+    components: !Clear
+    - type: Stealth
+      hadOutline: true
+      thermalsImmune: true
+      maxVisibility: 0.1
+      shimmerFrequency: 0.05
+    - type: StealthOnMove
+      invisibilityPenalty: 3
+      maxInvisibilityPenalty: 1.6
+      passiveVisibilityRate: -1
+      movementVisibilityRate: 0.15

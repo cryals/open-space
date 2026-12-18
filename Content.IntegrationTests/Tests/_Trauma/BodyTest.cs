@@ -8,6 +8,10 @@ using Content.Shared.Humanoid.Markings;
 using Content.Shared.Humanoid.Prototypes;
 using Content.Shared.Polymorph;
 using Content.Trauma.Shared.Body.Chips;
+// Arcane-Start
+using System.Linq;
+using Content.Shared.Preferences;
+// Arcane-End
 
 namespace Content.IntegrationTests.Tests._Trauma;
 
@@ -124,6 +128,26 @@ public sealed class BodyTest : GameTest
                         continue;
 
                     var mob = SSpawn(species.Prototype, map.GridCoords);
+                    // Arcane-Start
+                    if (species.ID == HumanoidCharacterProfile.DefaultSpecies.Id)
+                    {
+                        ProtoId<OrganCategoryPrototype> tail = "Tail";
+                        Assert.That(_body.GetOrgan(mob, tail), Is.Null);
+                        var profile = new HumanoidCharacterProfile
+                        {
+                            Appearance = new HumanoidCharacterAppearance(Color.White, Color.White, new()
+                            {
+                                [tail] = new() { [HumanoidVisualLayers.Tail] = [new("VulpTail", [Color.White, Color.Black])] },
+                            }),
+                        };
+                        var visuals = SEntMan.System<SharedVisualBodySystem>();
+                        visuals.ApplyProfileTo(mob, profile);
+                        var selectedTail = _body.GetOrgan(mob, tail);
+                        Assert.That(selectedTail, Is.Not.Null);
+                        var marks = SEntMan.GetComponent<VisualOrganMarkingsComponent>(selectedTail!.Value);
+                        Assert.That(marks.Markings[HumanoidVisualLayers.Tail].Single().MarkingId.Id, Is.EqualTo("VulpTail"));
+                    }
+                    // Arcane-End
                     foreach (var organ in _body.GetOrgans<VisualOrganMarkingsComponent>(mob))
                     {
                         var group = organ.Comp.MarkingData.Group;

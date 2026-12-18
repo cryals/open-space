@@ -23,8 +23,9 @@ By default, your uplink is implanted into your PDA. If you don't have a PDA, or 
 
 To access your uplink, simply open settings tab on your PDA and click "Spy Uplink" button.
 
-[color=red]Important![/color] By default, non-spies cannot access your uplink, unless you have at least one non-collected reward available. They still can't see bounties tab, but they can collect your rewards.
-If there are no rewards to be collected, only spies can see and access the uplink
+<!-- Arcane-Edit-Start -->
+[color=red]Important![/color] Only spies can open your uplink or collect its rewards, even if a reward is unclaimed.
+<!-- Arcane-Edit-End -->
 
 ## Your Bounties
 

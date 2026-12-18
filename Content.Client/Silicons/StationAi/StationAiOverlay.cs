@@ -30,19 +30,22 @@ public sealed partial class StationAiOverlay : Overlay
 
     public override OverlaySpace Space => OverlaySpace.WorldSpace;
 
-    private readonly HashSet<Vector2i> _visibleTiles = new();
+    private readonly SharedMapSystem _map; // Arcane-Edit: _visibleTiles > _map
 
     private readonly OverlayResourceCache<CachedResources> _resources = new();
 
     private ProtoId<ShaderPrototype> _activeShader = CameraStaticShader;
     private float _updateRate = 1f / 30f;
+    /* // Arcane-Edit-Start
     private float _accumulator;
+    */ // Arcane-Edit-End
 
     private EntityUid _lastGridUid = EntityUid.Invalid; // goobstation - off grid vision fix
 
     public StationAiOverlay()
     {
         IoCManager.InjectDependencies(this);
+        _map = _entManager.System<SharedMapSystem>(); // Arcane
         _cfg.OnValueChanged(CCVars.DisableAiStatic, OnAiStaticChanged, invokeImmediately: true);
 
     }
@@ -99,7 +102,7 @@ public sealed partial class StationAiOverlay : Overlay
         // end goobstation - off grid vision fix
 
         var invMatrix = args.Viewport.GetWorldToLocalMatrix();
-        _accumulator -= (float) _timing.FrameTime.TotalSeconds;
+        res.VisionAccumulator -= (float) _timing.FrameTime.TotalSeconds; // Arcane-Edit: _accumulator > res.VisionAccumulator
 
         if (grid != null && broadphase != null)
         {
@@ -108,12 +111,16 @@ public sealed partial class StationAiOverlay : Overlay
             var lookups = _entManager.System<EntityLookupSystem>();
             var xforms = _entManager.System<SharedTransformSystem>();
 
-            if (_accumulator <= 0f)
+            // Arcane-Edit-Start: Keep each viewport's camera mask with its render targets.
+            if (res.VisionGrid?.GridUid != gridUid || res.VisionAccumulator <= 0f)
             {
-                _accumulator = MathF.Max(0f, _accumulator + _updateRate);
-                _visibleTiles.Clear();
-                _entManager.System<StationAiVisionSystem>().GetView((gridUid, broadphase, grid), worldBounds, _visibleTiles);
+                res.VisionAccumulator = MathF.Max(0f, res.VisionAccumulator + _updateRate);
+                res.VisibleTiles.Clear();
+                _entManager.System<StationAiVisionSystem>().GetView((gridUid, broadphase, grid), worldBounds, res.VisibleTiles);
             }
+            // Arcane-Edit-End
+
+            res.VisionGrid = (gridUid, grid); // Arcane
 
             var gridMatrix = xforms.GetWorldMatrix(gridUid);
             var matty =  Matrix3x2.Multiply(gridMatrix, invMatrix);
@@ -123,7 +130,7 @@ public sealed partial class StationAiOverlay : Overlay
             {
                 worldHandle.SetTransform(matty);
 
-                foreach (var tile in _visibleTiles)
+                foreach (var tile in res.VisibleTiles) // Arcane-Edit: _visibleTiles > res.VisibleTiles
                 {
                     var aabb = lookups.GetLocalBounds(tile, grid.TileSize);
                     worldHandle.DrawRect(aabb, Color.White);
@@ -145,6 +152,10 @@ public sealed partial class StationAiOverlay : Overlay
         // Not on a grid
         else
         {
+            // Arcane-Start
+            res.VisionGrid = null;
+            res.VisibleTiles.Clear();
+            // Arcane-End
             worldHandle.RenderInRenderTarget(res.StencilTexture!, () =>
             {
             },
@@ -168,7 +179,7 @@ public sealed partial class StationAiOverlay : Overlay
 
         // Arcane-Start: Station AI can identify powered machines outside camera coverage.
         if (grid != null && _entManager.HasComponent<StationAiHeldComponent>(_player.LocalEntity))
-            DrawMachineView(in args, worldHandle, gridUid, grid);
+            DrawMachineView(in args, worldHandle, gridUid, grid, res.VisibleTiles);
         // Arcane-End
 
         worldHandle.SetTransform(Matrix3x2.Identity);
@@ -188,6 +199,12 @@ public sealed partial class StationAiOverlay : Overlay
     {
         public IRenderTexture? StaticTexture;
         public IRenderTexture? StencilTexture;
+
+        // Arcane-Start
+        public float VisionAccumulator;
+        public (EntityUid GridUid, MapGridComponent Grid)? VisionGrid;
+        public readonly HashSet<Vector2i> VisibleTiles = new();
+        // Arcane-End
 
         public void Dispose()
         {

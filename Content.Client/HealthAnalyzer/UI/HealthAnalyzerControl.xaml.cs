@@ -56,16 +56,38 @@ public sealed partial class HealthAnalyzerControl : BoxContainer, IPdaThemeable 
         InitializeTrauma(); // Trauma
     }
 
-    public void Populate(HealthAnalyzerUiState state)
-    {
-        var target = _entityManager.GetEntity(state.TargetEntity);
+    private HealthAnalyzerUiState? _lastScan; // Arcane
 
-        // Arcane-Edit-Start: Hide stale data and disable printing when the scanner has no patient.
-        var hasPatient = target is not null && _entityManager.HasComponent<DamageableComponent>(target);
+    public void Populate(HealthAnalyzerUiState state, string? snapshotName = null) // Arcane-Edit: Populate(state) > Populate(state, snapshotName = null)
+    {
+        // Arcane-Start
+        var active = state.ScanMode == true;
+        var paused = state.ScanMode == false;
+        // Arcane-End
+        var target = paused ? null : _entityManager.GetEntity(state.TargetEntity); // Arcane-Edit: GetEntity(state.TargetEntity) > paused ? null : GetEntity(state.TargetEntity)
+
+        // Arcane-Start
+        var sameSnapshot = false;
+        if (paused && _lastScan is { } last && last.TargetEntity == state.TargetEntity)
+        {
+            if (state.Body is null)
+            {
+                state = last;
+                state.ScanMode = false;
+            }
+
+            sameSnapshot = ReferenceEquals(last.Body, state.Body);
+        }
+        // Arcane-End
+
+        // Arcane-Edit-Start: Inactive scans can display a snapshot without resolving live patient data.
+        var hasPatient = paused
+            ? state.TargetEntity.HasValue && state.Body is not null
+            : target is not null && _entityManager.HasComponent<DamageableComponent>(target);
         NoPatientDataText.Visible = !hasPatient;
         ScanDashboard.Visible = hasPatient;
-        CanPrint = hasPatient && state.ScanMode == true;
-        if (!hasPatient || target is not { } patient)
+        CanPrint = active && hasPatient;
+        if (!hasPatient)
         {
             _target = null;
             return;
@@ -92,10 +114,29 @@ public sealed partial class HealthAnalyzerControl : BoxContainer, IPdaThemeable 
         });
         // Arcane-Edit-End
 
+        // Arcane-Start
+        _lastScan = state;
+
+        if (paused || target is not { } patient)
+        {
+            _target = null;
+            SpriteView.Visible = false;
+            NoDataTex.Visible = true;
+            PartView.Visible = false;
+            ReturnButton.Visible = false;
+            SetActiveButtons(false);
+
+            if (!sameSnapshot)
+                PopulateInactiveSnapshot(state, snapshotName);
+
+            return;
+        }
+        // Arcane-End
+
         // Patient Information
 
         SpriteView.SetEntity(patient); // Arcane-Edit: target.Value > validated patient
-        SpriteView.Visible = state.ScanMode.HasValue && state.ScanMode.Value;
+        SpriteView.Visible = active; // Arcane-Edit: state.ScanMode.HasValue && state.ScanMode.Value > active
         NoDataTex.Visible = !SpriteView.Visible;
 
         var name = new FormattedMessage();
@@ -111,6 +152,13 @@ public sealed partial class HealthAnalyzerControl : BoxContainer, IPdaThemeable 
                 out var humanoidComponent)
                 ? Loc.GetString(_prototypes.Index(humanoidComponent.Species).Name)
                 : Loc.GetString("health-analyzer-window-entity-unknown-species-text");
+
+        // Arcane-Start
+        ConditionsPanel.Visible = true;
+        DamageSection.Visible = true;
+        OrgansSection.Visible = true;
+        ChemicalsSection.Visible = true;
+        // Arcane-End
 
         // Basic Diagnostic
 
@@ -187,6 +235,42 @@ public sealed partial class HealthAnalyzerControl : BoxContainer, IPdaThemeable 
 
         PopulateTrauma(patient, ref state); // Arcane-Edit: Populate each damage group only once.
     }
+
+    // Arcane-Start
+    private void PopulateInactiveSnapshot(HealthAnalyzerUiState state, string? snapshotName)
+    {
+        var name = new FormattedMessage();
+        name.AddText(snapshotName ?? Loc.GetString("health-analyzer-window-entity-unknown-text"));
+        NameLabel.SetMessage(name);
+        NameLabel.ModulateSelfOverride = _pdaPalette?.Fg;
+        SpeciesLabel.Text = Loc.GetString("health-analyzer-window-entity-unknown-species-text");
+        StatusLabel.Text = GetStatus(null);
+        StatusLabel.SetOnlyStyleClass(StyleClass.LabelWeak);
+        PartNameLabel.Visible = false;
+
+        var unknown = Loc.GetString("health-analyzer-window-entity-unknown-value-text");
+        TemperatureLabel.Text = !float.IsNaN(state.Temperature)
+            ? $"{state.Temperature - Atmospherics.T0C:F1} °C ({state.Temperature:F1} K)"
+            : unknown;
+        BloodLabel.Text = !float.IsNaN(state.BloodLevel) ? $"{state.BloodLevel * 100:0.#}%" : unknown;
+        DamageLabel.Text = unknown;
+        DamageLabelVital.Text = state.VitalDamage.ToString();
+        BpmLabel.Text = unknown;
+
+        // These diagnostics are client-side live reads, not part of the stored report.
+        ConditionsPanel.Visible = false;
+        DamageSection.Visible = false;
+        OrgansSection.Visible = false;
+        ChemicalsSection.Visible = false;
+
+        AlertsContainer.RemoveAllChildren();
+        if (state.Unrevivable == true)
+            AlertsContainer.AddChild(new RichTextLabel { Text = Loc.GetString("health-analyzer-window-entity-unrevivable-text") });
+        if (state.Bleeding is { Count: > 0 })
+            AlertsContainer.AddChild(new RichTextLabel { Text = Loc.GetString("health-analyzer-window-entity-bleeding-text") });
+        AlertsDivider.Visible = AlertsContainer.Visible = AlertsContainer.ChildCount > 0;
+    }
+    // Arcane-End
 
     // Arcane-Edit-Start: Use short, localized status badges.
     private static string GetStatus(MobState? mobState)

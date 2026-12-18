@@ -41,7 +41,7 @@ public partial record struct KnowledgeProfile
     /// <summary>
     /// Verify potentially outdated/untrusted profile data.
     /// </summary>
-    public static KnowledgeProfile Verify(Dictionary<string, int> mastery, IPrototypeManager proto)
+    public static KnowledgeProfile Verify(Dictionary<string, int> mastery, IPrototypeManager proto, IComponentFactory factory) // Arcane-Edit: Verify(mastery, proto) > Verify(mastery, proto, factory)
     {
         var profile = new KnowledgeProfile();
         // Arcane-Edit-Start
@@ -52,7 +52,7 @@ public partial record struct KnowledgeProfile
             // Arcane-Edit-Start
             // Deleted skills and non-selectable knowledge do not invalidate the remaining choices.
             if (!proto.TryIndex<EntityPrototype>(id, out var entity) ||
-                !entity.TryComp<KnowledgeComponent>(out var skill, IoCManager.Resolve<IComponentFactory>()) || skill.Costs is not { } costs)
+                !entity.TryComp<KnowledgeComponent>(out var skill, factory) || skill.Costs is not { } costs)
             // Arcane-Edit-End
                 continue;
 

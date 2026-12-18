@@ -49,6 +49,7 @@ namespace Content.Server.Preferences.Managers
         [Dependency] private ILogManager _log = default!;
         [Dependency] private UserDbDataManager _userDb = default!;
         [Dependency] private IPrototypeManager _prototypeManager = default!;
+        [Dependency] private IComponentFactory _componentFactory = default!; // Arcane
         [Dependency] private MarkingManager _marking = default!;
         [Dependency] private ISerializationManager _serialization = default!;
         private ISharedSponsorsManager? _sponsors; // Arcane
@@ -227,8 +228,8 @@ namespace Content.Server.Preferences.Managers
                 loadouts,
                 // <Trauma>
                 profile.BarkVoice ?? HumanoidProfileSystem.DefaultBarkVoice,
-                KnowledgeProfile.Verify(profile.KnowledgeMastery, _prototypeManager)
                 // </Trauma>
+                KnowledgeProfile.Verify(profile.KnowledgeMastery, _prototypeManager, _componentFactory) // Arcane-Edit: Verify(profile.KnowledgeMastery, _prototypeManager) > Verify(profile.KnowledgeMastery, _prototypeManager, _componentFactory)
             ) // Arcane-Edit
                 // Arcane-Start: Restore saved character scale
                 .WithScale(profile.Scale)

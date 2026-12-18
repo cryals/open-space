@@ -68,7 +68,10 @@ public sealed partial class PracticeExperienceTest
     [Test]
     public async Task LegacySelectionsDropRemovedSkillsOrResetOnlyTheSelection()
     {
-        await Server.WaitAssertion(() =>
+        var prototypes = SProtoMan;
+        var factory = SEntMan.ComponentFactory;
+        // The asynchronous profile save validates stored skills on a DB worker.
+        await Task.Run(() =>
         {
             foreach (var (first, firstLevel, second, secondLevel, count) in new[]
                      {
@@ -82,7 +85,7 @@ public sealed partial class PracticeExperienceTest
                 var verified = KnowledgeProfile.Verify(new Dictionary<string, int>
                 {
                     [first] = firstLevel, [second] = secondLevel,
-                }, SProtoMan);
+                }, prototypes, factory);
                 Assert.That(verified.Mastery, Has.Count.EqualTo(count), $"{first}/{firstLevel}, {second}/{secondLevel}");
             }
         });

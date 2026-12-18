@@ -14,11 +14,11 @@ namespace Content.Shared.Storage.EntitySystems;
 public abstract partial class SharedStorageSystem
 {
     [Dependency] private INetManager _visualNet = default!;
-    [Dependency] private IGameTiming _visualTiming = default!;
+    [Dependency] private IGameTiming _gameTiming = default!;
 
     public bool CanAnimateInsertion(EntityUid storage, EntityUid user, EntityUid? source = null)
     {
-        if (!_visualTiming.IsFirstTimePredicted || !CanShowStorageVisual(storage, user) ||
+        if (!_gameTiming.IsFirstTimePredicted || !CanShowStorageVisual(storage, user) ||
             (source is { } sourceUid && !CanShowStorageVisual(sourceUid, user)))
             return false;
 
@@ -121,7 +121,7 @@ public abstract partial class SharedStorageSystem
 
     private void PublishVisibleInsertion(EntityUid storage, EntityUid user, EntityUid item, EntityCoordinates initial, Angle rotation, EntityUid? sourceStorage = null, bool animateUser = false, int? stackCount = null)
     {
-        if (!_visualTiming.IsFirstTimePredicted || TerminatingOrDeleted(item) || !AllowsInsertionFlight(storage, sourceStorage))
+        if (!_gameTiming.IsFirstTimePredicted || TerminatingOrDeleted(item) || !AllowsInsertionFlight(storage, sourceStorage))
             return;
 
         SendVisibleInsertion(storage, user, new AnimateInsertingEntitiesEvent(

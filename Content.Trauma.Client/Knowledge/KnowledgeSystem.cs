@@ -117,6 +117,11 @@ public sealed partial class KnowledgeSystem : SharedKnowledgeSystem
         var list = new List<(EntityUid, EntProtoId, string)>();
         foreach (var art in arts)
         {
+            // Arcane-Start
+            if (IsDormantMartialArt((art.Owner, art.Comp2)))
+                continue;
+            // Arcane-End
+
             list.Add((art, Prototype(art)!.ID, Name(art)));
         }
         list.Sort((a, b) => a.Item1.CompareTo(b.Item1));

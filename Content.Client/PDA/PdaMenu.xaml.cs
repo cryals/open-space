@@ -484,18 +484,18 @@ namespace Content.Client.PDA
         /// <summary>
         /// Updates the built-in MedTek scanner control without forcing a view transition.
         /// </summary>
-        public void UpdateHealthScanData(HealthAnalyzerUiState state)
+        public void UpdateHealthScanData(HealthAnalyzerUiState state, string? snapshotName = null)
         {
-            HealthScanView.Populate(state);
+            HealthScanView.Populate(state, snapshotName);
         }
 
         /// <summary>
         /// Populates and switches to the built-in MedTek health scanner view.
         /// </summary>
-        public void ShowHealthScan(HealthAnalyzerUiState state)
+        public void ShowHealthScan(HealthAnalyzerUiState state, string? snapshotName = null)
         {
             HealthScanView.SetMedicalChartWidth(MedicalScreenWidth);
-            HealthScanView.Populate(state);
+            HealthScanView.Populate(state, snapshotName);
 
             if (_currentView == HealthScanViewIndex)
                 return;

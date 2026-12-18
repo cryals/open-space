@@ -54,6 +54,7 @@ public sealed partial class InitialBodySystem : EntitySystem
         var coords = new EntityCoordinates(ent, Vector2.Zero);
         var spawned = new Dictionary<ProtoId<OrganCategoryPrototype>, EntityUid>();
 
+        PrepareOptionalHumanTailTemplate(ent); // Arcane
         foreach (var (part, proto) in ent.Comp.Organs)
         {
             // TODO: When e#6192 is merged replace this all with TrySpawnInContainer...

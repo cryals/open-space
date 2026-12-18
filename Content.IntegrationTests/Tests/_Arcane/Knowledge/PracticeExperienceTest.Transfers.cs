@@ -82,6 +82,8 @@ public sealed partial class PracticeExperienceTest
                 ProtoId<Content.Shared.Cloning.CloningSettingsPrototype> settings = "CloningPod";
                 Assert.That(_cloning.TryCloning(source, null, settings, out var clone), Is.True);
                 var copy = clone!.Value;
+                Assert.That(Skill(copy, Shooting).Comp.Experience, Is.EqualTo(23));
+                skill.Comp.Experience = 31;
                 SEntMan.AddComponent<BeingClonedComponent>(copy).Original = source;
                 // This emits TransferredToCloneEvent on the original body through CloningPodSystem.
                 _minds.TransferTo(mind, copy);
@@ -89,7 +91,7 @@ public sealed partial class PracticeExperienceTest
                 Assert.Multiple(() =>
                 {
                     Assert.That(Skill(copy, Shooting).Comp.LearnedLevel, Is.EqualTo(2));
-                    Assert.That(Skill(copy, Shooting).Comp.Experience, Is.EqualTo(23));
+                    Assert.That(Skill(copy, Shooting).Comp.Experience, Is.EqualTo(31));
                     Assert.That(Skill(copy, Shooting).Comp.RoleBonus, Is.EqualTo(1));
                     Assert.That(Skill(copy, Shooting).Comp.AntagBonus, Is.EqualTo(1));
                     Assert.That(Skill(copy, Shooting).Comp.TemporaryLevel, Is.Zero);

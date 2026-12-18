@@ -31,8 +31,7 @@ public sealed partial class NeurodockSystem : EntitySystem
         SubscribeLocalEvent<NeurodockBodyComponent, BodyInitEvent>(OnBodyInit,
             before: [typeof(BodyCacheSystem)]);
         SubscribeLocalEvent<NeurodockBodyComponent, OrganInsertedIntoEvent>(OnParentInserted);
-        SubscribeLocalEvent<NeurodockBodyComponent, TransferredToCloneEvent>(OnCloned,
-            before: [typeof(SkillModifierSystem)]);
+        SubscribeLocalEvent<NeurodockBodyComponent, TransferredToCloneEvent>(OnCloned);
         SubscribeLocalEvent<NeurodockBodyComponent, PolymorphedEvent>(OnPolymorphed,
             before: [typeof(BodyCacheSystem)]);
         SubscribeLocalEvent<NeurodockComponent, EmpPulseEvent>(OnEmpPulse);

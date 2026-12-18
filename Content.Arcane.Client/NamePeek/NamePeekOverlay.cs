@@ -2,14 +2,20 @@ using System.Numerics;
 using Content.Arcane.Shared.Invisibility;
 using Content.Client.Examine;
 using Content.Client.Overlays;
+using Content.Client.Silicons.StationAi;
 using Content.Client.Stealth;
 using Content.Goobstation.Client.Overlays;
 using Content.Shared.Body;
+using Content.Shared.Examine;
+using Content.Shared.Ghost.Components;
 using Content.Shared.Humanoid;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
+using Content.Shared.Silicons.StationAi;
+using Content.Shared.StatusEffectNew;
 using Content.Shared.Stealth.Components;
+using Content.Trauma.Shared.Heretic.Crucible.Components;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Client.Player;
@@ -42,6 +48,7 @@ public sealed class NamePeekOverlay : Overlay
     private readonly StealthSystem _stealth;
     private readonly SharedTransformSystem _transform;
     private readonly SpriteSystem _sprite;
+    private readonly StatusEffectsSystem _statusEffects;
     private readonly IUserInterfaceManager _userInterface;
     private readonly Font _nameFont;
     private readonly Font _pronounFont;
@@ -73,6 +80,7 @@ public sealed class NamePeekOverlay : Overlay
         _stealth = entities.System<StealthSystem>();
         _transform = entities.System<SharedTransformSystem>();
         _sprite = entities.System<SpriteSystem>();
+        _statusEffects = entities.System<StatusEffectsSystem>();
         _userInterface = userInterface;
 
         var font = resources.GetResource<FontResource>("/Fonts/NotoSans/NotoSans-Regular.ttf");
@@ -95,10 +103,18 @@ public sealed class NamePeekOverlay : Overlay
         if (_playerManager.LocalEntity is not { } player || args.Viewport.Eye is not { } eye || args.ViewportControl is null)
             return;
 
+        var isCurrentEye = eye == _eyes.CurrentEye;
+        StationAiOverlay? cameraVision = null;
+        if (_entities.HasComponent<StationAiOverlayComponent>(player)
+            && !_overlays.TryGetOverlay<StationAiOverlay>(out cameraVision))
+        {
+            return;
+        }
+
         var matrix = args.ViewportControl.GetWorldToScreenMatrix();
         var uiScale = _userInterface.RootControl.UIScale;
         var checkLighting = eye.DrawLight && _lighting.DrawLighting;
-        var thermalVision = eye == _eyes.CurrentEye
+        var thermalVision = isCurrentEye
             && _overlays.TryGetOverlay<ThermalVisionOverlay>(out var thermal)
             && thermal.Comp is { } thermalComp
             && (thermalComp.PulseTime <= 0f || thermalComp.PulseAccumulator < thermalComp.PulseTime);
@@ -116,6 +132,16 @@ public sealed class NamePeekOverlay : Overlay
         _nearbyEntities.Clear();
         _lookup.GetEntitiesIntersecting(args.MapId, args.WorldBounds, _nearbyEntities, LookupFlags.Uncontained);
 
+        var origin = eye.Position;
+        // Some roles see through walls with their own eye, without a ghost component or an X-ray effect.
+        var ownUnobstructedView = !eye.DrawFov && isCurrentEye
+            && _entities.TryGetComponent<EyeComponent>(player, out var ownEye)
+            && ownEye.Eye == eye && !ownEye.DrawFov
+            && (ownEye.Target is null || ownEye.Target == player);
+        var canSeeThroughWalls = !eye.DrawFov
+            && (ownUnobstructedView || cameraVision != null
+                || _entities.HasComponent<GhostComponent>(player)
+                || (isCurrentEye && _statusEffects.HasEffectComp<XRayVisionStatusEffectComponent>(player)));
         foreach (var (uid, mobState) in _nearbyEntities)
         {
             if (uid == player || mobState.CurrentState != MobState.Alive)
@@ -133,7 +159,11 @@ public sealed class NamePeekOverlay : Overlay
             if (mapPosition.MapId != args.MapId)
                 continue;
 
-            if (eye.DrawFov && !_examine.InRangeUnOccluded(player, uid))
+            if (cameraVision != null && !cameraVision.IsEntityTileVisible(args.Viewport, transform))
+                continue;
+
+            // Name labels follow sight, not interaction overrides such as telekinesis.
+            if (!canSeeThroughWalls && !_examine.InRangeUnOccluded(origin, mapPosition, ExamineSystemShared.ExamineRange, null))
                 continue;
 
             if (checkLighting && nightVisionFloor <= MinimumLightLevel

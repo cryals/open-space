@@ -59,6 +59,7 @@ public abstract partial class SharedVisualBodySystem
         if (!Resolve(source, ref source.Comp) || !Resolve(target, ref target.Comp))
             return;
 
+        PrepareCopiedHumanTail(source.Owner, target.Owner); // Arcane
         CopyDirectionalAppearance(source.Owner, target.Owner); // Arcane
 
         var sourceOrgans = _container.EnsureContainer<Container>(source, BodyComponent.ContainerID);
@@ -174,6 +175,7 @@ public abstract partial class SharedVisualBodySystem
     [PublicAPI]
     public void ApplyProfileTo(Entity<VisualBodyComponent?> ent, HumanoidCharacterProfile profile)
     {
+        PrepareProfileHumanTail(ent.Owner, profile); // Arcane
         ApplyAppearanceTo(ent, profile.Appearance, profile.Sex);
     }
 

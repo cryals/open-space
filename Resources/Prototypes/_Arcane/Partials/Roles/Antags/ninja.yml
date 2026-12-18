@@ -1,0 +1,15 @@
+- type: startingGear
+  id: SpaceNinjaGear
+  storage:
+    back: !Clear
+    - DrinkWaterBottleFull
+    - MedkitCombatStandardFilled
+    - WelderIndustrialAdvanced
+    - PowerDrill
+    - JawsOfLife
+    - FoodSoupMiso
+    - FoodSoupMiso
+    - SmokeImplanter
+    - SpiderclanFlippo
+    - CigaretteSyndicate
+    - Wakizashi

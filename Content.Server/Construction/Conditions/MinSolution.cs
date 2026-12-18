@@ -37,14 +37,7 @@ public sealed partial class MinSolution : IGraphCondition
         if (!containerSys.TryGetSolution(uid, Solution, out _, out var solution))
             return false;
 
-        // <Trauma> - count total reagent regardless of data like dna
-        var quantity = FixedPoint2.Zero;
-        foreach (var quant in solution.Contents)
-        {
-            if (quant.Reagent.Prototype == Reagent.Prototype)
-                quantity += quant.Quantity;
-        }
-        // </Trauma>
+        var quantity = solution.GetTotalPrototypeQuantity(Reagent.Prototype); // Arcane-Edit: Manual prototype sum > GetTotalPrototypeQuantity.
         return quantity >= Quantity;
     }
 
@@ -57,7 +50,7 @@ public sealed partial class MinSolution : IGraphCondition
         if (!containerSys.TryGetSolution(uid, Solution, out _, out var solution))
             return false;
 
-        solution.TryGetReagentQuantity(Reagent, out var quantity);
+        var quantity = solution.GetTotalPrototypeQuantity(Reagent.Prototype); // Arcane-Edit: Exact reagent ID > prototype total.
 
         // already has enough so dont show examine
         if (quantity >= Quantity)

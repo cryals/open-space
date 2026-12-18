@@ -1,8 +1,6 @@
-// Arcane-Start
 using Content.Shared.Silicons.StationAi;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
-using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Prototypes;
 
@@ -13,7 +11,28 @@ public sealed partial class StationAiOverlay
     private static readonly ProtoId<ShaderPrototype> MachineViewShader = "ArcaneAiMachineView";
     private readonly HashSet<Entity<StationAiWhitelistComponent>> _machineViewCandidates = new();
 
-    private void DrawMachineView(in OverlayDrawArgs args, DrawingHandleWorld worldHandle, EntityUid gridUid, MapGridComponent grid)
+    /// <summary>Checks the same camera coverage drawn beneath screen-space overlays.</summary>
+    public bool IsEntityTileVisible(IClydeViewport viewport, TransformComponent transform)
+    {
+        var res = _resources.GetForViewport(viewport, static _ => new CachedResources());
+        if (res.VisionGrid is not { } coverage)
+            return false;
+
+        // A camera can see a breach even when the target is parented to the map rather than the grid.
+        if (transform.GridUid != coverage.GridUid
+            && (!_entManager.TryGetComponent<TransformComponent>(coverage.GridUid, out var gridTransform)
+                || gridTransform.MapID != transform.MapID))
+            return false;
+
+        return res.VisibleTiles.Contains(_map.LocalToTile(coverage.GridUid, coverage.Grid, transform.Coordinates));
+    }
+
+    private void DrawMachineView(
+        in OverlayDrawArgs args,
+        DrawingHandleWorld worldHandle,
+        EntityUid gridUid,
+        MapGridComponent grid,
+        HashSet<Vector2i> visibleTiles)
     {
         if (args.Viewport.Eye is not { } eye)
             return;
@@ -22,7 +41,6 @@ public sealed partial class StationAiOverlay
         var ai = _entManager.System<SharedStationAiSystem>();
         var sprites = _entManager.System<SpriteSystem>();
         var xforms = _entManager.System<SharedTransformSystem>();
-        var maps = _entManager.System<SharedMapSystem>();
 
         _machineViewCandidates.Clear();
         lookup.GetEntitiesIntersecting(args.MapId, args.WorldBounds, _machineViewCandidates,
@@ -33,7 +51,7 @@ public sealed partial class StationAiOverlay
         {
             if (!_entManager.TryGetComponent(candidate, out TransformComponent? transform) ||
                 transform.GridUid != gridUid || !ai.IsMachineVisible(candidate) ||
-                _visibleTiles.Contains(maps.LocalToTile(gridUid, grid, transform.Coordinates)) ||
+                visibleTiles.Contains(_map.LocalToTile(gridUid, grid, transform.Coordinates)) ||
                 !_entManager.TryGetComponent<SpriteComponent>(candidate, out var sprite) || !sprite.Visible)
                 continue;
 
@@ -43,4 +61,3 @@ public sealed partial class StationAiOverlay
         }
     }
 }
-// Arcane-End

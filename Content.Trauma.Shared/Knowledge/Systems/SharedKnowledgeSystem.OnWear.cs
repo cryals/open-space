@@ -123,8 +123,10 @@ public abstract partial class SharedKnowledgeSystem
         {
             if (EnsureKnowledge(brain, id) is { } unit)
             {
+                var wasDormant = IsDormantMartialArt(unit); // Arcane
                 unit.Comp.EquipmentLevel += level; // Arcane-Edit: unit.Comp.TemporaryLevel += level; > unit.Comp.EquipmentLevel += level;
                 Dirty(unit);
+                RefreshRetainedMartialArt(brain, unit, wasDormant); // Arcane
             }
         }
 
@@ -168,10 +170,12 @@ public abstract partial class SharedKnowledgeSystem
                 continue;
 
             unit.Comp.EquipmentLevel -= level; // Arcane-Edit: unit.Comp.TemporaryLevel = Math.Max(0, unit.Comp.TemporaryLevel - level); > unit.Comp.EquipmentLevel -= level;
+            RefreshRetainedMartialArt(brain, unit); // Arcane
 
             // If they have no real levels and no more temp levels, clean up
             // Arcane-Edit-Start
-            if (unit.Comp.Costs == null && unit.Comp.LearnedLevel == 0 && unit.Comp.Experience == 0 && unit.Comp.EquipmentLevel == 0 &&
+            if (unit.Comp.Costs == null && unit.Comp.LearnedLevel == 0 &&
+                unit.Comp.Experience == 0 && unit.Comp.EquipmentLevel == 0 &&
                 unit.Comp.TemporaryLevel == 0 && unit.Comp.RoleBonus == 0 && unit.Comp.AntagBonus == 0)
             // Arcane-Edit-End
                 RemoveKnowledge(brain, id);
@@ -229,8 +233,10 @@ public abstract partial class SharedKnowledgeSystem
         {
             if (EnsureKnowledge(brain, id) is { } unit)
             {
+                var wasDormant = IsDormantMartialArt(unit); // Arcane
                 unit.Comp.EquipmentLevel += level; // Arcane-Edit: unit.Comp.TemporaryLevel += level; > unit.Comp.EquipmentLevel += level;
                 Dirty(unit);
+                RefreshRetainedMartialArt(brain, unit, wasDormant); // Arcane
             }
         }
         RefreshBorgLanguages(brain.Comp.Holder ?? user); // Arcane

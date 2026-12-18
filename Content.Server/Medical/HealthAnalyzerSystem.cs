@@ -48,6 +48,10 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
         SubscribeLocalEvent<HealthAnalyzerComponent, EntGotInsertedIntoContainerMessage>(OnInsertedIntoContainer);
         SubscribeLocalEvent<HealthAnalyzerComponent, ItemToggledEvent>(OnToggled);
         SubscribeLocalEvent<HealthAnalyzerComponent, DroppedEvent>(OnDropped);
+        // Arcane-Start
+        Subs.BuiEvents<HealthAnalyzerComponent>(HealthAnalyzerUiKey.Key, subs =>
+            subs.Event<HealthAnalyzerSnapshotRequestMessage>(OnSnapshotRequested));
+        // Arcane-End
     }
 
     public override void Update(float frameTime)
@@ -68,25 +72,27 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
                 continue;
             }
 
-            // <Shitmed>
+            /* // Arcane-Edit-Start: Validate the selected part only after checking range.
             if (IsPartInvalid(component.CurrentBodyPart))
             {
-                BeginAnalyzingEntity((uid, component), patient, null, openUi: false); // Arcane-Edit: keep current PDA tab
+                BeginAnalyzingEntity((uid, component), patient, null, openUi: false);
                 continue;
             }
-            // </Shitmed>
+            */ // Arcane-Edit-End
 
             component.NextUpdate = _timing.CurTime + component.UpdateInterval;
 
-            //Get distance between health analyzer and the scanned entity
-            //null is infinite range
-            var patientCoordinates = Transform(patient).Coordinates;
-            if (component.MaxScanRange != null && !_transformSystem.InRange(patientCoordinates, transform.Coordinates, component.MaxScanRange.Value))
+            if (!IsPatientInRange(component, transform, patient)) // Arcane-Edit: Inline range check > IsPatientInRange
             {
                 //Range too far, disable updates until they are back in range
                 PauseAnalyzingEntity((uid, component), patient);
                 continue;
             }
+
+            // Arcane-Start: Fall back to the body only when a selected part is no longer attached to this patient.
+            if (component.CurrentBodyPart is { } part && _body.GetBody(part) != patient)
+                component.CurrentBodyPart = null;
+            // Arcane-End
 
             component.IsAnalyzerActive = true;
             UpdateScannedUser(uid, patient, true);
@@ -120,6 +126,11 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
     {
         if (args.Handled || args.Cancelled || args.Target == null || !_cell.HasDrawCharge(uid.Owner, user: args.User))
             return;
+
+        // Arcane-Start
+        if (!Exists(args.Target) || !IsPatientInRange(uid.Comp, Transform(uid), args.Target.Value))
+            return;
+        // Arcane-End
 
         if (!uid.Comp.Silent)
             _audio.PlayPvs(uid.Comp.ScanningEndSound, uid);
@@ -179,6 +190,11 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
         //Link the health analyzer to the scanned entity
         healthAnalyzer.Comp.ScannedEntity = target;
         healthAnalyzer.Comp.CurrentBodyPart = part; // Shitmed Change
+        // Arcane-Start
+        healthAnalyzer.Comp.LastHandheldScan = null;
+        healthAnalyzer.Comp.IsAnalyzerActive = true;
+        healthAnalyzer.Comp.NextUpdate = _timing.CurTime + healthAnalyzer.Comp.UpdateInterval;
+        // Arcane-End
 
         _toggle.TryActivate(healthAnalyzer.Owner);
 
@@ -195,6 +211,7 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
         //Unlink the analyzer
         healthAnalyzer.Comp.ScannedEntity = null;
         healthAnalyzer.Comp.CurrentBodyPart = null; // Shitmed Change
+        healthAnalyzer.Comp.LastHandheldScan = null; // Arcane
         _toggle.TryDeactivate(healthAnalyzer.Owner);
 
         UpdateScannedUser(healthAnalyzer, target, false);
@@ -227,12 +244,21 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
         // Arcane-Edit-Start
         Enum uiKey = HasComp<PdaComponent>(healthAnalyzer) ? PdaUiKey.Key : HealthAnalyzerUiKey.Key;
         if (!_uiSystem.HasUi(healthAnalyzer, uiKey)
-            || !HasComp<DamageableComponent>(target))
+            || ((scanMode || uiKey is PdaUiKey) && !HasComp<DamageableComponent>(target)))
             return;
         // Arcane-Edit-End
 
-        var uiState = GetHealthAnalyzerUiState(healthAnalyzer, target); // Trauma - pass the health analyzer...
+        // Arcane-Edit-Start: Inactive scans do not sample new vitals.
+        var uiState = !scanMode
+            ? GetInactiveScanState(healthAnalyzer, target, uiKey)
+            : GetHealthAnalyzerUiState(healthAnalyzer, target);
+        // Arcane-Edit-End
         uiState.ScanMode = scanMode;
+
+        // Arcane-Start
+        if (scanMode && uiKey is HealthAnalyzerUiKey && TryComp<HealthAnalyzerComponent>(healthAnalyzer, out var analyzer))
+            analyzer.LastHandheldScan = uiState.Body != null ? uiState : null;
+        // Arcane-End
 
         _uiSystem.ServerSendUiMessage(
             healthAnalyzer,
@@ -240,6 +266,45 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
             new HealthAnalyzerScannedUserMessage(uiState, openUi) // Arcane-Edit: pass openUi
         );
     }
+
+    // Arcane-Start
+    private HealthAnalyzerUiState GetInactiveScanState(EntityUid analyzer, EntityUid target, Enum uiKey)
+    {
+        // A linked PDA keeps its own report; a handheld can preserve its open chart only for a valid session.
+        if (uiKey is HealthAnalyzerUiKey &&
+            (!TryComp<HealthAnalyzerComponent>(analyzer, out var component) ||
+             GetHandheldSnapshot((analyzer, component)) == null))
+            return new HealthAnalyzerUiState();
+
+        return new HealthAnalyzerUiState(GetNetEntity(target), float.NaN, float.NaN, false,
+            bleeding: new(), unrevivable: null, body: null, vitalDamage: default);
+    }
+
+    private HealthAnalyzerUiState? GetHandheldSnapshot(Entity<HealthAnalyzerComponent> analyzer)
+    {
+        if (analyzer.Comp.ScannedEntity is not { } target || !HasComp<DamageableComponent>(target) ||
+            analyzer.Comp.LastHandheldScan is not { } snapshot || snapshot.TargetEntity != GetNetEntity(target))
+            return null;
+
+        var part = analyzer.Comp.CurrentBodyPart;
+        if ((part is { } selected && (!Exists(selected) || _body.GetBody(selected) != target)) ||
+            snapshot.Part != GetNetEntity(part))
+            return null;
+
+        return snapshot;
+    }
+
+    private void OnSnapshotRequested(Entity<HealthAnalyzerComponent> analyzer, ref HealthAnalyzerSnapshotRequestMessage args)
+    {
+        if (analyzer.Comp.ScannedEntity is not { } target || GetHandheldSnapshot(analyzer) is not { } snapshot ||
+            IsPatientInRange(analyzer.Comp, Transform(analyzer), target))
+            return;
+
+        snapshot.ScanMode = false;
+        _uiSystem.ServerSendUiMessage(analyzer.Owner, HealthAnalyzerUiKey.Key,
+            new HealthAnalyzerScannedUserMessage(snapshot), args.Actor);
+    }
+    // Arcane-End
 
     /// <summary>
     /// Creates a HealthAnalyzerState based on the current state of an entity.

@@ -262,6 +262,11 @@ public sealed partial class BodyPartSystem
             return false; // some system prevented inserting it
         }
 
+        // Arcane-Start
+        var restored = new InitialOrganRestoredEvent((organ, Comp<OrganComponent>(organ)));
+        RaiseLocalEvent(body, ref restored);
+        // Arcane-End
+
         if (recursive) // if it's a part, try to restore its children too
             RestoreInitialOrgans(organ, recursive);
         return true; // restored!

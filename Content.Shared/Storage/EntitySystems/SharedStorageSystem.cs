@@ -941,6 +941,14 @@ public abstract partial class SharedStorageSystem : EntitySystem
         if (args.Container.ID != StorageComponent.ContainerId)
             return;
 
+        // Arcane-Start: Preserve server slot assignments while the client reapplies container membership.
+        if (_gameTiming.ApplyingState)
+        {
+            UpdateUI((entity, entity.Comp));
+            return;
+        }
+        // Arcane-End
+
         if (!entity.Comp.StoredItems.ContainsKey(args.Entity))
         {
             if (!TryGetAvailableGridSpace((entity.Owner, entity.Comp), (args.Entity, null), out var location))
@@ -965,6 +973,14 @@ public abstract partial class SharedStorageSystem : EntitySystem
 
         if (args.Container.ID != StorageComponent.ContainerId)
             return;
+
+        // Arcane-Start: Leaving PVS does not free a slot on the server.
+        if (_gameTiming.ApplyingState)
+        {
+            UpdateUI((entity, entity.Comp));
+            return;
+        }
+        // Arcane-End
 
         if (entity.Comp.StoredItems.Remove(args.Entity, out var loc))
         {

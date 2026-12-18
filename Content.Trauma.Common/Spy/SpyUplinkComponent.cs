@@ -5,8 +5,9 @@ using Robust.Shared.Audio;
 namespace Content.Trauma.Common.Spy;
 
 /// <summary>
-/// Added to pda, all spies can view and claim bounties through it
-/// Other people can view it too but only if <see cref ="AvailableRewards"/> is not empty
+/// <!-- Arcane-Edit-Start -->
+/// Added to a PDA so spies can view bounties and collect rewards.
+/// <!-- Arcane-Edit-End -->
 /// </summary>
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState(true)]
 public sealed partial class SpyUplinkComponent : Component

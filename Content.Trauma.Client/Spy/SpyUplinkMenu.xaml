@@ -66,6 +66,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
             <PanelContainer StyleClasses="LowDivider" />
             <Label Text="{Loc 'spy-uplink-flavor'}" Margin="10 2 5 2" HorizontalAlignment="Left"
                 StyleClasses="WindowFooterText" />
+            <Button Name="DismissButton" Text="{Loc 'verb-common-close'}" HorizontalAlignment="Right" Margin="10 2 10 5" /> <!-- Arcane -->
         </BoxContainer>
     </BoxContainer>
 </controls:FancyWindow>

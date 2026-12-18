@@ -1,5 +1,6 @@
 using Robust.Shared.Audio;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
+using Content.Shared.MedicalScanner; // Arcane
 
 namespace Content.Server.Medical.Components;
 
@@ -86,4 +87,6 @@ public sealed partial class HealthAnalyzerComponent : Component
     /// </summary>
     public bool ReportCooldownNotified;
     // Arcane-End
+
+    public HealthAnalyzerUiState? LastHandheldScan; // Arcane
 }

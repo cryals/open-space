@@ -4,3 +4,9 @@
   - type: Sticky
     stickDelay: 2
     unstickDelay: 1.5
+
+- type: entity
+  id: MedicalPatchBasic
+  components:
+  - type: RefillableSolution
+    solution: drink

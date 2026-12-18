@@ -6,7 +6,7 @@ namespace Content.Trauma.Common.CollectiveMind;
 public sealed partial class CollectiveMindUpdateSystem : EntitySystem
 {
 
-    private static Dictionary<string, int> _currentId = new();
+    private readonly Dictionary<string, int> _currentId = new(); // Arcane-Edit: Process-wide counters > Isolated world counters
 
     public void UpdateCollectiveMind(EntityUid uid, CollectiveMindComponent collective)
     {

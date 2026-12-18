@@ -10,6 +10,7 @@ using Content.Shared.Interaction;
 using Content.Shared.Random;
 using Content.Shared.Random.Helpers;
 using Robust.Shared.Random;
+using Content.Shared.Popups; // Arcane
 
 namespace Content.Server.Communications;
 
@@ -18,6 +19,7 @@ public sealed partial class CommsHackerSystem : SharedCommsHackerSystem
     [Dependency] private ChatSystem _chat = default!;
     [Dependency] private GameTicker _gameTicker = default!;
     [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private SharedPopupSystem _popup = default!; // Arcane
     // TODO: remove when generic check event is used
     [Dependency] private NinjaGlovesSystem _gloves = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
@@ -66,7 +68,13 @@ public sealed partial class CommsHackerSystem : SharedCommsHackerSystem
 
         var threats = ProtoMan.Index<WeightedRandomPrototype>(comp.Threats);
         var threat = threats.Pick(_random);
-        CallInThreat(ProtoMan.Index<NinjaHackingThreatPrototype>(threat));
+        // Arcane-Edit-Start: Don't spend the attempt or announce a threat rejected by the round.
+        if (!TryCallInThreat(ProtoMan.Index<NinjaHackingThreatPrototype>(threat)))
+        {
+            _popup.PopupEntity(Loc.GetString("arcane-ninja-threat-unavailable"), uid, args.User);
+            return;
+        }
+        // Arcane-Edit-End
 
         // prevent calling in multiple threats
         RemComp<CommsHackerComponent>(uid);
@@ -78,10 +86,15 @@ public sealed partial class CommsHackerSystem : SharedCommsHackerSystem
     /// <summary>
     /// Makes announcement and adds game rule of the threat.
     /// </summary>
-    public void CallInThreat(NinjaHackingThreatPrototype ninjaHackingThreat)
+    public bool TryCallInThreat(NinjaHackingThreatPrototype ninjaHackingThreat) // Arcane-Edit: CallInThreat > TryCallInThreat
     {
-        _gameTicker.StartGameRule(ninjaHackingThreat.Rule, out _);
+        // Arcane-Edit-Start
+        if (!_gameTicker.StartGameRule(ninjaHackingThreat.Rule))
+            return false;
+        // Arcane-Edit-End
+
         _chat.DispatchGlobalAnnouncement(Loc.GetString(ninjaHackingThreat.Announcement), playSound: true, colorOverride: Color.Red);
+        return true; // Arcane
     }
 }
 

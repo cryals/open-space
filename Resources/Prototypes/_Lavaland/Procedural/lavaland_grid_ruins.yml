@@ -29,6 +29,7 @@
   name: lavaland-inteq-sizo
   path: /Maps/_Arcane/Lavaland/InteQ_Sizo.yml
   priority: 1
+  patchToPlanet: false
 
 - type: lavalandGridRuin
   id: BroodmotherArena

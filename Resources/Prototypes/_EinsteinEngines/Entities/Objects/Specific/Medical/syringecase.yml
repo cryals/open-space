@@ -43,7 +43,9 @@
     - 0,0,4,1
     whitelist:
       tags:
+      - Bottle # Arcane
       - CentrifugeCompatible
+      - Dropper # Arcane
       - Syringe
       - Medipen
       # Arcane-Start

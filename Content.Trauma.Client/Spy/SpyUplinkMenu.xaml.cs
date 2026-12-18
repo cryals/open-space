@@ -27,6 +27,7 @@ public sealed partial class SpyUplinkMenu : FancyWindow
         IoCManager.InjectDependencies(this);
 
         UpdateTabs();
+        DismissButton.OnPressed += _ => Close(); // Arcane
     }
 
     public void UpdateRefreshTime(TimeSpan? nextRefresh)
@@ -43,7 +44,7 @@ public sealed partial class SpyUplinkMenu : FancyWindow
 
     public void UpdateRewards(List<string> rewards)
     {
-        _cachedRewards = rewards;
+        _cachedRewards = new(rewards); // Arcane-Edit: Replicated list > local copy for sorting and selection.
 
         UpdateRewards();
     }

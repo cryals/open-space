@@ -23,4 +23,5 @@ public sealed partial class PdaClientUiStateComponent : Component
     /// Most recent health analyzer scan state received by this PDA.
     /// </summary>
     public HealthAnalyzerUiState? LastHealthScan;
+    public string? LastHealthScanName;
 }

@@ -34,7 +34,10 @@ public sealed partial class HealthAnalyzerSystem
     [SubscribeLocalEvent]
     private void OnHealthAnalyzerPartSelected(Entity<HealthAnalyzerComponent> healthAnalyzer, ref HealthAnalyzerPartMessage args)
     {
-        if (healthAnalyzer.Comp.ScannedEntity is not { } target || !Exists(target))
+        // Arcane-Edit-Start: Selecting a part must not restart a scan from outside its range.
+        if (healthAnalyzer.Comp.ScannedEntity is not { } target || !Exists(target) ||
+            !IsPatientInRange(healthAnalyzer.Comp, Transform(healthAnalyzer), target))
+        // Arcane-Edit-End
             return;
 
         if (args.Category is not { } category)
@@ -43,9 +46,13 @@ public sealed partial class HealthAnalyzerSystem
             BeginAnalyzingEntity(healthAnalyzer, target, organ);
     }
 
-    // can't keep scanning a deleted or detached part
-    private bool IsPartInvalid(EntityUid? uid)
-        => Deleted(uid) || _body.GetBody(uid.Value) == null;
+    // Arcane-Edit-Start: Gate ongoing scans and part selection by the analyzer's range.
+    private bool IsPatientInRange(HealthAnalyzerComponent analyzer, TransformComponent transform, EntityUid patient)
+    {
+        return analyzer.MaxScanRange is not { } range ||
+            _transformSystem.InRange(Transform(patient).Coordinates, transform.Coordinates, range);
+    }
+    // Arcane-Edit-End
 
     private HashSet<ProtoId<OrganCategoryPrototype>> FetchBleedData(Entity<BodyComponent?> body)
     {

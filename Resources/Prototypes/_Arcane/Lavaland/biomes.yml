@@ -2,8 +2,22 @@
   id: FloorArcaneLavalandPaleGrass
   parent: FloorPlanetAsh
   name: tiles-arcane-lavaland-pale-grass
-  sprite: /Textures/Tiles/Grass/grass.png
-  variants: 6
+  sprite: /Textures/_Arcane/Tiles/Planet/LightGrass/grass.png
+  variants: 2
+  placementVariants:
+  - 1.0
+  - 1.0
+  edgeSpritePriority: 3
+  edgeSprites:
+    SouthEast: /Textures/_Arcane/Tiles/Planet/LightGrass/single_edge_SE.png
+    NorthEast: /Textures/_Arcane/Tiles/Planet/LightGrass/single_edge_NE.png
+    NorthWest: /Textures/_Arcane/Tiles/Planet/LightGrass/single_edge_NW.png
+    SouthWest: /Textures/_Arcane/Tiles/Planet/LightGrass/single_edge_SW.png
+    South: /Textures/_Arcane/Tiles/Planet/LightGrass/double_edge_S.png
+    East: /Textures/_Arcane/Tiles/Planet/LightGrass/double_edge_E.png
+    North: /Textures/_Arcane/Tiles/Planet/LightGrass/double_edge_N.png
+    West: /Textures/_Arcane/Tiles/Planet/LightGrass/double_edge_W.png
+
 - type: biomeTemplate
   id: PaleForest
   layers:
