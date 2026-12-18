@@ -15,7 +15,7 @@ jobs:
     # Open-Space-End
     runs-on: ubuntu-latest
     steps:
-    - uses: actions-ecosystem/action-add-labels@v1
+    - uses: actions-ecosystem/action-add-labels@18f1af5e3544586314bbe15c0273249c770b2daf # Open-Space-Edit: v1 > 18f1af5e3544586314bbe15c0273249c770b2daf
       # Open-Space-Edit-Start
       if: >-
         (github.event_name == 'issues' && toJSON(github.event.issue.labels) == '[]') ||
