@@ -1,118 +1,69 @@
-# Open-Space
-
 <div align="center">
 
-[![Steam](https://img.shields.io/badge/Steam-Store-blue?style=for-the-badge)](https://store.steampowered.com/app/1255460/Space_Station_14/)
-[![Скачать клиент](https://img.shields.io/badge/Client-Download-purple?style=for-the-badge)](https://spacestation14.com/about/download/)
-[![EN: English README](https://img.shields.io/badge/LANGUAGE-EN-1a7f37?style=for-the-badge&labelColor=555555)](./README-EN.md)
+# Open-Space
 
-[Репозиторий](https://github.com/Russian-Colonial-Marines/open-space) · [Лицензия](./LICENSE-AGPLv3.TXT)
+**Русскоязычный форк Space Station 14 на базе Arcane Station**
+
+[![GitHub](https://img.shields.io/badge/GitHub-Open--Space-24292f?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Russian-Colonial-Marines/open-space)
+[![.NET SDK](https://img.shields.io/badge/.NET%20SDK-10-512bd4?style=for-the-badge&logo=dotnet&logoColor=white)](./global.json)
+[![Steam](https://img.shields.io/badge/Steam-SS14-1b2838?style=for-the-badge&logo=steam&logoColor=white)](https://store.steampowered.com/app/1255460/Space_Station_14/)
+
+[О проекте](#о-проекте) · [Быстрый старт](#быстрый-старт) · [Участие](#участие) · [Лицензии](#лицензии) · [English](./README-EN.md)
 
 </div>
+
+---
 
 ## О проекте
 
-**Open-Space** — форк [Arcane Station](https://github.com/ArcaneSS14/arcane-new). Arcane основан на [Trauma Station](https://github.com/Trauma-Station/Trauma-Station) и использует движок [QuietToolbox](https://github.com/Trauma-Station/QuietToolbox). В основе проекта лежат [Space Station 14](https://github.com/space-wizards/space-station-14) и [Goob Station](https://github.com/Goob-Station/Goob-Station). Arcane вырос из русскоязычного [Orion Station 14](https://github.com/AtaraxiaSpaceFoundation/Orion-Station-14) и вдохновлён [/tg/station](https://github.com/tgstation/tgstation) и [Shiptest](https://github.com/shiptest-ss13/Shiptest).
+**Open-Space** — форк [Arcane Station](https://github.com/ArcaneSS14/arcane-new). Arcane, в свою очередь, форк [Trauma Station](https://github.com/Trauma-Station/Trauma-Station) на движке [QuietToolbox](https://github.com/Trauma-Station/QuietToolbox).
 
-<div align="center">
+В основе лежат [Space Station 14](https://github.com/space-wizards/space-station-14) и [Goob Station](https://github.com/Goob-Station/Goob-Station). Через Arcane проект наследует опыт русскоязычного [Orion Station 14](https://github.com/AtaraxiaSpaceFoundation/Orion-Station-14) и идеи [/tg/station](https://github.com/tgstation/tgstation) и [Shiptest](https://github.com/shiptest-ss13/Shiptest).
 
-## Сборка и запуск
+## Быстрый старт
 
-</div>
+Нужны [Git](https://git-scm.com/downloads) и [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) версии **10.0.100 или новее в линейке 10.0**. Точная версия указана в [`global.json`](./global.json).
 
-### Требования
+**Windows:** PowerShell. **Linux:** [установка SDK](https://learn.microsoft.com/en-us/dotnet/core/install/linux), клиент запускайте в графическом сеансе. **macOS:** [установка SDK](https://learn.microsoft.com/en-us/dotnet/core/install/macos), Arm64 для Apple Silicon или x64 для Intel.
 
-- [Git](https://git-scm.com/downloads).
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) версии 10.0.100 или новее в линейке 10.0, как указано в [`global.json`](./global.json).
+### 1. Скачать и собрать
 
-После установки проверьте, что терминал видит Git и SDK: `git --version` и `dotnet --list-sdks`.
+```sh
+git clone https://github.com/Russian-Colonial-Marines/open-space.git
+cd open-space
+git submodule update --init --recursive
+dotnet build SpaceStation14.slnx -c Tools
+```
+
+### 2. Запустить сервер
+
+```sh
+dotnet run --project Content.Trauma.Server/Content.Trauma.Server.csproj -c Tools
+```
+
+### 3. Запустить клиент
+
+Откройте второй терминал в папке `open-space` после запуска сервера.
+
+```sh
+dotnet run --project Content.Trauma.Client/Content.Trauma.Client.csproj -c Tools -- --connect --connect-address localhost:1212
+```
+
+Если клиент не подключился автоматически, дождитесь запуска сервера и подключитесь вручную к `localhost:1212`.
 
 > [!TIP]
-> Для локального запуска используйте конфигурацию `Tools`, как в командах ниже. `Debug` пригодится для отладки, а `Release` включает оптимизации. Если меняете конфигурацию, укажите её и при сборке, и при запуске обоих проектов.
+> Для локального запуска используется конфигурация `Tools`. Если выбираете `Debug` или `Release`, укажите её и при сборке, и при запуске обоих проектов.
 
-### Windows
+## Участие
 
-Откройте PowerShell. Если установили Git или SDK только что, откройте новое окно, чтобы обновился `PATH`.
+Нашли баг или хотите предложить идею? [Откройте задачу](https://github.com/Russian-Colonial-Marines/open-space/issues/new/choose). Перед первым PR прочитайте [правила участия](./CONTRIBUTING.md) и [шаблон PR](./.github/PULL_REQUEST_TEMPLATE.md).
 
-> **1. Клонируйте Open-Space.** Выполните команду в папке, где хотите сохранить исходники.
+[Скачать клиент SS14](https://spacestation14.com/about/download/) · [Документация SS14](https://docs.spacestation14.io/)
 
-```powershell
-git clone https://github.com/Russian-Colonial-Marines/open-space.git
-```
+## Лицензии
 
-> **2. Загрузите движок.** Перейдите в папку проекта и инициализируйте подмодули, включая QuietToolbox.
-
-```powershell
-cd open-space
-git submodule update --init --recursive
-```
-
-> **3. Соберите проект.** Первый запуск команды также скачает зависимости NuGet.
-
-```powershell
-dotnet build SpaceStation14.slnx -c Tools
-```
-
-> **4. Запустите сервер.** Оставьте терминал открытым и дождитесь завершения запуска.
-
-```powershell
-dotnet run --project Content.Trauma.Server/Content.Trauma.Server.csproj -c Tools
-```
-
-> **5. Запустите клиент.** Откройте второй терминал в папке `open-space`. Команда запустит клиент и подключит его к локальному серверу.
-
-```powershell
-dotnet run --project Content.Trauma.Client/Content.Trauma.Client.csproj -c Tools -- --connect --connect-address localhost:1212
-```
-
-### Linux / macOS
-
-**Linux:** установите SDK по [инструкции для своего дистрибутива](https://learn.microsoft.com/en-us/dotnet/core/install/linux). Для клиента откройте терминал в графическом сеансе.
-
-**macOS:** установите [SDK для macOS](https://learn.microsoft.com/en-us/dotnet/core/install/macos): Arm64 для Apple Silicon или x64 для Intel. Если при запуске `git` система предлагает установить инструменты командной строки Apple, установите их и снова откройте Terminal.
-
-> **1. Клонируйте Open-Space.** Выполните команду в папке, где хотите сохранить исходники.
-
-```bash
-git clone https://github.com/Russian-Colonial-Marines/open-space.git
-```
-
-> **2. Загрузите движок.** Перейдите в папку проекта и инициализируйте подмодули, включая QuietToolbox.
-
-```bash
-cd open-space
-git submodule update --init --recursive
-```
-
-> **3. Соберите проект.** Первый запуск команды также скачает зависимости NuGet.
-
-```bash
-dotnet build SpaceStation14.slnx -c Tools
-```
-
-> **4. Запустите сервер.** Оставьте терминал открытым и дождитесь завершения запуска.
-
-```bash
-dotnet run --project Content.Trauma.Server/Content.Trauma.Server.csproj -c Tools
-```
-
-> **5. Запустите клиент.** Откройте второй терминал в папке `open-space`. Команда запустит клиент и подключит его к локальному серверу.
-
-```bash
-dotnet run --project Content.Trauma.Client/Content.Trauma.Client.csproj -c Tools -- --connect --connect-address localhost:1212
-```
-
-Если клиент открылся, но не подключился, дождитесь запуска сервера и подключитесь вручную к `localhost:1212`. Если исходники уже скачаны, повторно клонировать репозиторий не нужно: начните со второго шага.
-
-## Как помочь
-
-Задачи на [GitHub](https://github.com/Russian-Colonial-Marines/open-space/issues). Перед первым PR загляните в [CONTRIBUTING.md](./CONTRIBUTING.md) и [шаблон PR](./.github/PULL_REQUEST_TEMPLATE.md).
-
-<div align="center">
-
-## Лицензия
-
-</div>
+<details>
+<summary>Код, ресурсы и соглашение контрибьютора</summary>
 
 Весь код проекта распространяется по лицензии [AGPL-3.0](LICENSE-AGPLv3.TXT) или любой более поздней версии. Для каждого файла вариант двойного лицензирования указан в заголовке по спецификации REUSE или в отдельном файле `.license`. Двойное лицензирование упрощает использование отдельных частей кода в проектах, которые не используют AGPL: они могут взять эти части на условиях альтернативной лицензии.
 
@@ -122,3 +73,5 @@ dotnet run --project Content.Trauma.Client/Content.Trauma.Client.csproj -c Tools
 
 > [!NOTE]
 > Некоторые ресурсы распространяются по некоммерческой лицензии [CC-BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/) или аналогичным некоммерческим лицензиям. Если вы хотите использовать проект в коммерческих целях, эти ресурсы нужно удалить.
+
+</details>
