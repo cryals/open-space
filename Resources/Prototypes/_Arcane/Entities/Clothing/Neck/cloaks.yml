@@ -335,6 +335,18 @@
 
 - type: entity
   parent: [ClothingNeckBase, BaseCommandContraband]
+  id: ClothingCloakVeteranCap
+  categories: [ HideSpawnMenu ]
+  name: fur-trimmed captain's cloak
+  description: A weathered navy-blue cloak with white fur trim and golden edging, worn by seasoned captains.
+  components:
+  - type: Sprite
+    sprite: _Arcane/Clothing/Neck/Sponsor/veteran_captain_cloak.rsi
+  - type: StealTarget
+    stealGroup: HeadCloak
+
+- type: entity
+  parent: [ClothingNeckBase, BaseCommandContraband]
   id: ClothingNeckCloakOuterCommand
   name: outer command cloak
   description: A stylish purple cloak with Terra-Gov insignia.

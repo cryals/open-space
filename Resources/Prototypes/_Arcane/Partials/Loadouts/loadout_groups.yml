@@ -10,6 +10,7 @@
   loadouts:
   - CaptainEnsemble
   - CloakSolemnCapPatron
+  - CloakVeteranCapPatron
 
 - type: loadoutGroup
   id: HoPNeck
