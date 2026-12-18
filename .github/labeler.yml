@@ -70,4 +70,5 @@
     - '.coderabbit.yaml'
     - 'cubic.yaml'
     - '.gemini/**'
+    - '.github/pr-lens.yml'
 # Open-Space-End

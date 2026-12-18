@@ -11,7 +11,7 @@
 [![.NET SDK](https://img.shields.io/badge/.NET%20SDK-10-512bd4?style=for-the-badge&logo=dotnet&logoColor=white)](./global.json)
 [![Steam](https://img.shields.io/badge/Steam-SS14-1b2838?style=for-the-badge&logo=steam&logoColor=white)](https://store.steampowered.com/app/1255460/Space_Station_14/)
 
-[О проекте](#о-проекте) · [Быстрый старт](#быстрый-старт) · [Участие](#участие) · [Лицензия](#лицензия) · [English](./README-EN.md)
+[О проекте](#о-проекте) · [Быстрый старт](#быстрый-старт) · [Участие](#участие) · [Ресурсы для разработчиков](#ресурсы-для-разработчиков) · [Лицензия](#лицензия) · [English](./README-EN.md)
 
 </div>
 
@@ -62,6 +62,13 @@ dotnet run --project Content.Trauma.Client/Content.Trauma.Client.csproj -c Tools
 Нашли баг или хотите предложить идею? [Откройте задачу](https://github.com/Russian-Colonial-Marines/open-space/issues/new/choose). Перед первым PR прочитайте [правила участия](./CONTRIBUTING.md) и [шаблон PR](./.github/PULL_REQUEST_TEMPLATE.md).
 
 [Скачать клиент SS14](https://spacestation14.com/about/download/) · [Документация SS14](https://docs.spacestation14.io/)
+
+## Ресурсы для разработчиков
+
+| Ресурс | Описание |
+| --- | --- |
+| [GitHub](https://github.com/Russian-Colonial-Marines/open-space) | Исходный код, задачи и PR. |
+| [Правила участия](./CONTRIBUTING.md) | Руководство для контрибьюторов. |
 
 ## Лицензия
 
