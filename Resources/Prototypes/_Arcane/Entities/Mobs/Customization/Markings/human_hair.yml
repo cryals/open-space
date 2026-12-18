@@ -974,3 +974,103 @@
     state: dreadlock_clips_1
   - sprite: _Arcane/Mobs/Customization/hair.rsi
     state: dreadlock_clips_2
+
+- type: marking
+  id: HumanHairAltFortuneteller
+  bodyPart: Hair
+  groupWhitelist: *azraHairGroups
+  sprites:
+  - sprite: _Arcane/Mobs/Customization/hair.rsi
+    state: alt_fortuneteller
+
+- type: marking
+  id: HumanHairShark
+  bodyPart: Hair
+  groupWhitelist: *azraHairGroups
+  sprites:
+  - sprite: _Arcane/Mobs/Customization/hair.rsi
+    state: shark
+
+- type: marking
+  id: HumanHairWellGroomedBobWithTails
+  bodyPart: Hair
+  groupWhitelist: *azraHairGroups
+  sprites:
+  - sprite: _Arcane/Mobs/Customization/hair.rsi
+    state: well_groomed_bob_with_tails
+
+- type: marking
+  id: HumanHairWellGroomedBob
+  bodyPart: Hair
+  groupWhitelist: *azraHairGroups
+  sprites:
+  - sprite: _Arcane/Mobs/Customization/hair.rsi
+    state: well_groomed_bob
+
+- type: marking
+  id: HumanHairAzur
+  bodyPart: Hair
+  groupWhitelist: *azraHairGroups
+  sprites:
+  - sprite: _Arcane/Mobs/Customization/hair.rsi
+    state: azur
+  - sprite: _Arcane/Mobs/Customization/hair.rsi
+    state: azur_bow
+
+- type: marking
+  id: HumanHairUtena
+  bodyPart: Hair
+  groupWhitelist: *azraHairGroups
+  sprites:
+  - sprite: _Arcane/Mobs/Customization/hair.rsi
+    state: utena
+
+- type: marking
+  id: HumanHairLeopard
+  bodyPart: Hair
+  groupWhitelist: *azraHairGroups
+  sprites:
+  - sprite: _Arcane/Mobs/Customization/hair.rsi
+    state: leopard
+
+- type: marking
+  id: HumanHairWolverine
+  bodyPart: Hair
+  groupWhitelist: *azraHairGroups
+  sprites:
+  - sprite: _Arcane/Mobs/Customization/hair.rsi
+    state: wolverine
+
+- type: marking
+  id: HumanHairKarai
+  bodyPart: Hair
+  groupWhitelist: *azraHairGroups
+  sprites:
+  - sprite: _Arcane/Mobs/Customization/hair.rsi
+    state: karai
+  - sprite: _Arcane/Mobs/Customization/hair.rsi
+    state: karai_inside
+
+- type: marking
+  id: HumanHairSide
+  bodyPart: Hair
+  groupWhitelist: *azraHairGroups
+  sprites:
+  - sprite: _Arcane/Mobs/Customization/hair.rsi
+    state: side_hair
+
+- type: marking
+  id: HumanHairMop
+  bodyPart: Hair
+  groupWhitelist: *azraHairGroups
+  sprites:
+  - sprite: _Arcane/Mobs/Customization/hair.rsi
+    state: mop
+
+- type: marking
+  id: HumanHairGirlishPonytail
+  bodyPart: Hair
+  groupWhitelist: *azraHairGroups
+  sprites:
+  - sprite: _Arcane/Mobs/Customization/hair.rsi
+    state: girlish_ponytail

@@ -178,6 +178,62 @@
         {
             "name": "dreadlock_clips_2",
             "directions": 4
+        },
+        {
+            "name": "alt_fortuneteller",
+            "directions": 4
+        },
+        {
+            "name": "shark",
+            "directions": 4
+        },
+        {
+            "name": "well_groomed_bob_with_tails",
+            "directions": 4
+        },
+        {
+            "name": "well_groomed_bob",
+            "directions": 4
+        },
+        {
+            "name": "azur",
+            "directions": 4
+        },
+        {
+            "name": "azur_bow",
+            "directions": 4
+        },
+        {
+            "name": "utena",
+            "directions": 4
+        },
+        {
+            "name": "leopard",
+            "directions": 4
+        },
+        {
+            "name": "wolverine",
+            "directions": 4
+        },
+        {
+            "name": "karai",
+            "directions": 4
+        },
+        {
+            "name": "karai_inside",
+            "directions": 4
+        },
+        {
+            "name": "side_hair",
+            "directions": 4
+        },
+        {
+            "name": "mop",
+            "directions": 4
+        },
+        {
+            "name": "girlish_ponytail",
+            "directions": 4
         }
     ]
 }
