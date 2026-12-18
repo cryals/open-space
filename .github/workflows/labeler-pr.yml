@@ -11,3 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/labeler@v5
+      # Open-Space-Start
+      with:
+        sync-labels: true
+      # Open-Space-End

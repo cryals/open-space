@@ -11,6 +11,11 @@ on:
 jobs:
   Label:
     if: ( github.event.pull_request.draft == false )
+    # Open-Space-Start
+    permissions:
+      contents: read
+      pull-requests: write
+    # Open-Space-End
     runs-on: ubuntu-latest
     steps:
       - name: Check for Merge Conflicts
