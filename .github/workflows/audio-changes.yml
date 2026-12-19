@@ -1,9 +1,13 @@
 name: List Audio Changes
 
 on:
-  pull_request_target:
+  pull_request:
     paths:
     - '**.ogg'
+    - '.github/workflows/audio-changes.yml'
+
+permissions:
+  contents: read
 
 jobs:
   run:
@@ -13,59 +17,61 @@ jobs:
     - name: Checkout
       uses: actions/checkout@v4.2.2
       with:
-        repository: ${{ github.event.pull_request.head.repo.full_name }}
-        ref: ${{ github.event.pull_request.head.sha }}
+        # Non-cone mode so every .ogg matches, not only Resources/Audio.
         sparse-checkout: |
-          .github
-          Resources/Audio
+          **/*.ogg
+        sparse-checkout-cone-mode: false
+        persist-credentials: false
 
     - name: Get changed files
       id: files
       uses: Ana06/get-changed-files@v2.3.0
       with:
-        format: 'space-delimited'
+        format: 'json'
         filter: '**.ogg'
 
-    - name: Get audio info
-      id: info
+    - name: Write audio report
+      env:
+        CHANGED_FILES: ${{ steps.files.outputs.added_modified_renamed }}
+        REMOVED_FILES: ${{ steps.files.outputs.removed }}
       run: |
-        files="${{ steps.files.outputs.modified }} ${{ steps.files.outputs.added }}"
-        count=`echo $files | wc -w`
-        # no trolling
-        infos=`file -- $files | sed s/EOF/E0F/g`
-        echo "Infos = $infos"
-        printf 'info<<EOF\n**Sound Bot**\n\nThis PR changed %d sounds:\n<details>\n\n```\n%s\n```\n\n</details>\nEOF' "$count" "$infos" >> $GITHUB_OUTPUT
+        set -euo pipefail
 
-    - name: Potentially find comment
-      uses: peter-evans/find-comment@v1
-      id: fc
-      with:
-        issue-number: ${{ github.event.number }}
-        comment-author: 'github-actions[bot]'
-        body-includes: 'Sound Bot'
+        mapfile -d '' -t changed_files < <(jq -j '.[] | . + "\u0000"' <<< "${CHANGED_FILES:-[]}")
+        mapfile -d '' -t removed_files < <(jq -j '.[] | . + "\u0000"' <<< "${REMOVED_FILES:-[]}")
 
-    - name: Create comment if it doesn't exist
-      if: steps.fc.outputs.comment-id == ''
-      uses: peter-evans/create-or-update-comment@v1
-      with:
-        issue-number: ${{ github.event.number }}
-        body: |
-          ${{ steps.info.outputs.info }}
+        escape_line() {
+          local value=${1//$'\r'/\\r}
+          value=${value//$'\n'/\\n}
+          printf '%s' "$value"
+        }
 
-    - name: Update comment if it exists
-      if: steps.fc.outputs.comment-id != ''
-      uses: peter-evans/create-or-update-comment@v1
-      with:
-        comment-id: ${{ steps.fc.outputs.comment-id }}
-        edit-mode: replace
-        body: |
-          ${{ steps.info.outputs.info }}
+        count=$(( ${#changed_files[@]} + ${#removed_files[@]} ))
 
-    - name: Update comment to read that it has been edited
-      if: steps.fc.outputs.comment-id != ''
-      uses: peter-evans/create-or-update-comment@v1
-      with:
-        comment-id: ${{ steps.fc.outputs.comment-id }}
-        edit-mode: append
-        body: |
-          Edit: Updated after ${{ github.event.pull_request.head.sha }}
+        {
+          printf '**Sound Bot**\n\n'
+          printf 'This PR changed %d sounds.\n\n' "${count}"
+
+          printf '<details>\n<summary>Added, modified or renamed: %d</summary>\n\n```\n' "${#changed_files[@]}"
+          if (( ${#changed_files[@]} > 0 )); then
+            for path in "${changed_files[@]}"; do
+              info=$(file -b -- "$path")
+              info=${info//$'\r'/ }
+              info=${info//$'\n'/ }
+              printf '%s: %s\n' "$(escape_line "$path")" "$info"
+            done
+          else
+            printf 'None\n'
+          fi
+          printf '```\n\n</details>\n\n'
+
+          printf '### Removed: %d\n\n```\n' "${#removed_files[@]}"
+          if (( ${#removed_files[@]} > 0 )); then
+            for path in "${removed_files[@]}"; do
+              printf -- '- %s\n' "$(escape_line "$path")"
+            done
+          else
+            printf 'None\n'
+          fi
+          printf '```\n'
+        } >> "${GITHUB_STEP_SUMMARY}"
