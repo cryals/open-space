@@ -18,7 +18,7 @@
 - [ ] Resprite
 
 ## Лицензионное соглашение
-<!-- Отметку ставит автор PR после ознакомления. Текст соглашения унаследован от апстрима и называет Arcane SS14 Organization; шаблон не меняет сторону и условия. -->
+<!-- Отметку ставит автор PR после ознакомления с лицензионным соглашением Open-Space. -->
 - [ ] Я прочитал(а) и принимаю условия [Contributor License Agreement](https://github.com/Russian-Colonial-Marines/open-space/blob/master/LICENSE-CLA.TXT).
 
 **Изменения**
