@@ -1,5 +1,6 @@
                            Open-Space Contributor License Agreement
-           Copyright (c) 2026 Arcane SS14 Organization
+           Copyright (c) 2026 Open-Space (Open-Space revisions)
+           Original CLA text: Copyright (c) 2026 Arcane SS14 Organization
 
                            Preamble
 
