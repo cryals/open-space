@@ -70,4 +70,6 @@
     - '.coderabbit.yaml'
     - 'cubic.yaml'
     - '.gemini/**'
+    - '.github/pr-lens.yml'
+    - '.devin/REVIEW.md'
 # Open-Space-End

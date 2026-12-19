@@ -11,7 +11,7 @@
 [![.NET SDK](https://img.shields.io/badge/.NET%20SDK-10-512bd4?style=for-the-badge&logo=dotnet&logoColor=white)](./global.json)
 [![Steam](https://img.shields.io/badge/Steam-SS14-1b2838?style=for-the-badge&logo=steam&logoColor=white)](https://store.steampowered.com/app/1255460/Space_Station_14/)
 
-[About](#about) · [Quick start](#quick-start) · [Contributing](#contributing) · [License](#license) · [Русский](./README.md)
+[About](#about) · [Quick start](#quick-start) · [Contributing](#contributing) · [Development resources](#development-resources) · [License](#license) · [Русский](./README.md)
 
 </div>
 
@@ -62,6 +62,13 @@ If the client does not connect automatically, wait for the server to start and c
 Found a bug or have an idea? [Open an issue](https://github.com/Russian-Colonial-Marines/open-space/issues/new/choose). Before your first PR, read the [contribution guide](./CONTRIBUTING.md) and [PR template](./.github/PULL_REQUEST_TEMPLATE.md).
 
 [Download the SS14 client](https://spacestation14.com/about/download/) · [SS14 documentation](https://docs.spacestation14.io/)
+
+## Development resources
+
+| Resource | Description |
+| --- | --- |
+| [GitHub](https://github.com/Russian-Colonial-Marines/open-space) | Source code, issues and pull requests. |
+| [Contribution guide](./CONTRIBUTING.md) | Guidelines for contributors. |
 
 ## License
 
