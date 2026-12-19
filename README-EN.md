@@ -76,7 +76,7 @@ All code in this codebase is released under the [AGPL-3.0](LICENSE-AGPLv3.TXT)-o
 
 Most media assets are licensed under [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) unless stated otherwise. Assets have their license and the copyright in the metadata file. [Example](https://github.com/space-wizards/space-station-14/blob/master/Resources/Textures/Objects/Tools/crowbar.rsi/meta.json).
 
-The inherited [Contributor License Agreement (CLA)](LICENSE-CLA.TXT) names Arcane SS14 Organization as the party to the agreement, not Open-Space.
+The [Contributor License Agreement (CLA)](LICENSE-CLA.TXT) names Open-Space as the party to the agreement. For licensing inquiries, contact [als@stopco.ru](mailto:als@stopco.ru).
 
 > [!NOTE]
 > Some assets are licensed under the non-commercial [CC-BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/) or similar non-commercial licenses and will need to be removed if you wish to use this project commercially.

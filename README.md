@@ -76,7 +76,7 @@ dotnet run --project Content.Trauma.Client/Content.Trauma.Client.csproj -c Tools
 
 Большинство медиафайлов распространяется по лицензии [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), если не указано иное. Лицензия и сведения об авторских правах указаны в файле метаданных ресурса. [Пример](https://github.com/space-wizards/space-station-14/blob/master/Resources/Textures/Objects/Tools/crowbar.rsi/meta.json).
 
-В унаследованном [лицензионном соглашении с участниками (CLA)](LICENSE-CLA.TXT) стороной соглашения указана Arcane SS14 Organization, а не Open-Space.
+В [лицензионном соглашении с участниками (CLA)](LICENSE-CLA.TXT) стороной соглашения указан Open-Space. Вопросы по лицензированию: [als@stopco.ru](mailto:als@stopco.ru).
 
 > [!NOTE]
 > Некоторые ресурсы распространяются по некоммерческой лицензии [CC-BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/) или аналогичным некоммерческим лицензиям. Если вы хотите использовать проект в коммерческих целях, эти ресурсы нужно удалить.
