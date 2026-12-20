@@ -16,6 +16,11 @@ reviews:
   auto_apply_labels: true
   review_status: true
   review_details: false
+  # Open-Space-Start: Report the first review's completion on the PR head commit
+  review_progress: true
+  commit_status: true
+  fail_commit_status: true
+  # Open-Space-End
   collapse_walkthrough: false
   in_progress_fortune: false
   poem: false
@@ -45,6 +50,18 @@ reviews:
         an implementation workflow. Do not request commits, tool installation, restore, or delegation
         merely because a playbook describes them. Require broader verification only for a concrete
         coverage gap or applicable gate; distinguish missing evidence from a demonstrated defect.
+    # Open-Space-Start: Define the first review's scope and evidence
+    - path: "**/*"
+      instructions: |
+        Perform the first, general review across the PR's reviewable files. Check the stated goal,
+        observable correctness, compatibility, scope, and applicable repository rules. Report confirmed
+        defects across all layers, including client and server. Leave exhaustive layer-specific tracing
+        and hot-path optimization to the specialist reviews.
+        For each inline finding in Russian, give severity, the reachable scenario, concrete impact,
+        and the smallest correction. Check callers, effective guards, and accepted PR decisions before
+        posting. Report one root cause once. Raise maintainability issues when the changed code creates
+        a concrete maintenance problem, such as duplicated logic that must stay in sync.
+    # Open-Space-End
 
     # Open-Space-Start: provenance and ownership
     - path: "**/*"
