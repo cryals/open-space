@@ -108,24 +108,22 @@ For changes to inherited prototypes, prefer supported partial prototypes when th
 
 ## Changelogs
 
-Firstly do not make changelogs for irrelevant things players won't notice.
-This means code refactors, extremely niche stuff, etc.
+Write changelog entries for changes players or server operators should notice. Select exactly one of **Feature**, **Fix**, or **Tweak** under **Тип PR**. The prefix on each entry sets that entry's category.
 
-Changelogs support writing to several different changelog files per pr.
-Start with `:cl:`, optionally followed by a custom name for the changelog, on the first line.
-Then each changelog line should be like this:
+Start the block with `:cl:`. Add the verified author on the same line when crediting a port. Use the following format.
+
 ```
+:cl:
 - add: Added something.
 - remove: Removed something.
 - fix: Fixed something.
 - tweak: Changed something.
 ```
 
-For mapping PRs, only sweeping changes to the map pool should be in the main changelog. Smaller things go in the `MAPS` changelog, for example:
-```
-:cl:
-MAPS:
-- tweak: Bagel: Fixed door access in engi.
-```
+After merge, `os-changelog` publishes the entries to the **Open Space Changes** tab and Discord. The Discord message includes up to ten images and GIFs from **Медиа**. Longer messages are shortened in Discord, with the full entries kept in the game and PR. Empty changelogs are skipped.
 
-Other changelogs you may use include `ADMIN` and `RULES`. once you set it with `NAME:`, any changes following it will use that file unless you switch it later.
+For cutover, disable **PR Changelogs** before setting the Actions variable `OS_CHANGELOG_ENABLED` to `true`. Set `OS_CHANGELOG_DISCORD_WEBHOOK` in Actions secrets. If Discord does not confirm delivery, check the channel for the original PR before retrying. Delete the pending delivery comment only after confirming that the message is absent.
+
+If GitHub blocks direct writes, `os-changelog` collects entries in one open PR per target branch. The repository must allow GitHub Actions to create pull requests, or provide an `OS_CHANGELOG_GITHUB_TOKEN` with write access to contents and pull requests.
+
+`os-pr-check` reports missing CLA confirmation on the PR. Review the current description before merging. Commit statuses are shared by PRs with the same head commit, so the workflow does not use a commit status to grant merge permission. A generated changelog PR carries the original PR link for maintainer review.

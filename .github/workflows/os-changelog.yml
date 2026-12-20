@@ -1,0 +1,43 @@
+name: os-changelog
+
+on:
+  pull_request_target:
+    types: [closed]
+
+concurrency:
+  group: os-changelog-${{ github.event.pull_request.base.ref }}
+  queue: max
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    if: github.event.pull_request.merged == true && vars.OS_CHANGELOG_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Checkout trusted workflow code
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: Tools/os-changelog
+
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24.x
+          package-manager-cache: false
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+        working-directory: Tools/os-changelog
+
+      - name: Publish the PR changelog
+        run: node Tools/os-changelog/changelog.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OS_CHANGELOG_GITHUB_TOKEN: ${{ secrets.OS_CHANGELOG_GITHUB_TOKEN }}
+          OS_CHANGELOG_DISCORD_WEBHOOK: ${{ secrets.OS_CHANGELOG_DISCORD_WEBHOOK }}
