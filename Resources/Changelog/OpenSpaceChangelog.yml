@@ -8,3 +8,10 @@ Entries:
   id: 1
   time: '2026-12-20T10:26:32Z'
   url: https://github.com/Russian-Colonial-Marines/open-space/pull/11
+- author: AL-S
+  changes:
+  - type: Tweak
+    message: Нормальные ИИ ревью.
+  id: 2
+  time: '2026-12-20T11:01:10Z'
+  url: https://github.com/Russian-Colonial-Marines/open-space/pull/12
