@@ -1,3 +1,10 @@
 Name: OpenSpaceChangelog
 Order: 4
-Entries: []
+Entries:
+- author: cryals
+  changes:
+  - type: Add
+    message: В окне ченджлога появилась вкладка «Изменения Open Space».
+  id: 1
+  time: '2026-12-20T10:26:32Z'
+  url: https://github.com/Russian-Colonial-Marines/open-space/pull/11
