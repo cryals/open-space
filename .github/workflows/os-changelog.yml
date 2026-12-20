@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   publish:
-    if: github.event.pull_request.merged == true
+    if: github.event.pull_request.merged == true && vars.OS_CHANGELOG_ENABLED == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -33,14 +33,9 @@ jobs:
         run: npm ci --ignore-scripts
         working-directory: Tools/os-changelog
 
-      - name: Update the in-game changelog
-        id: game
-        run: node Tools/os-changelog/changelog.mjs game
+      - name: Publish the PR changelog
+        run: node Tools/os-changelog/changelog.mjs
         env:
-          GH_TOKEN: ${{ secrets.OS_CHANGELOG_GITHUB_TOKEN || github.token }}
-
-      - name: Publish the PR changelog to Discord
-        if: ${{ !cancelled() && (steps.game.outcome == 'success' || steps.game.outcome == 'failure') }}
-        run: node Tools/os-changelog/changelog.mjs discord
-        env:
+          GH_TOKEN: ${{ github.token }}
+          OS_CHANGELOG_GITHUB_TOKEN: ${{ secrets.OS_CHANGELOG_GITHUB_TOKEN }}
           OS_CHANGELOG_DISCORD_WEBHOOK: ${{ secrets.OS_CHANGELOG_DISCORD_WEBHOOK }}

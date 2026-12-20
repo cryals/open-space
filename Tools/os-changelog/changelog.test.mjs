@@ -43,7 +43,15 @@ test("multiple types produce a different message and checked examples in code ar
             template.match(/- \[ \] Я прочитал.*/)[0].replace("[ ]", "[x]") + "\n~~~"));
     assert.equal(result.acceptsCla, false);
     assert.match(feedback(result), /выбрано несколько пунктов.*Оставьте одну отметку/);
-    assert.match(feedback(result), /До этого PR нельзя влить/);
+    assert.match(feedback(result), /проверить это перед слиянием/);
+});
+
+test("indented Markdown code does not supply a changelog marker or entries", () => {
+    const body = "## Тип PR\n- [x] Feature\n\n    :cl: example\n    - add: пример\n\t- fix: код";
+    assert.deepEqual(description(body).entries, []);
+    const normal = description(body + "\n\n:cl:\n- add: Запись\n    - fix: пример");
+    assert.equal(normal.author, "pr-author");
+    assert.deepEqual(normal.entries, [{ type: "Add", message: "Запись" }]);
 });
 
 test("the media gallery keeps the first ten unique images and ignores video links", () => {
@@ -101,14 +109,79 @@ const env = {
 };
 
 test("a merged PR with an empty changelog stays silent even when it has media", async (t) => {
-    const fetch = t.mock.method(globalThis, "fetch", () => assert.fail("Unexpected network request"));
-    await publishChangelog({
+    const live = {
         ...pr,
         merged: true,
         user: { login: "pr-author" },
         body: "## Медиа\nhttps://example.com/image.png\n## Тип PR\n- [x] Feature\n:cl:\n<!-- - add: hidden -->",
-    }, "discord", env);
-    assert.equal(fetch.mock.callCount(), 0);
+    };
+    const fetch = t.mock.method(globalThis, "fetch", async (url) => {
+        assert.equal(url.pathname, "/repos/owner/repo/pulls/42");
+        return Response.json(live);
+    });
+    await publishChangelog(pr.number, env);
+    assert.equal(fetch.mock.callCount(), 1);
+});
+
+test("Discord sends the current PR once, after the game write, and stops on uncertain delivery", async (t) => {
+    const live = {
+        ...pr,
+        merged: true,
+        user: { login: "pr-author" },
+        base: { ref: "master" },
+        body: "## Тип PR\n- [x] Feature\n:cl:\n- add: Актуальная запись",
+    };
+    const runEnv = { ...env, OS_CHANGELOG_DISCORD_WEBHOOK: "https://discord.com/api/webhooks/1/test" };
+    let delivery;
+    let gameWrites = 0;
+    let discordPosts = 0;
+    let gameRejected = true;
+    let loseResponse = false;
+    t.mock.method(globalThis, "fetch", async (url, { method, body: requestBody }) => {
+        if (url.hostname === "discord.com") {
+            ++discordPosts;
+            assert.match(delivery.body, /discord:pending/);
+            assert.equal(gameWrites > 0, true);
+            assert.match(requestBody, /Актуальная запись/);
+            if (loseResponse)
+                throw new Error("Connection reset");
+            return Response.json({ id: "12345" });
+        }
+        const path = url.pathname.replace("/repos/owner/repo", "");
+        if (path === "/pulls/42")
+            return Response.json(live);
+        if (path.includes("/contents/")) {
+            if (method === "GET")
+                return Response.json({ content: Buffer.from(seed).toString("base64"), sha: "file-sha" });
+            if (gameRejected)
+                return Response.json({}, { status: 500 });
+            ++gameWrites;
+            assert.match(Buffer.from(JSON.parse(requestBody).content, "base64").toString("utf8"), /Актуальная запись/);
+            return Response.json({});
+        }
+        if (method === "GET")
+            return Response.json(delivery ? [delivery] : []);
+        delivery = {
+            id: 100,
+            user: { login: "github-actions[bot]" },
+            body: JSON.parse(requestBody).body,
+        };
+        return Response.json(delivery);
+    });
+
+    await assert.rejects(publishChangelog(pr.number, runEnv), /HTTP 500/);
+    assert.equal(discordPosts, 0);
+    gameRejected = false;
+    await publishChangelog(pr.number, runEnv);
+    assert.match(delivery.body, /discord:sent:12345/);
+    await publishChangelog(pr.number, runEnv);
+    assert.deepEqual([gameWrites, discordPosts], [1, 1]);
+
+    delivery = undefined;
+    loseResponse = true;
+    await assert.rejects(publishChangelog(pr.number, runEnv), /подтверждение публикации/);
+    await assert.rejects(publishChangelog(pr.number, runEnv), /Результат предыдущей отправки.*неизвестен/);
+    assert.deepEqual([gameWrites, discordPosts], [2, 2]);
 });
 
 test("the game CI preserves a concurrent PR entry when the first update conflicts", async (t) => {
@@ -141,13 +214,16 @@ test("a protected branch gets one fallback PR, with the original changelog entry
     const sourcePr = { ...pr, base: { ref: "master" } };
     const head = "os-changelog-pr-42";
     let openPr;
-    let committed = false;
+    let branchContents;
+    let writes = 0;
     t.mock.method(globalThis, "fetch", async (url, { method, body: requestBody }) => {
         const path = url.pathname.replace("/repos/owner/repo", "");
         const body = requestBody ? JSON.parse(requestBody) : undefined;
         if (path === "/contents/Resources/Changelog/OpenSpaceChangelog.yml") {
-            if (method === "GET")
-                return Response.json({ content: Buffer.from(seed).toString("base64"), sha: "file-sha" });
+            if (method === "GET") {
+                const source = url.searchParams.get("ref") === head ? branchContents : seed;
+                return Response.json({ content: Buffer.from(source).toString("base64"), sha: "file-sha" });
+            }
             if (body.branch === "master")
                 return Response.json({ message: "GH013: Changes must be made through a pull request." }, { status: 409 });
             assert.equal(body.branch, head);
@@ -155,15 +231,17 @@ test("a protected branch gets one fallback PR, with the original changelog entry
             const data = yaml.load(Buffer.from(body.content, "base64").toString("utf8"));
             assert.equal(data.Entries[0].url, pr.html_url);
             assert.deepEqual(data.Entries[0].changes, parsed.entries);
-            committed = true;
+            branchContents = Buffer.from(body.content, "base64").toString("utf8");
+            writes++;
             return Response.json({});
         }
         if (path === "/git/ref/heads/" + head)
-            return Response.json({}, { status: 404 });
+            return Response.json({}, { status: branchContents === undefined ? 404 : 200 });
         if (path === "/git/ref/heads/master")
             return Response.json({ object: { sha: "base-sha" } });
         if (path === "/git/refs") {
             assert.deepEqual(body, { ref: "refs/heads/" + head, sha: "base-sha" });
+            branchContents = seed;
             return Response.json({}, { status: 201 });
         }
         assert.equal(path, "/pulls");
@@ -172,7 +250,7 @@ test("a protected branch gets one fallback PR, with the original changelog entry
             return Response.json(openPr ? [openPr] : []);
         }
         assert.equal(openPr, undefined);
-        assert.equal(committed, true);
+        assert.equal(writes, 1);
         assert.equal(body.base, "master");
         assert.equal(body.head, head);
         assert.equal(readDescription(body.body, "bot").acceptsCla, false);
@@ -182,23 +260,21 @@ test("a protected branch gets one fallback PR, with the original changelog entry
     await updateGameChangelog(sourcePr, parsed, env);
     assert.ok(openPr);
     await updateGameChangelog(sourcePr, parsed, env);
+    assert.equal(writes, 1);
+    branchContents = seed;
+    await updateGameChangelog(sourcePr, parsed, env);
+    assert.equal(writes, 2);
 });
 
-test("the PR CI blocks missing CLA, then clears the status and edits the existing bot comment", async (t) => {
+test("the PR CI reports missing CLA and edits the original PR comment without publishing a SHA status", async (t) => {
     const selectedTypes = template.replace("[ ] Fix", "[x] Fix").replace("[ ] Tweak", "[x] Tweak");
     let body = selectedTypes;
     let botComment;
-    const statuses = [];
     t.mock.method(globalThis, "fetch", async (url, { method, body: requestBody }) => {
+        url = url.href;
         if (url.endsWith("/pulls/42"))
             return Response.json({ state: "open", body, user: { login: "pr-author" }, head: { sha: "pr-head" } });
-        if (url.endsWith("/statuses/pr-head")) {
-            assert.equal(method, "POST");
-            const status = JSON.parse(requestBody);
-            assert.equal(status.context, "os-pr-check / CLA");
-            statuses.push(status.state);
-            return Response.json({});
-        }
+        assert.doesNotMatch(url, /\/statuses\//);
         if (method === "GET")
             return Response.json(botComment ? [botComment] : []);
         if (botComment)
@@ -217,5 +293,4 @@ test("the PR CI blocks missing CLA, then clears the status and edits the existin
     body = body.replace("[x] Tweak", "[ ] Tweak");
     assert.equal(await check(pr.number, env), true);
     assert.match(botComment.body, /Описание PR в порядке/);
-    assert.deepEqual(statuses, ["failure", "success", "success"]);
 });

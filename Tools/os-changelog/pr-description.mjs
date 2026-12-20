@@ -20,7 +20,7 @@ export function readDescription(body, login) {
                 fence = undefined;
             continue;
         }
-        if (fence)
+        if (fence || /^(?: {4}| {0,3}\t)/.test(line))
             continue;
 
         const heading = line.match(/^ {0,3}(#{1,6})\s+(.+?)\s*#*\s*$/);

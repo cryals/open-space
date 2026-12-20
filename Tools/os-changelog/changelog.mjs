@@ -1,9 +1,11 @@
 import { readFile } from "node:fs/promises";
 import { setTimeout as delay } from "node:timers/promises";
 import yaml from "js-yaml";
+import { findBotComment, githubRequest, requireSuccess } from "./github-api.mjs";
 import { claCheckbox, readDescription } from "./pr-description.mjs";
 
 const changelogPath = "Resources/Changelog/OpenSpaceChangelog.yml";
+const deliveryMarker = "<!-- os-changelog:discord:";
 const mediaLink = /<img\b[^>]*?\s+src\s*=\s*["'](?<html>https?:\/\/[^"'<>\s]+)["'][^>]*>|!\[[^\]\n]*\]\(<?(?<markdown>https?:\/\/[^)<>\s]+)>?[^\n)]*\)|(?<link>https?:\/\/[^<>"'\s)\]]+)/gi;
 const imageExtension = /\.(avif|gif|jpe?g|png|webp)$/i;
 const categories = {
@@ -68,8 +70,15 @@ export function discordPayload(pr, { author, entries, media }) {
 
 export function appendEntry(source, pr, { author, entries }) {
     const changelog = yaml.load(source, { schema: yaml.CORE_SCHEMA });
-    if (changelog.Entries.some((entry) => entry.url === pr.html_url))
-        return null;
+    const existing = changelog.Entries.find((entry) => entry.url === pr.html_url);
+    if (existing) {
+        if (existing.author === author && existing.changes.length === entries.length &&
+            entries.every(({ type, message }, i) => type === existing.changes[i].type && message === existing.changes[i].message))
+            return null;
+        existing.author = author;
+        existing.changes = entries;
+        return yaml.dump(changelog, { noArrayIndent: true, lineWidth: -1 });
+    }
     const lastId = changelog.Entries.reduce((max, entry) => Math.max(max, entry.id), 0);
     changelog.Entries.push({
         author,
@@ -82,18 +91,7 @@ export function appendEntry(source, pr, { author, entries }) {
 }
 
 export async function updateGameChangelog(pr, description, env) {
-    const repoUrl = new URL("/repos/" + env.GITHUB_REPOSITORY, env.GITHUB_API_URL);
-    const headers = {
-        Accept: "application/vnd.github+json",
-        Authorization: "Bearer " + env.GH_TOKEN,
-        "Content-Type": "application/json",
-    };
-    const request = (path, method = "GET", data) => fetch(new URL(repoUrl + path), {
-        method,
-        headers,
-        body: JSON.stringify(data),
-        signal: AbortSignal.timeout(30_000),
-    });
+    const request = githubRequest(env, env.OS_CHANGELOG_GITHUB_TOKEN || env.GH_TOKEN);
 
     if (await writeGameEntry(request, pr.base.ref, pr, description))
         return;
@@ -148,10 +146,6 @@ async function openChangelogPr(request, owner, pr, description) {
     if (!existing.ok)
         throw new Error("Не удалось проверить существующие PR с ченджлогом (HTTP " + existing.status + ").");
     const [existingPr] = await existing.json();
-    if (existingPr) {
-        console.log("PR с ченджлогом уже открыт. " + existingPr.html_url);
-        return;
-    }
 
     const headRef = "/git/ref/heads/" + head;
     const branch = await request(headRef);
@@ -169,6 +163,11 @@ async function openChangelogPr(request, owner, pr, description) {
 
     if (!await writeGameEntry(request, head, pr, description))
         throw new Error("GitHub запретил запись в резервную ветку " + head + ".");
+
+    if (existingPr) {
+        console.log("Запись проверена в резервном PR и ожидает слияния. " + existingPr.html_url);
+        return;
+    }
 
     const created = await request("/pulls", "POST", {
         base,
@@ -194,12 +193,19 @@ async function openChangelogPr(request, owner, pr, description) {
     console.log("Открыт PR с ченджлогом. " + html_url);
 }
 
-async function postDiscord(webhook, payload) {
+async function postDiscord(request, number, previous, webhook, payload) {
     const url = URL.parse(webhook ?? "");
     if (url?.origin !== "https://discord.com" || !/^\/api\/(?:v\d+\/)?webhooks\/\d+\/[\w.-]+$/.test(url.pathname))
         throw new Error("Укажите URL вебхука Discord в секрете OS_CHANGELOG_DISCORD_WEBHOOK.");
     url.searchParams.set("with_components", "true");
     url.searchParams.set("wait", "true");
+    const save = async (comment, state, text) => {
+        const path = comment ? "/issues/comments/" + comment.id : "/issues/" + number + "/comments";
+        const body = deliveryMarker + state + " -->\n" + text;
+        return requireSuccess(await request(path, comment ? "PATCH" : "POST", { body }), "Не удалось сохранить статус доставки Discord");
+    };
+    const delivery = await save(previous, "pending",
+        "Отправка ченджлога в Discord начата. Если запуск прервался, проверьте канал по номеру PR перед повторной отправкой.");
     const result = await fetch(url, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -209,28 +215,46 @@ async function postDiscord(webhook, payload) {
     }).catch(() => {
         throw new Error("Не удалось получить подтверждение публикации от Discord.");
     });
-    if (!result.ok)
+    if (!result.ok) {
+        if (result.status >= 400 && result.status < 500 && result.status !== 408)
+            await save(delivery, "retry", "Discord отклонил публикацию. Запуск можно повторить.");
         throw new Error("Discord отклонил публикацию (HTTP " + result.status + ").");
+    }
+    const { id } = await result.json();
+    if (typeof id !== "string" || !/^\d+$/.test(id))
+        throw new Error("Discord не вернул идентификатор сообщения.");
+    await save(delivery, "sent:" + id, "Ченджлог опубликован в Discord. ID сообщения: " + id + ".");
     console.log("Discord подтвердил публикацию.");
 }
 
-export async function publishChangelog(pr, mode, env) {
+export async function publishChangelog(number, env) {
+    const request = githubRequest(env);
+    const pr = await requireSuccess(await request("/pulls/" + number), "Не удалось получить актуальные данные PR");
     if (!pr?.merged)
         return;
     const description = readDescription(pr.body, pr.user.login);
-    if (!description.entries.length)
+    if (!description.entries.length) {
         console.log("В PR #" + pr.number + " нет записей в блоке :cl:.");
-    else if (description.typeWarning)
+        return;
+    }
+    if (description.typeWarning) {
         console.log("Ченджлог пропущен. " + description.typeWarning);
-    else if (mode === "game")
-        await updateGameChangelog(pr, description, env);
-    else if (mode === "discord")
-        await postDiscord(env.OS_CHANGELOG_DISCORD_WEBHOOK, discordPayload(pr, description));
-    else
-        throw new Error("Укажите режим game или discord.");
+        return;
+    }
+    const delivery = await findBotComment(request, number, deliveryMarker);
+    if (delivery?.body.startsWith(deliveryMarker + "sent:")) {
+        console.log("Ченджлог уже опубликован в Discord. " + delivery.html_url);
+        return;
+    }
+    if (delivery && !delivery.body.startsWith(deliveryMarker + "retry -->"))
+        throw new Error("Результат предыдущей отправки в Discord неизвестен. Сверьте публикацию с записью доставки в PR #" + number + ".");
+
+    const payload = discordPayload(pr, description);
+    await updateGameChangelog(pr, description, env);
+    await postDiscord(request, number, delivery, env.OS_CHANGELOG_DISCORD_WEBHOOK, payload);
 }
 
 if (import.meta.main) {
-    const { pull_request } = JSON.parse(await readFile(process.env.GITHUB_EVENT_PATH, "utf8"));
-    await publishChangelog(pull_request, process.argv[2], process.env);
+    const { number } = JSON.parse(await readFile(process.env.GITHUB_EVENT_PATH, "utf8"));
+    await publishChangelog(number, process.env);
 }
