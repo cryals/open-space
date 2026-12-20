@@ -108,24 +108,18 @@ For changes to inherited prototypes, prefer supported partial prototypes when th
 
 ## Changelogs
 
-Firstly do not make changelogs for irrelevant things players won't notice.
-This means code refactors, extremely niche stuff, etc.
+Write changelog entries for changes players or server operators should notice. Select exactly one of **Feature**, **Fix**, or **Tweak** under **Тип PR**. The prefix on each entry sets that entry's category.
 
-Changelogs support writing to several different changelog files per pr.
-Start with `:cl:`, optionally followed by a custom name for the changelog, on the first line.
-Then each changelog line should be like this:
+Start the block with `:cl:`. Add the verified author on the same line when crediting a port. Use the following format.
+
 ```
+:cl:
 - add: Added something.
 - remove: Removed something.
 - fix: Fixed something.
 - tweak: Changed something.
 ```
 
-For mapping PRs, only sweeping changes to the map pool should be in the main changelog. Smaller things go in the `MAPS` changelog, for example:
-```
-:cl:
-MAPS:
-- tweak: Bagel: Fixed door access in engi.
-```
+After merge, `os-changelog` publishes the entries to the **Open Space Changes** tab and Discord. The Discord message includes up to ten images and GIFs from **Медиа**. Empty changelogs are skipped.
 
-Other changelogs you may use include `ADMIN` and `RULES`. once you set it with `NAME:`, any changes following it will use that file unless you switch it later.
+If GitHub blocks direct writes to the target branch, `os-changelog` opens a PR with the in-game entry. The repository must allow GitHub Actions to create pull requests, or provide an `OS_CHANGELOG_GITHUB_TOKEN` with write access to contents and pull requests.

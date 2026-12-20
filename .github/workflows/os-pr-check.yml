@@ -1,0 +1,36 @@
+name: os-pr-check
+
+on:
+  pull_request_target:
+    types: [opened, edited, reopened, synchronize, ready_for_review]
+
+concurrency:
+  group: os-pr-check-${{ github.event.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pull-requests: write
+  statuses: write
+
+jobs:
+  description:
+    name: Проверка описания PR
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout trusted workflow code
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: Tools/os-changelog
+
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24.x
+          package-manager-cache: false
+
+      - name: Check PR description
+        run: node Tools/os-changelog/check-pr.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}

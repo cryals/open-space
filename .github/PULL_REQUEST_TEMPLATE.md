@@ -22,7 +22,7 @@
 - [ ] Я прочитал(а) и принимаю условия [Contributor License Agreement](https://github.com/Russian-Colonial-Marines/open-space/blob/master/LICENSE-CLA.TXT).
 
 **Изменения**
-<!-- Только для изменений, заметных игрокам. Уберите комментарий вокруг нужных записей, удалите лишнее. Категории: add, remove, tweak, fix.
+<!-- Только для изменений, заметных игрокам. Отметьте ровно один пункт из Feature, Fix и Tweak в разделе «Тип PR». Раскомментируйте нужные записи и удалите лишние. Категории: add, remove, tweak, fix.
 :cl:
 - add: Добавлена ...
 - remove: Убрано ...
