@@ -37,8 +37,10 @@ export function getImages(media) {
 
 export function discordPayload(pr, { author, entries, media }) {
     const escape = (text) => text.replace(/[\\`*_~|\[\]<>]/g, "\\$&");
+    const clip = (text, limit) => text.slice(0, limit).replace(/[\uD800-\uDBFF]$/u, "").trimEnd();
+    const displayAuthor = author.length > 200 ? clip(author, 199) + "…" : author;
     const header = [
-        "<:bustinsilhouetteF:1584131858851963012> " + escape(author),
+        "<:bustinsilhouetteF:1584131858851963012> " + escape(displayAuthor),
         "### Ченджлог • [PR #" + pr.number + "](<" + pr.html_url + ">)",
         escape(pr.title),
     ].join("\n");
@@ -50,9 +52,12 @@ export function discordPayload(pr, { author, entries, media }) {
         if (bullets.length)
             groups.push([heading, ...bullets].join("\n"));
     }
-    const changes = groups.join("\n\n");
-    if (header.length + changes.length + footer.length > 4000)
-        throw new Error("Сократите ченджлог. Discord принимает до 4000 символов в текстовых блоках сообщения.");
+    let changes = groups.join("\n\n");
+    const changeLimit = 4000 - header.length - footer.length;
+    if (changes.length > changeLimit) {
+        const notice = "\n\n… Полный ченджлог в описании PR.";
+        changes = clip(changes, changeLimit - notice.length) + notice;
+    }
 
     const divider = { type: 14, spacing: 1, divider: true };
     const components = [{ type: 10, content: header }, divider, { type: 10, content: changes }];
@@ -96,8 +101,8 @@ export async function updateGameChangelog(pr, description, env) {
     if (await writeGameEntry(request, pr.base.ref, pr, description))
         return;
 
-    console.log("Прямая запись в " + pr.base.ref + " запрещена. Открываю PR с ченджлогом.");
-    await openChangelogPr(request, env.GITHUB_REPOSITORY.split("/")[0], pr, description);
+    console.log("Прямая запись в " + pr.base.ref + " запрещена. Использую резервный PR с ченджлогом.");
+    await openChangelogPr(request, env.GITHUB_REPOSITORY, pr, description);
 }
 
 async function writeGameEntry(request, branch, pr, description) {
@@ -138,15 +143,44 @@ async function writeGameEntry(request, branch, pr, description) {
     throw new Error("Не удалось обновить игровой ченджлог из-за одновременных записей. Перезапустите задачу.");
 }
 
-async function openChangelogPr(request, owner, pr, description) {
-    const base = pr.base.ref;
-    const head = "os-changelog-pr-" + pr.number;
-    const query = new URLSearchParams({ state: "open", base, head: owner + ":" + head });
-    const existing = await request("/pulls?" + query);
-    if (!existing.ok)
-        throw new Error("Не удалось проверить существующие PR с ченджлогом (HTTP " + existing.status + ").");
-    const [existingPr] = await existing.json();
+async function findChangelogPr(request, repository, base) {
+    for (let page = 1; ; page++) {
+        const query = new URLSearchParams({ state: "open", base, per_page: "100", page: String(page) });
+        const pulls = await requireSuccess(await request("/pulls?" + query), "Не удалось проверить открытые PR");
+        const existing = pulls.find(({ head }) => /^os-changelog-batch-\d+$/.test(head?.ref) &&
+            head.repo?.full_name?.toLowerCase() === repository.toLowerCase());
+        if (existing || pulls.length < 100)
+            return existing;
+    }
+}
 
+async function openChangelogPr(request, repository, pr, description) {
+    const base = pr.base.ref;
+    for (let attempt = 0; attempt < 3; attempt++) {
+        const existing = await findChangelogPr(request, repository, base);
+        if (!existing) {
+            await createChangelogPr(request, pr, description);
+            return;
+        }
+
+        if (!await writeGameEntry(request, existing.head.ref, pr, description))
+            throw new Error("GitHub запретил запись в резервную ветку " + existing.head.ref + ".");
+
+        const current = await requireSuccess(await request("/pulls/" + existing.number), "Не удалось проверить резервный PR");
+        if (current.state === "open") {
+            console.log("Запись проверена в резервном PR и ожидает слияния. " + current.html_url);
+            return;
+        }
+        // A maintainer can merge the batch while a new entry is being added.
+        if (await writeGameEntry(request, base, pr, description))
+            return;
+    }
+    throw new Error("Резервный PR закрылся во время обновления ченджлога. Перезапустите задачу.");
+}
+
+async function createChangelogPr(request, pr, description) {
+    const base = pr.base.ref;
+    const head = "os-changelog-batch-" + pr.number;
     const headRef = "/git/ref/heads/" + head;
     const branch = await request(headRef);
     if (branch.status === 404) {
@@ -164,19 +198,14 @@ async function openChangelogPr(request, owner, pr, description) {
     if (!await writeGameEntry(request, head, pr, description))
         throw new Error("GitHub запретил запись в резервную ветку " + head + ".");
 
-    if (existingPr) {
-        console.log("Запись проверена в резервном PR и ожидает слияния. " + existingPr.html_url);
-        return;
-    }
-
     const created = await request("/pulls", "POST", {
         base,
         head,
-        title: "[Tweak] Update Open Space changelog for PR #" + pr.number,
+        title: "[Tweak] Update Open Space changelog",
         body: [
             "# Описание PR",
-            "Добавляет в игровой ченджлог запись из PR #" + pr.number + ".",
-            "GitHub запретил прямую запись в целевую ветку.",
+            "Пополняет игровой ченджлог. Издатель добавляет сюда записи, пока GitHub запрещает прямую запись в целевую ветку.",
+            "Ссылки на исходные PR находятся в записях YAML.",
             "",
             "## Тип PR",
             "- [x] Tweak",
@@ -249,8 +278,8 @@ export async function publishChangelog(number, env) {
     if (delivery && !delivery.body.startsWith(deliveryMarker + "retry -->"))
         throw new Error("Результат предыдущей отправки в Discord неизвестен. Сверьте публикацию с записью доставки в PR #" + number + ".");
 
-    const payload = discordPayload(pr, description);
     await updateGameChangelog(pr, description, env);
+    const payload = discordPayload(pr, description);
     await postDiscord(request, number, delivery, env.OS_CHANGELOG_DISCORD_WEBHOOK, payload);
 }
 

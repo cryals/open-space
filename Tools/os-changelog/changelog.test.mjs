@@ -123,16 +123,18 @@ test("a merged PR with an empty changelog stays silent even when it has media", 
     assert.equal(fetch.mock.callCount(), 1);
 });
 
-test("Discord sends the current PR once, after the game write, and stops on uncertain delivery", async (t) => {
+test("Discord shortens long entries after the full game write and stops on uncertain delivery", async (t) => {
+    const message = "Актуальная запись " + "😀".repeat(2200);
     const live = {
         ...pr,
         merged: true,
         user: { login: "pr-author" },
         base: { ref: "master" },
-        body: "## Тип PR\n- [x] Feature\n:cl:\n- add: Актуальная запись",
+        body: "## Тип PR\n- [x] Feature\n:cl:\n- add: " + message,
     };
     const runEnv = { ...env, OS_CHANGELOG_DISCORD_WEBHOOK: "https://discord.com/api/webhooks/1/test" };
     let delivery;
+    let gameYaml = seed;
     let gameWrites = 0;
     let discordPosts = 0;
     let gameRejected = true;
@@ -143,6 +145,10 @@ test("Discord sends the current PR once, after the game write, and stops on unce
             assert.match(delivery.body, /discord:pending/);
             assert.equal(gameWrites > 0, true);
             assert.match(requestBody, /Актуальная запись/);
+            const text = JSON.parse(requestBody).components[0].components.map(({ content }) => content ?? "").join("");
+            assert.ok(text.length <= 4000);
+            assert.ok(text.isWellFormed());
+            assert.match(text, /Полный ченджлог в описании PR/);
             if (loseResponse)
                 throw new Error("Connection reset");
             return Response.json({ id: "12345" });
@@ -152,11 +158,14 @@ test("Discord sends the current PR once, after the game write, and stops on unce
             return Response.json(live);
         if (path.includes("/contents/")) {
             if (method === "GET")
-                return Response.json({ content: Buffer.from(seed).toString("base64"), sha: "file-sha" });
+                return Response.json({ content: Buffer.from(gameYaml).toString("base64"), sha: "file-sha-" + gameWrites });
             if (gameRejected)
                 return Response.json({}, { status: 500 });
+            const { content, sha } = JSON.parse(requestBody);
+            assert.equal(sha, "file-sha-" + gameWrites);
+            gameYaml = Buffer.from(content, "base64").toString("utf8");
             ++gameWrites;
-            assert.match(Buffer.from(JSON.parse(requestBody).content, "base64").toString("utf8"), /Актуальная запись/);
+            assert.equal(yaml.load(gameYaml).Entries[0].changes[0].message, message);
             return Response.json({});
         }
         if (method === "GET")
@@ -181,7 +190,7 @@ test("Discord sends the current PR once, after the game write, and stops on unce
     loseResponse = true;
     await assert.rejects(publishChangelog(pr.number, runEnv), /подтверждение публикации/);
     await assert.rejects(publishChangelog(pr.number, runEnv), /Результат предыдущей отправки.*неизвестен/);
-    assert.deepEqual([gameWrites, discordPosts], [2, 2]);
+    assert.deepEqual([gameWrites, discordPosts], [1, 2]);
 });
 
 test("the game CI preserves a concurrent PR entry when the first update conflicts", async (t) => {
@@ -209,61 +218,85 @@ test("the game CI preserves a concurrent PR entry when the first update conflict
     assert.equal(writes, 2);
 });
 
-test("a protected branch gets one fallback PR, with the original changelog entry", async (t) => {
+test("a protected branch accumulates distinct entries in one open PR and starts a fresh batch after merge", async (t) => {
     const parsed = description(":cl:\n- remove: Старая панель");
     const sourcePr = { ...pr, base: { ref: "master" } };
-    const head = "os-changelog-pr-42";
+    const laterPr = (number) => ({ ...sourcePr, number, html_url: "https://github.com/owner/repo/pull/" + number });
+    const firstHead = "os-changelog-batch-42";
+    const branches = new Map();
     let openPr;
-    let branchContents;
+    let baseYaml = seed;
+    let baseSha = "base-sha";
     let writes = 0;
+    let creates = 0;
     t.mock.method(globalThis, "fetch", async (url, { method, body: requestBody }) => {
         const path = url.pathname.replace("/repos/owner/repo", "");
         const body = requestBody ? JSON.parse(requestBody) : undefined;
         if (path === "/contents/Resources/Changelog/OpenSpaceChangelog.yml") {
             if (method === "GET") {
-                const source = url.searchParams.get("ref") === head ? branchContents : seed;
-                return Response.json({ content: Buffer.from(source).toString("base64"), sha: "file-sha" });
+                const ref = url.searchParams.get("ref");
+                const source = ref === "master" ? baseYaml : branches.get(ref);
+                return Response.json({ content: Buffer.from(source).toString("base64"), sha: "file-sha-" + writes });
             }
             if (body.branch === "master")
                 return Response.json({ message: "GH013: Changes must be made through a pull request." }, { status: 409 });
-            assert.equal(body.branch, head);
-            assert.equal(body.sha, "file-sha");
-            const data = yaml.load(Buffer.from(body.content, "base64").toString("utf8"));
-            assert.equal(data.Entries[0].url, pr.html_url);
-            assert.deepEqual(data.Entries[0].changes, parsed.entries);
-            branchContents = Buffer.from(body.content, "base64").toString("utf8");
+            assert.ok(branches.has(body.branch));
+            assert.equal(body.sha, "file-sha-" + writes);
+            branches.set(body.branch, Buffer.from(body.content, "base64").toString("utf8"));
             writes++;
             return Response.json({});
         }
-        if (path === "/git/ref/heads/" + head)
-            return Response.json({}, { status: branchContents === undefined ? 404 : 200 });
         if (path === "/git/ref/heads/master")
-            return Response.json({ object: { sha: "base-sha" } });
+            return Response.json({ object: { sha: baseSha } });
+        if (path.startsWith("/git/ref/heads/"))
+            return Response.json({}, { status: branches.has(path.split("/").at(-1)) ? 200 : 404 });
         if (path === "/git/refs") {
-            assert.deepEqual(body, { ref: "refs/heads/" + head, sha: "base-sha" });
-            branchContents = seed;
+            assert.equal(body.sha, baseSha);
+            branches.set(body.ref.split("/").at(-1), baseYaml);
             return Response.json({}, { status: 201 });
         }
+        if (path === "/pulls/" + openPr?.number)
+            return Response.json(openPr);
         assert.equal(path, "/pulls");
         if (method === "GET") {
-            assert.equal(url.searchParams.get("head"), "owner:" + head);
+            assert.equal(url.searchParams.get("base"), "master");
+            assert.equal(url.searchParams.get("state"), "open");
             return Response.json(openPr ? [openPr] : []);
         }
         assert.equal(openPr, undefined);
-        assert.equal(writes, 1);
         assert.equal(body.base, "master");
-        assert.equal(body.head, head);
         assert.equal(readDescription(body.body, "bot").acceptsCla, false);
-        openPr = { html_url: "https://github.com/owner/repo/pull/43" };
+        openPr = {
+            state: "open",
+            number: 100 + ++creates,
+            html_url: "https://github.com/owner/repo/pull/" + (100 + creates),
+            head: { ref: body.head, repo: { full_name: "owner/repo" } },
+        };
         return Response.json(openPr, { status: 201 });
     });
     await updateGameChangelog(sourcePr, parsed, env);
-    assert.ok(openPr);
+    assert.equal(openPr.head.ref, firstHead);
     await updateGameChangelog(sourcePr, parsed, env);
     assert.equal(writes, 1);
-    branchContents = seed;
+    branches.set(firstHead, seed);
     await updateGameChangelog(sourcePr, parsed, env);
     assert.equal(writes, 2);
+
+    await updateGameChangelog(laterPr(44), parsed, env);
+    assert.equal(creates, 1);
+    assert.equal(openPr.head.ref, firstHead);
+    baseYaml = branches.get(firstHead);
+    assert.deepEqual(yaml.load(baseYaml).Entries.map(({ id, url }) => [id, url]),
+        [[1, sourcePr.html_url], [2, laterPr(44).html_url]]);
+
+    openPr = undefined;
+    baseSha = "merged-batch-sha";
+    await updateGameChangelog(laterPr(45), parsed, env);
+    assert.equal(creates, 2);
+    assert.equal(openPr.head.ref, "os-changelog-batch-45");
+    const entries = yaml.load(branches.get(openPr.head.ref)).Entries;
+    assert.deepEqual(entries.map(({ id, url }) => [id, url]),
+        [[1, sourcePr.html_url], [2, laterPr(44).html_url], [3, laterPr(45).html_url]]);
 });
 
 test("the PR CI reports missing CLA and edits the original PR comment without publishing a SHA status", async (t) => {

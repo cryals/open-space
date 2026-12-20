@@ -4,7 +4,9 @@ on:
   pull_request_target:
     types: [closed]
 
-concurrency: os-changelog-${{ github.event.number }}
+concurrency:
+  group: os-changelog-${{ github.event.pull_request.base.ref }}
+  queue: max
 
 permissions:
   contents: read

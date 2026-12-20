@@ -120,10 +120,10 @@ Start the block with `:cl:`. Add the verified author on the same line when credi
 - tweak: Changed something.
 ```
 
-After merge, `os-changelog` publishes the entries to the **Open Space Changes** tab and Discord. The Discord message includes up to ten images and GIFs from **Медиа**. Empty changelogs are skipped.
+After merge, `os-changelog` publishes the entries to the **Open Space Changes** tab and Discord. The Discord message includes up to ten images and GIFs from **Медиа**. Longer messages are shortened in Discord, with the full entries kept in the game and PR. Empty changelogs are skipped.
 
 For cutover, disable **PR Changelogs** before setting the Actions variable `OS_CHANGELOG_ENABLED` to `true`. Set `OS_CHANGELOG_DISCORD_WEBHOOK` in Actions secrets. If Discord does not confirm delivery, check the channel for the original PR before retrying. Delete the pending delivery comment only after confirming that the message is absent.
 
-If GitHub blocks direct writes to the target branch, `os-changelog` opens a PR with the in-game entry. The repository must allow GitHub Actions to create pull requests, or provide an `OS_CHANGELOG_GITHUB_TOKEN` with write access to contents and pull requests.
+If GitHub blocks direct writes, `os-changelog` collects entries in one open PR per target branch. The repository must allow GitHub Actions to create pull requests, or provide an `OS_CHANGELOG_GITHUB_TOKEN` with write access to contents and pull requests.
 
 `os-pr-check` reports missing CLA confirmation on the PR. Review the current description before merging. Commit statuses are shared by PRs with the same head commit, so the workflow does not use a commit status to grant merge permission. A generated changelog PR carries the original PR link for maintainer review.
