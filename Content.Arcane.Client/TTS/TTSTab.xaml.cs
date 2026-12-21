@@ -164,7 +164,9 @@ public sealed partial class TTSTab : Control
         {
             Sex.Male => Sex.Male,
             Sex.Female => Sex.Female,
+            /* // Open-Space-Edit-Start
             Sex.Futanari => Sex.Female,
+            */ // Open-Space-Edit-End
             _ => Sex.Male,
         };
     }

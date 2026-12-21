@@ -18,7 +18,9 @@ public sealed partial class HumanoidCharacterProfile
         { Sex.Male, "Jackie" },
         { Sex.Female, "Lina_dota_2" },
         { Sex.Unsexed, "Lambert" },
+        /* // Open-Space-Edit-Start
         { Sex.Futanari, "Drow_ranger_dota_2" },
+        */ // Open-Space-Edit-End
     };
 
     /// <summary>
@@ -40,7 +42,9 @@ public sealed partial class HumanoidCharacterProfile
         return voice.RoundStart
                && (sex == Sex.Unsexed
                    || voice.Sex == sex
+                   /* // Open-Space-Edit-Start
                    || voice.Sex == Sex.Female && sex == Sex.Futanari
+                   */ // Open-Space-Edit-End
                    || voice.Sex == Sex.Unsexed);
     }
 

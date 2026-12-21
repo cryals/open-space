@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 10/20/2026 14:50:40
-  entityCount: 8491
+  entityCount: 8490
 maps:
 - 1
 grids:
@@ -48882,13 +48882,6 @@ entities:
     - type: Transform
       pos: -3.5,-5.5
       parent: 8160
-- proto: VendingMachineLove
-  entities:
-  - uid: 5427
-    components:
-    - type: Transform
-      pos: -15.5,-10.5
-      parent: 2
 - proto: VendingMachineMedical
   entities:
   - uid: 5428

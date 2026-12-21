@@ -20,11 +20,13 @@
     ClothingUnderwearWarmThongs: 3
     ClothingUndershirtWarmBra: 3
     ClothingUndershirtCorset: 3
-    ClothingUndershirtShibari: 3
-    ClothingUndershirtShibariSleeves: 3
-    ClothingUnderwearPussystickers: 3
-    ClothingUndershirtNippleStickers: 3
-    ClothingUndershirtHeartShapedNippleStickers: 3
+# Open-Space-Edit-Start
+#     ClothingUndershirtShibari: 3
+#     ClothingUndershirtShibariSleeves: 3
+#     ClothingUnderwearPussystickers: 3
+#     ClothingUndershirtNippleStickers: 3
+#     ClothingUndershirtHeartShapedNippleStickers: 3
+# Open-Space-Edit-End
     ClothingUnderwearBeerPants: 3
     ClothingBraBeer: 3
     ClothingSocksBeer: 3
@@ -38,8 +40,10 @@
     ClothingUnderwearPantiesSwimming: 3
     ClothingBraDriada: 3
     ClothingUnderwearDriada: 3
-    ClothingBraEroticPurple: 3
-    ClothingUnderwearEroticPurple: 3
+# Open-Space-Edit-Start
+#     ClothingBraEroticPurple: 3
+#     ClothingUnderwearEroticPurple: 3
+# Open-Space-Edit-End
     ClothingBraMedusa: 3
     ClothingUnderwearMedusa: 3
     ClothingBraLeafs: 3

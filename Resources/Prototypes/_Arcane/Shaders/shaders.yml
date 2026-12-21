@@ -86,10 +86,12 @@
   params:
     displacementSize: 127
 
-- type: shader
-  id: ArousalScreenEffect
-  kind: source
-  path: "/Textures/_Arcane/Shaders/arousal_screen_effect.swsl"
+# Open-Space-Edit-Start
+# - type: shader
+#   id: ArousalScreenEffect
+#   kind: source
+#   path: "/Textures/_Arcane/Shaders/arousal_screen_effect.swsl"
+# Open-Space-Edit-End
 
 - type: shader
   id: ArcaneInvisibility

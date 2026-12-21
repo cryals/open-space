@@ -213,7 +213,9 @@ namespace Content.Shared.Preferences
             Scale = other.Scale; // Arcane
             ExtendedFlavor = other.ExtendedFlavor; // Arcane
             Customization = other.Customization; // Arcane
+            /* // Open-Space-Edit-Start
             ErpPreference = other.ErpPreference; // Arcane
+            */ // Open-Space-Edit-End
             TtsVoice = other.TtsVoice; // Arcane
             JobAlternateTitles = new(other.JobAlternateTitles); // Arcane
         }
@@ -696,7 +698,9 @@ namespace Content.Shared.Preferences
             if (FlavorText != other.FlavorText) return false;
             if (!ExtendedFlavor.Equals(other.ExtendedFlavor)) return false; // Arcane
             if (!Customization.Equals(other.Customization)) return false; // Arcane
+            /* // Open-Space-Edit-Start
             if (ErpPreference != other.ErpPreference) return false; // Arcane
+            */ // Open-Space-Edit-End
             if (TtsVoice != other.TtsVoice) return false; // Arcane
             if (!AltTitlesEqual(other)) return false; // Arcane
             return Appearance.Equals(other.Appearance);
@@ -726,7 +730,9 @@ namespace Content.Shared.Preferences
                 Sex.Male => Sex.Male,
                 Sex.Female => Sex.Female,
                 Sex.Unsexed => Sex.Unsexed,
+                /* // Open-Space-Edit-Start
                 Sex.Futanari => Sex.Futanari, // Arcane
+                */ // Open-Space-Edit-End
                 _ => Sex.Male // Invalid enum values.
             };
 
@@ -845,7 +851,9 @@ namespace Content.Shared.Preferences
             ExtendedFlavor = extendedFlavor; // Arcane
             Customization = ValidatedCustomization(prototypeManager, configManager); // Arcane
             Age = age;
+            /* // Open-Space-Edit-Start
             ErpPreference = ValidatedErpPreference(age); // Arcane
+            */ // Open-Space-Edit-End
             Sex = sex;
             Voice = voice;
             TtsVoice = ValidatedTtsVoice(prototypeManager, sex); // Arcane
@@ -972,7 +980,9 @@ namespace Content.Shared.Preferences
             hashCode.Add(FlavorText);
             hashCode.Add(ExtendedFlavor); // Arcane
             hashCode.Add(Customization); // Arcane
+            /* // Open-Space-Edit-Start
             hashCode.Add((int) ErpPreference); // Arcane
+            */ // Open-Space-Edit-End
             hashCode.Add(TtsVoice); // Arcane
             hashCode.Add(Species);
             hashCode.Add(Scale); // Arcane

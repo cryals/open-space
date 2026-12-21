@@ -40,5 +40,7 @@ ent-ClothingShoesBlack = чёрные туфли с тонким каблуко�
 ent-ClothingShoesBlackWithDenseHeel = чёрные туфли с широким каблуком
     .desc = Чёрные туфли для танцев.
 
-ent-ClothingShoesBDSMBoots = БДСМ-сапоги с тонким каблуком
-    .desc = У кого-то будет весёлая ночка...
+# Open-Space-Edit-Start
+# ent-ClothingShoesBDSMBoots = БДСМ-сапоги с тонким каблуком
+#     .desc = У кого-то будет весёлая ночка...
+# Open-Space-Edit-End

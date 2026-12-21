@@ -11,7 +11,8 @@ guide-entry-sop-security = Служба безопасности
 guide-entry-sop-service = Сервисный отдел
 guide-entry-sop-service-librarian = библиотекарь
 
-guide-entry-arcane-server-rules-rule-x = 8. Взаимодействие с модерацией
+# Open-Space-Edit: 8. > 7.
+guide-entry-arcane-server-rules-rule-x = 7. Взаимодействие с модерацией
 guide-entry-space-law-laws-space-rights = Права разумных существ (ПРС)
 guide-entry-acts = Правовое
 guide-entry-arcane-server-rules = Правила сервера
@@ -71,7 +72,9 @@ guide-entry-space-law-use-of-force = Уровни Применения Силы 
 
 guide-entry-arcane = Arcane
 guide-entry-arcane-server-rules-rule-2 = 2. NRP/LRP
-guide-entry-arcane-server-rules-rule-7 = 7. ERP
+# Open-Space-Edit-Start
+# guide-entry-arcane-server-rules-rule-7 = 7. ERP
+# Open-Space-Edit-End
 guide-entry-sop-alerts-purple = Фиолетовый код
 guide-entry-sop-cargo-salvager = Утилизатор
 guide-entry-sop-medical-doctor = Врач

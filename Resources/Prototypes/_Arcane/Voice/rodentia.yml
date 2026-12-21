@@ -19,8 +19,10 @@
   params:
     variation: 0.125
   sounds:
-    Moan:
-      collection: MoansMale
+# Open-Space-Edit-Start
+#     Moan:
+#       collection: MoansMale
+# Open-Space-Edit-End
     Scream:
       path: /Audio/Animals/mouse_squeak.ogg
     Laugh:
@@ -59,8 +61,10 @@
   params:
     variation: 0.125
   sounds:
-    Moan:
-      collection: MoansFemale
+# Open-Space-Edit-Start
+#     Moan:
+#       collection: MoansFemale
+# Open-Space-Edit-End
     Scream:
       path: /Audio/Animals/mouse_squeak.ogg
     Laugh:

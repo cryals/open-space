@@ -143,15 +143,17 @@
   equipment:
     undershirt: ClothingUndershirtFishnetSleevesAlt
 
-- type: loadout
-  id: Shibari
-  equipment:
-    undershirt: ClothingUndershirtShibari
-
-- type: loadout
-  id: ShibariSleeves
-  equipment:
-    undershirt: ClothingUndershirtShibariSleeves
+# Open-Space-Edit-Start
+# - type: loadout
+#   id: Shibari
+#   equipment:
+#     undershirt: ClothingUndershirtShibari
+#
+# - type: loadout
+#   id: ShibariSleeves
+#   equipment:
+#     undershirt: ClothingUndershirtShibariSleeves
+# Open-Space-Edit-End
 
 - type: loadout
   id: Shirt
@@ -448,10 +450,12 @@
   equipment:
     undershirt: ClothingBraDriada
 
-- type: loadout
-  id: BraEroticPurple
-  equipment:
-    undershirt: ClothingBraEroticPurple
+# Open-Space-Edit-Start
+# - type: loadout
+#   id: BraEroticPurple
+#   equipment:
+#     undershirt: ClothingBraEroticPurple
+# Open-Space-Edit-End
 
 - type: loadout
   id: BraMedusa

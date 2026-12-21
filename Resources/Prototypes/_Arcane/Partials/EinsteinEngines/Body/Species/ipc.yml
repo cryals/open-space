@@ -65,13 +65,15 @@
       - Special
       - Groin
 
-- type: entity
-  id: MobIPC
-  components:
-  - type: Reactive
-    reactions:
-    - reagents: [ Water, SpaceCleaner ]
-      methods: [ Touch ]
-      effects:
-      - !type:WashCumOverlayReaction
-  - type: SparkEjaculation
+# Open-Space-Edit-Start
+# - type: entity
+#   id: MobIPC
+#   components:
+#   - type: Reactive
+#     reactions:
+#     - reagents: [ Water, SpaceCleaner ]
+#       methods: [ Touch ]
+#       effects:
+#       - !type:WashCumOverlayReaction
+#   - type: SparkEjaculation
+# Open-Space-Edit-End

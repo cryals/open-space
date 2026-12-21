@@ -5,5 +5,7 @@
   sounds:
     Gasp:
       collection: FemaleGasp
-    Moan:
-      collection: MoansFemale
+# Open-Space-Edit-Start
+#     Moan:
+#       collection: MoansFemale
+# Open-Space-Edit-End

@@ -259,23 +259,25 @@
   - type: Sprite
     sprite: _Arcane/Clothing/Underwear/Undershirt/fishnet_sleeves-alt.rsi
 
-- type: entity
-  parent: ClothingShirtBase
-  id: ClothingUndershirtShibari
-  name: shibari top
-  description: A shibari-inspired top featuring intricate rope-like patterns and designs.
-  components:
-  - type: Sprite
-    sprite: _Arcane/Clothing/Underwear/Undershirt/shibari.rsi
-
-- type: entity
-  parent: ClothingShirtBase
-  id: ClothingUndershirtShibariSleeves
-  name: shibari sleeves
-  description: Shibari-style sleeves with detailed rope patterns, adding an artistic touch to your look.
-  components:
-  - type: Sprite
-    sprite: _Arcane/Clothing/Underwear/Undershirt/shibari_sleeves.rsi
+# Open-Space-Edit-Start
+# - type: entity
+#   parent: ClothingShirtBase
+#   id: ClothingUndershirtShibari
+#   name: shibari top
+#   description: A shibari-inspired top featuring intricate rope-like patterns and designs.
+#   components:
+#   - type: Sprite
+#     sprite: _Arcane/Clothing/Underwear/Undershirt/shibari.rsi
+#
+# - type: entity
+#   parent: ClothingShirtBase
+#   id: ClothingUndershirtShibariSleeves
+#   name: shibari sleeves
+#   description: Shibari-style sleeves with detailed rope patterns, adding an artistic touch to your look.
+#   components:
+#   - type: Sprite
+#     sprite: _Arcane/Clothing/Underwear/Undershirt/shibari_sleeves.rsi
+# Open-Space-Edit-End
 
 - type: entity
   parent: ClothingShirtBase
@@ -800,23 +802,25 @@
   - type: Sprite
     sprite: _Arcane/Clothing/Underwear/undershirt/CowSwimsuit.rsi
 
-- type: entity
-  parent: ClothingBraBase
-  id: ClothingUndershirtNippleStickers
-  name: nipple stickers
-  description: Stickers for your most perverted pleasures.
-  components:
-  - type: Sprite
-    sprite: _Arcane/Clothing/Underwear/undershirt/nipple_stickers.rsi
-
-- type: entity
-  parent: ClothingBraBase
-  id: ClothingUndershirtHeartShapedNippleStickers
-  name: heart-shaped nipple stickers
-  description: Heart-shaped stickers for your most perverted pleasures.
-  components:
-  - type: Sprite
-    sprite: _Arcane/Clothing/Underwear/undershirt/heart-shaped_nipple_stickers.rsi
+# Open-Space-Edit-Start
+# - type: entity
+#   parent: ClothingBraBase
+#   id: ClothingUndershirtNippleStickers
+#   name: nipple stickers
+#   description: Stickers for your most perverted pleasures.
+#   components:
+#   - type: Sprite
+#     sprite: _Arcane/Clothing/Underwear/undershirt/nipple_stickers.rsi
+#
+# - type: entity
+#   parent: ClothingBraBase
+#   id: ClothingUndershirtHeartShapedNippleStickers
+#   name: heart-shaped nipple stickers
+#   description: Heart-shaped stickers for your most perverted pleasures.
+#   components:
+#   - type: Sprite
+#     sprite: _Arcane/Clothing/Underwear/undershirt/heart-shaped_nipple_stickers.rsi
+# Open-Space-Edit-End
 
 - type: entity
   parent: ClothingBraBase
@@ -827,14 +831,16 @@
   - type: Sprite
     sprite: _Arcane/Clothing/Underwear/undershirt/driada.rsi
 
-- type: entity
-  parent: ClothingBraBase
-  id: ClothingBraEroticPurple
-  name: purple erotic bra
-  description: A thin bra that barely covers the nipples.
-  components:
-  - type: Sprite
-    sprite: _Arcane/Clothing/Underwear/undershirt/erotic_purple.rsi
+# Open-Space-Edit-Start
+# - type: entity
+#   parent: ClothingBraBase
+#   id: ClothingBraEroticPurple
+#   name: purple erotic bra
+#   description: A thin bra that barely covers the nipples.
+#   components:
+#   - type: Sprite
+#     sprite: _Arcane/Clothing/Underwear/undershirt/erotic_purple.rsi
+# Open-Space-Edit-End
 
 - type: entity
   parent: ClothingBraBase

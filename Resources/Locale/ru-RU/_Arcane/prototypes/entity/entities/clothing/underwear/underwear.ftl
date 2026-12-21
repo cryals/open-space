@@ -115,8 +115,10 @@ ent-ClothingUnderwearNinjaThongs = стринги ниндзя
 ent-ClothingUnderwearDriada = трусы дриады
     .desc = Покровительница деревьев.
 
-ent-ClothingUnderwearEroticPurple = фиолетовые эротические трусы
-    .desc = Тонкие трусики, едва прикрывающие гениталии.
+# Open-Space-Edit-Start
+# ent-ClothingUnderwearEroticPurple = фиолетовые эротические трусы
+#     .desc = Тонкие трусики, едва прикрывающие гениталии.
+# Open-Space-Edit-End
 
 ent-ClothingUnderwearMedusa = медузьи трусы
     .desc = Желейные трусы.

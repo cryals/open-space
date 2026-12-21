@@ -71,7 +71,9 @@ internal sealed class ProfileEditMerger
             && left.Voice == right.Voice
             && left.TtsVoice == right.TtsVoice
             && left.BarkVoice == right.BarkVoice
+            /* // Open-Space-Edit-Start
             && left.ErpPreference == right.ErpPreference
+            */ // Open-Space-Edit-End
             && left.EarsAboveHair == right.EarsAboveHair
             && left.HairName == right.HairName
             && left.HairColor == right.HairColor
@@ -144,7 +146,9 @@ internal sealed class ProfileEditMerger
         Scalar(p => p.Voice, (p, value) => p.Voice = value);
         Scalar(p => p.TtsVoice, (p, value) => p.TtsVoice = value);
         Scalar(p => p.BarkVoice, (p, value) => p.BarkVoice = value);
+        /* // Open-Space-Edit-Start
         Scalar(p => p.ErpPreference, (p, value) => p.ErpPreference = value);
+        */ // Open-Space-Edit-End
         Scalar(p => p.EarsAboveHair, (p, value) => p.EarsAboveHair = value);
         Scalar(p => p.HairName, (p, value) => p.HairName = value);
         Scalar(p => p.HairColor, (p, value) => p.HairColor = value);

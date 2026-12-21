@@ -55,12 +55,14 @@
     - Tail
     - Wings
 
-- type: entity
-  id: MobSlimePerson
-  components:
-  - type: Reactive
-    reactions:
-    - reagents: [ Water, SpaceCleaner ]
-      methods: [ Touch ]
-      effects:
-      - !type:WashCumOverlayReaction
+# Open-Space-Edit-Start
+# - type: entity
+#   id: MobSlimePerson
+#   components:
+#   - type: Reactive
+#     reactions:
+#     - reagents: [ Water, SpaceCleaner ]
+#       methods: [ Touch ]
+#       effects:
+#       - !type:WashCumOverlayReaction
+# Open-Space-Edit-End

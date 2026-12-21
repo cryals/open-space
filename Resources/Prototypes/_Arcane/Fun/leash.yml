@@ -25,15 +25,17 @@
   - type: Leash
     maxDistance: 3.0
 
-- type: entity
-  parent: Leash
-  id: BdsmLeash
-  name: leather leash
-  description: For those who like to keep the situation under complete control. Well, or on a leash.
-  components:
-  - type: Sprite
-    sprite: _Arcane/Objects/Misc/bdsm_leash.rsi
-    state: icon
+# Open-Space-Edit-Start
+# - type: entity
+#   parent: Leash
+#   id: BdsmLeash
+#   name: leather leash
+#   description: For those who like to keep the situation under complete control. Well, or on a leash.
+#   components:
+#   - type: Sprite
+#     sprite: _Arcane/Objects/Misc/bdsm_leash.rsi
+#     state: icon
+# Open-Space-Edit-End
 
 - type: entity
   parent: Collar

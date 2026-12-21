@@ -1391,9 +1391,11 @@ namespace Content.Server.Database.Migrations.Sqlite
                     b.Property<bool>("HairGradientEnabled")
                         .HasColumnType("INTEGER")
                         .HasColumnName("hair_gradient_enabled");
+                    /* // Open-Space-Edit-Start
                     b.Property<int>("ErpPreference")
                         .HasColumnType("INTEGER")
                         .HasColumnName("erp_preference");
+                    */ // Open-Space-Edit-End
                     b.Property<string>("TtsVoice")
                         .IsRequired()
                         .HasColumnType("TEXT")

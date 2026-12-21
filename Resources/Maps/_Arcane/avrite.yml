@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 10/20/2026 14:01:38
-  entityCount: 54991
+  entityCount: 54981
 maps:
 - 1
 grids:
@@ -135257,13 +135257,6 @@ entities:
     - type: Transform
       pos: -27.444454,-65.42794
       parent: 2
-- proto: ClothingHandsBDSMgloves
-  entities:
-  - uid: 18506
-    components:
-    - type: Transform
-      pos: -61.607986,-42.60476
-      parent: 2
 - proto: ClothingHandsGlovesBoxingGreen
   entities:
   - uid: 18507
@@ -140848,39 +140841,6 @@ entities:
     - type: Transform
       rot: 3.141592653589793 rad
       pos: -31.5,-62.5
-      parent: 2
-- proto: Condom
-  entities:
-  - uid: 19289
-    components:
-    - type: Transform
-      rot: -1.5707963267948966 rad
-      pos: -87.64224,13.446675
-      parent: 2
-  - uid: 19290
-    components:
-    - type: Transform
-      pos: -87.587036,14.429192
-      parent: 2
-  - uid: 19291
-    components:
-    - type: Transform
-      pos: -87.38098,13.983574
-      parent: 2
-  - uid: 19292
-    components:
-    - type: Transform
-      pos: -76.56551,14.937853
-      parent: 2
-  - uid: 19293
-    components:
-    - type: Transform
-      pos: 4.1855826,-5.1581917
-      parent: 2
-  - uid: 19294
-    components:
-    - type: Transform
-      pos: -87.3374,14.651176
       parent: 2
 - proto: ContainmentFieldGenerator
   entities:
@@ -304016,18 +303976,6 @@ entities:
     - type: Transform
       pos: -0.5,58.5
       parent: 2
-- proto: VendingMachineLove
-  entities:
-  - uid: 42622
-    components:
-    - type: Transform
-      pos: -87.5,12.5
-      parent: 2
-  - uid: 42623
-    components:
-    - type: Transform
-      pos: -62.5,7.5
-      parent: 2
 - proto: VendingMachineMedical
   entities:
   - uid: 42624
@@ -355910,13 +355858,6 @@ entities:
     components:
     - type: Transform
       pos: -6.3094907,-71.37897
-      parent: 2
-- proto: Whip
-  entities:
-  - uid: 49588
-    components:
-    - type: Transform
-      pos: -61.068863,-42.043236
       parent: 2
 - proto: Windoor
   entities:

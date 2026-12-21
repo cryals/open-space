@@ -21,8 +21,10 @@ UPDATE profile AS target SET
     ears_above_hair = source.ears_above_hair,
     custom_species_name = source.custom_species_name,
     hair_gradient_data = source.hair_gradient_data,
-    hair_gradient_enabled = source.hair_gradient_enabled,
-    erp_preference = source.erp_preference
+    hair_gradient_enabled = source.hair_gradient_enabled -- Open-Space-Edit: hair_gradient_enabled = source.hair_gradient_enabled,
+-- Open-Space-Edit-Start
+--     erp_preference = source.erp_preference
+-- Open-Space-Edit-End
 FROM legacy_profile AS source WHERE source.profile_id = target.profile_id;
 
 UPDATE player AS target SET last_rolled_antag = source.last_rolled_antag

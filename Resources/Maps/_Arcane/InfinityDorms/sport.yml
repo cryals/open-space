@@ -5,7 +5,7 @@ meta:
   forkId: arcane
   forkVersion: 045e1f70c57558b76595316d8f399599f85bc753
   time: 11/08/2026 09:46:42
-  entityCount: 2157
+  entityCount: 2156
 maps: []
 grids:
 - 1
@@ -1639,13 +1639,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 15.298955,12.65786
-- proto: BdsmLeash
-  entities:
-  - uid: 75
-    components:
-    - type: Transform
-      parent: 1
-      pos: -2.6990852,-8.206062
 - proto: BeachBall
   entities:
   - uid: 76

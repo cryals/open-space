@@ -87,7 +87,7 @@ public sealed partial class SpeciesPrototype : IPrototype
     public SpeciesNaming Naming { get; private set; } = SpeciesNaming.FirstLast;
 
     [DataField]
-    public List<Sex> Sexes { get; private set; } = new() { Sex.Male, Sex.Female, Sex.Futanari }; // Arcane-Edit: { Male, Female } > { Male, Female, Futanari }
+    public List<Sex> Sexes { get; private set; } = new() { Sex.Male, Sex.Female }; // Open-Space-Edit: { Male, Female, Futanari } > { Male, Female }
 
     /// <summary>
     ///     Emote sounds prototype conversion id for every sex. This is ALWAYS in the order: Male; Female; Unsexed.

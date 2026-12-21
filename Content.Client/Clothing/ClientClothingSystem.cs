@@ -362,7 +362,9 @@ public sealed partial class ClientClothingSystem : ClothingSystem
                         displacementData = inventory.MaleDisplacements.GetValueOrDefault(slot);
                     break;
                 case Sex.Female:
+                /* // Open-Space-Edit-Start
                 case Sex.Futanari: // Arcane
+                */ // Open-Space-Edit-End
                     if (inventory.FemaleDisplacements.Count > 0)
                         displacementData = inventory.FemaleDisplacements.GetValueOrDefault(slot);
                     break;

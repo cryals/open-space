@@ -1,14 +1,16 @@
 - type: entity
   id: BaseSpeciesMob
   components:
-  - type: Reactive
-    reactions:
-    - reagents: [ Water, SpaceCleaner ]
-      methods: [ Touch ]
-      effects:
-      - !type:WashCumOverlayReaction
-  - type: ErpAllowed
-  - type: ErpPanelOwner
+# Open-Space-Edit-Start
+#   - type: Reactive
+#     reactions:
+#     - reagents: [ Water, SpaceCleaner ]
+#       methods: [ Touch ]
+#       effects:
+#       - !type:WashCumOverlayReaction
+#   - type: ErpAllowed
+#   - type: ErpPanelOwner
+# Open-Space-Edit-End
   - type: TTS
 
 - type: entity

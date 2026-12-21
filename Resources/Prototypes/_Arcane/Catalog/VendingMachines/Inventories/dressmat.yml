@@ -75,7 +75,9 @@
     ClothingShoesBlack: 3
     ClothingShoesBlackWithDenseHeel: 3
     ClothingShoesClassicPumps: 3
-    ClothingShoesBDSMBoots: 3
+# Open-Space-Edit-Start
+#     ClothingShoesBDSMBoots: 3
+# Open-Space-Edit-End
     ClothingShoesGeta: 3
     ClothingShoesSolidGeta: 3
     ClothingShoesGetaWithOneBoard: 3

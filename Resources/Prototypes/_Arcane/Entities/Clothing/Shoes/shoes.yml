@@ -225,13 +225,15 @@
   - type: Clothing
     sprite: _Arcane/Clothing/Shoes/black_shoes_with_dense_heel.rsi
 
-- type: entity
-  parent: ClothingShoesHeelsThin
-  id: ClothingShoesBDSMBoots
-  name: BDSM boots
-  description: Someone will have fun tonight...
-  components:
-  - type: Sprite
-    sprite: _Arcane/Clothing/Shoes/bdsm_boots.rsi
-  - type: Clothing
-    sprite: _Arcane/Clothing/Shoes/bdsm_boots.rsi
+# Open-Space-Edit-Start
+# - type: entity
+#   parent: ClothingShoesHeelsThin
+#   id: ClothingShoesBDSMBoots
+#   name: BDSM boots
+#   description: Someone will have fun tonight...
+#   components:
+#   - type: Sprite
+#     sprite: _Arcane/Clothing/Shoes/bdsm_boots.rsi
+#   - type: Clothing
+#     sprite: _Arcane/Clothing/Shoes/bdsm_boots.rsi
+# Open-Space-Edit-End

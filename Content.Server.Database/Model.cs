@@ -490,7 +490,9 @@ namespace Content.Server.Database
         public bool HairGradientEnabled { get; set; }
         public string? HairGradientData { get; set; }
         // Arcane-End
+        /* // Open-Space-Edit-Start
         public int ErpPreference { get; set; } = 1; // Arcane
+        */ // Open-Space-Edit-End
         public string TtsVoice { get; set; } = string.Empty; // Arcane
         public Dictionary<string, string> JobAlternateTitles { get; set; } = new(); // Arcane
         public List<DBJobAlternateTitle> AltTitles { get; } = new(); // Arcane

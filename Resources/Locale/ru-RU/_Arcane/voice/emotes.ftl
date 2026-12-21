@@ -1,6 +1,8 @@
-chat-emote-name-moan = висеть
-
-chat-emote-msg-moan = стонет.
+# Open-Space-Edit-Start
+# chat-emote-name-moan = висеть
+#
+# chat-emote-msg-moan = стонет.
+# Open-Space-Edit-End
 chat-emote-name-hisses = Шипение
 chat-emote-name-roars = Рёв
 chat-emote-name-rumbles = Урчание

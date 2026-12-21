@@ -193,10 +193,12 @@
   equipment:
     underwear: ClothingUnderwearDriada
 
-- type: loadout
-  id: EroticPurple
-  equipment:
-    underwear: ClothingUnderwearEroticPurple
+# Open-Space-Edit-Start
+# - type: loadout
+#   id: EroticPurple
+#   equipment:
+#     underwear: ClothingUnderwearEroticPurple
+# Open-Space-Edit-End
 
 - type: loadout
   id: Medusa

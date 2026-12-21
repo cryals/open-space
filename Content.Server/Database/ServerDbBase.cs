@@ -253,7 +253,9 @@ namespace Content.Server.Database
             profile.Age = humanoid.Age;
             profile.Scale = humanoid.Scale; // Arcane
             CharacterCustomizationDb.Write(profile, humanoid.Customization); // Arcane
+            /* // Open-Space-Edit-Start
             profile.ErpPreference = (int) humanoid.ErpPreference; // Arcane
+            */ // Open-Space-Edit-End
             profile.TtsVoice = humanoid.TtsVoice; // Arcane
             profile.JobAlternateTitles = humanoid.JobAlternateTitles.ToDictionary(p => p.Key.Id, p => p.Value.Id); // Arcane
             // Arcane-Start

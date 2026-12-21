@@ -5,7 +5,7 @@ meta:
   forkId: arcane
   forkVersion: 045e1f70c57558b76595316d8f399599f85bc753
   time: 11/08/2026 10:29:20
-  entityCount: 32004
+  entityCount: 31992
 maps:
 - 1
 grids:
@@ -102567,13 +102567,6 @@ entities:
     - type: Transform
       parent: 2
       pos: -6.450452,-44.620266
-- proto: ClothingHandsBDSMgloves
-  entities:
-  - uid: 11216
-    components:
-    - type: Transform
-      parent: 2
-      pos: -32.407005,43.446526
 - proto: ClothingHandsGlovesBoxingBlue
   entities:
   - uid: 11217
@@ -104146,14 +104139,6 @@ entities:
       canCollide: False
     - type: InsideEntityStorage
       storage: 11253
-- proto: ClothingPlugKitsune
-  entities:
-  - uid: 11440
-    components:
-    - type: Transform
-      parent: 2
-      rot: -1.5707963267948966 rad
-      pos: 63.49609,-60.49822
 - proto: ClothingShoesBeer
   entities:
   - uid: 11441
@@ -105612,30 +105597,6 @@ entities:
       parent: 2
       rot: 3.141592653589793 rad
       pos: 51.5,-41.5
-- proto: Condom
-  entities:
-  - uid: 11622
-    components:
-    - type: Transform
-      parent: 2
-      pos: 45.14562,59.599197
-  - uid: 11623
-    components:
-    - type: Transform
-      parent: 2
-      pos: 45.33312,59.557533
-  - uid: 11624
-    components:
-    - type: Transform
-      parent: 2
-      pos: 45.54145,59.536697
-- proto: CondomTrash
-  entities:
-  - uid: 11625
-    components:
-    - type: Transform
-      parent: 2
-      pos: 49.691833,-49.191914
 - proto: ConfettiGrenade
   entities:
   - uid: 11626
@@ -123105,14 +123066,6 @@ entities:
       pos: 11.5,-36.5
     - type: Fixtures
       fixtures: {}
-- proto: Gag
-  entities:
-  - uid: 14346
-    components:
-    - type: Transform
-      parent: 2
-      rot: 3.141592653589793 rad
-      pos: 63.412754,-59.01802
 - proto: GameMasterCircuitBoard
   entities:
   - uid: 14347
@@ -168696,14 +168649,6 @@ entities:
     - type: Transform
       parent: 2
       pos: -12.5,-24.5
-- proto: LongWhip
-  entities:
-  - uid: 20701
-    components:
-    - type: Transform
-      parent: 2
-      rot: 3.141592653589793 rad
-      pos: 63.475254,-58.47598
 - proto: LootSpawnerCableCoil
   entities:
   - uid: 20702
@@ -173193,13 +173138,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 74.36634,-32.420876
-- proto: PlussizeDildo
-  entities:
-  - uid: 21637
-    components:
-    - type: Transform
-      parent: 2
-      pos: 61.509884,-59.17394
 - proto: PokerChip100
   entities:
   - uid: 21638
@@ -193790,14 +193728,6 @@ entities:
       parent: 2
       rot: -1.5707963267948966 rad
       pos: -6.5,4.5
-- proto: SoftHandcuffs
-  entities:
-  - uid: 24927
-    components:
-    - type: Transform
-      parent: 2
-      rot: -1.5707963267948966 rad
-      pos: 63.37109,-59.685154
 - proto: SolarPanel
   entities:
   - uid: 24928
@@ -206691,18 +206621,6 @@ entities:
     - type: Transform
       parent: 2
       pos: -2.5,30.5
-- proto: VendingMachineLove
-  entities:
-  - uid: 27080
-    components:
-    - type: Transform
-      parent: 2
-      pos: 22.5,26.5
-  - uid: 27081
-    components:
-    - type: Transform
-      parent: 2
-      pos: -42.5,4.5
 - proto: VendingMachineMagivend
   entities:
   - uid: 27082

@@ -249,7 +249,9 @@ namespace Content.Server.Preferences.Managers
                     NsfwTags = profile.NsfwTagsFlavorText,
                 })
                 .WithCustomization(CharacterCustomizationDb.Read(profile))
+                /* // Open-Space-Edit-Start
                 .WithErpPreference(Enum.IsDefined((ErpPreference) profile.ErpPreference) ? (ErpPreference) profile.ErpPreference : ErpPreference.No)
+                */ // Open-Space-Edit-End
                 // Arcane-End
                 // Arcane-Edit-Start: use a sex-specific default voice and the latest title row per job
                 .WithTtsVoice(string.IsNullOrEmpty(profile.TtsVoice)

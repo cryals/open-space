@@ -106,7 +106,7 @@ public sealed partial class HumanoidProfileEditor
         panel.SetPositionInParent(0);
 
         OnSetProfile += _ => UpdateCustomization();
-        InitializeErp();
+        // InitializeErp(); // Open-Space-Edit: Removed ERP customization
         InitializeExtensions();
     }
 

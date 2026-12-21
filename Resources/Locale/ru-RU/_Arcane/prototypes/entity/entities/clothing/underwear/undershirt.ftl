@@ -85,11 +85,15 @@ ent-ClothingUndershirtFishnetSleeves = майка в сеточку
 ent-ClothingUndershirtFishnetSleevesAlt = майка в сеточку
     .desc = Альтернативная майка с рукавами в сеточку с другим узором или конструкцией.
 
-ent-ClothingUndershirtShibari = топ
-    .desc = Топ в стиле шибари — замысловатые узоры, имитирующие верёвки.
+# Open-Space-Edit-Start
+# ent-ClothingUndershirtShibari = топ
+#     .desc = Топ в стиле шибари — замысловатые узоры, имитирующие верёвки.
+# Open-Space-Edit-End
 
-ent-ClothingUndershirtShibariSleeves = шибари
-    .desc = Рукава в стиле шибари с детализированными узорами верёвок — художественный акцент образа.
+# Open-Space-Edit-Start
+# ent-ClothingUndershirtShibariSleeves = шибари
+#     .desc = Рукава в стиле шибари с детализированными узорами верёвок — художественный акцент образа.
+# Open-Space-Edit-End
 
 ent-ClothingUndershirtShirt = майка
     .desc = Простая универсальная майка — подходит для повседневного ношения.
@@ -262,8 +266,10 @@ ent-ClothingUndershirtNinjaBra = бюстгальтер ниндзя
 ent-ClothingBraDriada = бюстгальтер дриады
     .desc = Покровительница деревьев.
 
-ent-ClothingBraEroticPurple = эротический фиолетовый бюстгальтер
-    .desc = Тонкий бюстгальтер, едва прикрывающий соски.
+# Open-Space-Edit-Start
+# ent-ClothingBraEroticPurple = эротический фиолетовый бюстгальтер
+#     .desc = Тонкий бюстгальтер, едва прикрывающий соски.
+# Open-Space-Edit-End
 
 ent-ClothingBraMedusa = бюстгальтер медузы
     .desc = Желейный бюстгальтер.

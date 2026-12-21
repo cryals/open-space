@@ -1,7 +1,9 @@
-# Moan
-chat-emote-name-moan = moan
-
-chat-emote-msg-moan = moans.
+# Open-Space-Edit-Start
+# # Moan
+# chat-emote-name-moan = moan
+#
+# chat-emote-msg-moan = moans.
+# Open-Space-Edit-End
 
 # Humanoid xeno
 chat-emote-name-hisses = Hiss

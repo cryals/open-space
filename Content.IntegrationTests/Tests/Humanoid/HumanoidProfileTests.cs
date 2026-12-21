@@ -202,7 +202,7 @@ public sealed class HumanoidProfileTests : GameTest
             {
                 Assert.That(sexedProtos.IsSubsetOf(voiceProtos), "Species with modified `DefaultSoundsBySex` should have an entry added to the `voice` field in the `speciesPrototype`");
                 Assert.That(voiceProtos.Union(sexedProtos).Any(), "Species should have sex mappings for at least one voice set in speciesPrototype");
-                Assert.That(proto.DefaultSoundsBySex, Has.Length.EqualTo(Enum.GetValues<Sex>().Length), "Species should declare a defaultSoundsBySex for every sex"); // Arcane-Edit: 3 > every Sex value, Futanari is filled from Female
+                Assert.That(proto.DefaultSoundsBySex, Has.Length.EqualTo(Enum.GetValues<Sex>().Length), "Species should declare a defaultSoundsBySex for every sex"); // Open-Space-Edit: 3 > every Sex value
             }
         });
     }

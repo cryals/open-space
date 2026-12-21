@@ -6,6 +6,8 @@ namespace Content.Shared.Humanoid
         Male,
         Female,
         Unsexed,
+        /* // Open-Space-Edit-Start
         Futanari, // Arcane
+        */ // Open-Space-Edit-End
     }
 }

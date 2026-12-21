@@ -5,7 +5,7 @@ meta:
   forkId: Orion
   forkVersion: ""
   time: 10/10/2026 20:29:54
-  entityCount: 996
+  entityCount: 995
 maps: []
 grids:
 - 1
@@ -4686,13 +4686,6 @@ entities:
     components:
     - type: Transform
       pos: -7.5,5.5
-      parent: 1
-- proto: VendingMachineLove
-  entities:
-  - uid: 597
-    components:
-    - type: Transform
-      pos: -7.5,6.5
       parent: 1
 - proto: VinylPlayer
   entities:

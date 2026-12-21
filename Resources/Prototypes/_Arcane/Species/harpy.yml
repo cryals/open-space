@@ -11,7 +11,7 @@
   minScale: 0.8
   defaultScale: 0.8
   maxScale: 1.2
-  defaultSoundsBySex: [ SoundsHarpyMale, SoundsHarpyFemale, SoundsHarpyFemale, SoundsHarpyFemale ]
+  defaultSoundsBySex: [ SoundsHarpyMale, SoundsHarpyFemale, SoundsHarpyFemale ] # Open-Space-Edit: [ SoundsHarpyMale, SoundsHarpyFemale, SoundsHarpyFemale, SoundsHarpyFemale ] > [ SoundsHarpyMale, SoundsHarpyFemale, SoundsHarpyFemale ]
   voices: [ SoundsHarpyMale, SoundsHarpyFemale ]
 
 - type: speciesInfo

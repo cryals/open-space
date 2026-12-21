@@ -256,7 +256,9 @@
     sexStateOverrides:
       Male: torso_m
       Female: torso_f
-      Futanari: torso_f
+# Open-Space-Edit-Start
+#       Futanari: torso_f
+# Open-Space-Edit-End
   # Arcane-End
 
 - type: entity

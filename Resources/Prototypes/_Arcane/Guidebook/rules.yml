@@ -12,7 +12,9 @@
   - ArcaneRule4
   - ArcaneRule5
   - ArcaneRule6
-  - ArcaneRule7
+  # Open-Space-Edit-Start
+  # - ArcaneRule7
+  # Open-Space-Edit-End
   - ArcaneRuleX
 
 - type: guideEntry
@@ -50,10 +52,12 @@
   name: guide-entry-arcane-server-rules-rule-6
   text: "/ServerInfo/_Arcane/Guidebook/ServerRules/Rule6.xml"
 
-- type: guideEntry
-  id: ArcaneRule7
-  name: guide-entry-arcane-server-rules-rule-7
-  text: "/ServerInfo/_Arcane/Guidebook/ServerRules/Rule7.xml"
+# Open-Space-Edit-Start
+# - type: guideEntry
+#   id: ArcaneRule7
+#   name: guide-entry-arcane-server-rules-rule-7
+#   text: "/ServerInfo/_Arcane/Guidebook/ServerRules/Rule7.xml"
+# Open-Space-Edit-End
 
 - type: guideEntry
   id: ArcaneRuleX
