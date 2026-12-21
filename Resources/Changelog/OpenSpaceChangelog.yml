@@ -22,3 +22,10 @@ Entries:
   id: 3
   time: '2026-12-21T08:37:37Z'
   url: https://github.com/Russian-Colonial-Marines/open-space/pull/4
+- author: mithail
+  changes:
+  - type: Remove
+    message: Из инвентаря убран слот для пробок.
+  id: 4
+  time: '2026-12-21T17:44:16Z'
+  url: https://github.com/Russian-Colonial-Marines/open-space/pull/14
