@@ -19,13 +19,5 @@
     strippingWindowPos: 3,1
     displayName: Underwear
     stripTime: 6
-  - name: plug
-    slotTexture: plug
-    fullTextureName: template_small
-    slotFlags: PLUG
-    slotGroup: Extra
-    uiWindowPos: 1,2
-    strippingWindowPos: 3,5
-    displayName: Plug
-    stripTime: 3
-    stripHidden: true
+  # Open-Space-Edit-Start: Remove the plug inventory slot
+  # Open-Space-Edit-End
