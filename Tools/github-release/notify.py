@@ -28,7 +28,7 @@ if __name__ == "__main__":
     if not webhook:
         raise SystemExit("OS_CHANGELOG_DISCORD_WEBHOOK is required")
     request = Request(
-        webhook + ("&" if "?" in webhook else "?") + "wait=true",
+        webhook + ("&" if "?" in webhook else "?") + "wait=true&with_components=true",
         data=json.dumps(payload(os.environ["GITHUB_SHA"], int(time.time()))).encode(),
         headers={"Content-Type": "application/json", "User-Agent": "Open-Space-Publish"},
         method="POST",
