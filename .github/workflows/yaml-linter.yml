@@ -1,6 +1,7 @@
 name: YAML Linter
 
 on:
+  workflow_dispatch: # Open-Space
   push:
     branches: [ master, staging, stable ]
   merge_group:
@@ -14,7 +15,14 @@ concurrency:
 jobs:
   build:
     name: YAML Linter
-    if: github.event.pull_request.draft == false
+    # Open-Space-Edit-Start: build-release runs the linter on its own Release output.
+    if: >-
+      github.event.pull_request.draft == false &&
+      (github.event_name == 'workflow_dispatch' || github.actor == 'SlopBot' ||
+       (github.event_name == 'pull_request' &&
+        !contains(fromJSON('["master","staging","stable"]'), github.base_ref) &&
+        !startsWith(github.base_ref, 'port/') && !startsWith(github.base_ref, 'goob/')))
+    # Open-Space-Edit-End
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v7

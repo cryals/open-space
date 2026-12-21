@@ -1,0 +1,83 @@
+name: Test Packaging
+
+on:
+  workflow_call:
+    inputs:
+      stage-release:
+        type: boolean
+        default: false
+  workflow_dispatch:
+  merge_group:
+  pull_request:
+    types: [opened, reopened, synchronize, ready_for_review]
+    paths:
+      - '**.cs'
+      - '**.csproj'
+      - '**.slnx'
+      - '**.props'
+      - '**.targets'
+      - 'Content.Packaging/**'
+      - 'Tools/github-release/**'
+      - '.github/workflows/publish-github-release.yml'
+      - 'Resources/**'
+      - 'RobustToolbox'
+      - '.gitmodules'
+      - 'global.json'
+      - 'nuget.config'
+      - '.github/actions/switch-client-engine/**'
+      - '.github/workflows/test-packaging.yml'
+      - '.github/workflows/publish.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: packaging-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'merge_group' }}
+
+jobs:
+  package:
+    if: github.event.pull_request.draft != true
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+          persist-credentials: false
+
+      - name: Package Windows and Linux servers
+        run: dotnet run --configuration Release --project Content.Packaging -- server --platform linux-x64 --platform win-x64
+
+      - name: Switch to client engine
+        uses: ./.github/actions/switch-client-engine
+
+      - name: Package client
+        run: dotnet run --configuration Release --project Content.Packaging -- client --no-wipe-release
+
+      - name: Prepare release metadata
+        run: |
+          engine_tag=$(git -C RobustToolbox describe --tags --exact-match)
+          python3 Tools/github-release/prepare.py --engine-version "${engine_tag#v}"
+
+      - name: Verify release archives
+        run: |
+          unzip -tq release/SS14.Server_linux-x64.zip
+          unzip -tq release/SS14.Server_win-x64.zip
+          unzip -tq release/SS14.Client.zip
+
+      - name: Verify the launcher response from the packaged server
+        run: bash Tools/github-release/check-server.sh
+
+      - name: Stage verified release assets
+        if: inputs.stage-release
+        uses: actions/upload-artifact@v7
+        with:
+          name: github-release
+          path: |
+            release/SS14.Client.zip
+            release/SS14.Server_linux-x64.zip
+            release/SS14.Server_win-x64.zip
+            release/manifest.json
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 1

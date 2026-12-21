@@ -77,6 +77,11 @@ jobs:
     - name: Build Project
       run: dotnet build --configuration Release --no-restore /m
 
+    # Open-Space-Start
+    - name: Run YAML Linter
+      run: dotnet run --project Content.YAMLLinter --configuration Release --no-build
+    # Open-Space-End
+
   # Run Content.Tests unit tests separately, nothing depends on them so it's quick (~2 mins total)
   test-unit:
     needs: build
@@ -107,16 +112,18 @@ jobs:
     needs: build
     if: github.event.pull_request.draft == false
     runs-on: ubuntu-latest
-    # Arcane-Start: Bound per-runner resource usage while keeping both sets required.
+    # Open-Space-Edit-Start: split the original base suite by fixture and keep the Arcane suite.
     strategy:
       fail-fast: false
       matrix:
         include:
         - suite: base
-          filter: 'FullyQualifiedName!~Content.IntegrationTests.Tests._Arcane.'
+          filter: 'FullyQualifiedName!~Content.IntegrationTests.Tests._Arcane.&FullyQualifiedName!~Content.IntegrationTests.Tests.EntityTest.&FullyQualifiedName!~Content.IntegrationTests.Tests.PrototypeTests.'
+        - suite: entities-prototypes
+          filter: '(FullyQualifiedName~Content.IntegrationTests.Tests.EntityTest.|FullyQualifiedName~Content.IntegrationTests.Tests.PrototypeTests.)'
         - suite: arcane
           filter: 'FullyQualifiedName~Content.IntegrationTests.Tests._Arcane.'
-    # Arcane-End
+    # Open-Space-Edit-End
     steps:
     - *checkout
     - *submodule

@@ -1,0 +1,95 @@
+name: Publish GitHub Release
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 21 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-github-release
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    outputs:
+      needed: ${{ steps.release.outputs.needed }}
+    steps:
+      - name: Check whether this commit is already published
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          response="$RUNNER_TEMP/release.json"
+          status=$(curl --silent --show-error --output "$response" --write-out '%{http_code}' \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/releases/tags/build-$GITHUB_SHA")
+          case "$status" in
+            200) needed=$(jq -r '.draft' "$response") ;;
+            404) needed=true ;;
+            *) echo "::error::Release lookup failed with HTTP $status"; exit 1 ;;
+          esac
+          echo "needed=$needed" >> "$GITHUB_OUTPUT"
+
+  package:
+    needs: check
+    if: needs.check.outputs.needed == 'true'
+    uses: ./.github/workflows/test-packaging.yml
+    with:
+      stage-release: true
+
+  publish:
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: github-release
+          path: release
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24.x
+          package-manager-cache: false
+      - name: Prepare release notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          npm ci --ignore-scripts --prefix Tools/os-changelog
+          node Tools/github-release/notes.mjs
+      - name: Publish verified archives and Watchdog manifest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="build-$GITHUB_SHA"
+          if existing=$(gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json isDraft,targetCommitish); then
+            if ! jq -e --arg sha "$GITHUB_SHA" '.targetCommitish == $sha and .isDraft' <<< "$existing" >/dev/null; then
+              echo "::error::Release $tag already exists. Only an unpublished draft for this commit can be resumed."
+              exit 1
+            fi
+            gh release upload "$tag" release/SS14.Client.zip release/SS14.Server_linux-x64.zip release/SS14.Server_win-x64.zip release/manifest.json \
+              --repo "$GITHUB_REPOSITORY" --clobber
+            gh release edit "$tag" --repo "$GITHUB_REPOSITORY" --draft=false --latest --notes-file release-notes.md
+            exit 0
+          fi
+          gh release create "$tag" release/SS14.Client.zip release/SS14.Server_linux-x64.zip release/SS14.Server_win-x64.zip release/manifest.json \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest \
+            --title "Open-Space ${GITHUB_SHA:0:12}" --notes-file release-notes.md
+
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: Tools/github-release
+      - name: Notify Discord
+        env:
+          OS_CHANGELOG_DISCORD_WEBHOOK: ${{ secrets.OS_CHANGELOG_DISCORD_WEBHOOK }}
+        run: python3 Tools/github-release/notify.py

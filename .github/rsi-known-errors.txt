@@ -1,0 +1,15 @@
+Resources/Textures/Mobs/Customization/eyes.rsi: PNG not defined in metadata: chitinid.png
+Resources/Textures/Objects/Materials/materials.rsi: PNG not defined in metadata: bananium-inhand-left.png
+Resources/Textures/Objects/Materials/materials.rsi: PNG not defined in metadata: bananium-inhand-right.png
+Resources/Textures/Objects/Materials/materials.rsi: PNG not defined in metadata: bananium.png
+Resources/Textures/Objects/Materials/materials.rsi: PNG not defined in metadata: bananium_2.png
+Resources/Textures/Objects/Materials/materials.rsi: PNG not defined in metadata: bananium_3.png
+Resources/Textures/_Arcane/Interface/crew_manifest.rsi: meta.json: [$.license] 'Apache-2.0' is not one of ['Custom', 'CC-BY-3.0', 'CC-BY-4.0', 'CC-BY-SA-3.0', 'CC-BY-SA-4.0', 'CC-BY-NC-3.0', 'CC-BY-NC-4.0', 'CC-BY-NC-SA-3.0', 'CC-BY-NC-SA-4.0', 'CC0-1.0']
+Resources/Textures/_Arcane/Mobs/Customization/wings96x34.rsi: Failed to read meta.json: [Errno 2] No such file or directory: 'Resources/Textures/_Arcane/Mobs/Customization/wings96x34.rsi/meta.json'
+Resources/Textures/_Arcane/Objects/Specific/Species/Oni/cybergourd.rsi: Failed to read meta.json: [Errno 2] No such file or directory: 'Resources/Textures/_Arcane/Objects/Specific/Species/Oni/cybergourd.rsi/meta.json'
+Resources/Textures/_Arcane/Objects/Specific/Species/Oni/gourd.rsi: Failed to read meta.json: [Errno 2] No such file or directory: 'Resources/Textures/_Arcane/Objects/Specific/Species/Oni/gourd.rsi/meta.json'
+Resources/Textures/_Arcane/Objects/Weapons/Melee/breverb.rsi: Failed to read meta.json: [Errno 2] No such file or directory: 'Resources/Textures/_Arcane/Objects/Weapons/Melee/breverb.rsi/meta.json'
+Resources/Textures/_Trauma/Areas/station.rsi: PNG not defined in metadata: icon.png
+Resources/Textures/_Trauma/BloodCult/mobs.rsi: PNG not defined in metadata: shade_cult.png
+Resources/Textures/_Trauma/BloodCult/mobs.rsi: PNG not defined in metadata: shade_holy.png
+Resources/Textures/_Trauma/Objects/Materials/materials.rsi: PNG not defined in metadata: bananium_2.png

@@ -2,9 +2,8 @@ name: Hunt for Heisentests
 
 on:
   workflow_dispatch:
-  # every 60 minutes
   schedule:
-    - cron: "*/60 * * * *"
+    - cron: "17 */6 * * *" # Open-Space-Edit: hourly > every six hours
 
 jobs:
   hunt:

@@ -1,4 +1,4 @@
-name: Map file schema validator
+name: Map and RGA schema validators # Open-Space-Edit: map files > map files and attributions
 on:
   push:
     branches: [ master, staging, stable ]
@@ -12,7 +12,7 @@ concurrency:
 
 jobs:
   yaml-schema-validation:
-    name: YAML map schema validator
+    name: Validate maps and attributions # Open-Space-Edit: YAML map schema validator > Validate maps and attributions
     if: github.event.pull_request.draft == false
     runs-on: ubuntu-latest
     steps:
@@ -20,15 +20,29 @@ jobs:
     - name: Setup Submodule
       run: git submodule update --init
     - name: Pull engine updates
+      id: engine # Open-Space
       uses: Trauma-Station/submodule-dependency@v0.2.2
       with:
         map: |
           {
             "QuietToolbox": "RobustToolbox"
           }
-    - uses: PaulRitter/yaml-schema-validator@v1
+    # Open-Space-Edit-Start
+    - name: Validate map files
+      uses: PaulRitter/yaml-schema-validator@v1
+    # Open-Space-Edit-End
       with:
         schema: RobustToolbox/Schemas/mapfile.yml
         path_pattern: .*Resources/Maps/.*
         validators_path: RobustToolbox/Schemas/mapfile_validators.py
         validators_requirements: .github/Schemas/mapfile_requirements.txt
+    # Open-Space-Start
+    - name: Validate RGA attributions
+      if: ${{ !cancelled() && steps.engine.outcome == 'success' }}
+      uses: PaulRitter/yaml-schema-validator@v1
+      with:
+        schema: .github/Schemas/rga.yml
+        path_pattern: .*attributions.ya?ml$
+        validators_path: RobustToolbox/Schemas/rga_validators.py
+        validators_requirements: .github/Schemas/rga_requirements.txt
+    # Open-Space-End

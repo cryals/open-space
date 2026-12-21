@@ -1,0 +1,35 @@
+name: Test Open-Space changelog
+
+on:
+  pull_request:
+    paths:
+      - 'Tools/os-changelog/**'
+      - '.github/PULL_REQUEST_TEMPLATE.md'
+      - 'Resources/Changelog/OpenSpaceChangelog.yml'
+      - '.github/workflows/test-os-changelog.yml'
+      - '.github/workflows/os-pr-check.yml'
+      - '.github/workflows/os-changelog.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Tools/os-changelog
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            Tools/os-changelog
+            .github
+            Resources/Changelog
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24.x
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts
+      - run: npm test

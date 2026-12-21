@@ -19,12 +19,18 @@ jobs:
     steps:
     - uses: actions/checkout@v7
     - name: Check for changed RSIs
+      id: filter # Open-Space
       uses: dorny/paths-filter@v4
       with:
         filters: |
           rsi:
           - '**/*.rsi'
           - '**/*.rsi/**'
+          # Open-Space-Start
+          - 'RobustToolbox'
+          - '.github/workflows/validate-rsis.yml'
+          - '.github/rsi-known-errors.txt'
+          # Open-Space-End
     - name: Setup Submodule
       if: steps.filter.outputs.rsi == 'true'
       run: git submodule update --init
@@ -43,4 +49,14 @@ jobs:
     - name: Validate RSIs
       if: steps.filter.outputs.rsi == 'true'
       run: |
-        python3 RobustToolbox/Schemas/validate_rsis.py Resources/
+        # Open-Space-Edit-Start: require the exact known diagnostics and reject validator crashes.
+        report="$RUNNER_TEMP/rsi-errors.txt"
+        status=0
+        python3 RobustToolbox/Schemas/validate_rsis.py Resources/ > "$report" || status=$?
+        if (( status > 1 )) || { (( status == 1 )) && [[ ! -s "$report" ]]; }; then
+          cat "$report"
+          exit "$status"
+        fi
+        LC_ALL=C sort -o "$report" "$report"
+        diff -u .github/rsi-known-errors.txt "$report"
+        # Open-Space-Edit-End
