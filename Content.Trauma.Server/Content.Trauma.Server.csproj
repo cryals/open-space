@@ -24,6 +24,7 @@
 		<ProjectReference Include="../Content.Lavaland.Server/Content.Lavaland.Server.csproj" />
 		<ProjectReference Include="../Content.Medical.Server/Content.Medical.Server.csproj" />
 		<!-- Arcane-End -->
+		<ProjectReference Include="../Content.OpenSpace.Server/Content.OpenSpace.Server.csproj" /> <!-- Open-Space -->
 	</ItemGroup>
 
 	<Import Project="../RobustToolbox/Imports/Server.props" />

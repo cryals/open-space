@@ -76,7 +76,7 @@ Stop expanding once enough evidence exists to implement the requested change.
 
 Do not perform a full repository identity audit for every task.
 
-Open-Space syncs directly from [Arcane Station](https://github.com/ArcaneSS14/arcane-new). Its four root `Content.Arcane.*` assemblies and `Resources/**/_Arcane/**` are inherited, not local destinations. Base `Content.*` and `Content.Trauma.*` are inherited too. No `Content.OpenSpace.*` project is registered in `SpaceStation14.slnx` yet. Use `Resources/**/_OpenSpace/**` for new local assets; for code, follow the [placement table](.agents/rules/architecture-and-ownership.md#owner-local-paths).
+Open-Space syncs directly from [Arcane Station](https://github.com/ArcaneSS14/arcane-new). Its four root `Content.Arcane.*` assemblies and `Resources/**/_Arcane/**` are inherited, not local destinations. Base `Content.*` and `Content.Trauma.*` are inherited too. Local runtime projects `Content.OpenSpace.Shared`, `Content.OpenSpace.Server` and `Content.OpenSpace.Client` are registered in `SpaceStation14.slnx`. Use `Resources/**/_OpenSpace/**` for new local assets; for code, follow the [placement table](.agents/rules/architecture-and-ownership.md#owner-local-paths).
 
 Run repository, remote, upstream, owner-tag, and edit-marker discovery only when the task changes:
 

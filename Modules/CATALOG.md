@@ -6,7 +6,7 @@ This catalog covers every root-level `Content.*` project file in the repository,
 
 A direct `dotnet build <project>.csproj --no-restore` builds that project and its declared project references, not reverse dependents. Build affected consumers too when changing a shared API. `SpaceStation14.slnx` includes the runtime, test, tooling, and utility projects shown here; solution membership is separate from whether a direct project build compiles it.
 
-Arcane is our direct upstream. Its four projects below are inherited, not local to Open-Space. No `Content.OpenSpace.*` project is registered yet. See the [placement table](../.agents/rules/architecture-and-ownership.md#owner-local-paths) before choosing a home for new work.
+Arcane is our direct upstream. Its four projects below are inherited, not local to Open-Space. Local gameplay contracts, authority and presentation belong in the registered `Content.OpenSpace.Shared`, `Content.OpenSpace.Server` and `Content.OpenSpace.Client` projects. See the [placement table](../.agents/rules/architecture-and-ownership.md#owner-local-paths) before choosing a home for new work.
 
 ## Projects
 
@@ -52,6 +52,9 @@ Arcane is our direct upstream. Its four projects below are inherited, not local 
 | `Content.Trauma.Server` | Trauma: Server-side authoritative behavior for this owner | `Content.Trauma.Shared`, `Content.Goobstation.Server`, `Content.Server` | [Guide](Trauma/Content.Trauma.Server/AGENTS.md) |
 | `Content.Trauma.Shared` | Trauma: Shared gameplay contracts, components, systems, and behavior for this owner | `Content.Goobstation.Shared`, `Content.Shared` | [Guide](Trauma/Content.Trauma.Shared/AGENTS.md) |
 | `Content.YAMLLinter` | Core: YAML validation executable and its content-aware linting rules. | `Content.Client`, `Content.Server`, `Content.Shared`, `Content.IntegrationTests`, `Content.Arcane.Client`, `Content.Arcane.Server` | [Guide](Core/Content.YAMLLinter/AGENTS.md) |
+| `Content.OpenSpace.Shared` | Open-Space shared gameplay contracts | `Content.Shared` | [Guide](OpenSpace/Content.OpenSpace.Shared/AGENTS.md) |
+| `Content.OpenSpace.Server` | Open-Space authoritative gameplay | `Content.OpenSpace.Shared`, `Content.Server` | [Guide](OpenSpace/Content.OpenSpace.Server/AGENTS.md) |
+| `Content.OpenSpace.Client` | Open-Space UI and presentation | `Content.Client`, `Content.OpenSpace.Shared` | [Guide](OpenSpace/Content.OpenSpace.Client/AGENTS.md) |
 
 ## Module and resource guidance
 

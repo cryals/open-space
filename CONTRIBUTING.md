@@ -30,7 +30,7 @@ Inherited Arcane runtime code is organized into root-level projects:
 
 Follow the existing project references and dependency direction. A project name or matching namespace does not grant access across assemblies. Verify the declaration, accessibility, and project reference before using a type. Do not add references merely to make a misplaced type compile.
 
-Existing Arcane prototypes, textures and locale live in `Resources/**/_Arcane/**`; they are upstream assets. Base `Content.*` and `Content.Trauma.*` projects are present as well. There are no `Content.OpenSpace.*` assemblies in this solution. For an independent runtime feature, agree on the appropriate local assembly rather than adding new features to an inherited project by default.
+Existing Arcane prototypes, textures and locale live in `Resources/**/_Arcane/**`; they are upstream assets. Base `Content.*` and `Content.Trauma.*` projects are present as well. Local runtime code belongs in `Content.OpenSpace.Shared`, `Content.OpenSpace.Server` and `Content.OpenSpace.Client`. Agree on the boundary before introducing another local assembly.
 
 Use `Content.Tests` or `Content.IntegrationTests` when their existing test ownership fits the behavior. Do not create a parallel Open-Space test project or duplicate fixtures and CI setup without a demonstrated need.
 

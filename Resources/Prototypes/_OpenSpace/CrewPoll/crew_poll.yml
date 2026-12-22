@@ -1,0 +1,14 @@
+- type: entity
+  parent: BasePDACartridge
+  id: CrewPollCartridge
+  name: crew poll cartridge
+  description: A program for voting in polls opened by station command.
+  components:
+  - type: Sprite
+    state: cart-b
+  - type: UIFragment
+    ui: !type:CrewPollUi
+  - type: Cartridge
+    programName: crew-poll-program
+    icon: Interface/Nano/Monotone/monotone_checkbox_checked.svg.96dpi.png
+  - type: CrewPollCartridge

@@ -18,6 +18,7 @@
 		<ProjectReference Include="../Content.Lavaland.Client/Content.Lavaland.Client.csproj" />
 		<ProjectReference Include="../Content.Medical.Client/Content.Medical.Client.csproj" />
 		<!-- Arcane-End -->
+		<ProjectReference Include="../Content.OpenSpace.Client/Content.OpenSpace.Client.csproj" /> <!-- Open-Space -->
 	</ItemGroup>
 
 	<Import Project="../RobustToolbox/Imports/Client.props" />

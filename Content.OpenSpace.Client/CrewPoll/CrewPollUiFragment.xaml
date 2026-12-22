@@ -1,0 +1,46 @@
+<poll:CrewPollUiFragment xmlns="https://spacestation14.io"
+                         xmlns:poll="clr-namespace:Content.OpenSpace.Client.CrewPoll"
+                         Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True"
+                         Margin="2 0" SeparationOverride="0">
+    <BoxContainer Name="Navigation" Orientation="Vertical" Margin="9 8 9 0" SeparationOverride="4">
+        <BoxContainer HorizontalExpand="True" SeparationOverride="4">
+            <Button Name="ActiveTile" HorizontalExpand="True" MinHeight="38" ClipText="True"/>
+            <Button Name="CreateTile" HorizontalExpand="True" MinHeight="38" ClipText="True"/>
+        </BoxContainer>
+        <Button Name="HistoryTile" HorizontalExpand="True" MinHeight="30" ClipText="True"/>
+    </BoxContainer>
+    <BoxContainer Margin="12 10" SeparationOverride="7">
+        <Label Name="StatusDot" Text="●" VerticalAlignment="Center"/>
+        <Label Name="Status" HorizontalExpand="True" ClipText="True"/>
+        <Label Name="Timer"/>
+    </BoxContainer>
+    <PanelContainer Name="Divider" SetHeight="1" Margin="9 0"/>
+    <ScrollContainer VerticalExpand="True" HorizontalExpand="True" HScrollEnabled="False">
+        <BoxContainer Orientation="Vertical" HorizontalExpand="True" Margin="9 8" SeparationOverride="8">
+            <BoxContainer Name="Ballot" Orientation="Vertical" SeparationOverride="7">
+                <RichTextLabel Name="Question" HorizontalExpand="True"/>
+                <BoxContainer Name="Choices" Orientation="Vertical" SeparationOverride="5"/>
+                <RichTextLabel Name="Hint" HorizontalExpand="True"/>
+            </BoxContainer>
+            <BoxContainer Name="HistoryList" Orientation="Vertical" SeparationOverride="8" Visible="False"/>
+            <BoxContainer Name="Cancellation" Orientation="Vertical" SeparationOverride="6" Visible="False">
+                <RichTextLabel Name="CancellationHelp"/>
+                <LineEdit Name="CancellationReason" HorizontalExpand="True"/>
+            </BoxContainer>
+            <BoxContainer Name="Editor" Orientation="Vertical" Visible="False" SeparationOverride="5">
+                <LineEdit Name="QuestionInput" HorizontalExpand="True"/>
+                <BoxContainer Name="OptionInputs" Orientation="Vertical" SeparationOverride="4"/>
+                <BoxContainer SeparationOverride="6">
+                    <Label Name="DurationLabel" HorizontalExpand="True" VerticalAlignment="Center"/>
+                    <OptionButton Name="Duration" MinWidth="100"/>
+                </BoxContainer>
+                <RichTextLabel Name="Rules" HorizontalExpand="True"/>
+            </BoxContainer>
+        </BoxContainer>
+    </ScrollContainer>
+    <BoxContainer Name="Actions" Margin="9 4 9 8" SeparationOverride="6" Visible="False">
+        <Button Name="Cancel" Visible="False"/>
+        <Button Name="CancelPoll" Visible="False" StyleClasses="negative"/>
+        <Button Name="Submit" HorizontalExpand="True" MinHeight="32"/>
+    </BoxContainer>
+</poll:CrewPollUiFragment>

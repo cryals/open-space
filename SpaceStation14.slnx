@@ -189,4 +189,11 @@
     </Project>
     <File Path="RobustToolbox/RobustToolbox.slnx" />
   </Folder>
+  <!-- Open-Space-Start -->
+  <Folder Name="/Open-Space/">
+    <Project Path="Content.OpenSpace.Client/Content.OpenSpace.Client.csproj" />
+    <Project Path="Content.OpenSpace.Server/Content.OpenSpace.Server.csproj" />
+    <Project Path="Content.OpenSpace.Shared/Content.OpenSpace.Shared.csproj" />
+  </Folder>
+  <!-- Open-Space-End -->
 </Solution>

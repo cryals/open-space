@@ -22,7 +22,7 @@ Choose ownership before marker syntax:
 
 | Material | Destination |
 | --- | --- |
-| Independent Open-Space runtime feature | Use a registered local assembly for its Common/Shared/Server/Client layer. No `Content.OpenSpace.*` projects exist yet; agree on the new project boundary before implementing an independent feature. Do not silently use an Arcane assembly instead. |
+| Independent Open-Space runtime feature | Use a registered local assembly for its Common/Shared/Server/Client layer. Use the registered `Content.OpenSpace.Shared`, `Content.OpenSpace.Server` and `Content.OpenSpace.Client` projects; agree on the boundary before introducing another local assembly. Do not silently use an Arcane assembly instead. |
 | Open-Space resource | Use a leaf named `_OpenSpace` in the established resource tree (for example prototypes, textures, audio, maps, or under the locale's culture). Create that leaf when first needed. |
 | Partial or contract constrained by assembly/private access | `_OpenSpace` in the existing owning base project, preserving the namespace and typed API. Show why the code cannot cross the boundary. |
 | Local test or database migration | `_OpenSpace` in existing test or migration infrastructure; preserve migration IDs/provider. |
