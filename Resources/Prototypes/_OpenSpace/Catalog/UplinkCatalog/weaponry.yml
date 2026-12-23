@@ -1,0 +1,73 @@
+- type: listing
+  id: UplinkUnderwearBoomerang
+  name: uplink-underwear-boomerang-name
+  description: uplink-underwear-boomerang-desc
+  icon: { sprite: /Textures/_Arcane/Clothing/Underwear/Underwear/boxer.rsi, state: icon }
+  productEvent: !type:RandomUnderwearPurchaseEvent
+    mechanics:
+    - type: Boomerang
+    - type: PiercingBoomerang
+      damageFalloff: 0.8
+    - type: LandAtCursor
+    - type: DamageOtherOnHit
+      damage:
+        types:
+          Slash: 10
+    variants:
+    - ClothingUnderwearBoxerShorts
+    - ClothingUnderwearBoxerShortsAssBlastUSA
+    - ClothingUnderwearBoxerShortsBee
+    - ClothingUnderwearBoxerShortsBriefs
+    - ClothingUnderwearBoxerShortsCommie
+    - ClothingUnderwearBoxerShortsHeart
+    - ClothingUnderwearBoxerShortsLong
+    - ClothingUnderwearBoxerShortsSponge
+    - ClothingUnderwearBoxerShortsStriped
+    - ClothingUnderwearBoxerShortsUK
+    - ClothingUnderwearMankini
+    - ClothingUnderwearPanties
+    - ClothingUnderwearPantiesAssBlastUSA
+    - ClothingUnderwearPantiesBeeKini
+    - ClothingUnderwearPantiesBriefs
+    - ClothingUnderwearPantiesCommie
+    - ClothingUnderwearPantiesFishnet
+    - ClothingUnderwearPantiesFishnetLower
+    - ClothingUnderwearPantiesFishnetLowerAlt
+    - ClothingUnderwearPantiesHarley
+    - ClothingUnderwearPantiesJockstrap
+    - ClothingUnderwearPantiesKinky
+    - ClothingUnderwearPantiesLizared
+    - ClothingUnderwearPantiesNeko
+    - ClothingUnderwearPantiesSlim
+    - ClothingUnderwearPantiesStriped
+    - ClothingUnderwearPantiesSwimming
+    - ClothingUnderwearPantiesThin
+    - ClothingUnderwearPantiesUK
+    - ClothingUnderwearPantiesAlt
+    - ClothingUnderwearThong
+    - ClothingUnderwearThongBabydoll
+    - ClothingUnderwearpantiesSpiderman
+    - ClothingUnderwearboxerwolf
+    - ClothingUnderwearboxerelephant
+    - ClothingUnderwearboxerfrance
+    - ClothingUnderwearboxermaidwithsuspenders
+    - ClothingUnderwearWarmThongs
+    - ClothingUnderwearNinjaThongs
+    - ClothingUnderwearDriada
+    - ClothingUnderwearMedusa
+    - ClothingUnderwearLeafs
+    - ClothingUnderwearPinkFancy
+    - ClothingUnderwearRed
+    - ClothingUnderwearAx
+    - ClothingUnderwearBeerPants
+    - ClothingUnderwearJesterPants
+    - ClothingUnderwearBikiniChemist
+    - ClothingUnderwearBikiniDoctor
+    - ClothingUnderwearBikiniParamedic
+    - ClothingUnderwearBikiniVirologist
+  raiseProductEventOnUser: true
+  disableRefund: true
+  cost:
+    Telecrystal: 10
+  categories:
+  - UplinkWeaponry

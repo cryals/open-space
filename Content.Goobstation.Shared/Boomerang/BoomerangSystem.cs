@@ -8,6 +8,9 @@ using Robust.Shared.Map;
 using Content.Trauma.Common.Throwing;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Item;
+using Content.Shared.Hands; // Open-Space
+using Content.Shared.Mobs.Components; // Open-Space
+using Robust.Shared.Containers; // Open-Space
 
 namespace Content.Goobstation.Shared.Boomerang;
 
@@ -26,6 +29,11 @@ public sealed partial class BoomerangSystem : EntitySystem
 
         SubscribeLocalEvent<BoomerangComponent, ThrowDoHitEvent>(OnHit,
             after: new[] { typeof(SharedDamageOtherOnHitSystem) });
+
+        // Open-Space-Start
+        SubscribeLocalEvent<BoomerangComponent, GotEquippedHandEvent>(OnGotEquippedHand);
+        SubscribeLocalEvent<BoomerangComponent, EntGotInsertedIntoContainerMessage>(OnInsertedIntoContainer);
+        // Open-Space-End
     }
 
     [SubscribeLocalEvent]
@@ -35,9 +43,26 @@ public sealed partial class BoomerangSystem : EntitySystem
             args.Cancel();
     }
 
+    // Open-Space-Start
+    private void OnGotEquippedHand(Entity<BoomerangComponent> ent, ref GotEquippedHandEvent args)
+    {
+        SetThrower(ent, null);
+    }
+
+    private void OnInsertedIntoContainer(Entity<BoomerangComponent> ent, ref EntGotInsertedIntoContainerMessage args)
+    {
+        SetThrower(ent, null);
+    }
+    // Open-Space-End
+
     [SubscribeLocalEvent]
     private void OnBeforeDamageOnHit(Entity<BoomerangComponent> ent, ref BeforeDamageOtherOnHitEvent args)
     {
+        // Open-Space-Start
+        if (HasComp<PiercingBoomerangComponent>(ent))
+            return;
+        // Open-Space-End
+
         if (ent.Comp.IsReturning)
             args.Cancelled = true;
     }
@@ -53,6 +78,15 @@ public sealed partial class BoomerangSystem : EntitySystem
 
     private void OnHit(Entity<BoomerangComponent> ent, ref ThrowDoHitEvent args)
     {
+        // Open-Space-Start
+        if (!ent.Comp.IsReturning &&
+            HasComp<PiercingBoomerangComponent>(ent) &&
+            HasComp<MobStateComponent>(args.Target))
+        {
+            return;
+        }
+        // Open-Space-End
+
         if (!TryComp(args.Thrown, out PhysicsComponent? body) || args.Component.Thrower is not { } thrower)
             return;
 
